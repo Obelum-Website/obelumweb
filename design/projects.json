@@ -1,6 +1,6 @@
 {
  "page": "projects",
- "updated": "2026-11-28T19:41:25.537Z",
+ "updated": "2026-11-28T21:21:18.949Z",
  "changes": {
   "section.soon button.psearch__fgo": {
    "_label": "“SEARCH”",
@@ -385,9 +385,9 @@
   },
   "#property-search div.psearch-latest:nth-of-type(2) > div.shell.psearch-latest__head > p.psearch-page__eyebrow": {
    "_origHtml": "Highest tickets",
-   "_html": "High tickets",
+   "_html": "<span style=\"color: rgb(74, 53, 34); letter-spacing: 7.5px; background-color: rgb(215, 208, 199);\">Ultra-Prime</span>",
    "_origText": "Highest tickets",
-   "_newText": "High tickets",
+   "_newText": "Ultra-Prime",
    "_label": "“HIGH TICKETS”",
    "letter-spacing": "0.4em",
    "font-size": "15px",
@@ -792,6 +792,20 @@
    "_label": "<button>",
    "border-color": "rgba(255,255,255,0.3)",
    "background-color": "rgba(142,139,133,0.25)"
+  },
+  "#property-search p.psearch-page__eyebrow > span": {
+   "_label": "“ULTRA-PRIME”",
+   "opacity": "1",
+   "background-color": "rgba(0,0,0,0)",
+   "color": "#7A5938"
+  },
+  "#property-search div.psearch-latest:nth-of-type(2)": {
+   "_label": "“ULTRA-PRIME ON SALE 2028 Jumeirah Asora Bay PORT DE LA…”",
+   "background-color": "rgba(0,0,0,0)"
+  },
+  "span": {
+   "_label": "“Ultra-Prime”",
+   "background-color": "rgba(0,0,0,0.1)"
   }
  }
 }

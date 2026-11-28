@@ -1,6 +1,6 @@
 {
  "page": "index",
- "updated": "2026-11-28T17:51:40.093Z",
+ "updated": "2026-11-28T17:53:57.006Z",
  "changes": {
   "section.hero h1.hero__title": {
    "_label": "“Decision making is easy when value is clear.”",
@@ -62,7 +62,8 @@
    "_label": "“TOP DEVELOPERS”",
    "font-size": "15px",
    "letter-spacing": "0.3em",
-   "font-weight": "400"
+   "font-weight": "400",
+   "color": "#7A5938"
   },
   "nav.hero-nav": {
    "font-weight": "400",
@@ -110,7 +111,8 @@
    "_newText": "LATEST LAUNCHES",
    "font-weight": "400",
    "letter-spacing": "0.375em",
-   "font-family": "Montserrat, system-ui, sans-serif"
+   "font-family": "Montserrat, system-ui, sans-serif",
+   "color": "#4A3522"
   },
   "#listings div.psearch-latest:nth-of-type(3) > div.shell.psearch-latest__head > p.psearch-page__eyebrow": {
    "font-size": "15px",
@@ -120,13 +122,15 @@
    "_origHtml": "Highest tickets",
    "_html": "Ultra-Prime",
    "_origText": "Highest tickets",
-   "_newText": "Ultra-Prime"
+   "_newText": "Ultra-Prime",
+   "color": "#4A3522"
   },
   "#listings div.psearch-latest:nth-of-type(5) > div.shell.psearch-latest__head > p.psearch-page__eyebrow": {
    "font-size": "15px",
    "_label": "“PALM JUMEIRAH”",
    "font-weight": "400",
-   "letter-spacing": "0.4em"
+   "letter-spacing": "0.4em",
+   "color": "#7A5938"
   },
   "#listings span.statement__eyebrow": {
    "_label": "“CURATED INVENTORY” (moved)",
@@ -342,9 +346,10 @@
   },
   "#listings div.psearch-latest:nth-of-type(4) > div.shell.psearch-latest__head > p.psearch-page__eyebrow": {
    "font-size": "15px",
-   "_label": "“HIGH-END PROPERTIES”",
+   "_label": "“BRANDED PROJECTS”",
    "font-weight": "400",
-   "letter-spacing": "0.29em"
+   "letter-spacing": "0.29em",
+   "color": "#7A5938"
   },
   "header.site-header img.wordmark__img": {
    "_label": "Image",

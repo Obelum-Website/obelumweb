@@ -40,3 +40,5 @@ section.ag-calc span.eyebrow:not(#_o):not(#_o) { color: rgb(215, 208, 199) !impo
 #refer p.ag-refer__big:not(#_o):not(#_o) { color: rgb(179, 159, 116) !important; }
 @media (min-width: 60rem) { #refer p.ag-refer__big:not(#_o):not(#_o) { margin-bottom: 7px !important; } }
 #refer p.ag-refer__formsub:nth-of-type(1):not(#_o):not(#_o) { color: rgb(179, 159, 116) !important; }
+section.phero div.phero__bg:not(#_o):not(#_o)::after { content: "" !important; position: absolute !important; inset: 0 !important; background: rgba(45,48,47,0.5) !important; }
+section.phero div.phero__bg:not(#_o):not(#_o) { --ob-veil: 0.5 !important; }

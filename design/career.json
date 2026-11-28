@@ -210,6 +210,10 @@
   "#refer p.ag-refer__formsub:nth-of-type(1)": {
    "color": "#B39F74",
    "_label": "“Tell us about the broker”"
+  },
+  "section.phero": {
+   "_label": "Section section.phero",
+   "_veil": "0.5"
   }
  }
 }

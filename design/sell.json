@@ -1,6 +1,6 @@
 {
  "page": "sell",
- "updated": "2026-11-27T13:26:32.217Z",
+ "updated": "2026-11-28T15:36:53.694Z",
  "changes": {
   "#listings div.picker__card": {
    "color": "#2D302F",
@@ -113,7 +113,7 @@
    "_bgOpacity": "0.9",
    "_veil": "0.24",
    "_bgPosY": "0%",
-   "padding-block": "150px"
+   "padding-block": "144px"
   },
   "#valuation form.valuation": {
    "_label": "“WHAT ARE YOU LOOKING TO DO? Ready to sell NAME PHONE \ud83c…”",
@@ -215,6 +215,29 @@
    "text-align": "left",
    "text-align-last": "left",
    "translate": "32px 47px"
+  },
+  "#valuation div.intent-copy:nth-of-type(2) > span.eyebrow": {
+   "_label": "“SELL WITH OBELUM” (moved)",
+   "translate": "0px -111px"
+  },
+  "#valuation div.intent-copy:nth-of-type(2) > h2.h2 > span.italic": {
+   "_label": "“Know what your property is really worth and sell with …” (moved)",
+   "translate": "0px -104px",
+   "_origHtml": "Know what your property is really worth<br>and sell with confidence.",
+   "_html": "Know what your property is really <br>worth and sell with confidence.",
+   "_origText": "Know what your property is really worthand sell with confidence.",
+   "_newText": "Know what your property is really worth and sell with confidence."
+  },
+  "#valuation div.intent-copy:nth-of-type(2) > h2.h2": {
+   "_label": "“Know what your property is really worth and sell with …” (moved)",
+   "translate": "0px -17px"
+  },
+  "#valuation div.intent-copy:nth-of-type(2) > p": {
+   "_label": "“A desktop valuation within two working days, built fro…”",
+   "translate": "0px 23px",
+   "text-align": "justify",
+   "text-align-last": "justify",
+   "max-width": "500px"
   }
  }
 }

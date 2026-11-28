@@ -1,14 +1,14 @@
 {
  "page": "projects",
- "updated": "2026-11-28T19:41:18.101Z",
+ "updated": "2026-11-28T19:41:25.537Z",
  "changes": {
   "section.soon button.psearch__fgo": {
-   "background-color": "rgba(179,159,116,0.4)",
    "_label": "“SEARCH”",
    "border-color": "rgba(179,159,116,0.2)",
    "backdrop-filter": "none",
    "-webkit-backdrop-filter": "none",
-   "color": "#D7D0C7"
+   "color": "#D7D0C7",
+   "background-color": "rgba(179,159,116,0.4)"
   },
   "section.soon p.soon__lede": {
    "max-width": "670px",

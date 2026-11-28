@@ -1,6 +1,6 @@
 {
  "page": "career",
- "updated": "2026-11-24T10:33:11.335Z",
+ "updated": "2026-11-28T22:28:34.663Z",
  "changes": {
   "section.phero div.ag-hero__copy": {
    "_label": "“CLOUD BROKERAGE Top performer Agents, Your own brokera…” (group)",
@@ -213,7 +213,29 @@
   },
   "section.phero": {
    "_label": "Section section.phero",
-   "_veil": "0.5"
+   "_veil": "0.51",
+   "_bgOpacity": "0.5",
+   "_bgPosY": "59%"
+  },
+  "section.phero h1.phero__title.ag-hero__title": {
+   "_label": "“Top performer Agents, Your own brokerage. Without open…”",
+   "row-gap": "16px",
+   "column-gap": "16px",
+   "translate": "0px -18px",
+   "font-size": "67px",
+   "text-align": "justify",
+   "text-align-last": "justify",
+   "justify-items": "stretch",
+   "align-self": "stretch",
+   "max-width": "650px"
+  },
+  "section.phero p.phero__lede": {
+   "_label": "“Keep 90% of every deal from day one. Exclusive invento…” (moved)",
+   "translate": "0px -133px"
+  },
+  "section.phero span.ag-l.ag-l2": {
+   "font-size": "68px",
+   "_label": "“Your own brokerage.”"
   }
  }
 }

@@ -1,4 +1,4 @@
-/* Written by the Obelum design panel (?edit) for agents.html. Do not edit by hand: change it in the panel and Save. */
+/* Written by the Obelum design panel (?edit) for career.html. Do not edit by hand: change it in the panel and Save. */
 @media (min-width: 60rem) { section.phero div.ag-hero__copy:not(#_o):not(#_o) { row-gap: 120px !important; } }
 section.ag-calc div.ag-calc__bg:not(#_o):not(#_o) { color: rgb(215, 208, 199) !important; }
 section.ag-ltv span.eyebrow:not(#_o):not(#_o) { color: rgb(247, 245, 241) !important; font-weight: 700 !important; }
@@ -10,12 +10,9 @@ section.ag-ltv span.ag-soon:not(#_o):not(#_o) { font-weight: 700 !important; }
 #refer h3.ag-refer__h:nth-of-type(1):not(#_o):not(#_o) { text-transform: uppercase !important; font-weight: 400 !important; }
 @media (min-width: 60rem) { #refer h3.ag-refer__h:nth-of-type(1):not(#_o):not(#_o) { font-size: 19px !important; margin-top: 20px !important; } }
 @media (min-width: 60rem) { #refer div.ag-refer__info > p:nth-of-type(2):not(#_o):not(#_o) { max-width: 600px !important; text-align: left !important; text-align-last: left !important; margin-top: 15px !important; } }
-#refer ol.ag-partner__flow.ag-partner__flow--row > li:nth-of-type(1):not(#_o):not(#_o) { font-weight: 400 !important; }
-#refer ul.ag-list > li:nth-of-type(1):not(#_o):not(#_o) { font-weight: 400 !important; }
 #refer h3.ag-refer__h:nth-of-type(2):not(#_o):not(#_o) { text-transform: uppercase !important; }
 @media (min-width: 60rem) { #refer h3.ag-refer__h:nth-of-type(2):not(#_o):not(#_o) { font-size: 19px !important; margin-top: 20px !important; } }
 @media (min-width: 60rem) { #refer ul.ag-list:not(#_o):not(#_o) { margin-top: 12px !important; } }
-@media (min-width: 60rem) { #refer p:nth-of-type(1) > div:not(#_o):not(#_o) { margin-top: 10px !important; } }
 @media (min-width: 60rem) { #refer div.ag-refer__info:not(#_o):not(#_o) { margin-top: 25px !important; } }
 @media (min-width: 60rem) { #refer:not(#_o):not(#_o) { padding-block: 80px !important; } }
 #refer span.eyebrow:not(#_o):not(#_o) { font-weight: 700 !important; }
@@ -30,6 +27,7 @@ section.ag-ltv span.ag-soon:not(#_o):not(#_o) { font-weight: 700 !important; }
 @media (min-width: 60rem) { section.ag-calc span.eyebrow:not(#_o):not(#_o) { font-size: 14px !important; } }
 section.ag-calc span.eyebrow:not(#_o):not(#_o) { color: rgb(215, 208, 199) !important; }
 @media (min-width: 60rem) { section.ag-calc p.ag-lede:not(#_o):not(#_o) { margin-top: 97px !important; } }
+@media (min-width: 60rem) { #refer ol.ag-partner__flow.ag-partner__flow--row:not(#_o):not(#_o) { margin-top: 43px !important; } }
 @media (min-width: 60rem) { #refer div.ag-refer__grid:not(#_o):not(#_o) { margin-top: 43px !important; } }
 @media (min-width: 60rem) { section.ag-steps:not(#_o):not(#_o) { padding-block: 178px !important; } }
 @media (min-width: 60rem) { #refer ol.ag-partner__flow.ag-partner__flow--row > li:nth-of-type(1):not(#_o):not(#_o) { text-align: justify !important; text-align-last: justify !important; justify-items: stretch !important; justify-self: stretch !important; } }
@@ -40,5 +38,11 @@ section.ag-calc span.eyebrow:not(#_o):not(#_o) { color: rgb(215, 208, 199) !impo
 #refer p.ag-refer__big:not(#_o):not(#_o) { color: rgb(179, 159, 116) !important; }
 @media (min-width: 60rem) { #refer p.ag-refer__big:not(#_o):not(#_o) { margin-bottom: 7px !important; } }
 #refer p.ag-refer__formsub:nth-of-type(1):not(#_o):not(#_o) { color: rgb(179, 159, 116) !important; }
-section.phero div.phero__bg:not(#_o):not(#_o)::after { content: "" !important; position: absolute !important; inset: 0 !important; background: rgba(45,48,47,0.5) !important; }
-section.phero div.phero__bg:not(#_o):not(#_o) { --ob-veil: 0.5 !important; }
+section.phero div.phero__bg:not(#_o):not(#_o)::after { content: "" !important; position: absolute !important; inset: 0 !important; background: rgba(45,48,47,0.51) !important; }
+section.phero div.phero__bg:not(#_o):not(#_o) { --ob-veil: 0.51 !important; }
+section.phero img:not(#_o):not(#_o) { opacity: 0.5 !important; object-position: 50% 59% !important; }
+@media (min-width: 60rem) { section.phero img:not(#_o):not(#_o) { object-position: 50% 59% !important; } }
+@media (max-width: 59.99rem) { section.phero img:not(#_o):not(#_o) { object-position: 76% 59% !important; } }
+@media (min-width: 60rem) { section.phero h1.phero__title.ag-hero__title:not(#_o):not(#_o) { row-gap: 16px !important; column-gap: 16px !important; translate: 0px -18px !important; font-size: 67px !important; text-align: justify !important; text-align-last: justify !important; justify-items: stretch !important; align-self: stretch !important; max-width: 650px !important; } }
+@media (min-width: 60rem) { section.phero p.phero__lede:not(#_o):not(#_o) { translate: 0px -133px !important; } }
+@media (min-width: 60rem) { section.phero span.ag-l.ag-l2:not(#_o):not(#_o) { font-size: 68px !important; } }

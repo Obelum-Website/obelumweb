@@ -56,3 +56,4 @@ section.ppay div.shell:not(#_o):not(#_o) { backdrop-filter: blur(6px) !important
 @media (min-width: 60rem) { #options li:nth-of-type(1):not(#_o):not(#_o) { max-width: 470px !important; } }
 @media (min-width: 60rem) { #options li:nth-of-type(2):not(#_o):not(#_o) { max-width: 430px !important; } }
 @media (min-width: 60rem) { #options li:nth-of-type(3):not(#_o):not(#_o) { max-width: 410px !important; } }
+section.phero div.phero__bg:not(#_o):not(#_o)::after { content: "" !important; position: absolute !important; inset: 0 !important; background: rgba(45,48,47,0.6) !important; }

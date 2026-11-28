@@ -52,6 +52,7 @@ RewriteRule ^api/ai-search/?$ api/ai-search.php [L]
 # Renamed pages (28 Nov 2026): old addresses move permanently to the new ones (query and #section kept).
 RewriteRule ^buy(\.html)?/?$ /projects [R=301,L,NC]
 RewriteRule ^agents(\.html)?/?$ /career [R=301,L,NC]
+RewriteRule ^process(\.html)?/?$ /guide [R=301,L,NC]
 
 # Clean URLs: /projects serves projects.html, and /projects.html redirects to /projects.
 RewriteCond %{THE_REQUEST} \s/([^.?\s]+)\.html[\s?] [NC]

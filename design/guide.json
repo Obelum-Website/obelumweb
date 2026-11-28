@@ -1,5 +1,5 @@
 {
- "page": "process",
+ "page": "guide",
  "updated": "2026-11-27T13:29:38.425Z",
  "changes": {
   "section.phero h1.phero__title": {
@@ -25,7 +25,8 @@
   },
   "section.phero": {
    "_label": "Section section.phero",
-   "padding-block": "220px"
+   "padding-block": "220px",
+   "_veil": "0.6"
   },
   "section.phero div.pstats": {
    "_label": "“DLD Official register of every sale Dubai Land Departm…” (moved)",

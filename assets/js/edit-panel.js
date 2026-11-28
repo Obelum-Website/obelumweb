@@ -22,13 +22,13 @@
   const fontUrl = (fam) => { const f = FONTS.find((x) => x[1] === fam); return f && f[2] ? 'https://fonts.googleapis.com/css2?family=' + f[2] + '&display=swap' : ''; };
   const loadFont = (fam) => { const u = fontUrl(fam); if (u && !document.querySelector('link[href="' + u + '"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = u; document.head.appendChild(l); } };
   /* Button actions: pages a link can go to. */
-  const PAGES = [['index.html', 'Home'], ['projects.html', 'Projects'], ['rent.html', 'Rent'], ['sell.html', 'Sell'], ['search.html', 'Property search'], ['career.html', 'Career (Cloud Brokerage)'], ['process.html', 'How-to'], ['contact.html', 'Contact us'], ['login.html', 'Log in']];
+  const PAGES = [['index.html', 'Home'], ['projects.html', 'Projects'], ['rent.html', 'Rent'], ['sell.html', 'Sell'], ['search.html', 'Property search'], ['career.html', 'Career (Cloud Brokerage)'], ['guide.html', 'Guide'], ['contact.html', 'Contact us'], ['login.html', 'Log in']];
   const WA = '971586033881';
   /* One change list per page file: /career, /career.html and /obelumweb/career share it. */
   const PAGE = ((location.pathname.split('/').pop() || 'index').replace(/\.html$/, '')) || 'index';
   const KEY = 'obelum-edit4:' + PAGE;
   /* Pages renamed on 28 Nov 2026 (buy -> projects, agents -> career): carry over unsaved edits kept in this browser. */
-  try { const was = { projects: 'buy', career: 'agents' }[PAGE]; if (was) ['', ':draft', ':migrated'].forEach((x) => { const o = localStorage.getItem('obelum-edit4:' + was + x); if (o != null && localStorage.getItem(KEY + x) == null) localStorage.setItem(KEY + x, o); }); } catch (e) {}
+  try { const was = { projects: 'buy', career: 'agents', guide: 'process' }[PAGE]; if (was) ['', ':draft', ':migrated'].forEach((x) => { const o = localStorage.getItem('obelum-edit4:' + was + x); if (o != null && localStorage.getItem(KEY + x) == null) localStorage.setItem(KEY + x, o); }); } catch (e) {}
   let PUBLISHED = window.__obPublished || {}; // what was on the preview when this tab opened
   /* Bring over edits saved with the previous panel (v3, stored per address). Not for the agents
      page: Claude built those into the site by hand on Nov 23. */

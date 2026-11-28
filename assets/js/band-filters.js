@@ -158,10 +158,11 @@
     const room = document.createElement('span'); room.className = 'btbar__ai-room'; room.hidden = true; ai.after(room);
     ai.querySelectorAll('input, button').forEach((x) => { x.tabIndex = 0; });
     const q = ai.elements.q, full = q ? q.placeholder : '';
-    if (q) q.placeholder = 'Ask Obie…';
-    const close = () => { ai.classList.remove('is-open'); room.hidden = true; if (q) q.placeholder = 'Ask Obie…'; };
-    ai.addEventListener('focusin', () => { ai.classList.add('is-open'); room.hidden = false; if (q) q.placeholder = full; });
-    ai.addEventListener('click', () => { if (!ai.classList.contains('is-open')) { ai.classList.add('is-open'); room.hidden = false; if (q) q.placeholder = full; } if (ai.elements.q) ai.elements.q.focus(); });
+    const short = () => { if (q && !ai.classList.contains('is-open')) q.placeholder = ai.offsetWidth > 300 ? full : 'Ask Obie…'; }; // the full example when there is room
+    short(); addEventListener('resize', short); if (window.ResizeObserver) new ResizeObserver(short).observe(ai);
+    const close = () => { ai.classList.remove('is-open'); room.hidden = true; short(); };
+    ai.addEventListener('focusin', () => { if (!ai.classList.contains('is-open')) room.style.width = ai.offsetWidth + 'px'; ai.style.setProperty('--aiw', ai.offsetWidth + 'px'); ai.classList.add('is-open'); room.hidden = false; if (q) q.placeholder = full; });
+    ai.addEventListener('click', () => { if (!ai.classList.contains('is-open')) { room.style.width = ai.offsetWidth + 'px'; ai.style.setProperty('--aiw', ai.offsetWidth + 'px'); ai.classList.add('is-open'); room.hidden = false; if (q) q.placeholder = full; } if (ai.elements.q) ai.elements.q.focus(); });
     ai.addEventListener('focusout', () => setTimeout(() => { if (!ai.contains(document.activeElement) && !(ai.elements.q && ai.elements.q.value.trim())) close(); }, 0));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ai.classList.contains('is-open')) { if (ai.elements.q) ai.elements.q.blur(); close(); } });
     // band.js turns its fields off (tabIndex -1) while not pinned; keep them on here.
@@ -258,18 +259,8 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openKey) hidePanel(); });
   addEventListener('scroll', () => { if (openKey && Date.now() > quietUntil) hidePanel(); }, { passive: true });
 
-  // Menus spread across the room left of [Share | Saved] [Currency | Unit], with about two buttons' width
-  // of space before those (less when the screen is too narrow for that).
-  function fit() {
-    wrap.style.setProperty('--btf-gap', '0px'); wrap.classList.add('is-measuring');
-    const chips = [...wrap.children].filter((x) => !x.hidden && x.offsetWidth);
-    const avail = wrap.clientWidth, need = chips.length ? Math.max(wrap.scrollWidth - wrap.clientWidth, 0) + chips[chips.length - 1].getBoundingClientRect().right - chips[0].getBoundingClientRect().left : 0;
-    wrap.classList.remove('is-measuring');
-    if (!chips.length || !avail) return;
-    const two = 2 * (chips.reduce((s, x) => s + x.offsetWidth, 0) / chips.length);
-    const gap = Math.max(16, Math.min(two, avail - need));
-    wrap.style.setProperty('--btf-gap', Math.round(gap) + 'px');
-  }
+  // The menus sit close together (as on the map); the AI search takes the room left over.
+  const fit = () => {};
   addEventListener('resize', fit);
   if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(bar);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);

@@ -149,11 +149,22 @@
   const grp = $('[data-bt-saved]', bar) && $('[data-bt-saved]', bar).parentElement, sh = grp && $('[data-share]', grp);
   if (grp && sh) grp.prepend(sh);
   bar.classList.add('btbar--filters');
-  // Pinned: the AI search is a small round button; a click opens it over the filters, leaving it empty closes it.
+  // A mouse wheel scrolls the menus sideways when they do not all fit.
+  wrap.addEventListener('wheel', (e) => { if (wrap.scrollWidth <= wrap.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; e.preventDefault(); wrap.scrollLeft += e.deltaY; }, { passive: false });
+  // The AI search: compact on the left; a click opens it to full width over the filters (a spacer keeps the
+  // filters in place), leaving it empty closes it again. Shown pinned or not.
   if (ai) {
-    ai.addEventListener('click', () => { if (!bar.classList.contains('is-pinned') || ai.classList.contains('is-open')) return; ai.classList.add('is-open'); const q = ai.elements.q; if (q) { q.tabIndex = 0; q.focus(); } });
-    ai.addEventListener('focusout', () => setTimeout(() => { if (!ai.contains(document.activeElement) && !(ai.elements.q && ai.elements.q.value.trim())) ai.classList.remove('is-open'); }, 0));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ai.classList.contains('is-open')) { ai.classList.remove('is-open'); if (ai.elements.q) ai.elements.q.blur(); } });
+    const room = document.createElement('span'); room.className = 'btbar__ai-room'; room.hidden = true; ai.after(room);
+    ai.querySelectorAll('input, button').forEach((x) => { x.tabIndex = 0; });
+    const q = ai.elements.q, full = q ? q.placeholder : '';
+    if (q) q.placeholder = 'Ask Obie…';
+    const close = () => { ai.classList.remove('is-open'); room.hidden = true; if (q) q.placeholder = 'Ask Obie…'; };
+    ai.addEventListener('focusin', () => { ai.classList.add('is-open'); room.hidden = false; if (q) q.placeholder = full; });
+    ai.addEventListener('click', () => { if (!ai.classList.contains('is-open')) { ai.classList.add('is-open'); room.hidden = false; if (q) q.placeholder = full; } if (ai.elements.q) ai.elements.q.focus(); });
+    ai.addEventListener('focusout', () => setTimeout(() => { if (!ai.contains(document.activeElement) && !(ai.elements.q && ai.elements.q.value.trim())) close(); }, 0));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ai.classList.contains('is-open')) { if (ai.elements.q) ai.elements.q.blur(); close(); } });
+    // band.js turns its fields off (tabIndex -1) while not pinned; keep them on here.
+    new MutationObserver(() => ai.querySelectorAll('input, button').forEach((x) => { if (x.tabIndex !== 0) x.tabIndex = 0; })).observe(bar, { attributes: true, attributeFilter: ['class'] });
   }
 
   function renderChips() {
@@ -246,16 +257,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openKey) hidePanel(); });
   addEventListener('scroll', () => { if (openKey && Date.now() > quietUntil) hidePanel(); }, { passive: true });
 
-  /* ---------------------------------------- too tight: hide the Map/Catalogue switch */
-  function fit() {
-    bar.classList.remove('btbar--noswitch');
-    if (wrap.scrollWidth > wrap.clientWidth + 1) bar.classList.add('btbar--noswitch');
-  }
-  addEventListener('resize', fit);
-  if (window.ResizeObserver) new ResizeObserver(fit).observe(bar);
-  // The AI search slides in when the band pins (and out again): measure again once it has moved.
-  new MutationObserver((ms) => { if (ms.some((m) => /\bis-pinned\b/.test(m.oldValue || '') !== bar.classList.contains('is-pinned'))) { fit(); setTimeout(fit, 420); } })
-    .observe(bar, { attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+  const fit = () => {};
 
   /* ----------------------------------------------- handed to the map (buy-view.js) */
   window.ObelumBandFilters = {

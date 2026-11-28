@@ -165,17 +165,32 @@ html.btsaved-open { overflow: hidden; }
   .btf__reset:hover { color: #B39F74; }
   .btf__reset[hidden] { display: none; }
   .btbar--filters .btbox, .btbar--filters .btbar__group { flex: none; }
-  .btbar--noswitch .btbox { display: none; }
-}
+  }
 .mpanel.btf__panel { position: fixed; z-index: 1200; }
-@media (min-width: 64rem) { #property-search .btf b.mchip__n:not(#_o):not(#_o):not(#_x) { color: #2D302F !important; border-color: #D7D0C7; } }
-/* Projects band, pinned: the AI search waits as a small round button left of the filters and opens over
-   them when clicked (so the filter menus keep their room). */
+/* Projects band (28 Nov 2026, v2): AI search always on the left, compact (half width) until clicked, then full
+   width over the filters; the filter menus look like the band's right-hand buttons; no Map/Catalogue switch here. */
 @media (min-width: 64rem) {
-  .btbar--filters.is-pinned .btbar__ai:not(.is-open) { width: 2.25rem; padding: 0; justify-content: center; cursor: pointer; }
-  .btbar--filters.is-pinned .btbar__ai:not(.is-open) > :not(.btbar__spark) { display: none; }
-  .btbar--filters.is-pinned .btbar__ai.is-open { position: absolute; left: clamp(1rem, 2.5vw, 2.5rem); top: 50%; translate: 0 -50%; z-index: 5; width: min(32rem, 40vw); }
-  .btbar--filters .btf { gap: .35rem; }
-  .btbar--filters .btf .btf__chip { padding: 0 .65rem; font-size: .74rem; }
+  .btbar--filters .btbox { display: none !important; }
+  .btbar--filters .btbar__ai, .btbar--filters:not(.is-pinned) .btbar__ai { opacity: 1; transform: none; pointer-events: auto; width: 13rem; height: 2rem; padding: 0 .2rem 0 .7rem; border-width: 1px; margin: 0; flex: none; overflow: visible; }
+  .btbar--filters .btbar__ai button { width: 1.55rem; height: 1.55rem; }
+  .btbar--filters .btbar__ai .psearch__mic { display: none; }
+  .btbar--filters .btbar__ai.is-open { position: absolute; left: clamp(1rem, 2.5vw, 2.5rem); top: 50%; translate: 0 -50%; z-index: 5; width: min(28rem, 36vw);
+    background: linear-gradient(100deg, rgba(45, 48, 47, .97) 0%, rgba(74, 71, 66, .97) 60%, rgba(120, 116, 109, .97) 100%); }
+  .btbar--filters .btbar__ai.is-open .psearch__mic:not([hidden]) { display: grid; }
+  .btbar--filters .btbar__ai-room { flex: none; width: 13rem; }
+  /* filter menus: same look as Share | Saved and currency | unit */
+  .btbar--filters .btf { gap: .4rem; }
+  .btf .btf__chip, #property-search .btf .btf__chip { height: 2rem; padding: 0 .8rem; gap: .4rem; border-radius: 10px; border: 1px solid rgba(215, 208, 199, .4); background: rgba(247, 245, 241, .12); color: #F7F5F1; font: 500 .76rem/1 var(--sans, "Montserrat", sans-serif); letter-spacing: .02em; }
+  .btf .btf__chip::after { border-color: #B39F74; opacity: 1; }
+  .btf .btf__chip:hover, .btf .btf__chip[aria-expanded="true"] { background: rgba(179, 159, 116, .22); border-color: rgba(215, 208, 199, .4); color: #E7D9B8; box-shadow: none; }
+  .btf .btf__chip.is-active { background: rgba(179, 159, 116, .32); border-color: #B39F74; color: #F7F5F1; }
+  #property-search .btf b.mchip__n:not(#_o):not(#_o):not(#_x) { color: #2D302F !important; background: linear-gradient(135deg, #C9B78F, #B39F74); border: 0; font-size: .66rem; font-weight: 700; padding: .16rem .4rem; }
 }
-@media (min-width: 64rem) { .btbar--filters.is-pinned .btbar__ai.is-open { background: linear-gradient(100deg, rgba(45, 48, 47, .97) 0%, rgba(74, 71, 66, .97) 60%, rgba(120, 116, 109, .97) 100%); } }
+@media (min-width: 64rem) {
+  .btbar--filters .btbar__ai, .btbar--filters:not(.is-pinned) .btbar__ai, .btbar--filters .btbar__ai-room { width: 10rem; }
+  .btbar--filters .btbar__ai.is-open { width: min(28rem, 36vw); }
+  .btbar--filters .btf { gap: .3rem; }
+  .btf .btf__chip, #property-search .btf .btf__chip { padding: 0 .65rem; }
+}
+/* smaller laptops: no counts on Districts / Developers, so the menus fit */
+@media (min-width: 64rem) and (max-width: 85rem) { #property-search .btf b.mchip__n:not(#_o):not(#_o):not(#_x) { display: none; } }

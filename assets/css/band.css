@@ -231,3 +231,8 @@ html.btsaved-open { overflow: hidden; }
   .btbar--filters.is-pinned .btf__chip:nth-child(8) { transition-delay: .16s, .16s, 0s, 0s, 0s, 0s; }
 }
 @media (min-width: 64rem) and (prefers-reduced-motion: reduce) { .btbar--filters .btbar__ai, .btbar--filters .btf__chip { transition: none !important; } }
+/* Projects band: a clear gap between the last menu (Status) and Share; the AI search gives up the room */
+@media (min-width: 64rem) {
+  .btbar--filters .btf { margin-right: 2rem; }
+  .btbar--filters .btbar__ai, .btbar--filters:not(.is-pinned) .btbar__ai { min-width: 7.5rem; max-width: 26rem; }
+}

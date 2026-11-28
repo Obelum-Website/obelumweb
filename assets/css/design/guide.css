@@ -40,7 +40,7 @@ section.plaw p.phead__lede:not(#_o):not(#_o) { color: rgb(142, 139, 133) !import
 section.plaw span.italic:not(#_o):not(#_o) { color: rgb(215, 208, 199) !important; }
 @media (min-width: 60rem) { section.ppay:not(#_o):not(#_o) { padding-block: 200px !important; } }
 section.ppay div.shell:not(#_o):not(#_o) { backdrop-filter: blur(6px) !important; }
-@media (min-width: 60rem) { section.ppay span.eyebrow:not(#_o):not(#_o) { font-size: 15px !important; translate: 0px -50px !important; } }
+@media (min-width: 60rem) { section.ppay span.eyebrow:not(#_o):not(#_o) { font-size: 15px !important; translate: 0px -105px !important; } }
 @media (min-width: 60rem) { section.ppay h2.phead__title:not(#_o):not(#_o) { letter-spacing: 0.11em !important; } }
 @media (min-width: 60rem) { #verify span.eyebrow:not(#_o):not(#_o) { font-size: 15px !important; } }
 @media (min-width: 60rem) { #verify h2.phead__title:not(#_o):not(#_o) { margin-top: 0px !important; translate: 0px 29px !important; text-align: left !important; text-align-last: left !important; letter-spacing: 0.19em !important; line-height: 1.1 !important; } }
@@ -51,6 +51,7 @@ section.ppay div.shell:not(#_o):not(#_o) { backdrop-filter: blur(6px) !important
 #money span.flow__badge:not(#_o):not(#_o) { color: rgb(215, 208, 199) !important; background-color: rgba(45, 48, 47, 0.15) !important; }
 #money li.flow__step.flow__step--dark > p:not(#_o):not(#_o) { background-color: rgba(45, 48, 47, 0) !important; color: rgba(247, 245, 241, 0.78) !important; }
 @media (min-width: 60rem) { #money li.flow__step:nth-of-type(1) > p:not(#_o):not(#_o) { text-align: center !important; text-align-last: center !important; justify-self: center !important; } }
+#verify span.italic:not(#_o):not(#_o) { color: rgb(215, 208, 199) !important; }
 #options p.poptions__text:not(#_o):not(#_o) { display: none !important; }
 @media (min-width: 60rem) { #options div.cta__copy:not(#_o):not(#_o) { padding: 97px !important; translate: -2px -2px !important; max-width: 900px !important; } }
 @media (min-width: 60rem) { #options h2.h2:not(#_o):not(#_o) { margin-top: 0px !important; translate: 0px -32px !important; max-width: 760px !important; } }
@@ -68,7 +69,6 @@ section.phero span.italic:not(#_o):not(#_o) { color: rgb(215, 208, 199) !importa
 #money span.italic:not(#_o):not(#_o) { color: rgb(215, 208, 199) !important; }
 #who span.italic:not(#_o):not(#_o) { color: rgb(215, 208, 199) !important; }
 section.ppay span.italic:not(#_o):not(#_o) { color: rgb(215, 208, 199) !important; }
-#verify span.italic:not(#_o):not(#_o) { color: rgb(215, 208, 199) !important; }
 #options span.italic:not(#_o):not(#_o) { color: rgb(215, 208, 199) !important; }
 section.signup span.italic:not(#_o):not(#_o) { color: rgb(215, 208, 199) !important; }
 @media (min-width: 60rem) { section.plaw div.shell:not(#_o):not(#_o) { translate: 0px 18px !important; } }

@@ -1,6 +1,6 @@
 {
  "page": "guide",
- "updated": "2026-11-28T21:13:55.728Z",
+ "updated": "2026-11-28T21:14:36.565Z",
  "changes": {
   "section.phero h1.phero__title": {
    "opacity": "1",
@@ -205,7 +205,7 @@
   "section.ppay span.eyebrow": {
    "font-size": "15px",
    "_label": "“PAYMENT METHODS” (moved)",
-   "translate": "0px -50px"
+   "translate": "0px -105px"
   },
   "section.ppay h2.phead__title": {
    "_label": "“Pay the way that suits you”",
@@ -266,7 +266,8 @@
    "_html": "check it yourself.",
    "_origText": "to check it yourself.",
    "_newText": "check it yourself.",
-   "_label": "“to check it yourself.”"
+   "_label": "“check it yourself.”",
+   "color": "#B39F74"
   },
   "#options p.poptions__text": {
    "display": "none",

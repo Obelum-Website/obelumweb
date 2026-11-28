@@ -44,5 +44,6 @@ section.phero img:not(#_o):not(#_o) { opacity: 0.5 !important; object-position: 
 @media (min-width: 60rem) { section.phero img:not(#_o):not(#_o) { object-position: 50% 59% !important; } }
 @media (max-width: 59.99rem) { section.phero img:not(#_o):not(#_o) { object-position: 76% 59% !important; } }
 @media (min-width: 60rem) { section.phero h1.phero__title.ag-hero__title:not(#_o):not(#_o) { row-gap: 16px !important; column-gap: 16px !important; translate: 0px -18px !important; font-size: 67px !important; text-align: justify !important; text-align-last: justify !important; justify-items: stretch !important; align-self: stretch !important; max-width: 650px !important; } }
-@media (min-width: 60rem) { section.phero p.phero__lede:not(#_o):not(#_o) { translate: 0px -133px !important; } }
+@media (min-width: 60rem) { section.phero p.phero__lede:not(#_o):not(#_o) { translate: 0px -118px !important; line-height: 1.88 !important; } }
 @media (min-width: 60rem) { section.phero span.ag-l.ag-l2:not(#_o):not(#_o) { font-size: 68px !important; } }
+@media (min-width: 60rem) { section.phero div.ag-hero__side:not(#_o):not(#_o) { translate: 0px 63px !important; } }

@@ -1,6 +1,6 @@
 {
  "page": "career",
- "updated": "2026-11-28T22:28:34.663Z",
+ "updated": "2026-11-28T22:34:27.638Z",
  "changes": {
   "section.phero div.ag-hero__copy": {
    "_label": "“CLOUD BROKERAGE Top performer Agents, Your own brokera…” (group)",
@@ -230,12 +230,17 @@
    "max-width": "650px"
   },
   "section.phero p.phero__lede": {
-   "_label": "“Keep 90% of every deal from day one. Exclusive invento…” (moved)",
-   "translate": "0px -133px"
+   "_label": "“Keep 90% of every deal from day one. Exclusive invento…” (lines)",
+   "translate": "0px -118px",
+   "line-height": "1.88"
   },
   "section.phero span.ag-l.ag-l2": {
    "font-size": "68px",
    "_label": "“Your own brokerage.”"
+  },
+  "section.phero div.ag-hero__side": {
+   "_label": "“JOIN US! SEE HOW THE SPLIT WORKS OBELUM Properties LLC…” (moved)",
+   "translate": "0px 63px"
   }
  }
 }

@@ -1,6 +1,6 @@
 {
  "page": "projects",
- "updated": "2026-11-28T15:06:31.982Z",
+ "updated": "2026-11-28T19:37:30.616Z",
  "changes": {
   "section.soon button.psearch__fgo": {
    "background-color": "rgba(215,208,199,0.55)",
@@ -660,27 +660,32 @@
   "section.soon label.psearch__field.psearch__field--loc > span": {
    "opacity": "0.7",
    "color": "#D7D0C7",
-   "_label": "“LOCATION”"
+   "_label": "“LOCATION”",
+   "font-size": "11px"
   },
   "section.soon label.psearch__field:nth-of-type(2) > span": {
    "_label": "“TYPE”",
    "color": "#D7D0C7",
-   "opacity": ".7"
+   "opacity": ".7",
+   "font-size": "11px"
   },
   "section.soon label.psearch__field:nth-of-type(3) > span": {
    "color": "#D7D0C7",
    "_label": "“BEDS”",
-   "opacity": ".7"
+   "opacity": ".7",
+   "font-size": "11px"
   },
   "section.soon label.psearch__field:nth-of-type(4) > span": {
    "color": "#D7D0C7",
    "_label": "“MAX PRICE”",
-   "opacity": ".7"
+   "opacity": ".7",
+   "font-size": "11px"
   },
   "section.soon label.psearch__field:nth-of-type(5) > span": {
    "color": "#D7D0C7",
    "_label": "“STATUS”",
-   "opacity": ".7"
+   "opacity": ".7",
+   "font-size": "11px"
   },
   "section.soon input.psearch__q": {
    "_label": "<input>",

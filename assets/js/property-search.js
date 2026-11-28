@@ -23,10 +23,12 @@
   document.addEventListener('error', (e) => { const i = e.target; if (i && i.tagName === 'IMG' && i.dataset.full && i.src !== i.dataset.full) i.src = i.dataset.full; }, true);
   // Some browsers (Brave with Shields, some phone networks) block or stall the image service. If a photo has
   // not arrived after a few seconds, load the original straight from Reelly instead (24 Nov 2026).
+  // Fall back to the original photo only if the small copy really fails or stalls: the originals are several MB,
+  // so switching early (it used to after 3.5 s) made a slow card even slower (28 Nov 2026).
   const guard = (img, ms) => {
     if (!img || !img.dataset.full || img.src === img.dataset.full) return;
     const want = img.src;
-    setTimeout(() => { if (img.isConnected && img.src === want && !(img.complete && img.naturalWidth)) img.src = img.dataset.full; }, ms || 3500);
+    setTimeout(() => { if (img.isConnected && img.src === want && !img.complete) img.src = img.dataset.full; }, ms || 9000);
   };
   const AI_URL = location.hostname.endsWith('github.io') ? 'https://obelum.ae/api/ai-search' : 'api/ai-search';
   const WHATSAPP = '971586033881';
@@ -780,7 +782,7 @@
     if (!photos.length) return;
     galleryIdx = (i + photos.length) % photos.length;
     const main = modal.querySelector('[data-gal-main]');
-    if (main) { main.dataset.full = photos[galleryIdx]; main.src = IMG(photos[galleryIdx], 1400); guard(main); }
+    if (main) { main.dataset.full = photos[galleryIdx]; main.src = IMG(photos[galleryIdx], 1200); guard(main); }
     const count = modal.querySelector('[data-gal-count]');
     if (count) count.textContent = `${galleryIdx + 1} / ${photos.length}`;
     modal.querySelectorAll('[data-thumb]').forEach((t) => t.classList.toggle('is-on', Number(t.dataset.thumb) === galleryIdx));
@@ -1126,7 +1128,7 @@
       const ho = p.st === 'ready' ? 'Ready' : p.ho || (p.y ? String(p.y) : '');
       return `
         <div class="plate rcard" data-id="${p.id}" tabindex="0" role="button" aria-label="View ${esc(p.n)}">
-          <img class="rcard__img" src="${esc(IMG(p.img, 480, 640))}" data-full="${esc(p.img)}" alt="" loading="lazy" decoding="async">
+          <img class="rcard__img" src="${esc(IMG(p.img, 420, 560))}" data-full="${esc(p.img)}" alt="" loading="lazy" decoding="async">
           <span class="rcard__pills"><i>${esc(SS[p.ss] || p.ss || '')}</i>${ho ? `<i>${esc(ho)}</i>` : ''}</span>
           ${logo ? `<span class="rcard__logo${own ? ' rcard__logo--dark' : ''}"><img src="${esc(logo)}" alt="" loading="lazy" decoding="async"></span>` : ''}
           <span class="rcard__save${isSaved(p.id) ? ' is-on' : ''}" data-save="${p.id}" role="button" tabindex="0" aria-pressed="${isSaved(p.id)}" aria-label="Save ${esc(p.n)}">${HEART_SVG}</span>
@@ -1145,7 +1147,7 @@
     const bedsOf = (p) => (p.b1 == null ? '' : p.b1 === p.b2 ? (p.b1 === 0 ? 'Studio' : `${p.b1} BR`) : `${p.b1 === 0 ? 'Studio' : p.b1}–${p.b2} BR`);
     const tile = (p) => `
         <div class="tile prow-tile" data-id="${p.id}" tabindex="0" role="button" aria-label="View ${esc(p.n)}">
-          <img src="${esc(IMG(p.img, 600, 800))}" data-full="${esc(p.img)}" alt="" loading="lazy" decoding="async">
+          <img src="${esc(IMG(p.img, 450, 600))}" data-full="${esc(p.img)}" alt="" loading="lazy" decoding="async">
           <span class="tile__body">
             <span class="tile__place">${esc(p.n)}</span>
             <span class="tile__spec">${[p.a || p.r, bedsOf(p)].filter(Boolean).map((t, i) => `<span class="${i ? 'ts-b' : 'ts-a'}">${esc(t)}</span>`).join('')}</span>
@@ -1193,7 +1195,7 @@
       const aPrev = wrap.querySelector('[data-tiles-prev]'); const aNext = wrap.querySelector('[data-tiles-next]');
       const render = () => {
         const cat = curCat(); const l = lists[cat] || [];
-        track.innerHTML = l.map((p) => tile(p).replace('class="tile prow-tile"', `class="tile" data-cats="${cat}"`)).join('');
+        track.innerHTML = l.map((p, i) => { let h = tile(p).replace('class="tile prow-tile"', `class="tile" data-cats="${cat}"`); if (i < 4) h = h.replace('loading="lazy"', 'loading="eager" fetchpriority="high"'); return h; }).join('');
         const home = () => { track.style.overflowX = 'hidden'; track.scrollLeft = 0; void track.offsetWidth; track.style.overflowX = ''; };
         home(); setTimeout(home, 60); // back to the start, cancelling a scroll still running
         wrap.dispatchEvent(new Event('tiles:changed'));

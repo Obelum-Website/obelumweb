@@ -72,3 +72,6 @@ section.ppay span.italic:not(#_o):not(#_o) { color: rgb(215, 208, 199) !importan
 section.signup span.italic:not(#_o):not(#_o) { color: rgb(215, 208, 199) !important; }
 @media (min-width: 60rem) { section.plaw div.shell:not(#_o):not(#_o) { translate: 0px 18px !important; } }
 section.plaw a.pbtn.pbtn--solid:not(#_o):not(#_o) { background-color: rgba(179, 159, 116, 0.7) !important; border-color: rgba(179, 159, 116, 0.5) !important; }
+section.plaw article.law:nth-of-type(2):not(#_o):not(#_o) { border-radius: 8px !important; }
+section.plaw article.law:nth-of-type(3):not(#_o):not(#_o) { border-radius: 8px !important; }
+section.plaw article.law:nth-of-type(1):not(#_o):not(#_o) { border-radius: 8px !important; }

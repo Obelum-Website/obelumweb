@@ -258,6 +258,7 @@
   document.addEventListener('click', (e) => { if (openKey && !e.target.closest('.btf__panel') && !e.target.closest('.btf')) hidePanel(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openKey) hidePanel(); });
   addEventListener('scroll', () => { if (openKey && Date.now() > quietUntil) hidePanel(); }, { passive: true });
+  new MutationObserver(() => { if (!bar.classList.contains('is-pinned')) { hidePanel(); if (ai && ai.classList.contains('is-open') && ai.contains(document.activeElement)) document.activeElement.blur(); } }).observe(bar, { attributes: true, attributeFilter: ['class'] });
 
   // The menus sit close together (as on the map); the AI search takes the room left over.
   const fit = () => {};

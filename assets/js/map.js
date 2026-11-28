@@ -468,12 +468,12 @@
     pn.appendChild(MENUS[key].panel());
     pn.hidden = false;
     document.querySelectorAll('[data-menu]').forEach((b) => b.setAttribute('aria-expanded', String(b === btn)));
-    // Desktop: drop the panel under its chip. Phones: a bottom sheet (CSS).
+    // The panel drops down under its chip, only as tall as its content (desktop and phones).
     const r = btn.getBoundingClientRect(), host = $('.mapapp').getBoundingClientRect();
     pn.style.top = `${r.bottom - host.top + 8}px`;
     // Use the room left below the button, so the list never shrinks to one row on short screens.
     if (matchMedia('(min-width: 52.01rem)').matches) pn.style.maxHeight = `${Math.max(260, Math.min(560, host.bottom - r.bottom - 20))}px`;
-    else pn.style.maxHeight = '';
+    else pn.style.maxHeight = `${Math.max(200, Math.min(innerHeight, host.bottom) - r.bottom - 16)}px`; // phones too: drops down under its button (29 Nov 2026)
     pn.style.left = `${Math.max(8, Math.min(r.left - host.left, host.width - pn.offsetWidth - 8))}px`;
     const f = pn.querySelector('.mpanel__find'); if (f && matchMedia('(hover: hover)').matches) f.focus({ preventScroll: true });
     // Reopened with choices already ticked: start the list at the first ticked one, not at the top.

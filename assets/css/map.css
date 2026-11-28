@@ -646,7 +646,6 @@
 .mprice__label { margin: .2rem 1rem .4rem; font: 500 .62rem/1 var(--sans, "Montserrat", sans-serif); letter-spacing: .14em; text-transform: uppercase; color: #8E8B85; }
 /* Price menu, compact (29 Nov 2026): sized to its content (no empty space), order buttons on top, tighter rows */
 .mpanel:has(> .mpanel__body--price) { height: auto !important; bottom: auto; }
-@media (max-width: 52rem) { .mpanel:has(> .mpanel__body--price) { bottom: 0; top: auto !important; } }
 .mpanel__body--price { flex: none; }
 .mpanel__body--price .mprice__label { margin: .1rem 1rem .35rem; }
 .mpanel__body--price .mquick--sort { padding-bottom: .5rem; }
@@ -656,3 +655,10 @@
 .mpanel__body--price .mquick button { padding: .38rem .7rem; font-size: .74rem; }
 .mpanel__body--price .mpanel__note { margin: .1rem 1rem .45rem; font-size: .7rem; }
 .mpanel__body--price .mpanel__foot { padding: .55rem 1rem .7rem; }
+
+/* Phones (29 Nov 2026): menus drop down from their button like on desktop, as tall as their content
+   (long lists scroll inside, up to the bottom of the screen) - no more full-height bottom sheet. */
+@media (max-width: 52rem) {
+  .mpanel { position: absolute; left: .5rem !important; right: .5rem; bottom: auto; width: auto; height: auto !important; border-radius: 18px; }
+  .mpanel__body { flex: 0 1 auto; }
+}

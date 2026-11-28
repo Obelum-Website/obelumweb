@@ -3767,13 +3767,10 @@ main[data-default-intent="buy"] #valuation { min-height: 0; }
   .site-footer__sep { display: none; }
 }
 
-/* Agents, phones (28 Nov 2026): the balloon photo sits as a band at the top so the headline no longer runs over
-   the OBELUM logo on the balloon; the text starts below it on Anthracite. Licence line no longer overlaps itself.
+/* Agents, phones (28 Nov 2026): licence line no longer overlaps itself. (The photo-band layout made for the
+   balloon photo was removed on 29 Nov 2026: with the new photo the text sits over the photo again.)
    Join form step 4: Apply by email and WhatsApp share the row evenly, Back underneath. */
 @media (max-width: 47.99rem) {
-  .ag-hero { min-height: 0 !important; height: auto !important; background: #2D302F; }
-  .ag-hero .phero__bg { bottom: auto; height: 150vw; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); }
-  .ag-hero .ag-hero__inner { padding-top: calc(150vw - 13rem); }
   section.ag-hero p.ag-fine:not(#_o):not(#_o):not(#_o) { line-height: 1.6 !important; }
 }
 @media (max-width: 35rem) {

@@ -1,6 +1,6 @@
 {
  "page": "career",
- "updated": "2026-11-28T22:34:27.638Z",
+ "updated": "2026-11-28T22:37:01.537Z",
  "changes": {
   "section.phero div.ag-hero__copy": {
    "_label": "“CLOUD BROKERAGE Top performer Agents, Your own brokera…” (group)",
@@ -218,7 +218,7 @@
    "_bgPosY": "59%"
   },
   "section.phero h1.phero__title.ag-hero__title": {
-   "_label": "“Top performer Agents, Your own brokerage. Without open…”",
+   "_label": "“Your Closing Brokerage Your own brokerage. Without ope…” (width)",
    "row-gap": "16px",
    "column-gap": "16px",
    "translate": "0px -18px",
@@ -227,7 +227,7 @@
    "text-align-last": "justify",
    "justify-items": "stretch",
    "align-self": "stretch",
-   "max-width": "650px"
+   "max-width": "1270px"
   },
   "section.phero p.phero__lede": {
    "_label": "“Keep 90% of every deal from day one. Exclusive invento…” (lines)",
@@ -236,11 +236,34 @@
   },
   "section.phero span.ag-l.ag-l2": {
    "font-size": "68px",
-   "_label": "“Your own brokerage.”"
+   "_label": "“Your own brokerage,”",
+   "max-width": "620px",
+   "_origHtml": "Your own brokerage.",
+   "_html": "Your own brokerage,",
+   "_origText": "Your own brokerage.",
+   "_newText": "Your own brokerage,",
+   "color": "#D7D0C7"
   },
   "section.phero div.ag-hero__side": {
    "_label": "“JOIN US! SEE HOW THE SPLIT WORKS OBELUM Properties LLC…” (moved)",
    "translate": "0px 63px"
+  },
+  "section.phero span.ag-l.ag-l1": {
+   "_origHtml": "Top performer Agents,",
+   "_html": "Your Closing Brokerage.",
+   "_origText": "Top performer Agents,",
+   "_newText": "Your Closing Brokerage.",
+   "_label": "“Your Closing Brokerage.”",
+   "max-width": "680px",
+   "color": "#FFFFFF"
+  },
+  "section.phero span.ag-l.ag-l3.italic": {
+   "_label": "“Without opening one.”",
+   "max-width": "640px",
+   "_origHtml": "Without opening one.",
+   "_html": "without opening one.",
+   "_origText": "Without opening one.",
+   "_newText": "without opening one."
   }
  }
 }

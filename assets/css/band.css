@@ -243,3 +243,6 @@ html.btsaved-open { overflow: hidden; }
   .btbar--filters .btbar__ai.is-open .psearch__mic { display: none; }
   .btbar--filters .btbar__ai-room { display: none !important; }
 }
+/* Currency list in the band: the same on Home and Projects (Projects' design panel turns every <b> white) */
+.btbar__menu li[data-v] b:not(#_o):not(#_o):not(#_x) { color: #2D302F !important; font-weight: 600; }
+.btbar__menu li[aria-selected="true"] b:not(#_o):not(#_o):not(#_x) { color: #2D302F !important; }

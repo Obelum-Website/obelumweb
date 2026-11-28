@@ -148,7 +148,7 @@
   const ai = $('.btbar__ai', bar); if (ai) ai.after(wrap); else $('.btbar__in', bar).prepend(wrap);
   // Share before Saved
   const grp = $('[data-bt-saved]', bar) && $('[data-bt-saved]', bar).parentElement, sh = grp && $('[data-share]', grp);
-  if (grp && sh) grp.prepend(sh);
+  if (grp && sh && $('[data-view-switch]')) grp.prepend(sh); // Projects: Share | Saved; Home keeps Saved | Share
   bar.classList.add('btbar--filters');
   // A mouse wheel scrolls the menus sideways when they do not all fit.
   wrap.addEventListener('wheel', (e) => { if (wrap.scrollWidth <= wrap.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; e.preventDefault(); wrap.scrollLeft += e.deltaY; }, { passive: false });

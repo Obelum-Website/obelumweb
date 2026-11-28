@@ -1147,7 +1147,7 @@
           <span class="tile__body">
             <span class="tile__place">${esc(p.n)}</span>
             <span class="tile__spec">${[p.a || p.r, bedsOf(p)].filter(Boolean).map((t, i) => `<span class="${i ? 'ts-b' : 'ts-a'}">${esc(t)}</span>`).join('')}</span>
-            <span class="tile__price">${p.p1 ? 'From AED ' + esc(Math.round(p.p1).toLocaleString('en-US')) : 'Price on request'}</span>
+            <span class="tile__price">${p.p1 ? 'From ' + esc(moneyFull(p.p1)) : 'Price on request'}</span>
             ${p.pp ? `<span class="tile__plan">Payment plan ${esc(p.pp)}</span>` : ''}
           </span>
         </div>`;
@@ -1273,13 +1273,24 @@
           const fresh = el.dataset.psearchLatest === 'latest' ? list.filter((p) => p.id > Math.max(...pinIds) && !pinIds.includes(p.id)) : [];
           list = fresh.concat(pins, list.filter((p) => !pinIds.includes(p.id) && !fresh.includes(p))).slice(0, n);
         }
-        el._html = list.map(tiles ? tile : plate).join('');
+        el._list = list; el._fn = tiles ? tile : plate;
+        el._html = list.map(el._fn).join('');
         el.innerHTML = el._html.repeat(Math.max(1, Math.ceil(18 / Math.max(1, list.length)))); // one round to start (lighter page; short lists repeated to fill); more are added near the end
         el.dataset.endless = '1';
       });
     }
     // Currency changed (Buy's top bar, the map, a pop-up): draw the rows again with the new prices.
-    document.addEventListener('obelum:prefs', () => { if (rowEls.length) loadData().then(latest).catch(() => {}); });
+    // Currency or unit changed: the same projects stay in the same places; only their prices are rewritten
+    // (before, every row and the Curated Inventory were drawn again and reshuffled).
+    document.addEventListener('obelum:prefs', () => {
+      loadData().then((d) => {
+        const by = new Map(d.projects.map((p) => [String(p.id), p]));
+        document.querySelectorAll('[data-id] .tile__price, [data-id] .rcard__price').forEach((el) => {
+          const p = by.get(el.closest('[data-id]').dataset.id); if (p && p.p1) el.textContent = 'From ' + moneyFull(p.p1);
+        });
+        rowEls.forEach((el) => { if (el._list) el._html = el._list.map(el._fn).join(''); }); // what the endless rows add later
+      }).catch(() => {});
+    });
     rowEls.forEach((el) => {
       const open = (e) => { const c = e.target.closest('.plate, .prow-tile'); const p = c && byId(c.dataset.id); if (p) openModal(p); };
       el.addEventListener('click', open);

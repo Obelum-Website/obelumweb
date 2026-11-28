@@ -1,6 +1,6 @@
 {
  "page": "guide",
- "updated": "2026-11-27T13:29:38.425Z",
+ "updated": "2026-11-28T20:40:27.571Z",
  "changes": {
   "section.phero h1.phero__title": {
    "opacity": "1",
@@ -8,7 +8,7 @@
    "line-height": "1.16",
    "translate": "0px 96px",
    "max-width": "850px",
-   "color": "rgba(247,245,241,0.65)"
+   "color": "rgba(247,245,241,0.9)"
   },
   "section.phero div.shell.phero__inner": {
    "_label": "“YOUR MONEY, PROTECTED BY LAW How to buy a property in …” (group)",
@@ -26,7 +26,9 @@
   "section.phero": {
    "_label": "Section section.phero",
    "padding-block": "220px",
-   "_veil": "0.6"
+   "_veil": "0.58",
+   "_bgOpacity": "0.6",
+   "background": "#000000"
   },
   "section.phero div.pstats": {
    "_label": "“DLD Official register of every sale Dubai Land Departm…” (moved)",
@@ -35,7 +37,7 @@
   "section.phero a.pbtn.pbtn--solid": {
    "backdrop-filter": "blur(10px)",
    "-webkit-backdrop-filter": "blur(10px)",
-   "background-color": "rgba(247,245,241,0.35)",
+   "background-color": "rgba(179,159,116,0.35)",
    "_label": "“CHECK A PROJECT STATUS”",
    "color": "#D7D0C7"
   },

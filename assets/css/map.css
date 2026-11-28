@@ -606,3 +606,8 @@
 /* Compass beside the locate button (moved out of the bottom-right controls) */
 .mtools .mtools__north { position: static; float: none; clear: none; margin: 0 !important; }
 .mtools .mtools__north a { width: 2.3rem; height: 2.3rem; }
+
+/* Map (28 Nov 2026): no + / - zoom buttons (pinch, scroll or double-tap still zoom); the locate and
+   north buttons are 70% opaque with a soft blur so the map shows through. */
+.leaflet-control-zoom { display: none !important; }
+.mtools .mtool[data-map-locate], .mtools .mtools__north a { background: rgba(247, 245, 241, .7) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }

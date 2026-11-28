@@ -1,6 +1,6 @@
 {
  "page": "guide",
- "updated": "2026-11-28T21:10:54.065Z",
+ "updated": "2026-11-28T21:12:19.511Z",
  "changes": {
   "section.phero h1.phero__title": {
    "opacity": "1",
@@ -149,8 +149,8 @@
    "color": "#D7D0C7"
   },
   "section.plaw span.eyebrow": {
-   "_label": "“WHAT IF SOMETHING GOES WRONG?”",
-   "translate": "0px -68px",
+   "_label": "“WHAT IF SOMETHING GOES WRONG?” (moved)",
+   "translate": "0px -47px",
    "font-size": "15px"
   },
   "section.plaw": {
@@ -163,7 +163,8 @@
    "max-width": "1040px",
    "text-align": "left",
    "text-align-last": "left",
-   "border-radius": "37px"
+   "border-radius": "37px",
+   "color": "#4A3522"
   },
   "section.plaw p.phead__lede": {
    "_origHtml": "We believe in being clear from the start. Here’s how we protect your project if challenges arise.",
@@ -189,7 +190,8 @@
    "_origText": "if there are problems",
    "_newText": "if there are problems?",
    "_label": "“if there are problems?”",
-   "max-width": "0px"
+   "max-width": "0px",
+   "color": "#B39F74"
   },
   "section.ppay": {
    "padding-block": "200px"
@@ -331,6 +333,15 @@
   "span.italic": {
    "_label": "“with a document at every stage.”",
    "color": "#D7D0C7"
+  },
+  "section.plaw div.shell": {
+   "_label": "“WHAT IF SOMETHING GOES WRONG? What the law says if the…” (moved)",
+   "translate": "0px 18px"
+  },
+  "section.plaw a.pbtn.pbtn--solid": {
+   "_label": "“FIND YOUR 3 BEST OPTIONS”",
+   "background-color": "rgba(179,159,116,0.7)",
+   "border-color": "rgba(179,159,116,0.5)"
   }
  }
 }

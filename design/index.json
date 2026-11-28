@@ -1,6 +1,6 @@
 {
  "page": "index",
- "updated": "2026-11-28T18:04:54.809Z",
+ "updated": "2026-11-28T19:35:36.109Z",
  "changes": {
   "section.hero h1.hero__title": {
    "_label": "“Decision making is easy when value is clear.”",
@@ -32,19 +32,22 @@
    "backdrop-filter": "none",
    "-webkit-backdrop-filter": "none",
    "font-weight": "400",
-   "color": "rgba(247,245,241,1)"
+   "color": "rgba(247,245,241,1)",
+   "background-color": "rgba(0,0,0,0.3)"
   },
   "section.hero div.hero__stage": {
    "max-width": "1190px",
-   "_label": "“A CURATED SELECTION Decision making is easy when value…”",
+   "_label": "“A CURATED SELECTION Decision making is easy when value…” (moved)",
    "text-align": "left",
    "text-align-last": "left",
    "justify-items": "start",
    "justify-self": "start",
-   "row-gap": "6px",
+   "row-gap": "42px",
    "margin-top": "0px",
    "margin-bottom": "56px",
-   "color": "#2D302F"
+   "color": "#2D302F",
+   "column-gap": "42px",
+   "translate": "0px 30px"
   },
   "section.hero aside.featured": {
    "margin-bottom": "350px",
@@ -68,7 +71,9 @@
   },
   "nav.hero-nav": {
    "font-weight": "400",
-   "_label": "“HOME BUY RENT SELL HOW-TO CONTACT US LOG IN”"
+   "_label": "“HOME PROJECTS MAP GUIDE RENT SELL CONTACT CAREERS LOG …”",
+   "backdrop-filter": "blur(2px)",
+   "-webkit-backdrop-filter": "blur(2px)"
   },
   "main > div.hero-wrap > nav.hero-nav > div.hero-nav__group": {
    "font-weight": "700",

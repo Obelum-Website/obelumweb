@@ -661,6 +661,18 @@
   // Any [data-share] button shares the current page (with #project-123 while a pop-up is open).
   // Phones open the device's own share sheet (every installed app); elsewhere a small menu.
   const SHARE_SVG = '<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M10 13V3M6 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 10v6.5h12V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // Small icons for the share menu (drawn in one style: Chalk glyph on an Anthracite chip).
+  const SI = (d, fill) => `<span class="pshare-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14">${fill ? `<path d="${d}" fill="currentColor"/>` : `<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`}</svg></span>`;
+  const SHARE_ICONS = {
+    WhatsApp: SI('M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.4 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.4 1 2.5.1.2 1.7 2.7 4.2 3.8 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.2z', true),
+    Telegram: SI('M21.5 4.1 2.9 11.3c-1.1.4-1.1 1.1-.2 1.4l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.8-1.3-1.5zM9.5 14.3l8.6-7.6c.4-.3-.1-.5-.6-.2L7.9 13.5', true),
+    Facebook: SI('M13.6 21.5v-8.2h2.8l.4-3.2h-3.2V8c0-.9.3-1.6 1.6-1.6h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4v3.2h2.8v8.2z', true),
+    X: SI('M17.8 3h3.1l-6.8 7.8 8 10.6h-6.3l-4.9-6.4L5.3 21.4H2.2l7.3-8.3L1.9 3h6.4l4.4 5.9zm-1.1 16.5h1.7L7.4 4.8H5.6z', true),
+    LinkedIn: SI('M4.9 3A1.9 1.9 0 1 1 5 6.8 1.9 1.9 0 0 1 4.9 3zM3.3 8.4h3.3V21H3.3zm5.4 0h3.1v1.7c.5-.9 1.6-2 3.4-2 3.5 0 4.2 2.3 4.2 5.4V21h-3.3v-6.6c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V21H8.7z', true),
+    Email: SI('M3.5 6.5h17v11h-17zM3.8 7l8.2 6.2L20.2 7'),
+    Copy: SI('M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'),
+    More: SI('M6 12h.01M12 12h.01M18 12h.01'),
+  };
   let shareMenu;
   function closeShare() { if (shareMenu) shareMenu.hidden = true; }
   function openShare(btn) {
@@ -688,7 +700,7 @@
         const c = e.target.closest('[data-share-copy]');
         if (c) {
           e.preventDefault();
-          const done = () => { c.textContent = 'Link copied'; setTimeout(closeShare, 900); };
+          const done = () => { const l = c.querySelector('span:last-child'); if (l) l.textContent = 'Link copied'; else c.textContent = 'Link copied'; setTimeout(closeShare, 900); };
           (navigator.clipboard ? navigator.clipboard.writeText(c.dataset.shareCopy) : Promise.reject()).then(done).catch(() => { window.prompt('Copy this link:', c.dataset.shareCopy); closeShare(); });
           return;
         }
@@ -696,7 +708,7 @@
         if (e.target.closest('a')) setTimeout(closeShare, 50);
       });
     }
-    shareMenu.innerHTML = `<p class="pshare-menu__head">Share this page</p>${links.map(([n, h]) => `<a role="menuitem" href="${esc(h)}" target="_blank" rel="noopener">${n}</a>`).join('')}<button type="button" role="menuitem" data-share-copy="${esc(url)}">Copy link</button>${navigator.share ? '<button type="button" role="menuitem" data-share-native>More apps…</button>' : ''}`;
+    shareMenu.innerHTML = `<p class="pshare-menu__head">Share this page</p>${links.map(([n, h]) => `<a role="menuitem" href="${esc(h)}" target="_blank" rel="noopener">${SHARE_ICONS[n] || ''}<span>${n}</span></a>`).join('')}<button type="button" role="menuitem" data-share-copy="${esc(url)}">${SHARE_ICONS.Copy}<span>Copy link</span></button>${navigator.share ? `<button type="button" role="menuitem" data-share-native>${SHARE_ICONS.More}<span>More apps…</span></button>` : ''}`;
     shareMenu.hidden = false;
     const r = btn.getBoundingClientRect(), m = shareMenu.getBoundingClientRect();
     const top = r.top - m.height - 8 > 8 ? r.top - m.height - 8 : Math.min(r.bottom + 8, innerHeight - m.height - 8);

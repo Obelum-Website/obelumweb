@@ -10,7 +10,7 @@ section.soon p.soon__lede:not(#_o):not(#_o) { color: rgba(215, 208, 199, 0.85) !
 @media (min-width: 60rem) { section.soon p.soon__lede:not(#_o):not(#_o) { translate: 36px 117px !important; font-size: 20px !important; line-height: 1.86 !important; letter-spacing: 0.03em !important; max-width: 600px !important; text-align: justify !important; text-align-last: justify !important; justify-self: stretch !important; } }
 @media (min-width: 60rem) { section.soon a.soon__cta:not(#_o):not(#_o) { margin-top: 19px !important; translate: 0px 131px !important; font-size: 16px !important; } }
 section.soon a.soon__cta:not(#_o):not(#_o) { opacity: 0.6 !important; color: rgb(255, 255, 255) !important; background-color: rgba(215, 208, 199, 0.7) !important; }
-@media (min-width: 60rem) { section.soon span.soon__badge:not(#_o):not(#_o) { font-size: 16px !important; translate: 0px -26px !important; } }
+@media (min-width: 60rem) { section.soon span.soon__badge:not(#_o):not(#_o) { font-size: 16px !important; translate: 0px 18px !important; } }
 section.soon span.soon__badge:not(#_o):not(#_o) { opacity: 0.65 !important; border-color: rgba(247, 245, 241, 0) !important; backdrop-filter: none !important; background-color: rgba(215, 208, 199, 0.6) !important; color: rgb(255, 255, 255) !important; }
 @media (min-width: 60rem) { section.soon div.shell.soon__inner:not(#_o):not(#_o) { max-width: 810px !important; } }
 section.soon path:not(#_o):not(#_o) { background-color: rgb(255, 255, 255) !important; }

@@ -1,4 +1,4 @@
-/* Projects page, desktop: the map's filter menus in the pinned band (28 Nov 2026).
+/* Projects and Home pages, desktop: the map's filter menus in the pinned band (28 Nov 2026).
  * [Districts] [Developers] [Price] [Payments] [Handover] [Unit type] [Bedrooms] [Status], left of
  * [Share | Saved] [Currency | Unit]. Choosing filters narrows the catalogue to the matching projects
  * (same rules as the map's menus); switching to the map carries them over (buy-view.js reads
@@ -8,7 +8,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const S = () => window.ObelumSearch || {};
-  const bar = $('.btbar'); if (!bar || !$('[data-view-switch]')) return; // Projects page only
+  const bar = $('.btbar'); if (!bar || !$('#property-search[data-psearch-inline]')) return; // Projects and Home (their results show the filtered projects)
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const money = (v) => (v >= 1e6 ? `${parseFloat((v / 1e6).toFixed(2))}M` : `${Math.round(v / 1e3)}K`);
@@ -190,8 +190,20 @@
   function apply() {
     renderChips();
     const R = S().results && S().results(); if (!R) return;
-    if (active()) { mine = true; R.show({ ids: new Set(data.filter((p) => test(p)).map((p) => String(p.id))), idsLabel: label(), idsVia: 'filters' }, false); }
-    else if (mine) { mine = false; R.show({}, false); }
+    if (active()) {
+      mine = true; quietUntil = Date.now() + 1800; // the list changing height scrolls the page: keep the open menu
+      Promise.resolve(R.show({ ids: new Set(data.filter((p) => test(p)).map((p) => String(p.id))), idsLabel: label(), idsVia: 'filters' }, false)).then(toResults);
+    }
+    else if (mine) { mine = false; quietUntil = Date.now() + 1800; R.show({}, false); }
+  }
+  // The filtered projects start right under the pinned band (Home's results sit above the rows you may be reading).
+  function toResults() {
+    const body = $('#property-search [data-psearch-body]'); if (!body || body.hidden) return;
+    const hd = $('.site-header'), off = (hd ? hd.offsetHeight : 64) + bar.offsetHeight + 8;
+    const r = (($('#property-search .psection__head') || body).getBoundingClientRect());
+    if (r.top >= off - 4 && r.top < innerHeight * .6) return;
+    quietUntil = Date.now() + 1600;
+    scrollTo({ top: Math.max(0, r.top + scrollY - off), behavior: 'smooth' });
   }
   function clearAll(silent) {
     F.pmin = 0; F.pmax = 0; F.all = false; ['area', 'dev', 'pay', 'ho', 'type', 'beds'].forEach((k) => F[k].clear()); F.st = new Set(DEFAULT_ST);
@@ -255,7 +267,7 @@
     if (!data.length) return ready.then(go);
     go();
   });
-  document.addEventListener('click', (e) => { if (openKey && !e.target.closest('.btf__panel') && !e.target.closest('.btf')) hidePanel(); });
+  document.addEventListener('click', (e) => { const path = e.composedPath(); if (openKey && pn && !path.includes(pn) && !path.includes(wrap)) hidePanel(); }); // the path, not closest(): a click redraws the panel
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openKey) hidePanel(); });
   addEventListener('scroll', () => { if (openKey && Date.now() > quietUntil) hidePanel(); }, { passive: true });
   new MutationObserver(() => { if (!bar.classList.contains('is-pinned')) { hidePanel(); if (ai && ai.classList.contains('is-open') && ai.contains(document.activeElement)) document.activeElement.blur(); } }).observe(bar, { attributes: true, attributeFilter: ['class'] });

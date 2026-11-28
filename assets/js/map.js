@@ -759,7 +759,10 @@
     sat.addTo(map); // satellite only (the street-map switch was removed 25 Nov 2026)
 
     cluster = L.markerClusterGroup({
-      showCoverageOnHover: false, maxClusterRadius: 46, spiderfyOnMaxZoom: true, chunkedLoading: true,
+      showCoverageOnHover: false,
+      // Grouping by zoom (28 Nov 2026): far away, pins group widely so the map stays clear; from district level
+      // in, only pins that sit almost on top of each other group, so neighbouring projects show as their own pins.
+      maxClusterRadius: (z) => (z >= 15 ? 16 : z >= 14 ? 22 : z >= 13 ? 30 : z >= 12 ? 44 : 60), spiderfyOnMaxZoom: true, chunkedLoading: true,
       iconCreateFunction: (c) => {
         const n = c.getChildCount();
         return L.divIcon({ html: `<span>${n}</span>`, className: `mcluster${n > 99 ? ' mcluster--l' : n > 19 ? ' mcluster--m' : ''}`, iconSize: [44, 44] });

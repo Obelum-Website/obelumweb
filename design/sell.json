@@ -1,6 +1,6 @@
 {
  "page": "sell",
- "updated": "2026-11-28T17:21:20.758Z",
+ "updated": "2026-11-28T17:48:10.478Z",
  "changes": {
   "#listings div.picker__card": {
    "color": "#2D302F",
@@ -219,7 +219,8 @@
   },
   "#valuation div.intent-copy:nth-of-type(2) > span.eyebrow": {
    "_label": "“SELL WITH OBELUM” (moved)",
-   "translate": "0px -76px"
+   "translate": "0px -59px",
+   "font-size": "14px"
   },
   "#valuation div.intent-copy:nth-of-type(2) > h2.h2 > span.italic": {
    "_label": "“Know what your property is really worth and sell with …” (moved)",
@@ -238,7 +239,24 @@
    "translate": "0px 23px",
    "text-align": "justify",
    "text-align-last": "justify",
-   "max-width": "500px"
+   "max-width": "430px",
+   "font-size": "19px"
+  },
+  "#valuation legend.intents__legend": {
+   "_label": "“WHAT ARE YOU LOOKING TO DO?”",
+   "font-size": "15px"
+  },
+  "#valuation div.cta__inner > form.valuation > div.valuation__row > div.field > label": {
+   "_label": "“NAME”",
+   "font-size": "12px"
+  },
+  "#valuation form.valuation > div.field:nth-of-type(2) > label": {
+   "_label": "“EMAIL”",
+   "font-size": "12px"
+  },
+  "#valuation div.field:nth-of-type(3) > label": {
+   "_label": "“COMMUNITY”",
+   "font-size": "12px"
   }
  }
 }

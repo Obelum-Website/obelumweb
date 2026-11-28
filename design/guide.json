@@ -1,6 +1,6 @@
 {
  "page": "guide",
- "updated": "2026-11-28T21:09:56.597Z",
+ "updated": "2026-11-28T21:10:54.065Z",
  "changes": {
   "section.phero h1.phero__title": {
    "opacity": "1",
@@ -99,7 +99,7 @@
   "section.pjourney": {
    "_label": "“THE PATH OF YOUR PURCHASE Step by step, with a documen…”",
    "padding-block": "52px",
-   "background-color": "rgba(45,48,47,1)"
+   "background-color": "rgba(33,33,33,1)"
   },
   "section.pjourney li.journey__step:nth-of-type(1) > span.journey__num": {
    "max-width": "480px",

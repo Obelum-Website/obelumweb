@@ -166,7 +166,10 @@
         const R = S().results && S().results(), sel = R && R.state().ids;
         if (fromCat) catUrl = location.href;
         // The catalogue is showing the map's last selection: back to the map as it was.
-        if (sel && mapUrl && !all) { u = new URL(mapUrl); u.searchParams.set('view', 'map'); }
+        const BF = window.ObelumBandFilters;
+        // The band's filter menus are on: the map opens with the same filters (its own menus).
+        if (BF && BF.active() && !all && R && R.state().idsVia === 'filters') { u = new URL(location.pathname, location.href); u.searchParams.set('view', 'map'); BF.mapParams().forEach((v, k) => u.searchParams.set(k, v)); carried = ''; }
+        else if (sel && mapUrl && !all) { u = new URL(mapUrl); u.searchParams.set('view', 'map'); }
         else { u = new URL(location.href); u.searchParams.set('view', 'map'); carrySearch(u, all); if (all) carried = ''; }
       } else {
         if (!fromCat) mapUrl = location.href;

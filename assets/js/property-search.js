@@ -596,7 +596,7 @@
     };
     const chips = KEYS.filter((k) => f[k] !== undefined).map((k) =>
       `<button type="button" class="pchip" data-drop="${k}" aria-label="Remove ${esc(L[k](f[k]))}">${esc(L[k](f[k]))}<span aria-hidden="true">×</span></button>`);
-    if (f.ids) { const t = `From the map${f.idsLabel ? ': ' + f.idsLabel : ''}`; chips.unshift(`<button type="button" class="pchip" data-drop="ids" aria-label="Remove ${esc(t)}">${esc(t)}<span aria-hidden="true">×</span></button>`); }
+    if (f.ids) { const t = `${f.idsVia === 'filters' ? 'Filters' : 'From the map'}${f.idsLabel ? ': ' + f.idsLabel : ''}`; chips.unshift(`<button type="button" class="pchip" data-drop="ids" aria-label="Remove ${esc(t)}">${esc(t)}<span aria-hidden="true">×</span></button>`); }
     if (!chips.length) return '';
     return `<span class="pchips__lead">${via === 'ai' ? 'AI understood' : 'Searching for'}</span>${chips.join('')}`;
   }
@@ -970,10 +970,11 @@
     }
 
     function render() {
-      const any = Object.keys(state.f).filter((k) => k !== 'sold' && k !== 'idsLabel').length > 0;
+      const any = Object.keys(state.f).filter((k) => k !== 'sold' && k !== 'idsLabel' && k !== 'idsVia').length > 0;
       startEl.hidden = any; bodyEl.hidden = !any;
       root.classList.toggle('is-start', !any);
       chipsEl.innerHTML = chipsHTML(state.f, state.via);
+      document.dispatchEvent(new CustomEvent('obelum:results', { detail: state.f })); // the band's filter menus follow (band-filters.js)
       if (!any) return;
       list = sorted(data.projects.filter((p) => matches(p, state.f)));
       countEl.textContent = `${list.length.toLocaleString()} ${list.length === 1 ? 'project' : 'projects'}`;
@@ -1025,7 +1026,7 @@
 
     chipsEl.addEventListener('click', (e) => {
       const b = e.target.closest('[data-drop]'); if (!b) return;
-      const f = { ...state.f }; delete f[b.dataset.drop]; if (b.dataset.drop === 'ids') delete f.idsLabel;
+      const f = { ...state.f }; delete f[b.dataset.drop]; if (b.dataset.drop === 'ids') { delete f.idsLabel; delete f.idsVia; }
       run({ f, q: '' }, true);
     });
     $('[data-psearch-sold]', root).addEventListener('change', (e) => {

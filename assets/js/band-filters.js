@@ -269,6 +269,7 @@
   });
   document.addEventListener('click', (e) => { const path = e.composedPath(); if (openKey && pn && !path.includes(pn) && !path.includes(wrap)) hidePanel(); }); // the path, not closest(): a click redraws the panel
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openKey) hidePanel(); });
+  if (window.ObelumMenus) ObelumMenus.add({ isOpen: () => !!openKey, close: hidePanel, parts: () => [pn, wrap] });
   addEventListener('scroll', () => { if (openKey && Date.now() > quietUntil) hidePanel(); }, { passive: true });
   new MutationObserver(() => { if (!bar.classList.contains('is-pinned')) { hidePanel(); if (ai && ai.classList.contains('is-open') && ai.contains(document.activeElement)) document.activeElement.blur(); } }).observe(bar, { attributes: true, attributeFilter: ['class'] });
 

@@ -111,6 +111,7 @@
       if (v === 'AED' || v === 'USD' || !s.loadRates) go(); else s.loadRates().then(go);
     });
     document.addEventListener('click', (e) => { if (!menu.hidden && !e.target.closest('.btbar__group--pref')) closeMenu(); });
+    if (window.ObelumMenus) ObelumMenus.add({ isOpen: () => !menu.hidden, close: closeMenu, parts: () => [menu, curB] });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
     $('[data-bt-unit]', bar).addEventListener('click', () => { const s = S(); if (s.setPref) s.setPref('unit', s.prefs && s.prefs.unit === 'm2' ? 'sqft' : 'm2'); });
     document.addEventListener('obelum:prefs', render);

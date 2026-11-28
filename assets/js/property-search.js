@@ -473,6 +473,7 @@
     let items = [], active = -1;
     const place = () => { const r = input.closest('.psearch__field').getBoundingClientRect(); menu.style.left = (r.left + scrollX) + 'px'; menu.style.top = (r.bottom + scrollY + 6) + 'px'; menu.style.width = Math.max(r.width, 240) + 'px'; };
     const close = () => { menu.hidden = true; input.setAttribute('aria-expanded', 'false'); active = -1; };
+    if (window.ObelumMenus) ObelumMenus.add({ isOpen: () => !menu.hidden, close, parts: () => [menu, input] });
     const mark = () => { [...menu.children].forEach((li, i) => li.classList.toggle('is-active', i === active)); if (menu.children[active]) menu.children[active].scrollIntoView({ block: 'nearest' }); };
     const open = async () => {
       const all = await getPlaces(); const q = norm(input.value.trim());
@@ -721,6 +722,7 @@
     if (shareMenu && !shareMenu.hidden && !e.target.closest('.pshare-menu')) closeShare();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeShare(); }, true);
+  if (window.ObelumMenus) ObelumMenus.add({ isOpen: () => !!(shareMenu && !shareMenu.hidden), close: closeShare, parts: () => [shareMenu, ...document.querySelectorAll('[data-share]')] });
   addEventListener('scroll', closeShare, { passive: true });
 
   /* ------------------------------------------------ project pop-up */

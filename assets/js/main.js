@@ -25,6 +25,32 @@
 
 /* Obelum Properties — homepage behaviour
    Progressive enhancement only: every section is readable with JS disabled. */
+/* Open drop-down menus (28 Nov 2026): while one is open, a click anywhere outside it only closes it;
+   nothing underneath (a project card, a pin, a link) reacts to that click. Menus register here:
+   ObelumMenus.add({ isOpen: () => bool, close: () => {}, parts: () => [elements that belong to it] }). */
+window.ObelumMenus = (() => {
+  const list = []; let swallowUntil = 0;
+  const open = () => list.filter((m) => { try { return m.isOpen(); } catch (e) { return false; } });
+  const within = (m, path) => (m.parts() || []).flat().some((el) => el && path.includes(el));
+  function down(e) {
+    const o = open(); if (!o.length) return;
+    const path = e.composedPath();
+    if (o.some((m) => within(m, path))) return;     // inside a menu or on its button: normal
+    e.stopPropagation();
+    o.forEach((m) => m.close());
+    swallowUntil = Date.now() + 800;                 // and the click that follows does nothing
+  }
+  function click(e) {
+    if (Date.now() < swallowUntil) { swallowUntil = 0; e.preventDefault(); e.stopImmediatePropagation(); return; }
+    const o = open(); if (!o.length) return;
+    if (o.some((m) => within(m, e.composedPath()))) return;
+    e.preventDefault(); e.stopImmediatePropagation(); o.forEach((m) => m.close());
+  }
+  addEventListener('pointerdown', down, true);
+  addEventListener('click', click, true);
+  return { add: (m) => list.push(m) };
+})();
+
 (() => {
   'use strict';
 

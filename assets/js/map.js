@@ -803,6 +803,7 @@
     });
     document.addEventListener('click', (e) => { if (openKey && e.target.isConnected && !e.target.closest('[data-map-panel], [data-menu]')) hidePanel(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openKey) hidePanel(); });
+    if (window.ObelumMenus) ObelumMenus.add({ isOpen: () => !!openKey, close: hidePanel, parts: () => [panel(), ...document.querySelectorAll('[data-menu], [data-top-cur], [data-map-cur]')] });
 
     const q = $('[data-map-q]'); q.value = F.q;
     // Typing narrows by name straight away; Enter (or the AI button) reads the whole sentence -

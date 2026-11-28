@@ -624,6 +624,38 @@
       clearTimeout(idle); idle = setTimeout(() => { const d = acc; acc = 0; finish(d, false); }, 140);
     };
     list.addEventListener('wheel', wheel, { passive: false }); strip.addEventListener('wheel', wheel, { passive: false });
+
+    // List hidden: a 150px band along the right edge; swiping left there (finger, mouse or trackpad) brings the
+    // list back (on Android this edge swipe would otherwise go back a page). A plain tap still reaches the map.
+    const edge = document.createElement('div'); edge.className = 'mlist-edge'; edge.setAttribute('aria-hidden', 'true'); stage.appendChild(edge);
+    const shut = () => !phone.matches && !listOpen;
+    let es = null;
+    const emove = (e) => {
+      if (!es) return;
+      const dx = e.clientX - es.x, dy = e.clientY - es.y;
+      if (!es.on) { if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return; if (dx >= 0 || Math.abs(dy) > Math.abs(dx)) { es.cancel = true; return; } es.on = true; }
+      es.dx = Math.min(0, dx); e.preventDefault();
+    };
+    const eup = (e) => {
+      removeEventListener('pointermove', emove); removeEventListener('pointerup', eup); removeEventListener('pointercancel', eup);
+      const s0 = es; es = null; if (!s0) return;
+      if (s0.on) { if (s0.dx < -40) toggleList(true); return; }
+      if (!s0.cancel && e.type === 'pointerup') { edge.style.pointerEvents = 'none'; const t = document.elementFromPoint(e.clientX, e.clientY); edge.style.pointerEvents = '';
+        if (t) ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach((type) => t.dispatchEvent(new (type.startsWith('pointer') ? PointerEvent : MouseEvent)(type, { bubbles: true, cancelable: true, clientX: e.clientX, clientY: e.clientY, view: window }))); }
+    };
+    edge.addEventListener('pointerdown', (e) => {
+      if (!shut() || e.button > 0) return;
+      if (e.pointerType === 'mouse') e.preventDefault();
+      es = { x: e.clientX, y: e.clientY, dx: 0, on: false };
+      addEventListener('pointermove', emove, { passive: false }); addEventListener('pointerup', eup); addEventListener('pointercancel', eup);
+    });
+    let eacc = 0, eidle = 0;
+    edge.addEventListener('wheel', (e) => {
+      if (!shut() || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault(); eacc += e.deltaX;
+      clearTimeout(eidle); eidle = setTimeout(() => { eacc = 0; }, 160);
+      if (eacc > 60) { eacc = 0; toggleList(true); }
+    }, { passive: false });
   }
 
   /* ---------------------------------------------------------------- phones: list size and top menu */

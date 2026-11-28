@@ -633,3 +633,12 @@
   .mlist-tab:not(.is-swiping) { transition: right .25s ease, background .2s, color .2s, transform .2s ease; }
   .mstage .mlist img { -webkit-user-drag: none; user-select: none; }
 }
+/* list swipe v3 (29 Nov 2026): the swipe works over the cards on touch screens too (the scrolling body used to
+   let the browser take sideways swipes); a 150px edge band brings the list back; on touch screens the Hide/Show
+   list tab keeps its 60% look after a tap (no stuck hover colour). */
+@media (min-width: 52.01rem) {
+  .mstage .mlist, .mstage .mlist * { touch-action: pan-y; }
+  .mlist-edge { display: none; }
+  .mapapp:not(.is-list) .mlist-edge { display: block; position: absolute; top: 0; bottom: 0; right: 0; width: 150px; z-index: 440; touch-action: pan-y; }
+}
+@media (hover: none) { .mlist-tab:hover { background: rgba(45, 48, 47, .6); color: #F7F5F1; } }

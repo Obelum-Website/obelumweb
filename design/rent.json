@@ -1,14 +1,14 @@
 {
  "page": "rent",
- "updated": "2026-11-27T13:32:03.736Z",
+ "updated": "2026-11-28T18:18:28.058Z",
  "changes": {
   "section.soon": {
    "_label": "Section section.soon",
    "padding-block": "240px",
-   "_bgPosY": "52%",
+   "_bgPosY": "8%",
    "_veil": "0.29",
    "background": "#2D302F",
-   "_bgOpacity": "0.45"
+   "_bgOpacity": "0.7"
   },
   "section.soon h1.soon__title": {
    "border-width": "1px",

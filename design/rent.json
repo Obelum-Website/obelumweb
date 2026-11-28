@@ -1,6 +1,6 @@
 {
  "page": "rent",
- "updated": "2026-11-28T18:19:49.430Z",
+ "updated": "2026-11-28T18:20:24.378Z",
  "changes": {
   "section.soon": {
    "_label": "Section section.soon",
@@ -22,16 +22,17 @@
    "justify-self": "center"
   },
   "section.soon p.soon__lede": {
-   "_label": "“We are selectively assembling a portfolio of propertie…” (moved)",
+   "_label": "“We are selectively assembling a portfolio of propertie…”",
    "color": "#B39F74",
    "translate": "21px 117px",
-   "font-size": "14px",
+   "font-size": "20px",
    "line-height": "1.86",
    "letter-spacing": "0.03em",
-   "max-width": "630px",
+   "max-width": "600px",
    "text-align": "justify",
    "text-align-last": "justify",
-   "justify-self": "stretch"
+   "justify-self": "stretch",
+   "text-shadow": "0 1px 1px rgba(0,0,0,0.85), 0 0 1px rgba(0,0,0,0.51)"
   },
   "section.soon a.soon__cta": {
    "margin-top": "19px",

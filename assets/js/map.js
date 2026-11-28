@@ -563,49 +563,65 @@
      pen, or a sideways two-finger swipe on a trackpad. A 50px strip just left of the list starts the same
      drag; a plain click there still reaches the map underneath. */
   function listSwipe() {
-    const stage = $('.mstage'), list = $('.mlist'); if (!stage || !list) return;
+    const stage = $('.mstage'), list = $('.mlist'), tab = $('[data-map-list-tab]'); if (!stage || !list) return;
     const strip = document.createElement('div'); strip.className = 'mlist-swipe'; strip.setAttribute('aria-hidden', 'true'); stage.appendChild(strip);
     const wide = () => !phone.matches && listOpen;
-    let st = null, moved = false;
-    const down = (e) => {
-      if (!wide() || e.button > 0) return;
-      if (e.target.closest && e.target.closest('input, select, textarea, .mlist__hide')) return;
-      st = { x: e.clientX, y: e.clientY, t: Date.now(), id: e.pointerId, el: e.currentTarget, dx: 0 }; moved = false;
+    // move the list (and the Hide list tab with it) by dx px; dx null = back to normal
+    const follow = (dx) => {
+      const on = dx != null;
+      list.classList.toggle('is-swiping', on); if (tab) tab.classList.toggle('is-swiping', on);
+      list.style.transform = on ? `translateX(${dx}px)` : '';
+      if (tab) tab.style.transform = on ? `translate(${dx}px, -50%)` : '';
     };
+    // let go: past a quarter of the list (or a quick flick) it slides out and hides, otherwise it slides back
+    const finish = (dx, fast) => {
+      const w = list.offsetWidth;
+      list.classList.remove('is-swiping'); if (tab) tab.classList.remove('is-swiping');
+      if (dx > w * 0.25 || (fast && dx > 30)) {
+        list.style.transform = `translateX(${w}px)`; if (tab) tab.style.transform = `translate(${w}px, -50%)`;
+        setTimeout(() => { list.classList.add('is-swiping'); if (tab) tab.classList.add('is-swiping'); toggleList(false); follow(null); }, 200);
+      } else follow(null);
+    };
+    let st = null;
     const move = (e) => {
-      if (!st || e.pointerId !== st.id) return;
+      if (!st) return;
       const dx = e.clientX - st.x, dy = e.clientY - st.y;
-      if (!moved) {
-        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (!st.on) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
         if (dx <= 0 || Math.abs(dy) > Math.abs(dx)) { st = null; return; } // up/down: the list scrolls as usual
-        moved = true; list.classList.add('is-swiping');
-        try { st.el.setPointerCapture(e.pointerId); } catch (err) {}
+        st.on = true;
       }
-      st.dx = Math.max(0, dx); list.style.transform = `translateX(${st.dx}px)`; e.preventDefault();
+      st.dx = Math.max(0, dx); st.v = st.dx / Math.max(1, Date.now() - st.t); follow(st.dx); e.preventDefault();
     };
     const up = (e) => {
-      if (!st || e.pointerId !== st.id) return;
-      const s0 = st; st = null;
-      list.classList.remove('is-swiping'); list.style.transform = '';
-      if (!moved) {
+      removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+      const s0 = st; st = null; if (!s0) return;
+      if (!s0.on) {
         // a plain click on the strip: hand it to whatever is under it (the map, a pin)
-        if (s0.el === strip) { strip.style.pointerEvents = 'none'; const t = document.elementFromPoint(e.clientX, e.clientY); strip.style.pointerEvents = '';
+        if (s0.strip && e.type === 'pointerup') { strip.style.pointerEvents = 'none'; const t = document.elementFromPoint(e.clientX, e.clientY); strip.style.pointerEvents = '';
           if (t) ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach((type) => t.dispatchEvent(new (type.startsWith('pointer') ? PointerEvent : MouseEvent)(type, { bubbles: true, cancelable: true, clientX: e.clientX, clientY: e.clientY, view: window }))); }
         return;
       }
-      const fast = s0.dx / Math.max(1, Date.now() - s0.t) > 0.5;
-      if (s0.dx > Math.min(120, list.offsetWidth * 0.25) || fast) toggleList(false);
+      finish(s0.dx, (s0.v || 0) > 0.6);
       // the click that ends a drag must not open a project card
-      const stop = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => removeEventListener('click', stop, true), 50);
+      const stop = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => removeEventListener('click', stop, true), 60);
     };
-    [list, strip].forEach((el) => { el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); });
-    // trackpad: two fingers sideways to the right over the list
-    let acc = 0, accT = 0;
+    const down = (e) => {
+      if (!wide() || e.button > 0 || st) return;
+      if (e.target.closest && e.target.closest('input, select, textarea, button.mlist__hide')) return;
+      if (e.pointerType === 'mouse') e.preventDefault(); // no text selection or picture dragging while swiping
+      st = { x: e.clientX, y: e.clientY, t: Date.now(), dx: 0, on: false, strip: e.currentTarget === strip };
+      addEventListener('pointermove', move, { passive: false }); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    };
+    [list, strip].forEach((el) => el.addEventListener('pointerdown', down));
+    list.addEventListener('dragstart', (e) => e.preventDefault()); // pictures in the cards: no browser drag
+    // trackpad: two fingers sideways to the right over the list (or the strip); the list follows, then hides or comes back
+    let acc = 0, idle = 0;
     const wheel = (e) => {
       if (!wide() || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-      const now = Date.now(); if (now - accT > 300) acc = 0; accT = now;
-      acc += -e.deltaX; if (acc > 0) e.preventDefault();
-      if (acc > 140) { acc = 0; toggleList(false); }
+      e.preventDefault(); // not the browser's back/forward swipe
+      acc = Math.max(0, acc - e.deltaX); follow(acc);
+      clearTimeout(idle); idle = setTimeout(() => { const d = acc; acc = 0; finish(d, false); }, 140);
     };
     list.addEventListener('wheel', wheel, { passive: false }); strip.addEventListener('wheel', wheel, { passive: false });
   }

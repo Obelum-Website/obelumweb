@@ -625,3 +625,11 @@
   .mstage .mlist.is-swiping { transition: none; cursor: grabbing; user-select: none; }
   .mstage .mlist:not(.is-swiping) { transition: width .25s ease, transform .2s ease; }
 }
+/* list swipe v2 + Hide list tab 60% opaque (29 Nov 2026) */
+.mlist-tab { background: rgba(45, 48, 47, .6); }
+@media (min-width: 52.01rem) {
+  .mstage .mlist:not(.is-swiping) { transition: width .25s ease, transform .2s ease; }
+  .mlist-tab.is-swiping { transition: none; }
+  .mlist-tab:not(.is-swiping) { transition: right .25s ease, background .2s, color .2s, transform .2s ease; }
+  .mstage .mlist img { -webkit-user-drag: none; user-select: none; }
+}

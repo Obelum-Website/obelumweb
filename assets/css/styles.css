@@ -3803,3 +3803,12 @@ section.phero:not(.ag-hero) div.phero__bg:not(#_o):not(#_o):not(#_o):not(#_x)::a
     rgba(45,48,47,calc(var(--ob-veil, .6) * .3)) 88%,
     rgba(45,48,47,calc(var(--ob-veil, .6) * .2)) 100%) !important;
 }
+
+/* Career header, phones (29 Nov 2026): the text spreads over the whole photo - eyebrow and title near the
+   top, the intro in the middle, the buttons and licence line at the bottom. */
+@media (max-width: 47.99rem) {
+  section.ag-hero .ag-hero__inner:not(#_o):not(#_o):not(#_x) { display: flex !important; flex-direction: column; justify-content: space-between; align-self: stretch; min-height: calc(100svh - 102.4px - 20px); padding-top: 1.4rem !important; padding-bottom: 1.6rem !important; box-sizing: border-box; }
+  section.ag-hero .ag-hero__copy { display: flex; flex-direction: column; flex: 1 1 auto; }
+  section.ag-hero .ag-hero__copy .phero__lede:not(#_o):not(#_o):not(#_x) { margin-top: auto !important; margin-bottom: auto !important; }
+  section.ag-hero .ag-hero__side { margin-top: 1.5rem; }
+}

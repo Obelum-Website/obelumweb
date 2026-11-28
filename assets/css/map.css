@@ -642,3 +642,5 @@
   .mapapp:not(.is-list) .mlist-edge { display: block; position: absolute; top: 0; bottom: 0; right: 0; width: 150px; z-index: 440; touch-action: pan-y; }
 }
 @media (hover: none) { .mlist-tab:hover { background: rgba(45, 48, 47, .6); color: #F7F5F1; } }
+/* Price menu: "Order the list" (29 Nov 2026) */
+.mprice__label { margin: .2rem 1rem .4rem; font: 500 .62rem/1 var(--sans, "Montserrat", sans-serif); letter-spacing: .14em; text-transform: uppercase; color: #8E8B85; }

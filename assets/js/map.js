@@ -29,7 +29,7 @@
   ];
 
   // Filter state. Sets for the multi-choice menus.
-  const F = { c: 'United Arab Emirates', saved: false, ids: new Set(), q: '', area: new Set(), dev: new Set(), pmin: 0, pmax: 0, pay: new Set(), ho: new Set(), type: new Set(), beds: new Set(), st: new Set() };
+  const F = { sort: '', c: 'United Arab Emirates', saved: false, ids: new Set(), q: '', area: new Set(), dev: new Set(), pmin: 0, pmax: 0, pay: new Set(), ho: new Set(), type: new Set(), beds: new Set(), st: new Set() };
   const DEFAULT_ST = ['On Sale', 'Presale (EOI)', 'Start of Sales', 'Announced'];
 
   let data = [], pay = {}, cards = {}, logos = {}, map, cluster, markers = new Map(), listOpen = false;
@@ -43,6 +43,7 @@
     // A shared selection: ?ids=12.345.678 shows only those projects (from someone's saved list).
     F.ids = new Set((p.get('ids') || '').split('.').filter((x) => /^\d+$/.test(x)).slice(0, 200));
     F.pmin = +p.get('pmin') || 0; F.pmax = +p.get('pmax') || 0;
+    F.sort = /^(asc|desc)$/.test(p.get('sort') || '') ? p.get('sort') : '';
     LIST_KEYS.forEach((k) => { F[k] = new Set((p.get(k) || '').split('|').filter(Boolean)); });
     if (!p.has('st')) F.st = new Set(DEFAULT_ST);
     F.ai = null; F.aiLabel = '';
@@ -58,6 +59,7 @@
     if (F.ids.size) p.set('ids', [...F.ids].join('.'));
     if (F.pmin) p.set('pmin', F.pmin);
     if (F.pmax) p.set('pmax', F.pmax);
+    if (F.sort) p.set('sort', F.sort);
     LIST_KEYS.forEach((k) => {
       if (k === 'st' && sameSet(F.st, DEFAULT_ST)) return;
       if (F[k].size || k === 'st') p.set(k, [...F[k]].join('|'));
@@ -364,8 +366,11 @@
       </div>
       <div class="mquick">${[[0, 1e6, 'Under 1M'], [1e6, 2e6, '1M – 2M'], [2e6, 4e6, '2M – 4M'], [4e6, 8e6, '4M – 8M'], [1e7, 0, '10M+'], [3e7, 0, '30M+'], [5e7, 0, '50M+'], [1e8, 0, '100M+']]
         .map(([a, b, l]) => `<button type="button" data-range="${a},${b}" class="${F.pmin === a && F.pmax === b ? 'is-on' : ''}">${l}</button>`).join('')}</div>
+      <p class="mprice__label">Order the list</p>
+      <div class="mquick mquick--sort">${[['asc', 'Min – max'], ['desc', 'Max – min']].map(([v, l]) => `<button type="button" data-sort="${v}" class="${F.sort === v ? 'is-on' : ''}" aria-pressed="${F.sort === v}">${l}</button>`).join('')}</div>
       <p class="mpanel__note">Developer starting prices. A project shows if any of its units fits the range.</p>
       <div class="mpanel__foot"><button type="button" data-clear="price">Clear</button><button type="button" class="is-main" data-close-panel>Done</button></div>`;
+    box.addEventListener('click', (e) => { const b = e.target.closest('[data-sort]'); if (!b) return; F.sort = F.sort === b.dataset.sort ? '' : b.dataset.sort; if (!listOpen) toggleList(true); writeURL(); renderChips(); renderList(); refreshPanel(); });
     box.addEventListener('change', (e) => { const s = e.target.closest('[data-p]'); if (!s) return; F[s.dataset.p] = +s.value; apply(); refreshPanel(); });
     box.addEventListener('click', (e) => {
       const b = e.target.closest('[data-range]'); if (!b) return;
@@ -392,7 +397,8 @@
 
   function summary(key) {
     if (key === 'price') {
-      if (!F.pmin && !F.pmax) return '';
+      const ord = F.sort === 'asc' ? 'Min – max' : F.sort === 'desc' ? 'Max – min' : '';
+      if (!F.pmin && !F.pmax) return ord;
       return F.pmin && F.pmax ? `${money(F.pmin)} – ${money(F.pmax)}` : F.pmin ? `${money(F.pmin)}+` : `Up to ${money(F.pmax)}`;
     }
     if (key === 'st' && sameSet(F.st, DEFAULT_ST)) return '';
@@ -527,7 +533,9 @@
     const b = map.getBounds();
     // Saved / shared: the list holds the whole selection and does not change as the map moves.
     const fixed = F.saved || F.ids.size > 0;
-    const inView = data.filter((p) => test(p) && (fixed || b.contains([p.la, p.lo]))).sort((a, z) => (!fixed && ((z.id === focusId) - (a.id === focusId))) || z.id - a.id);
+    // Price order chosen in the Price menu (29 Nov 2026): lowest or highest starting price first; projects without a price go last.
+    const byPrice = F.sort ? (a, z) => (F.sort === 'asc' ? (a.p1 || 9e15) - (z.p1 || 9e15) : (z.p1 || 0) - (a.p1 || 0)) : null;
+    const inView = data.filter((p) => test(p) && (fixed || b.contains([p.la, p.lo]))).sort((a, z) => (!fixed && ((z.id === focusId) - (a.id === focusId))) || (byPrice ? byPrice(a, z) : 0) || z.id - a.id);
     const shown = inView.slice(0, 60);
     const sig = (fixed ? 'f:' : 'v:') + shown.map((p) => p.id).join('.') + ':' + (S().curNow ? S().curNow() : '');
     if (fixed && el.dataset.sig === sig) { markFocus(); return; } // same selection: keep the list (and its scroll) as it is
@@ -881,7 +889,7 @@
       const c = e.target.closest('[data-clear]');
       if (c) {
         const k = c.dataset.clear;
-        if (k === 'price') { F.pmin = 0; F.pmax = 0; } else F[k] = new Set();
+        if (k === 'price') { F.pmin = 0; F.pmax = 0; F.sort = ''; } else F[k] = new Set();
         apply(); return refreshPanel();
       }
       const info = e.target.closest('.mcard__info');
@@ -924,7 +932,7 @@
     if (aiBtn) aiBtn.addEventListener('click', aiSearch);
     $('[data-map-reset]').addEventListener('click', () => {
       if ($('[data-map-ai-hint]')) $('[data-map-ai-hint]').hidden = true;
-      F.q = ''; q.value = ''; F.ai = null; F.aiLabel = ''; F.pmin = F.pmax = 0; F.c = 'United Arab Emirates'; F.ids = new Set(); LIST_KEYS.forEach((k) => { F[k] = new Set(k === 'st' ? DEFAULT_ST : []); });
+      F.q = ''; q.value = ''; F.ai = null; F.aiLabel = ''; F.pmin = F.pmax = 0; F.sort = ''; F.c = 'United Arab Emirates'; F.ids = new Set(); LIST_KEYS.forEach((k) => { F[k] = new Set(k === 'st' ? DEFAULT_ST : []); });
       hidePanel(); apply(); map.setView([25.13, 55.25], 11);
     });
     document.querySelectorAll('[data-map-list-toggle], [data-map-list-tab]').forEach((b) => b.addEventListener('click', () => toggleList()));

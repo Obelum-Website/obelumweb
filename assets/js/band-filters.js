@@ -22,7 +22,7 @@
   const UAE_R = ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Ras al-Khaimah', 'Umm al-Quwain', 'Fujairah'];
   const LIST_KEYS = ['area', 'dev', 'pay', 'ho', 'type', 'beds', 'st'];
 
-  const F = { pmin: 0, pmax: 0, area: new Set(), dev: new Set(), pay: new Set(), ho: new Set(), type: new Set(), beds: new Set(), st: new Set(DEFAULT_ST), all: false };
+  const F = { sort: '', pmin: 0, pmax: 0, area: new Set(), dev: new Set(), pay: new Set(), ho: new Set(), type: new Set(), beds: new Set(), st: new Set(DEFAULT_ST), all: false };
   let data = [], pay = {};
   const uae = (p) => (p.r ? UAE_R.includes(p.r) : p.la >= 22.5 && p.la <= 26.3 && p.lo >= 51.5 && p.lo <= 56.5);
   const hoKey = (p) => (p.st === 'ready' ? 'ready' : p.y ? (p.y >= 2031 ? '2031+' : String(p.y)) : 'tba');
@@ -51,7 +51,7 @@
     }
     return true;
   }
-  const active = () => !!(F.pmin || F.pmax || LIST_KEYS.some((k) => (k === 'st' ? !sameSet(F.st, DEFAULT_ST) : F[k].size)));
+  const active = () => !!(F.sort || F.pmin || F.pmax || LIST_KEYS.some((k) => (k === 'st' ? !sameSet(F.st, DEFAULT_ST) : F[k].size)));
 
   /* ------------------------------------------------------------ options */
   function options(get, key, full) {
@@ -102,7 +102,10 @@
         <label><span>Max price</span><select data-p="pmax">${[0, ...PRICE_STEPS].map((v) => opt(v, F.pmax)).join('')}</select></label></div>
       <div class="mquick">${[[0, 1e6, 'Under 1M'], [1e6, 2e6, '1M – 2M'], [2e6, 4e6, '2M – 4M'], [4e6, 8e6, '4M – 8M'], [1e7, 0, '10M+'], [3e7, 0, '30M+'], [5e7, 0, '50M+'], [1e8, 0, '100M+']]
         .map(([a, b, l]) => `<button type="button" data-range="${a},${b}" class="${F.pmin === a && F.pmax === b ? 'is-on' : ''}">${l}</button>`).join('')}</div>
+      <p class="mprice__label">Order the list</p>
+      <div class="mquick mquick--sort">${[['asc', 'Min – max'], ['desc', 'Max – min']].map(([v, l]) => `<button type="button" data-sort="${v}" class="${F.sort === v ? 'is-on' : ''}" aria-pressed="${F.sort === v}">${l}</button>`).join('')}</div>
       <p class="mpanel__note">Developer starting prices. A project shows if any of its units fits the range.</p>${foot('price')}`;
+    box.addEventListener('click', (e) => { const b = e.target.closest('[data-sort]'); if (!b) return; F.sort = F.sort === b.dataset.sort ? '' : b.dataset.sort; apply(); refreshPanel(); });
     box.addEventListener('change', (e) => { const s = e.target.closest('[data-p]'); if (!s) return; F[s.dataset.p] = +s.value; apply(); refreshPanel(); });
     box.addEventListener('click', (e) => { const b = e.target.closest('[data-range]'); if (!b) return; const [a, z] = b.dataset.range.split(',').map(Number); F.pmin = a; F.pmax = z; apply(); refreshPanel(); });
     return box;
@@ -127,7 +130,7 @@
   };
 
   function summary(key) {
-    if (key === 'price') { if (!F.pmin && !F.pmax) return ''; return F.pmin && F.pmax ? `${money(F.pmin)} – ${money(F.pmax)}` : F.pmin ? `${money(F.pmin)}+` : `Up to ${money(F.pmax)}`; }
+    if (key === 'price') { const ord = F.sort === 'asc' ? 'Min – max' : F.sort === 'desc' ? 'Max – min' : ''; if (!F.pmin && !F.pmax) return ord; return F.pmin && F.pmax ? `${money(F.pmin)} – ${money(F.pmax)}` : F.pmin ? `${money(F.pmin)}+` : `Up to ${money(F.pmax)}`; }
     if (key === 'st' && sameSet(F.st, DEFAULT_ST)) return '';
     const s = F[key]; if (!s || !s.size) return '';
     if (s.size > 1) return String(s.size);
@@ -139,7 +142,7 @@
     if (key === 'st') return STATUS_LABEL[v] || v;
     return v;
   }
-  const label = () => Object.keys(MENUS).map((k) => { const s = summary(k); return s ? (/^\d+$/.test(s) ? `${MENUS[k].label} (${s})` : s) : ''; }).filter(Boolean).join(' · ');
+  const label = () => Object.keys(MENUS).map((k) => { const s = summary(k); return s ? (/^\d+$/.test(s) ? `${MENUS[k].label} (${s})` : k === 'price' && !F.pmin && !F.pmax ? `Price ${s}` : s) : ''; }).filter(Boolean).join(' · ');
 
   /* ---------------------------------------------------------- band chips */
   const wrap = document.createElement('div'); wrap.className = 'btf'; wrap.setAttribute('role', 'group'); wrap.setAttribute('aria-label', 'Filter the projects');
@@ -192,7 +195,7 @@
     const R = S().results && S().results(); if (!R) return;
     if (active()) {
       mine = true; quietUntil = Date.now() + 1800; // the list changing height scrolls the page: keep the open menu
-      Promise.resolve(R.show({ ids: new Set(data.filter((p) => test(p)).map((p) => String(p.id))), idsLabel: label(), idsVia: 'filters' }, false)).then(toResults);
+      Promise.resolve(R.show({ ids: new Set(data.filter((p) => test(p)).map((p) => String(p.id))), idsLabel: label(), idsVia: 'filters' }, false)).then(sortResults).then(toResults);
     }
     else if (mine) { mine = false; quietUntil = Date.now() + 1800; R.show({}, false); }
   }
@@ -205,8 +208,15 @@
     quietUntil = Date.now() + 1600;
     scrollTo({ top: Math.max(0, r.top + scrollY - off), behavior: 'smooth' });
   }
+  // The Price menu's order (Min – max / Max – min) sorts the results list, through its own Sort box.
+  function sortResults() {
+    const sel = $('#property-search [data-psearch-sort]'); if (!sel) return;
+    const want = F.sort === 'asc' ? 'price-asc' : F.sort === 'desc' ? 'price-desc' : (/^price-/.test(sel.value) && sel.dataset.bf ? '' : sel.value);
+    sel.dataset.bf = F.sort ? '1' : '';
+    if (sel.value !== want) { sel.value = want; sel.dispatchEvent(new Event('change')); }
+  }
   function clearAll(silent) {
-    F.pmin = 0; F.pmax = 0; F.all = false; ['area', 'dev', 'pay', 'ho', 'type', 'beds'].forEach((k) => F[k].clear()); F.st = new Set(DEFAULT_ST);
+    F.sort = ''; F.pmin = 0; F.pmax = 0; F.all = false; ['area', 'dev', 'pay', 'ho', 'type', 'beds'].forEach((k) => F[k].clear()); F.st = new Set(DEFAULT_ST);
     if (silent) { mine = false; renderChips(); } else apply();
   }
   // The results' "Filters: …" chip removed, or another search run: the band's menus start over.
@@ -232,7 +242,7 @@
         if (e.target.closest('[data-close-panel]')) return hidePanel();
         const c = e.target.closest('[data-clear]'); if (!c) return;
         const k = c.dataset.clear;
-        if (k === 'price') { F.pmin = 0; F.pmax = 0; } else if (k === 'st') F.st = new Set(DEFAULT_ST); else F[k].clear();
+        if (k === 'price') { F.pmin = 0; F.pmax = 0; F.sort = ''; } else if (k === 'st') F.st = new Set(DEFAULT_ST); else F[k].clear();
         if (!F.area.size && !F.dev.size) F.all = false;
         apply(); refreshPanel();
       });

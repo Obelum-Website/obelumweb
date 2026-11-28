@@ -55,7 +55,7 @@
     const ai = $('.btbar__ai', bar);
     const pinned = () => {
       const r = bar.getBoundingClientRect(), top = hd ? hd.offsetHeight : 64;
-      const on = !!soon && r.top <= top + 1 && soon.getBoundingClientRect().bottom < r.bottom - 1;
+      const on = !!soon && r.top <= top + 1 && (ON_BUY || soon.getBoundingClientRect().bottom < r.bottom - 1); // Projects: as soon as it touches the menu
       if (on === bar.classList.contains('is-pinned')) return;
       bar.classList.toggle('is-pinned', on);
       ai.querySelectorAll('input, button').forEach((x) => { x.tabIndex = on ? 0 : -1; });

@@ -644,3 +644,15 @@
 @media (hover: none) { .mlist-tab:hover { background: rgba(45, 48, 47, .6); color: #F7F5F1; } }
 /* Price menu: "Order the list" (29 Nov 2026) */
 .mprice__label { margin: .2rem 1rem .4rem; font: 500 .62rem/1 var(--sans, "Montserrat", sans-serif); letter-spacing: .14em; text-transform: uppercase; color: #8E8B85; }
+/* Price menu, compact (29 Nov 2026): sized to its content (no empty space), order buttons on top, tighter rows */
+.mpanel:has(> .mpanel__body--price) { height: auto !important; bottom: auto; }
+@media (max-width: 52rem) { .mpanel:has(> .mpanel__body--price) { bottom: 0; top: auto !important; } }
+.mpanel__body--price { flex: none; }
+.mpanel__body--price .mprice__label { margin: .1rem 1rem .35rem; }
+.mpanel__body--price .mquick--sort { padding-bottom: .5rem; }
+.mpanel__body--price .mprice { padding: .2rem 1rem .45rem; gap: .5rem; }
+.mpanel__body--price .mprice select { height: 2.2rem; }
+.mpanel__body--price .mquick { gap: .3rem; padding-bottom: .45rem; }
+.mpanel__body--price .mquick button { padding: .38rem .7rem; font-size: .74rem; }
+.mpanel__body--price .mpanel__note { margin: .1rem 1rem .45rem; font-size: .7rem; }
+.mpanel__body--price .mpanel__foot { padding: .55rem 1rem .7rem; }

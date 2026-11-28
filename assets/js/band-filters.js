@@ -95,15 +95,15 @@
     return box;
   }
   function pricePanel() {
-    const box = document.createElement('div'); box.className = 'mpanel__body';
+    const box = document.createElement('div'); box.className = 'mpanel__body mpanel__body--price';
     const opt = (v, sel) => `<option value="${v}"${+sel === v ? ' selected' : ''}>${v ? 'AED ' + money(v) : 'Any'}</option>`;
-    box.innerHTML = `<div class="mprice">
+    box.innerHTML = `<p class="mprice__label">Order the list</p>
+      <div class="mquick mquick--sort">${[['asc', 'Min &lt; Max'], ['desc', 'Max &gt; Min']].map(([v, l]) => `<button type="button" data-sort="${v}" class="${F.sort === v ? 'is-on' : ''}" aria-pressed="${F.sort === v}">${l}</button>`).join('')}</div>
+      <div class="mprice">
         <label><span>Min price</span><select data-p="pmin">${[0, ...PRICE_STEPS].map((v) => opt(v, F.pmin)).join('')}</select></label>
         <label><span>Max price</span><select data-p="pmax">${[0, ...PRICE_STEPS].map((v) => opt(v, F.pmax)).join('')}</select></label></div>
       <div class="mquick">${[[0, 1e6, 'Under 1M'], [1e6, 2e6, '1M – 2M'], [2e6, 4e6, '2M – 4M'], [4e6, 8e6, '4M – 8M'], [1e7, 0, '10M+'], [3e7, 0, '30M+'], [5e7, 0, '50M+'], [1e8, 0, '100M+']]
         .map(([a, b, l]) => `<button type="button" data-range="${a},${b}" class="${F.pmin === a && F.pmax === b ? 'is-on' : ''}">${l}</button>`).join('')}</div>
-      <p class="mprice__label">Order the list</p>
-      <div class="mquick mquick--sort">${[['asc', 'Min – max'], ['desc', 'Max – min']].map(([v, l]) => `<button type="button" data-sort="${v}" class="${F.sort === v ? 'is-on' : ''}" aria-pressed="${F.sort === v}">${l}</button>`).join('')}</div>
       <p class="mpanel__note">Developer starting prices. A project shows if any of its units fits the range.</p>${foot('price')}`;
     box.addEventListener('click', (e) => { const b = e.target.closest('[data-sort]'); if (!b) return; F.sort = F.sort === b.dataset.sort ? '' : b.dataset.sort; apply(); refreshPanel(); });
     box.addEventListener('change', (e) => { const s = e.target.closest('[data-p]'); if (!s) return; F[s.dataset.p] = +s.value; apply(); refreshPanel(); });
@@ -130,7 +130,7 @@
   };
 
   function summary(key) {
-    if (key === 'price') { const ord = F.sort === 'asc' ? 'Min – max' : F.sort === 'desc' ? 'Max – min' : ''; if (!F.pmin && !F.pmax) return ord; return F.pmin && F.pmax ? `${money(F.pmin)} – ${money(F.pmax)}` : F.pmin ? `${money(F.pmin)}+` : `Up to ${money(F.pmax)}`; }
+    if (key === 'price') { const ord = F.sort === 'asc' ? 'Min < Max' : F.sort === 'desc' ? 'Max > Min' : ''; if (!F.pmin && !F.pmax) return ord; return F.pmin && F.pmax ? `${money(F.pmin)} – ${money(F.pmax)}` : F.pmin ? `${money(F.pmin)}+` : `Up to ${money(F.pmax)}`; }
     if (key === 'st' && sameSet(F.st, DEFAULT_ST)) return '';
     const s = F[key]; if (!s || !s.size) return '';
     if (s.size > 1) return String(s.size);

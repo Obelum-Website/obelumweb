@@ -903,7 +903,7 @@
           /* keep the site's own left/right crop for other screen sizes; only the up/down value changes */
           mediaXs(im).forEach(([media, x]) => add('@media ' + media + ' { ' + sel, 'object-position', x + ' ' + p._bgPosY));
         }
-        else if (k === '_veil') { const im = bgImgOf(el); if (im) { const vs = boost(selectorFor(im.parentElement)) + '::after'; add(vs, 'content', '""'); add(vs, 'position', 'absolute'); add(vs, 'inset', '0'); add(vs, 'background', 'rgba(45,48,47,' + im.parentElement.style.getPropertyValue('--ob-veil') + ')'); } }
+        else if (k === '_veil') { const im = bgImgOf(el); if (im) { const vs = boost(selectorFor(im.parentElement)) + '::after'; add(vs, 'content', '""'); add(vs, 'position', 'absolute'); add(vs, 'inset', '0'); add(vs, 'background', 'rgba(45,48,47,' + im.parentElement.style.getPropertyValue('--ob-veil') + ')'); add(boost(selectorFor(im.parentElement)), '--ob-veil', im.parentElement.style.getPropertyValue('--ob-veil')); } } // the value also as --ob-veil, for gradient veils (Guide)
       })));
       const imports = [...new Set(Object.values(changes).map((p) => p['font-family'] && fontUrl(p['font-family'])).filter(Boolean))];
       let out = imports.map((u) => '@import url("' + u + '");\n').join('') + '/* Written by the Obelum design panel (?edit) for ' + PAGE + '.html. Do not edit by hand: change it in the panel and Save. */\n';

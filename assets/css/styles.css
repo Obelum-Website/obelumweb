@@ -3794,3 +3794,15 @@ main[data-default-intent="buy"] #valuation { min-height: 0; }
   .page-sell #valuation:not(#_o):not(#_o):not(#_x) { min-height: 100svh !important; } /* photo + menu fill the browser window */
   .page-sell #valuation form.valuation:not(#_o):not(#_o):not(#_x) { position: absolute; top: 64px; bottom: 0; right: 120px; width: calc((100% - 240px) / 2.1); margin: 0 !important; align-content: center; border-top: 0 !important; border-bottom: 0 !important; }
 }
+
+/* Guide header (29 Nov 2026): the dark veil is a smooth gradient - darkest behind the text on the left, fading
+   to the right. Its strength is the design panel's "Dark veil" value (--ob-veil, 0.6 = this look). */
+section.phero:not(.ag-hero) div.phero__bg:not(#_o):not(#_o):not(#_o):not(#_x)::after {
+  background: linear-gradient(90deg,
+    rgba(45,48,47,calc(var(--ob-veil, .6) * 1.45)) 0%,
+    rgba(45,48,47,calc(var(--ob-veil, .6) * 1.25)) 22%,
+    rgba(45,48,47,calc(var(--ob-veil, .6) * .95)) 45%,
+    rgba(45,48,47,calc(var(--ob-veil, .6) * .6)) 68%,
+    rgba(45,48,47,calc(var(--ob-veil, .6) * .3)) 88%,
+    rgba(45,48,47,calc(var(--ob-veil, .6) * .2)) 100%) !important;
+}

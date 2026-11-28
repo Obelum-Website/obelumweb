@@ -223,10 +223,12 @@
     // "Saved" with nothing saved (e.g. an old ?saved=1 link): show every project instead of an empty map.
     if (F.saved && !(S().saved && S().saved.size)) { F.saved = false; fit = true; }
     const list = data.filter((p) => test(p));
-    totalShown = list.length;
+    // The total counts every project under the other filters whatever its sale status (On sale, EOI, Start of sales,
+    // Announced and Sold out), as Nico asked on 29 Nov 2026.
+    totalShown = data.reduce((n, p) => n + (test(p, 'st') ? 1 : 0), 0);
     cluster.clearLayers();
     cluster.addLayers(list.map((p) => markers.get(p.id)).filter(Boolean));
-    $('[data-map-count]').textContent = `${list.length.toLocaleString()} ${list.length === 1 ? 'project' : 'projects'}`;
+    $('[data-map-count]').textContent = `${totalShown.toLocaleString()} ${totalShown === 1 ? 'project' : 'projects'}`;
     $('[data-map-empty]').hidden = list.length > 0 || F.saved || F.ids.size > 0;
     renderChips();
     writeURL();
@@ -534,7 +536,7 @@
       ? `${inView.length.toLocaleString()} ${F.saved ? 'saved' : 'shared'} ${inView.length === 1 ? 'project' : 'projects'}`
       : `${inView.length.toLocaleString()} in this area`;
     // Buy map on phones shows the whole count here too ("… of 1,258 projects"); hidden elsewhere by CSS.
-    if (!fixed) { const of = document.createElement('span'); of.className = 'mlist__of'; of.textContent = ` of ${totalShown.toLocaleString()} ${totalShown === 1 ? 'project' : 'projects'}`; $('[data-map-list-count]').appendChild(of); }
+    if (!fixed) { const of = document.createElement('span'); of.className = 'mlist__of'; of.textContent = `, of ${totalShown.toLocaleString()} ${totalShown === 1 ? 'project' : 'projects'}`; $('[data-map-list-count]').appendChild(of); }
     // 1–3 projects: a narrow one-card-wide list; 4 or more: the wide two-column list.
     const narrow = inView.length <= 3, app = $('.mapapp');
     if (app.classList.contains('is-narrow') !== narrow) {

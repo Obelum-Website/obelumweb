@@ -611,3 +611,8 @@
    north buttons are 70% opaque with a soft blur so the map shows through. */
 .leaflet-control-zoom { display: none !important; }
 .mtools .mtool[data-map-locate], .mtools .mtools__north a { background: rgba(247, 245, 241, .7) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+/* Project count (29 Nov 2026): the list says "N in this area, of TOTAL projects" on desktop and phones (map page
+   and the Projects map); on desktop the count leaves the top bar. */
+.mlist__of { display: inline; }
+@media (min-width: 52.01rem) { .mtop__title .mcount { display: none; } }

@@ -153,3 +153,11 @@ body > .btswitch[data-view-switch] { position: absolute; visibility: hidden; poi
 
 /* Buy header: the photo behind the bar is much lighter than Home's, so the bar's fill is stronger here to end up with the same smoky look. */
 /* (Frosted fill for the header AI bar moved to search.css, shared with Home.) */
+
+/* Desktop (28 Nov 2026): the photo's padding moves inside the tinted block, so its tint covers the whole header photo,
+   down to the pinned band (same as phones). Values match the design panel's 50px padding. */
+@media (min-width: 60rem) {
+  section.soon:not(#_o):not(#_o):not(#_x) { padding-block: 0 !important; }
+  section.soon div.shell.soon__inner:not(#_o):not(#_o):not(#_x) { padding-top: 50px !important; padding-bottom: calc(50px + 2.9rem) !important; }
+  section.soon > .btbar-room { display: none; }
+}

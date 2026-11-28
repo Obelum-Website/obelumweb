@@ -3791,5 +3791,6 @@ main[data-default-intent="buy"] #valuation { min-height: 0; }
    under the menu bar to the photo's bottom edge, whatever padding the design panel gives the section; it keeps
    its column's width and its content stays centred inside. */
 @media (min-width: 60rem) {
+  .page-sell #valuation:not(#_o):not(#_o):not(#_x) { min-height: 100svh !important; } /* photo + menu fill the browser window */
   .page-sell #valuation form.valuation:not(#_o):not(#_o):not(#_x) { position: absolute; top: 64px; bottom: 0; right: 120px; width: calc((100% - 240px) / 2.1); margin: 0 !important; align-content: center; border-top: 0 !important; border-bottom: 0 !important; }
 }

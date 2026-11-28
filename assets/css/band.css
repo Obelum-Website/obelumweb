@@ -193,4 +193,10 @@ html.btsaved-open { overflow: hidden; }
   .btf .btf__chip, #property-search .btf .btf__chip { padding: 0 .65rem; }
 }
 /* smaller laptops: no counts on Districts / Developers, so the menus fit */
-@media (min-width: 64rem) and (max-width: 85rem) { #property-search .btf b.mchip__n:not(#_o):not(#_o):not(#_x) { display: none; } }
+@media (min-width: 64rem) and (max-width: 92rem) { #property-search .btf b.mchip__n:not(#_o):not(#_o):not(#_x) { display: none; } }
+/* Projects band: menus spread over the left side, ~two buttons of space, then Share | Saved and currency | unit at the far right */
+@media (min-width: 64rem) {
+  .btbar--filters .btf { justify-content: space-between; margin-right: var(--btf-gap, 1rem); }
+  .btbar--filters .btf.is-measuring { justify-content: flex-start; }
+}
+@media (min-width: 64rem) { #property-search .btbar--filters div.btbar__in:not(#_o):not(#_o):not(#_x) { max-width: none !important; } } /* full width, so Share … sq ft reach the right edge */

@@ -59,6 +59,7 @@
     if (full) data.forEach((p) => [].concat(get(p) || []).forEach((v) => { if (v && !c.has(v)) c.set(v, 0); }));
     data.forEach((p) => { if (test(p, key)) [].concat(get(p) || []).forEach((v) => { if (v) c.set(v, (c.get(v) || 0) + 1); }); });
     F[key].forEach((v) => { if (!c.has(v)) c.set(v, 0); });
+    if (key === 'area' || key === 'dev') [...c].forEach(([v, n]) => { if (!n && !F[key].has(v)) c.delete(v); }); // none with 0 projects, unless ticked
     return [...c].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(b[0])).map(([v, n]) => ({ v, l: v, n }));
   }
   function topThenAlpha(opts, n) {
@@ -257,7 +258,21 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openKey) hidePanel(); });
   addEventListener('scroll', () => { if (openKey && Date.now() > quietUntil) hidePanel(); }, { passive: true });
 
-  const fit = () => {};
+  // Menus spread across the room left of [Share | Saved] [Currency | Unit], with about two buttons' width
+  // of space before those (less when the screen is too narrow for that).
+  function fit() {
+    wrap.style.setProperty('--btf-gap', '0px'); wrap.classList.add('is-measuring');
+    const chips = [...wrap.children].filter((x) => !x.hidden && x.offsetWidth);
+    const avail = wrap.clientWidth, need = chips.length ? Math.max(wrap.scrollWidth - wrap.clientWidth, 0) + chips[chips.length - 1].getBoundingClientRect().right - chips[0].getBoundingClientRect().left : 0;
+    wrap.classList.remove('is-measuring');
+    if (!chips.length || !avail) return;
+    const two = 2 * (chips.reduce((s, x) => s + x.offsetWidth, 0) / chips.length);
+    const gap = Math.max(16, Math.min(two, avail - need));
+    wrap.style.setProperty('--btf-gap', Math.round(gap) + 'px');
+  }
+  addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(bar);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
   /* ----------------------------------------------- handed to the map (buy-view.js) */
   window.ObelumBandFilters = {

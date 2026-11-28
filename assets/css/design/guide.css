@@ -3,15 +3,16 @@ section.phero h1.phero__title:not(#_o):not(#_o) { opacity: 1 !important; color: 
 @media (min-width: 60rem) { section.phero h1.phero__title:not(#_o):not(#_o) { line-height: 1.16 !important; translate: 0px 96px !important; max-width: 850px !important; margin-top: 0px !important; } }
 @media (min-width: 60rem) { section.phero div.shell.phero__inner:not(#_o):not(#_o) { margin-top: 36px !important; } }
 @media (min-width: 60rem) { section.phero span.eyebrow.phero__eyebrow:not(#_o):not(#_o) { margin-top: 0px !important; max-width: 440px !important; translate: 0px -68px !important; } }
-@media (min-width: 60rem) { section.phero p.phero__lede:not(#_o):not(#_o) { margin-top: 0px !important; translate: 0px 102px !important; } }
+@media (min-width: 60rem) { section.phero p.phero__lede:not(#_o):not(#_o) { margin-top: 0px !important; translate: 0px 102px !important; line-height: 2.26 !important; } }
 @media (min-width: 60rem) { section.phero div.phero__actions:not(#_o):not(#_o) { margin-top: 0px !important; translate: 0px 138px !important; } }
 @media (min-width: 60rem) { section.phero div.pstats:not(#_o):not(#_o) { margin-top: 0px !important; translate: 0px 181px !important; } }
 section.phero span.eyebrow.phero__eyebrow:not(#_o):not(#_o) { border-radius: 0px !important; border-color: rgba(179, 159, 116, 0) !important; }
 @media (min-width: 60rem) { section.phero:not(#_o):not(#_o) { padding-block: 220px !important; } }
 section.phero div.phero__bg:not(#_o):not(#_o)::after { content: "" !important; position: absolute !important; inset: 0 !important; background: rgba(45,48,47,0.58) !important; }
-section.phero img:not(#_o):not(#_o) { opacity: 0.6 !important; font-weight: 400 !important; }
+section.phero div.phero__bg:not(#_o):not(#_o) { --ob-veil: 0.58 !important; }
+section.phero img:not(#_o):not(#_o) { opacity: 0.45 !important; font-weight: 400 !important; }
 section.phero:not(#_o):not(#_o) { background: rgb(0, 0, 0) !important; }
-section.phero a.pbtn.pbtn--solid:not(#_o):not(#_o) { backdrop-filter: blur(10px) !important; background-color: rgba(179, 159, 116, 0.35) !important; color: rgb(215, 208, 199) !important; }
+section.phero a.pbtn.pbtn--solid:not(#_o):not(#_o) { backdrop-filter: blur(3px) !important; background-color: rgba(140, 125, 91, 0.1) !important; color: rgb(215, 208, 199) !important; border-color: rgba(179, 159, 116, 0.3) !important; }
 section.phero p.phero__lede:not(#_o):not(#_o) { background-color: rgba(0, 0, 0, 0) !important; backdrop-filter: none !important; border-color: rgba(247, 245, 241, 0) !important; color: rgba(247, 245, 241, 0.6) !important; }
 @media (min-width: 60rem) { section.pjourney span.eyebrow:not(#_o):not(#_o) { font-size: 15px !important; max-width: 370px !important; translate: 0px 45px !important; } }
 @media (min-width: 60rem) { section.pjourney h2.phead__title:not(#_o):not(#_o) { margin-top: 83px !important; line-height: 1.57 !important; } }
@@ -58,4 +59,3 @@ section.ppay div.shell:not(#_o):not(#_o) { backdrop-filter: blur(6px) !important
 @media (min-width: 60rem) { #options li:nth-of-type(1):not(#_o):not(#_o) { max-width: 470px !important; } }
 @media (min-width: 60rem) { #options li:nth-of-type(2):not(#_o):not(#_o) { max-width: 430px !important; } }
 @media (min-width: 60rem) { #options li:nth-of-type(3):not(#_o):not(#_o) { max-width: 410px !important; } }
-section.phero div.phero__bg:not(#_o):not(#_o) { --ob-veil: 0.6 !important; }

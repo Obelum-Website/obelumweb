@@ -1,6 +1,6 @@
 {
  "page": "guide",
- "updated": "2026-11-28T20:40:27.571Z",
+ "updated": "2026-11-28T21:06:05.672Z",
  "changes": {
   "section.phero h1.phero__title": {
    "opacity": "1",
@@ -27,7 +27,7 @@
    "_label": "Section section.phero",
    "padding-block": "220px",
    "_veil": "0.58",
-   "_bgOpacity": "0.6",
+   "_bgOpacity": "0.45",
    "background": "#000000"
   },
   "section.phero div.pstats": {
@@ -35,11 +35,12 @@
    "translate": "0px 181px"
   },
   "section.phero a.pbtn.pbtn--solid": {
-   "backdrop-filter": "blur(10px)",
-   "-webkit-backdrop-filter": "blur(10px)",
-   "background-color": "rgba(179,159,116,0.35)",
+   "backdrop-filter": "blur(3px)",
+   "-webkit-backdrop-filter": "blur(3px)",
+   "background-color": "rgba(140,125,91,0.1)",
    "_label": "“CHECK A PROJECT STATUS”",
-   "color": "#D7D0C7"
+   "color": "#D7D0C7",
+   "border-color": "rgba(179,159,116,0.3)"
   },
   "section.phero div.phero__actions": {
    "_label": "“CHECK A PROJECT STATUS HOW YOUR MONEY MOVES” (moved)",
@@ -56,7 +57,8 @@
    "_html": "Sending $30,000 USD, $70,000 USD or $200,000 USD to another country deserves respect. <br>That’s why we explain how the system works and show you how to check everything yourself.",
    "_origText": "Sending $30,000 USD, $70,000 USD or $200,000 USD to another country deserves respect. That’s why we explain how the system works and show you how to check everything yourself.",
    "_newText": "Sending $30,000 USD, $70,000 USD or $200,000 USD to another country deserves respect. That’s why we explain how the system works and show you how to check everything yourself.",
-   "color": "rgba(247,245,241,0.6)"
+   "color": "rgba(247,245,241,0.6)",
+   "line-height": "2.26"
   },
   "section.phero img": {
    "_label": "Image",

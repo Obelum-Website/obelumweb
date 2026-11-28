@@ -616,3 +616,12 @@
    and the Projects map); on desktop the count leaves the top bar. */
 .mlist__of { display: inline; }
 @media (min-width: 52.01rem) { .mtop__title .mcount { display: none; } }
+
+/* Desktop: swipe the side list right to hide it; a 50px strip left of the list starts the swipe too (29 Nov 2026) */
+.mlist-swipe { display: none; }
+@media (min-width: 52.01rem) {
+  .is-list .mlist-swipe { display: block; position: absolute; top: 0; bottom: 0; right: var(--listw); width: 50px; z-index: 440; touch-action: pan-y; cursor: grab; }
+  .is-list .mstage .mlist { touch-action: pan-y; }
+  .mstage .mlist.is-swiping { transition: none; cursor: grabbing; user-select: none; }
+  .mstage .mlist:not(.is-swiping) { transition: width .25s ease, transform .2s ease; }
+}

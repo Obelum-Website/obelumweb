@@ -559,6 +559,57 @@
     sizeList();
   }
 
+  /* Desktop: swipe the side list to the right to hide it (29 Nov 2026) - drag it with the mouse, a finger or
+     pen, or a sideways two-finger swipe on a trackpad. A 50px strip just left of the list starts the same
+     drag; a plain click there still reaches the map underneath. */
+  function listSwipe() {
+    const stage = $('.mstage'), list = $('.mlist'); if (!stage || !list) return;
+    const strip = document.createElement('div'); strip.className = 'mlist-swipe'; strip.setAttribute('aria-hidden', 'true'); stage.appendChild(strip);
+    const wide = () => !phone.matches && listOpen;
+    let st = null, moved = false;
+    const down = (e) => {
+      if (!wide() || e.button > 0) return;
+      if (e.target.closest && e.target.closest('input, select, textarea, .mlist__hide')) return;
+      st = { x: e.clientX, y: e.clientY, t: Date.now(), id: e.pointerId, el: e.currentTarget, dx: 0 }; moved = false;
+    };
+    const move = (e) => {
+      if (!st || e.pointerId !== st.id) return;
+      const dx = e.clientX - st.x, dy = e.clientY - st.y;
+      if (!moved) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        if (dx <= 0 || Math.abs(dy) > Math.abs(dx)) { st = null; return; } // up/down: the list scrolls as usual
+        moved = true; list.classList.add('is-swiping');
+        try { st.el.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      st.dx = Math.max(0, dx); list.style.transform = `translateX(${st.dx}px)`; e.preventDefault();
+    };
+    const up = (e) => {
+      if (!st || e.pointerId !== st.id) return;
+      const s0 = st; st = null;
+      list.classList.remove('is-swiping'); list.style.transform = '';
+      if (!moved) {
+        // a plain click on the strip: hand it to whatever is under it (the map, a pin)
+        if (s0.el === strip) { strip.style.pointerEvents = 'none'; const t = document.elementFromPoint(e.clientX, e.clientY); strip.style.pointerEvents = '';
+          if (t) ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach((type) => t.dispatchEvent(new (type.startsWith('pointer') ? PointerEvent : MouseEvent)(type, { bubbles: true, cancelable: true, clientX: e.clientX, clientY: e.clientY, view: window }))); }
+        return;
+      }
+      const fast = s0.dx / Math.max(1, Date.now() - s0.t) > 0.5;
+      if (s0.dx > Math.min(120, list.offsetWidth * 0.25) || fast) toggleList(false);
+      // the click that ends a drag must not open a project card
+      const stop = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => removeEventListener('click', stop, true), 50);
+    };
+    [list, strip].forEach((el) => { el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); });
+    // trackpad: two fingers sideways to the right over the list
+    let acc = 0, accT = 0;
+    const wheel = (e) => {
+      if (!wide() || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      const now = Date.now(); if (now - accT > 300) acc = 0; accT = now;
+      acc += -e.deltaX; if (acc > 0) e.preventDefault();
+      if (acc > 140) { acc = 0; toggleList(false); }
+    };
+    list.addEventListener('wheel', wheel, { passive: false }); strip.addEventListener('wheel', wheel, { passive: false });
+  }
+
   /* ---------------------------------------------------------------- phones: list size and top menu */
   const phone = matchMedia('(max-width: 52rem)');
   let rows = 1; // rows of cards when the list is open on a phone: 1 (2 projects) or 2 (4 projects)
@@ -830,7 +881,7 @@
     });
     document.querySelectorAll('[data-map-list-toggle], [data-map-list-tab]').forEach((b) => b.addEventListener('click', () => toggleList()));
     const lessB = $('[data-rows-less]'), moreB = $('[data-rows-more]'), topB = $('[data-map-top-toggle]');
-    sheetDrag();
+    sheetDrag(); listSwipe();
     if (lessB) lessB.addEventListener('click', () => setRows(listOpen ? rows - 1 : 0));
     if (moreB) moreB.addEventListener('click', () => { if (justDragged($('[data-map-list-ctl]'))) return; setRows(listOpen ? rows + 1 : 1); });
     if (topB) topB.addEventListener('click', () => { if (justDragged(topB)) return; setTop($('.mapapp').classList.contains('is-topless')); });

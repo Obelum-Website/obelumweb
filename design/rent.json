@@ -1,6 +1,6 @@
 {
  "page": "rent",
- "updated": "2026-11-28T18:21:17.531Z",
+ "updated": "2026-11-28T18:21:52.227Z",
  "changes": {
   "section.soon": {
    "_label": "Section section.soon",
@@ -22,8 +22,8 @@
    "justify-self": "center"
   },
   "section.soon p.soon__lede": {
-   "_label": "“We are selectively assembling a portfolio of propertie…” (moved)",
-   "color": "#B39F74",
+   "_label": "“We are selectively assembling a portfolio of propertie…”",
+   "color": "rgba(215,208,199,0.85)",
    "translate": "36px 117px",
    "font-size": "20px",
    "line-height": "1.86",

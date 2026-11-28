@@ -3786,3 +3786,10 @@ main[data-default-intent="buy"] #valuation { min-height: 0; }
 /* Agents (28 Nov 2026): "Refer an Agent" heading now opens the section, above the 1-2-3 steps. */
 .ag-refer .ag-head.ag-refer__top { display: block; max-width: none; margin-bottom: clamp(1.25rem, 2.5vw, 2rem); }
 .ag-refer__top .eyebrow { display: block; }
+
+/* Sell, desktop (28 Nov 2026): the frosted form box runs the full height of the header photo, from just
+   under the menu bar to the photo's bottom edge; its content stays centred inside. */
+@media (min-width: 60rem) {
+  .page-sell #valuation .cta__inner { align-items: stretch; }
+  .page-sell #valuation form.valuation:not(#_o):not(#_o):not(#_x) { margin-block: -56px !important; align-content: center; border-top: 0 !important; border-bottom: 0 !important; }
+}

@@ -1,10 +1,11 @@
 /* Written by the Obelum design panel (?edit) for sell.html. Do not edit by hand: change it in the panel and Save. */
 html:not(#_o):not(#_o) { background-color: rgb(189, 189, 189) !important; }
 @media (min-width: 60rem) { section.is-light:not(#_o):not(#_o) { padding-block: 24px !important; } }
-#valuation img:not(#_o):not(#_o) { opacity: 0.9 !important; object-position: 50% 0% !important; }
-#valuation div.cta__bg:not(#_o):not(#_o)::after { content: "" !important; position: absolute !important; inset: 0 !important; background: rgba(45,48,47,0.24) !important; }
-@media (min-width: 60rem) { #valuation:not(#_o):not(#_o) { padding-block: 144px !important; } }
+#valuation img:not(#_o):not(#_o) { opacity: 1 !important; object-position: 50% 41% !important; }
+#valuation div.cta__bg:not(#_o):not(#_o)::after { content: "" !important; position: absolute !important; inset: 0 !important; background: rgba(45,48,47,0.5) !important; }
+@media (min-width: 60rem) { #valuation:not(#_o):not(#_o) { padding-block: 176px !important; } }
 #valuation form.valuation:not(#_o):not(#_o) { backdrop-filter: blur(6px) !important; background-color: rgba(26, 22, 19, 0.15) !important; border-radius: 0px !important; border-color: rgba(247, 245, 241, 0.25) !important; }
+@media (min-width: 60rem) { #valuation form.valuation:not(#_o):not(#_o) { padding: 60px !important; } }
 section.is-light figure.quote:nth-of-type(5) > p:not(#_o):not(#_o) { color: rgb(142, 139, 133) !important; }
 @media (min-width: 60rem) { section.is-light figure.quote:nth-of-type(5) > p:not(#_o):not(#_o) { max-width: 750px !important; } }
 section.is-light figure.quote:nth-of-type(1) > p:not(#_o):not(#_o) { color: rgb(142, 139, 133) !important; }
@@ -81,7 +82,7 @@ footer cite:not(#_o):not(#_o) { text-decoration-line: none !important; }
 @media (min-width: 60rem) { div.list > div:nth-of-type(6) > span:not(#_o):not(#_o) { line-height: 1.36 !important; } }
 @media (min-width: 60rem) { div.list > div:nth-of-type(7) > span:not(#_o):not(#_o) { line-height: 1.36 !important; } }
 @media (min-width: 60rem) { div.list > div:nth-of-type(8) > span:not(#_o):not(#_o) { line-height: 1.36 !important; } }
-@media (min-width: 60rem) { div.list > div:nth-of-type(9) > span:not(#_o):not(#_o) { line-height: 1.36 !important; } }
+@media (min-width: 60rem) { div:nth-of-type(9) > span:not(#_o):not(#_o) { line-height: 1.36 !important; } }
 @media (min-width: 60rem) { div:nth-of-type(10) > span:not(#_o):not(#_o) { line-height: 1.36 !important; } }
 @media (min-width: 60rem) { div:nth-of-type(11) > span:not(#_o):not(#_o) { line-height: 1.36 !important; } }
 @media (min-width: 60rem) { div:nth-of-type(12) > span:not(#_o):not(#_o) { line-height: 1.36 !important; } }
@@ -116,9 +117,6 @@ footer cite:not(#_o):not(#_o) { text-decoration-line: none !important; }
 @media (min-width: 60rem) { div:nth-of-type(41) > span:not(#_o):not(#_o) { line-height: 1.36 !important; } }
 @media (min-width: 60rem) { div:nth-of-type(42) > span:not(#_o):not(#_o) { line-height: 1.36 !important; } }
 @media (min-width: 60rem) { div:nth-of-type(43) > span:not(#_o):not(#_o) { line-height: 1.36 !important; } }
-@media (min-width: 60rem) { div.gap.h:nth-of-type(6) > span:not(#_o):not(#_o) { line-height: 1.36 !important; } }
-@media (min-width: 60rem) { div.gap.h:nth-of-type(7) > span:not(#_o):not(#_o) { line-height: 1.36 !important; } }
-@media (min-width: 60rem) { div.gap.v:nth-of-type(8) > span:not(#_o):not(#_o) { line-height: 1.36 !important; } }
-@media (min-width: 60rem) { div.gap.v:nth-of-type(9) > span:not(#_o):not(#_o) { line-height: 1.36 !important; } }
+@media (min-width: 60rem) { div.gap.v > span:not(#_o):not(#_o) { line-height: 1.36 !important; } }
 @media (min-width: 60rem) { #valuation div.intent-copy:nth-of-type(2) > h2.h2:not(#_o):not(#_o) { translate: 0px -17px !important; } }
 @media (min-width: 60rem) { #valuation div.intent-copy:nth-of-type(2) > p:not(#_o):not(#_o) { translate: 0px 23px !important; text-align: justify !important; text-align-last: justify !important; max-width: 500px !important; } }

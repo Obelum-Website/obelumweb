@@ -1,6 +1,6 @@
 {
  "page": "sell",
- "updated": "2026-11-28T15:36:53.694Z",
+ "updated": "2026-11-28T17:20:40.157Z",
  "changes": {
   "#listings div.picker__card": {
    "color": "#2D302F",
@@ -110,18 +110,19 @@
   },
   "#valuation": {
    "_label": "Section #valuation",
-   "_bgOpacity": "0.9",
-   "_veil": "0.24",
-   "_bgPosY": "0%",
-   "padding-block": "144px"
+   "_bgOpacity": "1",
+   "_veil": "0.5",
+   "_bgPosY": "41%",
+   "padding-block": "176px"
   },
   "#valuation form.valuation": {
-   "_label": "“WHAT ARE YOU LOOKING TO DO? Ready to sell NAME PHONE \ud83c…”",
+   "_label": "“WHAT ARE YOU LOOKING TO DO? Request a Valuation NAME P…”",
    "backdrop-filter": "blur(6px)",
    "-webkit-backdrop-filter": "blur(6px)",
    "background-color": "rgba(26,22,19,0.15)",
    "border-radius": "0px",
-   "border-color": "rgba(247,245,241,0.25)"
+   "border-color": "rgba(247,245,241,0.25)",
+   "padding": "60px"
   },
   "section.is-light figure.quote:nth-of-type(5) > p": {
    "_label": "““Three viewings, not thirty. Someone had actually read…”",

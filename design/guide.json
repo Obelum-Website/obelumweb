@@ -1,6 +1,6 @@
 {
  "page": "guide",
- "updated": "2026-11-28T21:06:05.672Z",
+ "updated": "2026-11-28T21:09:56.597Z",
  "changes": {
   "section.phero h1.phero__title": {
    "opacity": "1",
@@ -94,11 +94,12 @@
    "_label": "“THE PATH OF YOUR PURCHASE Step by step, with a documen…” (moved)",
    "_itemGap": "120px",
    "max-width": "1600px",
-   "translate": "0px -56px"
+   "translate": "0px -36px"
   },
   "section.pjourney": {
-   "_label": "Section section.pjourney",
-   "padding-block": "52px"
+   "_label": "“THE PATH OF YOUR PURCHASE Step by step, with a documen…”",
+   "padding-block": "52px",
+   "background-color": "rgba(45,48,47,1)"
   },
   "section.pjourney li.journey__step:nth-of-type(1) > span.journey__num": {
    "max-width": "480px",
@@ -112,8 +113,13 @@
    "margin-top": "123px"
   },
   "section.pjourney h2.phead__title": {
-   "_label": "“Step by step, with a document at every stage.” (lines)",
-   "line-height": "1.57"
+   "_label": "“Step by step, with a document at every stage.”",
+   "line-height": "1.57",
+   "color": "#F7F5F1",
+   "_origHtml": "Step by step, with <span class=\"italic\" style=\"\" data-ob-orig=\"a document at every stage.\">with a document at every stage.</span>",
+   "_html": "Step by step,&nbsp;<span class=\"italic\" style=\"\" data-ob-orig=\"a document at every stage.\">with a document at every stage.</span>",
+   "_origText": "Step by step, with with a document at every stage.",
+   "_newText": "Step by step, with a document at every stage."
   },
   "#money li.flow__step.flow__step--dark": {
    "_label": "“STEP 2 Project Escrow Account An account at a DLD-appr…”",
@@ -313,6 +319,18 @@
   "#options li:nth-of-type(3)": {
    "_label": "“Includes off-portal opportunities”",
    "max-width": "410px"
+  },
+  "section.pjourney span.italic": {
+   "_origHtml": "a document at every stage.",
+   "_html": "with a document at every stage.",
+   "_origText": "a document at every stage.",
+   "_newText": "with a document at every stage.",
+   "_label": "“with a document at every stage.”",
+   "color": "#B39F74"
+  },
+  "span.italic": {
+   "_label": "“with a document at every stage.”",
+   "color": "#D7D0C7"
   }
  }
 }

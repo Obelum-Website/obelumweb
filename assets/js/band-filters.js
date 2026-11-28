@@ -158,11 +158,11 @@
     const room = document.createElement('span'); room.className = 'btbar__ai-room'; room.hidden = true; ai.after(room);
     ai.querySelectorAll('input, button').forEach((x) => { x.tabIndex = 0; });
     const q = ai.elements.q, full = q ? q.placeholder : '';
-    const short = () => { if (q && !ai.classList.contains('is-open')) q.placeholder = ai.offsetWidth > 300 ? full : 'Ask Obie…'; }; // the full example when there is room
+    const short = () => { if (q) q.placeholder = ai.offsetWidth > 300 ? full : 'Ask Obie…'; }; // the full example when there is room
     short(); addEventListener('resize', short); if (window.ResizeObserver) new ResizeObserver(short).observe(ai);
     const close = () => { ai.classList.remove('is-open'); room.hidden = true; short(); };
-    ai.addEventListener('focusin', () => { if (!ai.classList.contains('is-open')) room.style.width = ai.offsetWidth + 'px'; ai.style.setProperty('--aiw', ai.offsetWidth + 'px'); ai.classList.add('is-open'); room.hidden = false; if (q) q.placeholder = full; });
-    ai.addEventListener('click', () => { if (!ai.classList.contains('is-open')) { room.style.width = ai.offsetWidth + 'px'; ai.style.setProperty('--aiw', ai.offsetWidth + 'px'); ai.classList.add('is-open'); room.hidden = false; if (q) q.placeholder = full; } if (ai.elements.q) ai.elements.q.focus(); });
+    ai.addEventListener('focusin', () => { ai.classList.add('is-open'); });
+    ai.addEventListener('click', () => { ai.classList.add('is-open'); if (ai.elements.q) ai.elements.q.focus(); });
     ai.addEventListener('focusout', () => setTimeout(() => { if (!ai.contains(document.activeElement) && !(ai.elements.q && ai.elements.q.value.trim())) close(); }, 0));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ai.classList.contains('is-open')) { if (ai.elements.q) ai.elements.q.blur(); close(); } });
     // band.js turns its fields off (tabIndex -1) while not pinned; keep them on here.

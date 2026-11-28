@@ -237,3 +237,9 @@ html.btsaved-open { overflow: hidden; }
   .btbar--filters .btbar__ai, .btbar--filters:not(.is-pinned) .btbar__ai { min-width: 7.5rem; max-width: 26rem; }
 }
 @media (min-width: 64rem) { .btbar--home.btbar--filters .btbar__in { padding-left: 19px; padding-right: 19px; } } /* same edges as the Projects band */
+/* Projects + Home band: the AI search keeps its size when clicked (no widening over the menus) */
+@media (min-width: 64rem) {
+  .btbar--filters .btbar__ai.is-open { position: relative; left: auto; top: auto; translate: none; z-index: auto; flex: 1 1 10rem; width: auto; min-width: 7.5rem; max-width: 26rem; }
+  .btbar--filters .btbar__ai.is-open .psearch__mic { display: none; }
+  .btbar--filters .btbar__ai-room { display: none !important; }
+}

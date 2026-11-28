@@ -49,7 +49,11 @@ RewriteEngine On
 RewriteRule ^api/send/?$ api/send.php [L]
 RewriteRule ^api/ai-search/?$ api/ai-search.php [L]
 
-# Clean URLs: /buy serves buy.html, and /buy.html redirects to /buy.
+# Renamed pages (28 Nov 2026): old addresses move permanently to the new ones (query and #section kept).
+RewriteRule ^buy(\.html)?/?$ /projects [R=301,L,NC]
+RewriteRule ^agents(\.html)?/?$ /career [R=301,L,NC]
+
+# Clean URLs: /projects serves projects.html, and /projects.html redirects to /projects.
 RewriteCond %{THE_REQUEST} \s/([^.?\s]+)\.html[\s?] [NC]
 RewriteRule ^ /%1 [R=301,L]
 RewriteCond %{REQUEST_FILENAME} !-f
@@ -105,4 +109,4 @@ Options -Indexes
 </IfModule>
 
 # The Buy test page became the Buy page (25 Nov 2026).
-RedirectMatch 301 ^/buytest(\.html)?$ /buy
+RedirectMatch 301 ^/buytest(\.html)?$ /projects

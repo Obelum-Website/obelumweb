@@ -8,7 +8,7 @@
   const S = () => window.ObelumSearch || {};
   const ON_BUY = !!$('[data-view-switch]');
   const HERO = $('section.soon') || $('section.hero--home');
-  const BUY = ON_BUY ? location.pathname : 'buy';
+  const BUY = ON_BUY ? location.pathname : 'projects';
   const SHARE_TITLE = ON_BUY ? 'Buy property in Dubai — Obelum' : document.title;
   const ICONS = {
     'ic-map': '<svg class="ic ic-map" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17.6s-5.4-5.4-5.4-9.4a5.4 5.4 0 0 1 10.8 0c0 4-5.4 9.4-5.4 9.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="10" cy="8.2" r="1.9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
@@ -79,7 +79,7 @@
     if (hd && window.ResizeObserver) new ResizeObserver(place).observe(hd);
 
     const box = $('.btbox', bar);
-    box.addEventListener('click', () => { box.classList.add('is-going'); setTimeout(() => { if (window.ObelumBuyView) window.ObelumBuyView.showMap(); else location.href = 'buy?view=map'; box.classList.remove('is-going'); }, 320); });
+    box.addEventListener('click', () => { box.classList.add('is-going'); setTimeout(() => { if (window.ObelumBuyView) window.ObelumBuyView.showMap(); else location.href = 'projects?view=map'; box.classList.remove('is-going'); }, 320); });
     const menu = $('.btbar__menu', bar), curB = $('[data-bt-cur]', bar);
     const render = () => {
       const s = S(); const n = s.saved ? s.saved.size : 0;

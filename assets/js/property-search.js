@@ -1055,7 +1055,7 @@
       show: (f, push) => run({ f, q: '' }, push),
     };
     // Buy: a back arrow at the top left of the results, back to the rows (search cleared).
-    if (inline && /\/buy(\.html)?$/.test(location.pathname)) {
+    if (inline && /\/(projects|buy)(\.html)?$/.test(location.pathname)) {
       const head = $('.psection__head', root);
       if (head) {
         const back = document.createElement('button'); back.type = 'button'; back.className = 'psection__back'; back.setAttribute('aria-label', 'Back to all projects');

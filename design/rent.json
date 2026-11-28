@@ -1,6 +1,6 @@
 {
  "page": "rent",
- "updated": "2026-11-28T18:20:24.378Z",
+ "updated": "2026-11-28T18:21:17.531Z",
  "changes": {
   "section.soon": {
    "_label": "Section section.soon",
@@ -15,16 +15,16 @@
    "border-style": "solid",
    "_label": "“Our rental portfolio is being curated.” (moved)",
    "color": "#D7D0C7",
-   "translate": "0px 45px",
+   "translate": "0px 94px",
    "border-color": "rgba(255,255,255,0)",
    "text-align": "center",
    "text-align-last": "center",
    "justify-self": "center"
   },
   "section.soon p.soon__lede": {
-   "_label": "“We are selectively assembling a portfolio of propertie…”",
+   "_label": "“We are selectively assembling a portfolio of propertie…” (moved)",
    "color": "#B39F74",
-   "translate": "21px 117px",
+   "translate": "36px 117px",
    "font-size": "20px",
    "line-height": "1.86",
    "letter-spacing": "0.03em",
@@ -36,8 +36,8 @@
   },
   "section.soon a.soon__cta": {
    "margin-top": "19px",
-   "_label": "“SUBMIT YOUR BRIEF”",
-   "translate": "0px 211px",
+   "_label": "“SUBMIT YOUR BRIEF” (moved)",
+   "translate": "0px 131px",
    "opacity": "0.6",
    "font-size": "16px",
    "color": "#FFFFFF",

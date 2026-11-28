@@ -1,6 +1,6 @@
 {
  "page": "index",
- "updated": "2026-11-28T17:53:57.006Z",
+ "updated": "2026-11-28T18:04:54.809Z",
  "changes": {
   "section.hero h1.hero__title": {
    "_label": "“Decision making is easy when value is clear.”",
@@ -24,7 +24,8 @@
   "section.hero": {
    "_label": "Section section.hero",
    "_bgOpacity": "1",
-   "padding-block": "114px"
+   "padding-block": "114px",
+   "background": "#FFFFFF"
   },
   "section.hero div.hero__scrim": {
    "_label": "<div>",
@@ -63,7 +64,7 @@
    "font-size": "15px",
    "letter-spacing": "0.3em",
    "font-weight": "400",
-   "color": "#7A5938"
+   "color": "#4A3522"
   },
   "nav.hero-nav": {
    "font-weight": "400",
@@ -159,9 +160,17 @@
    "font-size": "15px"
   },
   "#listings h2.statement__title": {
-   "_label": "“The next move is yours”",
+   "_label": "“Real Estate, Beyond Expectations.”",
    "margin-bottom": "-44px",
-   "margin-top": "2px"
+   "margin-top": "2px",
+   "_origHtml": "The next move is yours",
+   "_html": "Real Estate, Beyond Expectations.<span style=\"border-radius: 2px; font-size: 32px; text-align: left; background-color: rgb(255, 255, 255); outline: rgb(179, 159, 116) dashed 2px !important; color: rgb(255, 255, 255) !important; font-family: Lora, Georgia, serif !important; cursor: text !important; display: none !important;\">Real Estate.</span>",
+   "_origText": "The next move is yours",
+   "_newText": "Real Estate, Beyond Expectations.Real Estate.",
+   "max-width": "610px",
+   "font-family": "Lora, Georgia, serif",
+   "font-weight": "400",
+   "color": "#7A5938"
   },
   "#listings div.cats": {
    "_label": "“UNDER -2 MILLION WATERFRONT VILLAS & ESTATES OVER +10 …” (moved)",
@@ -263,8 +272,10 @@
    "padding": "0px",
    "text-align": "right",
    "text-align-last": "right",
-   "max-width": "610px",
-   "margin-top": "78px"
+   "max-width": "680px",
+   "margin-top": "78px",
+   "font-size": "19px",
+   "translate": "0px -36px"
   },
   "#valuation div.cta__copy": {
    "_label": "“START HERE Tell us what you’re looking for. Whether yo…”",
@@ -281,11 +292,12 @@
    "padding": "120px"
   },
   "#valuation span.eyebrow.eyebrow--lg": {
-   "_label": "“START HERE”",
+   "_label": "“START HERE” (moved)",
    "margin-top": "-80px",
    "margin-bottom": "145px",
-   "font-weight": "700",
-   "font-size": "14px"
+   "font-weight": "400",
+   "font-size": "14px",
+   "translate": "0px -60px"
   },
   "#world div.shell.world__inner": {
    "_label": "“The world of Get immersed in the places, people, and l…” (group)",
@@ -521,6 +533,34 @@
   "#listings div.psearch-latest:nth-of-type(1)": {
    "_label": "“TOP DEVELOPERS Emaar Properties 77 PROJECTS Damac Prop…” (moved)",
    "translate": "0px 23px"
+  },
+  "#valuation legend.intents__legend": {
+   "_label": "“WHAT ARE YOU LOOKING TO DO?”",
+   "font-size": "14px"
+  },
+  "#valuation div.intent-copy:nth-of-type(1) > h2.h2": {
+   "_label": "“Tell us what you’re looking for.” (moved)",
+   "translate": "0px -86px"
+  },
+  "section.hero strong:nth-of-type(1)": {
+   "color": "#FFFFFF",
+   "_label": "“Real Estate.”",
+   "font-family": "Lora, Georgia, serif",
+   "font-weight": "400"
+  },
+  "section.hero strong:nth-of-type(2)": {
+   "_label": "“Beyond Expectations.”",
+   "color": "#D7D0C7",
+   "font-family": "Lora, Georgia, serif",
+   "font-weight": "400",
+   "_origHtml": " Beyond Expectations.",
+   "_html": "",
+   "_origText": "Beyond Expectations.",
+   "_newText": ""
+  },
+  "#listings h2.statement__title > span": {
+   "display": "none",
+   "_label": "Deleted: “Real Estate.”"
   }
  }
 }

@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&display=swap");
 /* Written by the Obelum design panel (?edit) for index.html. Do not edit by hand: change it in the panel and Save. */
 @media (min-width: 60rem) { section.hero h1.hero__title:not(#_o):not(#_o) { margin-bottom: 21px !important; text-align: left !important; text-align-last: left !important; justify-self: start !important; max-width: 730px !important; margin-top: 7px !important; font-size: 56px !important; letter-spacing: 0.02em !important; line-height: 1.26 !important; } }
 section.hero h1.hero__title:not(#_o):not(#_o) { font-family: "Gilda Display", Georgia, serif !important; }
@@ -5,13 +6,14 @@ section.hero h1.hero__title:not(#_o):not(#_o) { font-family: "Gilda Display", Ge
 section.hero p.hero__eyebrow:not(#_o):not(#_o) { font-weight: 400 !important; }
 section.hero img.hero__slide:not(#_o):not(#_o) { opacity: 1 !important; }
 @media (min-width: 60rem) { section.hero:not(#_o):not(#_o) { padding-block: 114px !important; } }
+section.hero:not(#_o):not(#_o) { background: rgb(255, 255, 255) !important; }
 section.hero div.hero__scrim:not(#_o):not(#_o) { backdrop-filter: none !important; font-weight: 400 !important; color: rgb(247, 245, 241) !important; }
 @media (min-width: 60rem) { section.hero div.hero__stage:not(#_o):not(#_o) { max-width: 1190px !important; text-align: left !important; text-align-last: left !important; justify-items: start !important; justify-self: start !important; row-gap: 6px !important; margin-top: 0px !important; margin-bottom: 56px !important; } }
 section.hero div.hero__stage:not(#_o):not(#_o) { color: rgb(45, 48, 47) !important; }
 @media (min-width: 60rem) { section.hero aside.featured:not(#_o):not(#_o) { margin-bottom: 350px !important; padding: 24px !important; margin-top: 0px !important; text-align: right !important; text-align-last: right !important; justify-self: end !important; } }
 section.hero aside.featured:not(#_o):not(#_o) { border-radius: 8px !important; background-color: rgba(20, 19, 17, 0.3) !important; backdrop-filter: blur(4px) !important; }
 @media (min-width: 60rem) { #listings div.psearch-latest:nth-of-type(1) > div.shell.psearch-latest__head > p.psearch-page__eyebrow:not(#_o):not(#_o) { font-size: 15px !important; letter-spacing: 0.3em !important; } }
-#listings div.psearch-latest:nth-of-type(1) > div.shell.psearch-latest__head > p.psearch-page__eyebrow:not(#_o):not(#_o) { font-weight: 400 !important; color: rgb(122, 89, 56) !important; }
+#listings div.psearch-latest:nth-of-type(1) > div.shell.psearch-latest__head > p.psearch-page__eyebrow:not(#_o):not(#_o) { font-weight: 400 !important; color: rgb(74, 53, 34) !important; }
 nav.hero-nav:not(#_o):not(#_o) { font-weight: 400 !important; }
 main > div.hero-wrap > nav.hero-nav > div.hero-nav__group:not(#_o):not(#_o) { font-weight: 700 !important; text-transform: none !important; font-style: normal !important; }
 div.hero-nav__group.hero-nav__group--end:not(#_o):not(#_o) { font-weight: 700 !important; text-transform: none !important; font-style: normal !important; }
@@ -32,7 +34,8 @@ div.hero-nav__group.hero-nav__group--end:not(#_o):not(#_o) { font-weight: 700 !i
 @media (min-width: 60rem) { #listings div.psearch-latest:nth-of-type(7) > div.shell.psearch-latest__head > p.psearch-page__eyebrow:not(#_o):not(#_o) { letter-spacing: 0.4em !important; font-size: 15px !important; } }
 #listings div.psearch-latest:nth-of-type(8) > div.shell.psearch-latest__head > p.psearch-page__eyebrow:not(#_o):not(#_o) { font-weight: 400 !important; }
 @media (min-width: 60rem) { #listings div.psearch-latest:nth-of-type(8) > div.shell.psearch-latest__head > p.psearch-page__eyebrow:not(#_o):not(#_o) { letter-spacing: 0.355em !important; font-size: 15px !important; } }
-@media (min-width: 60rem) { #listings h2.statement__title:not(#_o):not(#_o) { margin-bottom: -44px !important; margin-top: 2px !important; } }
+@media (min-width: 60rem) { #listings h2.statement__title:not(#_o):not(#_o) { margin-bottom: -44px !important; margin-top: 2px !important; max-width: 610px !important; } }
+#listings h2.statement__title:not(#_o):not(#_o) { font-family: Lora, Georgia, serif !important; font-weight: 400 !important; color: rgb(122, 89, 56) !important; }
 @media (min-width: 60rem) { #listings div.cats:not(#_o):not(#_o) { margin-top: 0px !important; row-gap: 59px !important; column-gap: 59px !important; translate: 0px -31px !important; } }
 #listings button.cats__tab:nth-of-type(1):not(#_o):not(#_o) { font-weight: 400 !important; background-color: rgba(0, 0, 0, 0) !important; }
 @media (min-width: 60rem) { #listings button.cats__tab:nth-of-type(1):not(#_o):not(#_o) { font-size: 14px !important; } }
@@ -57,16 +60,16 @@ div.hero-nav__group.hero-nav__group--end:not(#_o):not(#_o) { font-weight: 700 !i
 #valuation form.valuation:not(#_o):not(#_o) { backdrop-filter: blur(9px) !important; background-color: rgba(163, 163, 163, 0.2) !important; }
 @media (min-width: 60rem) { #valuation:not(#_o):not(#_o) { padding-block: 0px !important; } }
 @media (min-width: 60rem) { #valuation div.intent-copy:nth-of-type(1):not(#_o):not(#_o) { max-width: 850px !important; } }
-@media (min-width: 60rem) { #valuation span.eyebrow.eyebrow--lg:not(#_o):not(#_o) { margin-top: -80px !important; margin-bottom: 145px !important; font-size: 14px !important; } }
-@media (min-width: 60rem) { #valuation div.intent-copy:nth-of-type(1) > h2.h2:not(#_o):not(#_o) { margin-top: 51px !important; } }
-@media (min-width: 60rem) { #valuation div.intent-copy:nth-of-type(1) > p.intent-copy__text:not(#_o):not(#_o) { margin-top: 78px !important; padding: 0px !important; text-align: right !important; text-align-last: right !important; max-width: 610px !important; } }
+@media (min-width: 60rem) { #valuation span.eyebrow.eyebrow--lg:not(#_o):not(#_o) { margin-top: -80px !important; margin-bottom: 145px !important; font-size: 14px !important; translate: 0px -60px !important; } }
+@media (min-width: 60rem) { #valuation div.intent-copy:nth-of-type(1) > h2.h2:not(#_o):not(#_o) { margin-top: 51px !important; translate: 0px -86px !important; } }
+@media (min-width: 60rem) { #valuation div.intent-copy:nth-of-type(1) > p.intent-copy__text:not(#_o):not(#_o) { margin-top: 78px !important; padding: 0px !important; text-align: right !important; text-align-last: right !important; max-width: 680px !important; font-size: 19px !important; translate: 0px -36px !important; } }
 #valuation div.cta__copy:not(#_o):not(#_o) { backdrop-filter: none !important; border-radius: 0px !important; border-color: rgb(247, 245, 241) !important; }
 @media (min-width: 60rem) { #valuation div.cta__copy:not(#_o):not(#_o) { text-align: right !important; text-align-last: right !important; justify-self: end !important; max-width: 2000px !important; margin-top: 22px !important; padding: 120px !important; } }
 @media (min-width: 60rem) { #valuation div.intent-copy:nth-of-type(2):not(#_o):not(#_o) { margin-top: 71px !important; } }
 @media (min-width: 60rem) { #valuation div.intent-copy:nth-of-type(3):not(#_o):not(#_o) { margin-top: 71px !important; } }
 @media (min-width: 60rem) { #valuation div.intent-copy:nth-of-type(4):not(#_o):not(#_o) { margin-top: 71px !important; } }
 @media (min-width: 60rem) { #valuation div.intent-copy:nth-of-type(5):not(#_o):not(#_o) { margin-top: 71px !important; } }
-#valuation span.eyebrow.eyebrow--lg:not(#_o):not(#_o) { font-weight: 700 !important; }
+#valuation span.eyebrow.eyebrow--lg:not(#_o):not(#_o) { font-weight: 400 !important; }
 @media (min-width: 60rem) { #world div.shell.world__inner:not(#_o):not(#_o) { row-gap: 120px !important; } }
 #listings div.psearch-latest:nth-of-type(5) > div.shell.psearch-latest__head:not(#_o):not(#_o) { font-weight: 700 !important; }
 @media (min-width: 60rem) { #listings div.psearch-latest:nth-of-type(5) > div.shell.psearch-latest__head:not(#_o):not(#_o) { font-size: 14px !important; } }
@@ -131,3 +134,5 @@ section.hero input.psearch__q:not(#_o):not(#_o) { color: rgb(247, 245, 241) !imp
 section.hero button.psearch__go > svg > circle:not(#_o):not(#_o) { color: rgb(45, 48, 47) !important; }
 section.hero button.psearch__mic:not(#_o):not(#_o) { border-color: rgba(255, 255, 255, 0.3) !important; background-color: rgba(142, 139, 133, 0.25) !important; }
 @media (min-width: 60rem) { #listings div.psearch-latest:nth-of-type(1):not(#_o):not(#_o) { translate: 0px 23px !important; } }
+@media (min-width: 60rem) { #valuation legend.intents__legend:not(#_o):not(#_o) { font-size: 14px !important; } }
+#listings h2.statement__title > span:not(#_o):not(#_o) { display: none !important; }

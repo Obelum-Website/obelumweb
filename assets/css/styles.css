@@ -3669,7 +3669,7 @@ main[data-default-intent="buy"] #valuation { min-height: 0; }
 }
 /* Sell (24 Nov): the valuation section now opens the page, so it starts below the pinned bar */
 /* (Sell also loads Home's panel stylesheet, which zeroes this section's padding on desktop, hence !important) */
-@media (min-width: 60rem) { html body.page-sell #valuation#valuation#valuation { padding-top: calc(56px + 64px) !important; padding-bottom: 56px !important; } }
+/* (28 Nov 2026) removed a forced 120px/56px padding here: the design panel's padding now applies, so the page matches ?edit. */
 @media (max-width: 59.99rem) { .page-sell #valuation { padding-top: calc(4.5rem + 1.5rem); } }
 
 /* Footer like Home (24 Nov): newsletter band + footer on Home, Sell, Contact, How-to and Buy share Home's panel styling */
@@ -3788,8 +3788,8 @@ main[data-default-intent="buy"] #valuation { min-height: 0; }
 .ag-refer__top .eyebrow { display: block; }
 
 /* Sell, desktop (28 Nov 2026): the frosted form box runs the full height of the header photo, from just
-   under the menu bar to the photo's bottom edge; its content stays centred inside. */
+   under the menu bar to the photo's bottom edge, whatever padding the design panel gives the section; it keeps
+   its column's width and its content stays centred inside. */
 @media (min-width: 60rem) {
-  .page-sell #valuation .cta__inner { align-items: stretch; }
-  .page-sell #valuation form.valuation:not(#_o):not(#_o):not(#_x) { margin-block: -56px !important; align-content: center; border-top: 0 !important; border-bottom: 0 !important; }
+  .page-sell #valuation form.valuation:not(#_o):not(#_o):not(#_x) { position: absolute; top: 64px; bottom: 0; right: 120px; width: calc((100% - 240px) / 2.1); margin: 0 !important; align-content: center; border-top: 0 !important; border-bottom: 0 !important; }
 }

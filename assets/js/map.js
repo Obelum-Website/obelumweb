@@ -970,44 +970,40 @@
   function fitLabels() { cancelAnimationFrame(fitRAF); fitRAF = requestAnimationFrame(fitNow); }
   function fitNow() {
     if (!commLayer || !map) return;
-    const vb = map.getBounds(), ps = map.getSize();
-    const degX = (vb.getEast() - vb.getWest()) / ps.x, degY = (vb.getNorth() - vb.getSouth()) / ps.y;
+    // Everything in screen pixels (works when the map is turned too); a margin keeps names off the edges and
+    // clear of the buttons at the top and bottom of the map.
+    const ps = map.getSize(), X0 = 10, X1 = ps.x - 10, Y0 = 46, Y1 = ps.y - 56;
     commLayer.eachLayer((l) => {
       const t = l.getTooltip && l.getTooltip(); const el = t && t.getElement && t.getElement(); if (!el) return;
       const hide = () => { el.style.display = 'none'; };
       const lb = l.getBounds();
-      if (!vb.intersects(lb)) return hide();
-      const sw = L.latLng(Math.max(vb.getSouth(), lb.getSouth()), Math.max(vb.getWest(), lb.getWest()));
-      const ne = L.latLng(Math.min(vb.getNorth(), lb.getNorth()), Math.min(vb.getEast(), lb.getEast()));
-      const ibW = (ne.lng - sw.lng) / degX, ibH = (ne.lat - sw.lat) / degY;
+      const pts = [lb.getNorthWest(), lb.getNorthEast(), lb.getSouthWest(), lb.getSouthEast()].map((q) => map.latLngToContainerPoint(q));
+      const x0 = Math.max(X0, Math.min(...pts.map((q) => q.x))), x1 = Math.min(X1, Math.max(...pts.map((q) => q.x)));
+      const y0 = Math.max(Y0, Math.min(...pts.map((q) => q.y))), y1 = Math.min(Y1, Math.max(...pts.map((q) => q.y)));
+      const ibW = x1 - x0, ibH = y1 - y0;
       const n = l.feature.properties.n, two = l._lines;
-      const need = (lines) => [Math.max(...lines.map((x) => x.length)) * LBL * 0.76 + 10, lines.length * LBL * 1.3 + 4];
+      const need = (lines) => [Math.max(...lines.map((x) => x.length)) * LBL * 0.84 + 12, lines.length * LBL * 1.3 + 4];
       const n1 = need([n]), n2 = two.length > 1 ? need(two) : n1;
       if (ibW < Math.min(n1[0], n2[0]) || ibH < Math.min(n1[1], n2[1])) return hide(); // too small on screen: no maths
-      const ib = L.latLngBounds(sw, ne);
-      let at = ib.getCenter();
-      if (!inside(l, at)) {
-        let best = null, bd = Infinity; const c = at;
-        for (let i = 1; i < 6; i++) for (let j = 1; j < 6; j++) {
-          const q = L.latLng(sw.lat + ((ne.lat - sw.lat) * i) / 6, sw.lng + ((ne.lng - sw.lng) * j) / 6);
-          if (!inside(l, q)) continue;
-          const d = (q.lat - c.lat) ** 2 + (q.lng - c.lng) ** 2; if (d < bd) { bd = d; best = q; }
-        }
-        if (!best) return hide();
-        at = best;
+      // A grid over the visible part: which cells are inside the community, then the cell with the most room
+      // around it (equal on both sides, so the name is centred there) wins.
+      const C = 16, R = 16, cw = ibW / C, chh = ibH / R, B = [];
+      const cell = (r, c) => map.containerPointToLatLng([x0 + cw * (c + 0.5), y0 + chh * (r + 0.5)]);
+      for (let r = 0; r < R; r++) { B.push([]); for (let c = 0; c < C; c++) B[r].push(inside(l, cell(r, c))); }
+      const cnt = (r, c, dr, dc) => { let k = 0; r += dr; c += dc; while (r >= 0 && r < R && c >= 0 && c < C && B[r][c]) { k++; r += dr; c += dc; } return k; };
+      let best = null;
+      for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+        if (!B[r][c]) continue;
+        const w = (Math.min(cnt(r, c, 0, -1), cnt(r, c, 0, 1)) * 2 + 1) * cw, h = (Math.min(cnt(r, c, -1, 0), cnt(r, c, 1, 0)) * 2 + 1) * chh;
+        const sc = Math.max(Math.min(w / n1[0], h / n1[1]), Math.min(w / n2[0], h / n2[1]));
+        const mid = -((r - R / 2) ** 2 + (c - C / 2) ** 2) / 1000; // a little nearer the middle when equal
+        if (!best || sc + mid > best.s) best = { s: sc + mid, r, c, w, h };
       }
-      const sx = (ne.lng - sw.lng) / 20, sy = (ne.lat - sw.lat) / 20;
-      const run = (dx, dy) => { let k = 0; for (; k < 20; k++) { const q = L.latLng(at.lat + dy * (k + 1), at.lng + dx * (k + 1)); if (!ib.contains(q) || !inside(l, q)) break; } return k; };
-      let cw = 1, ch = 1;
-      for (let it = 0; it < 2; it++) {
-        const lf = run(-sx, 0), rt = run(sx, 0); at = L.latLng(at.lat, at.lng + ((rt - lf) / 2) * sx);
-        const dn = run(0, -sy), up = run(0, sy); at = L.latLng(at.lat + ((up - dn) / 2) * sy, at.lng);
-        cw = lf + rt + 1; ch = dn + up + 1;
-      }
-      const w = (ibW * cw) / 20, h = (ibH * ch) / 20;
+      if (!best) return hide();
+      const w = best.w, h = best.h;
       const lines = w >= n1[0] && h >= n1[1] ? [n] : w >= n2[0] && h >= n2[1] ? two : null;
       if (!lines) return hide();
-      t.setLatLng(at);
+      t.setLatLng(cell(best.r, best.c));
       el.style.display = ''; el.style.fontSize = '';
       el.innerHTML = lines.map(esc).join('<br>');
     });

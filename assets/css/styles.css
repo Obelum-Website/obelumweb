@@ -3835,3 +3835,16 @@ section.phero:not(.ag-hero) div.phero__bg:not(#_o):not(#_o):not(#_o):not(#_x)::a
   .site-footer__bar { padding-block: 1.25rem; gap: .6rem; font-size: .625rem; }
   .site-footer__bar nav { gap: 1.25rem; }
 }
+
+/* Phones (29 Nov): Guide, Rent and Sell headers; burger lines on Projects */
+header.site-header button.burger span:not(#_o):not(#_o):not(#_o) { background-color: var(--chalk-white) !important; }
+@media (max-width: 59.99rem) {
+  section.phero:not(.ag-hero) span.eyebrow.phero__eyebrow:not(#_o):not(#_o):not(#_o) { margin: 0 0 1rem !important; font-size: .68rem !important; letter-spacing: .2em !important; translate: none !important; }
+  section.phero h1.phero__title#phero-h:not(#_o):not(#_o):not(#_o) { font-size: min(2.4rem, calc((100vw - 2.6rem) / 10.2)) !important; line-height: 1.15 !important; }
+  section.soon div.soon__bg:not(#_o):not(#_o):not(#_o)::after { background: rgba(45,48,47,.62) !important; }
+  section.soon p.soon__lede:not(#_o):not(#_o):not(#_o) { color: rgba(247,245,241,.9) !important; text-shadow: none !important; text-align: center !important; text-align-last: center !important; hyphens: none !important; }
+  section.soon span.soon__badge:not(#_o):not(#_o):not(#_o) { opacity: 1 !important; background-color: rgba(215,208,199,.22) !important; color: #F7F5F1 !important; }
+  section.soon a.soon__cta:not(#_o):not(#_o):not(#_o) { opacity: 1 !important; background-color: rgba(215,208,199,.22) !important; border: 1px solid rgba(247,245,241,.55) !important; color: #F7F5F1 !important; }
+  .page-sell #valuation .h2 br { display: none; }
+  .page-sell #valuation .h2:not(#_o):not(#_o):not(#_o) { line-height: 1.2 !important; }
+}

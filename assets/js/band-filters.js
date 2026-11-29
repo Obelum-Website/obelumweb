@@ -165,7 +165,7 @@
     const room = document.createElement('span'); room.className = 'btbar__ai-room'; room.hidden = true; ai.after(room);
     ai.querySelectorAll('input, button').forEach((x) => { x.tabIndex = 0; });
     const q = ai.elements.q, full = q ? q.placeholder : '';
-    const short = () => { if (q) q.placeholder = ai.offsetWidth > 300 ? full : 'Ask Obie…'; }; // the full example when there is room
+    const short = () => { if (q) q.placeholder = ai.offsetWidth > 400 ? full : 'Ask Obie: 2-bed in Business Bay'; }; // the full example when there is room
     short(); addEventListener('resize', short); if (window.ResizeObserver) new ResizeObserver(short).observe(ai);
     const close = () => { ai.classList.remove('is-open'); room.hidden = true; short(); };
     ai.addEventListener('focusin', () => { ai.classList.add('is-open'); });
@@ -288,7 +288,12 @@
   new MutationObserver(() => { if (!bar.classList.contains('is-pinned')) { hidePanel(); if (ai && ai.classList.contains('is-open') && ai.contains(document.activeElement)) document.activeElement.blur(); } }).observe(bar, { attributes: true, attributeFilter: ['class'] });
 
   // The menus sit close together (as on the map); the AI search takes the room left over.
-  const fit = () => {};
+  const fit = () => { // Projects: the AI search as long as the Emirate, Districts and Developers menus below it
+    if (!TWO || !ai) return;
+    const d = $('[data-bmenu="dev"]', wrap); if (!d) return;
+    const w = d.getBoundingClientRect().right - wrap.getBoundingClientRect().left;
+    if (w > 100) bar.style.setProperty('--aiw', Math.round(w) + 'px');
+  };
   addEventListener('resize', fit);
   if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(bar);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);

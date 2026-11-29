@@ -258,7 +258,11 @@ html.btsaved-open { overflow: hidden; }
   .btbar--two .btf { flex: 1 1 auto; margin: 0; justify-content: space-between; gap: .5rem; }
   .btbar--two .btf .btf__chip { flex: 1 1 auto; justify-content: center; }
   .btbar--two .btf .btf__chip > span { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  /* both bands always showing (no slide-in on pin) */
-  .btbar--two:not(.is-pinned) .btbar__ai, .btbar--two:not(.is-pinned) .btf__chip, .btbar--two:not(.is-pinned) .btf__reset:not([hidden]) {
-    opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
+  /* both bands hidden over the photo header; they show once it has scrolled up (pinned) */
+  .btbar.btbar--two { margin-top: -5.75rem; transition: opacity .3s ease, transform .3s ease, visibility 0s; }
+  .btbar.btbar--two:not(.is-pinned) { opacity: 0; transform: translateY(-.5rem); visibility: hidden; pointer-events: none; transition: opacity .15s ease, transform .15s ease, visibility 0s linear .15s; }
+  .btbar--two .btbar__ai, .btbar--two .btf__chip, .btbar--two .btf__reset:not([hidden]) { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition-delay: 0s; }
+  /* AI search: only as long as Emirate … Developers below it (width set by band-filters.js) */
+  .btbar--two .btbar__ai, .btbar--two:not(.is-pinned) .btbar__ai, .btbar--two .btbar__ai.is-open { flex: 0 0 auto; width: var(--aiw, 24rem); }
+  .btbar--two .btbar__group:not(.btbar__group--pref) { margin-left: auto; }
 }

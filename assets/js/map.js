@@ -551,6 +551,13 @@
       ? `${inView.length.toLocaleString()} ${F.saved ? 'saved' : 'shared'} ${inView.length === 1 ? 'project' : 'projects'}`
       : `${inView.length.toLocaleString()} in this area`;
     // Buy map on phones shows the whole count here too ("… of 1,258 projects"); hidden elsewhere by CSS.
+    // The chosen district(s) named above the count (29 Nov 2026).
+    if (!fixed && F.area.size) {
+      const ar = [...F.area].map((a) => a.replace(/\u00a0/g, ' '));
+      const nm = document.createElement('em'); nm.className = 'mlist__area';
+      nm.textContent = ar.length <= 2 ? ar.join(' · ') : `${ar.slice(0, 2).join(' · ')} +${ar.length - 2}`;
+      $('[data-map-list-count]').prepend(nm);
+    }
     if (!fixed) { const of = document.createElement('span'); of.className = 'mlist__of'; of.textContent = `, of ${totalShown.toLocaleString()} ${totalShown === 1 ? 'project' : 'projects'}`; $('[data-map-list-count]').appendChild(of); }
     // 1–3 projects: a narrow one-card-wide list; 4 or more: the wide two-column list.
     const narrow = inView.length <= 3, app = $('.mapapp');

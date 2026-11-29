@@ -121,7 +121,7 @@
     return box;
   }
   const MENUS = {
-    ...(TWO ? { reg: { label: 'Emirate', panel: () => checklist('reg', UAE_R.map((v) => ({ v, l: v.replace('Ras al-Khaimah', 'Ras Al Khaimah').replace('Umm al-Quwain', 'Umm Al Quwain'), n: countWith('reg', v) })).filter((o) => o.n || F.reg.has(o.v))) } } : {}),
+    ...(TWO ? { reg: { label: 'Emirate', panel: () => checklist('reg', UAE_R.map((v) => ({ v, l: v.replace('Ras al-Khaimah', 'Ras Al Khaimah').replace('Umm al-Quwain', 'Umm Al Quwain'), n: countWith('reg', v) }))) } /* all seven emirates always listed (30 Nov 2026) */ } : {}),
     area: { label: 'Districts', panel: () => checklist('area', topThenAlpha(options((p) => p.a || p.r, 'area', true), 8), true) },
     dev: { label: 'Developers', panel: () => checklist('dev', topThenAlpha(options((p) => p.dv, 'dev', true), 8), true) },
     price: { label: 'Price', panel: pricePanel },

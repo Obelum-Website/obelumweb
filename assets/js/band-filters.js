@@ -302,7 +302,7 @@
   };
 
   const loadJSON = (u) => fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const ready = Promise.all([S().loadData ? S().loadData() : loadJSON('data/projects.json'), loadJSON('data/payments.json')]).then(([d, py]) => {
+  const ready = Promise.all([S().loadData ? S().loadData() : loadJSON('data/projects.json').then((d) => (window.ObelumUnpack ? window.ObelumUnpack(d) : d)), loadJSON('data/payments.json')]).then(([d, py]) => {
     data = (d && d.projects) || []; pay = py || {}; renderChips();
   });
   renderChips();

@@ -28,6 +28,19 @@
 /* Open drop-down menus (28 Nov 2026): while one is open, a click anywhere outside it only closes it;
    nothing underneath (a project card, a pin, a link) reacts to that click. Menus register here:
    ObelumMenus.add({ isOpen: () => bool, close: () => {}, parts: () => [elements that belong to it] }). */
+/* data/projects.json is stored compact (29 Nov 2026): empty fields left out, photo addresses without the
+   Reelly host, map points to 5 decimals. ObelumUnpack puts it back to the full shape every page expects. */
+window.ObelumUnpack = (d) => {
+  const HOST = 'https://reelly-backend.s3.amazonaws.com/', KEYS = ['dv', 'r', 'a', 'p1', 'p2', 's1', 's2', 'b1', 'b2', 'y', 'img', 'ss'];
+  ((d && d.projects) || []).forEach((p) => {
+    if (p._u) return; p._u = 1;
+    KEYS.forEach((k) => { if (p[k] === undefined) p[k] = null; });
+    if (!p.t) p.t = [];
+    if (p.img && !/^https?:/.test(p.img)) p.img = HOST + p.img;
+  });
+  return d;
+};
+
 window.ObelumMenus = (() => {
   const list = []; let swallowUntil = 0;
   const open = () => list.filter((m) => { try { return m.isOpen(); } catch (e) { return false; } });

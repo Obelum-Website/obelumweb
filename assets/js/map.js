@@ -1256,7 +1256,7 @@
 
     const loadJSON = (u) => fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     loadJSON('data/cards.json').then((c) => { cards = c || {}; if (listOpen) renderList(); });
-    Promise.all([S().loadData ? S().loadData() : loadJSON('data/projects.json'), loadJSON('data/payments.json'), loadJSON('data/developers.json')])
+    Promise.all([S().loadData ? S().loadData() : loadJSON('data/projects.json').then((d) => (window.ObelumUnpack ? window.ObelumUnpack(d) : d)), loadJSON('data/payments.json'), loadJSON('data/developers.json')])
       .then(([d, py, dv]) => {
         data = (d && d.projects || []).filter((p) => p.la != null && p.lo != null);
         pay = py || {};

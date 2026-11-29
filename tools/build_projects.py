@@ -43,9 +43,25 @@ def slim(p):
 
 out, raws = sys.argv[1], sys.argv[2:]
 db = {}
+HOST = "https://reelly-backend.s3.amazonaws.com/"
+KEYS = ["dv", "r", "a", "la", "lo", "p1", "p2", "s1", "s2", "b1", "b2", "y", "img", "ss", "u"]
+def expand(p):  # the compact file back to the full shape
+    for k in KEYS: p.setdefault(k, None)
+    p.setdefault("t", [])
+    if p["img"] and not p["img"].startswith("http"): p["img"] = HOST + p["img"]
+    return p
+def compact(p):  # 29 Nov 2026: empty fields left out, photo host dropped, points to 5 decimals (assets/js/main.js ObelumUnpack)
+    q = {}
+    for k, v in p.items():
+        if v is None or v == []: continue
+        if k == "img" and isinstance(v, str) and v.startswith(HOST): v = v[len(HOST):]
+        if k in ("la", "lo") and isinstance(v, float): v = round(v, 5)
+        if isinstance(v, float) and v.is_integer(): v = int(v)
+        q[k] = v
+    return q
 if os.path.exists(out):
     for p in json.load(open(out))["projects"]:
-        db[p["id"]] = p
+        db[p["id"]] = expand(p)
 for f in raws:
     for p in json.load(open(f)).get("results", []):
         if p.get("is_published") is False:
@@ -56,7 +72,7 @@ for f in raws:
             continue
         db[p["id"]] = s
 projects = sorted(db.values(), key=lambda p: p["id"])
-latest = max((p["u"] for p in projects), default="")
-json.dump({"updated": latest, "count": len(projects), "projects": projects},
+latest = max((p["u"] or "" for p in projects), default="")
+json.dump({"updated": latest, "count": len(projects), "projects": [compact(p) for p in projects]},
           open(out, "w"), separators=(",", ":"), ensure_ascii=False)
 print(f"{len(projects)} projects, latest update {latest}")

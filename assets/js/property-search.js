@@ -125,7 +125,7 @@
     if (!dataPromise) {
       // Projects, plus each one's headline payment plan ("60/40": before / at and after the keys).
       dataPromise = Promise.all([
-        fetch(DATA_URL, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('data ' + r.status); return r.json(); }),
+        fetch(DATA_URL, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('data ' + r.status); return r.json(); }).then((d) => (window.ObelumUnpack ? window.ObelumUnpack(d) : d)),
         fetch('data/payments.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
         fetch('data/cards.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
         fetch('data/developers.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),

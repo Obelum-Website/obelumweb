@@ -42,7 +42,8 @@
 }
 .mchip:hover { border-color: #B39F74; }
 .mchip[aria-expanded="true"] { border-color: #2D302F; }
-.mchip.is-active { background: #2D302F; border-color: #2D302F; color: #F7F5F1; }
+.mchip.is-active { background: #D7D0C7; border-color: #D7D0C7; color: #2D302F; }
+.mchip.is-active .mchip__n { border-color: rgba(45, 48, 47, .25); }
 .mchip--reset { background: transparent; border-color: transparent; color: #7A5938; text-decoration: underline; text-underline-offset: 3px; }
 
 /* --------------------------------------------------------- menu panels */
@@ -669,8 +670,7 @@
   .mlist__head .mlist__sort { display: inline-flex; align-items: center; gap: .3rem; position: absolute; right: .7rem; top: calc(50% + .3rem); translate: 0 -50%;
     padding: .3rem .55rem; border: 1px solid #D7D0C7; border-radius: 999px; background: rgba(255, 255, 255, .7); color: #2D302F; font: 500 .72rem/1 var(--sans, "Montserrat", sans-serif); }
   .mlist__head .mlist__sort svg { color: #7A5938; }
-  .mlist__head .mlist__sort.is-on { background: #2D302F; border-color: #2D302F; color: #F7F5F1; }
-  .mlist__head .mlist__sort.is-on svg { color: #B39F74; }
+  .mlist__head .mlist__sort.is-on { background: #D7D0C7; border-color: #D7D0C7; color: #2D302F; }
   .msort:not([hidden]) { display: block; position: absolute; right: .6rem; top: calc(100% - .2rem); z-index: 20; min-width: 10rem; padding: .5rem;
     background: rgba(247, 245, 241, .95); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(179, 159, 116, .45); border-radius: 14px; box-shadow: 0 14px 34px rgba(45, 48, 47, .28); }
   .msort__label { margin: .2rem .4rem .4rem; font: 500 .6rem/1 var(--sans, "Montserrat", sans-serif); letter-spacing: .14em; text-transform: uppercase; color: #8E8B85; }

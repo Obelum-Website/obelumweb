@@ -966,9 +966,9 @@
   }
   function drawAreas() {
     if (!map) return;
-    if (!F.outl && !F.area.size && !F.reg.size) { if (commLayer) { map.removeLayer(commLayer); commLayer = null; } updatePins(); return; }
+    if (!F.outl) { if (commLayer) { map.removeLayer(commLayer); commLayer = null; } updatePins(); return; } // Layers > Show Districts off: no district shapes or names, even for a chosen emirate or district (30 Nov 2026)
     loadComms().then((d) => {
-      if (!d) return;
+      if (!d || !F.outl) return;
       const all2 = F.outl;
       const regs = new Set([...F.area].filter((a) => EMIRATES.includes(a))); // e.g. "Dubai" or "Abu Dhabi" ticked: all of it
       if (!F.area.size) F.reg.forEach((r) => regs.add(r)); // Emirate menu: all that emirate's districts

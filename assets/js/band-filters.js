@@ -247,7 +247,7 @@
         apply(); refreshPanel();
       });
     }
-    pn.innerHTML = `<div class="mpanel__head"><strong>${esc(MENUS[key].label)}</strong><button type="button" data-close-panel aria-label="Close">×</button></div>`;
+    pn.innerHTML = `<div class="mpanel__head"><strong>${esc(MENUS[key].label)}</strong></div>`;
     pn.appendChild(MENUS[key].panel());
     pn.hidden = false;
     wrap.querySelectorAll('[data-bmenu]').forEach((b) => b.setAttribute('aria-expanded', String(b === btn)));

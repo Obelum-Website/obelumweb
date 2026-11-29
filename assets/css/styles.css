@@ -3857,6 +3857,6 @@ header.site-header button.burger span:not(#_o):not(#_o):not(#_o) { background-co
 }
 
 /* Drop-down grip (29 Nov 2026): a short line at the bottom middle; swipe up or tap to close */
-.dd-grip { position: sticky; bottom: 0; grid-column: 1 / -1; flex-basis: 100%; width: 100%; display: flex; justify-content: center; align-items: center; height: 22px; margin-top: .25rem; cursor: grab; touch-action: none; background: inherit; z-index: 2; }
+.dd-grip { position: sticky; bottom: 0; grid-column: 1 / -1; flex: 0 0 auto; width: 100%; display: flex; justify-content: center; align-items: center; height: 26px; min-height: 26px; margin-top: .25rem; cursor: grab; touch-action: none; background: inherit; z-index: 2; }
 .dd-grip span { width: 44px; height: 4px; border-radius: 4px; background: currentColor; opacity: .45; }
 .dd-grip:hover span { opacity: .7; }

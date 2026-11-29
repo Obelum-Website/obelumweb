@@ -937,62 +937,71 @@
   function ringsOf(l) {
     if (l._rg) return l._rg;
     const g = l.feature.geometry, polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
-    return (l._rg = polys.map((pp) => pp[0]));
+    return (l._rg = polys.map((pp) => {
+      const r = pp[0]; let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      r.forEach(([x, y]) => { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; });
+      return { r, x0, x1, y0, y1 };
+    }));
   }
   function inside(l, ll) {
     const x = ll.lng, y = ll.lat;
-    return ringsOf(l).some((r) => {
+    return ringsOf(l).some(({ r, x0, x1, y0, y1 }) => {
+      if (x < x0 || x > x1 || y < y0 || y > y1) return false;
       let c = false;
       for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
-        const [xi, yi] = r[i], [xj, yj] = r[j];
+        const xi = r[i][0], yi = r[i][1], xj = r[j][0], yj = r[j][1];
         if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
       }
       return c;
     });
   }
-  // The name sits in the middle of the part of the community you can see, so a community you are zoomed into
-  // always shows its name on screen, and its size follows that visible part.
-  function fitLabels() {
+  // Names (29 Nov 2026): always the same, readable size. A community shows its name only when the name fits
+  // inside the part of it you can see (on one line, or on two), so far away only the big ones are named and
+  // the others appear as you zoom in. The name sits in the middle of that visible part.
+  const LBL = 13;
+  let fitRAF = 0;
+  function fitLabels() { cancelAnimationFrame(fitRAF); fitRAF = requestAnimationFrame(fitNow); }
+  function fitNow() {
     if (!commLayer || !map) return;
-    const vb = map.getBounds();
+    const vb = map.getBounds(), ps = map.getSize();
+    const degX = (vb.getEast() - vb.getWest()) / ps.x, degY = (vb.getNorth() - vb.getSouth()) / ps.y;
     commLayer.eachLayer((l) => {
       const t = l.getTooltip && l.getTooltip(); const el = t && t.getElement && t.getElement(); if (!el) return;
+      const hide = () => { el.style.display = 'none'; };
       const lb = l.getBounds();
-      if (!vb.intersects(lb)) { el.style.display = 'none'; return; }
+      if (!vb.intersects(lb)) return hide();
       const sw = L.latLng(Math.max(vb.getSouth(), lb.getSouth()), Math.max(vb.getWest(), lb.getWest()));
       const ne = L.latLng(Math.min(vb.getNorth(), lb.getNorth()), Math.min(vb.getEast(), lb.getEast()));
+      const ibW = (ne.lng - sw.lng) / degX, ibH = (ne.lat - sw.lat) / degY;
+      const n = l.feature.properties.n, two = l._lines;
+      const need = (lines) => [Math.max(...lines.map((x) => x.length)) * LBL * 0.68 + 10, lines.length * LBL * 1.3 + 4];
+      const n1 = need([n]), n2 = two.length > 1 ? need(two) : n1;
+      if (ibW < Math.min(n1[0], n2[0]) || ibH < Math.min(n1[1], n2[1])) return hide(); // too small on screen: no maths
       const ib = L.latLngBounds(sw, ne);
-      // A point inside the community, as near the middle of the visible part as possible.
       let at = ib.getCenter();
       if (!inside(l, at)) {
         let best = null, bd = Infinity; const c = at;
-        for (let i = 1; i < 8; i++) for (let j = 1; j < 8; j++) {
-          const q = L.latLng(sw.lat + ((ne.lat - sw.lat) * i) / 8, sw.lng + ((ne.lng - sw.lng) * j) / 8);
+        for (let i = 1; i < 6; i++) for (let j = 1; j < 6; j++) {
+          const q = L.latLng(sw.lat + ((ne.lat - sw.lat) * i) / 6, sw.lng + ((ne.lng - sw.lng) * j) / 6);
           if (!inside(l, q)) continue;
           const d = (q.lat - c.lat) ** 2 + (q.lng - c.lng) ** 2; if (d < bd) { bd = d; best = q; }
         }
-        if (!best) { el.style.display = 'none'; return; }
+        if (!best) return hide();
         at = best;
       }
-      // Room around that point inside the community (scanned left/right and up/down within the visible part).
-      const run = (dx, dy) => { let k = 0; for (; k < 48; k++) { const q = L.latLng(at.lat + dy * (k + 1), at.lng + dx * (k + 1)); if (!ib.contains(q) || !inside(l, q)) break; } return k; };
-      const sx = (ne.lng - sw.lng) / 24, sy = (ne.lat - sw.lat) / 24;
-      // Move the point to the middle of the room around it (twice), then measure that room.
+      const sx = (ne.lng - sw.lng) / 20, sy = (ne.lat - sw.lat) / 20;
+      const run = (dx, dy) => { let k = 0; for (; k < 20; k++) { const q = L.latLng(at.lat + dy * (k + 1), at.lng + dx * (k + 1)); if (!ib.contains(q) || !inside(l, q)) break; } return k; };
       let cw = 1, ch = 1;
-      for (let it = 0; it < 3; it++) {
+      for (let it = 0; it < 2; it++) {
         const lf = run(-sx, 0), rt = run(sx, 0); at = L.latLng(at.lat, at.lng + ((rt - lf) / 2) * sx);
         const dn = run(0, -sy), up = run(0, sy); at = L.latLng(at.lat + ((up - dn) / 2) * sy, at.lng);
         cw = lf + rt + 1; ch = dn + up + 1;
       }
-      const a = map.latLngToContainerPoint(ib.getNorthWest()), z = map.latLngToContainerPoint(ib.getSouthEast());
-      const w = (Math.abs(z.x - a.x) * cw) / 24 * 0.85, h = (Math.abs(z.y - a.y) * ch) / 24 * 0.6;
-      const pick = (lines) => Math.min(22, w / (Math.max(...lines.map((x) => x.length)) * 0.66), h / (lines.length * 1.2));
-      const one = [l.feature.properties.n], two = l._lines;
-      const f1 = pick(one), f2 = two.length > 1 ? pick(two) : 0;
-      const lines = f2 > f1 ? two : one, fs = Math.max(f1, f2);
-      if (fs < 7.5) { el.style.display = 'none'; return; }
+      const w = (ibW * cw) / 20, h = (ibH * ch) / 20;
+      const lines = w >= n1[0] && h >= n1[1] ? [n] : w >= n2[0] && h >= n2[1] ? two : null;
+      if (!lines) return hide();
       t.setLatLng(at);
-      el.style.display = ''; el.style.fontSize = fs.toFixed(1) + 'px';
+      el.style.display = ''; el.style.fontSize = '';
       el.innerHTML = lines.map(esc).join('<br>');
     });
   }

@@ -551,9 +551,10 @@
       ? `${inView.length.toLocaleString()} ${F.saved ? 'saved' : 'shared'} ${inView.length === 1 ? 'project' : 'projects'}`
       : `${inView.length.toLocaleString()} in this area`;
     // Buy map on phones shows the whole count here too ("… of 1,258 projects"); hidden elsewhere by CSS.
-    // The chosen district(s) named above the count (29 Nov 2026).
-    if (!fixed && F.area.size) {
-      const ar = [...F.area].map((a) => a.replace(/\u00a0/g, ' '));
+    // The chosen district(s) named above the count, else the developer(s) or the search (29 Nov 2026).
+    const named = F.area.size ? [...F.area] : F.dev.size ? [...F.dev] : F.aiLabel ? [F.aiLabel.replace(/^by\s+/i, '')] : [];
+    if (!fixed && named.length) {
+      const ar = named.map((a) => a.replace(/\u00a0/g, ' '));
       const nm = document.createElement('em'); nm.className = 'mlist__area';
       nm.textContent = ar.length <= 2 ? ar.join(' · ') : `${ar.slice(0, 2).join(' · ')} +${ar.length - 2}`;
       $('[data-map-list-count]').prepend(nm);
@@ -812,7 +813,7 @@
     if (!F.ai) return;
     F.st = new Set(F.ai.sold ? STATUS_ORDER : DEFAULT_ST); F.c = 'All';
     if (!F.aiLabel) F.aiLabel = aiLabels(F.ai).join(' · ');
-    const hint = $('[data-map-ai-hint]'); if (hint && F.aiLabel) { hint.textContent = `Searching for: ${F.aiLabel}`; hint.hidden = false; }
+    const hint = $('[data-map-ai-hint]'); if (hint) hint.hidden = true; // no 'Searching for' label (29 Nov 2026)
   }
   function applyAI(f, text) {
     const labels = [];
@@ -1109,14 +1110,14 @@
     // "2 bed off-plan in Business Bay under 2.5M by Emaar" - and sets the map's filters from it.
     let t; q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { F.q = q.value.trim(); F.ai = null; F.aiLabel = ''; if (hint) hint.hidden = true; apply(true); }, 250); });
     const aiBtn = $('[data-map-ai]'), hint = $('[data-map-ai-hint]');
-    if (F.ai && hint) { hint.textContent = `Searching for: ${F.aiLabel}`; hint.hidden = false; }
+    if (hint) hint.hidden = true;
     async function aiSearch() {
       const text = q.value.trim(); if (!text || !S().understand) return;
       aiBtn && aiBtn.classList.add('is-busy');
       const res = await S().understand(text, { projects: data });
       aiBtn && aiBtn.classList.remove('is-busy');
       const got = applyAI(res.f || {}, text);
-      if (hint) { hint.textContent = got.length ? `${res.via === 'ai' ? 'AI understood' : 'Searching for'}: ${got.join(' · ')}` : ''; hint.hidden = !got.length; }
+      if (hint) hint.hidden = true;
     }
     q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(t); aiSearch(); } });
     if (aiBtn) aiBtn.addEventListener('click', aiSearch);

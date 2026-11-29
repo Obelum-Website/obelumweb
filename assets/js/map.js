@@ -354,7 +354,10 @@
       // No district or developer chosen any more: back to UAE projects.
       if (!F.area.size && !F.dev.size) F.c = 'United Arab Emirates';
       // Districts (29 Nov 2026): the map stays where it is, no zoom; if the district is off screen it pans to it.
-      if (key === 'area' || key === 'reg') { apply(false); if (cb.checked) showArea(); } else apply(key === 'dev');
+      // Districts (29 Nov 2026): the map stays exactly where it is. Emirate: it glides over to that emirate.
+      if (key === 'area') apply(false);
+      else if (key === 'reg') { apply(false); if (cb.checked) goEmirate(cb.value); }
+      else apply(key === 'dev');
       refreshPanel();
     });
     const find = box.querySelector('.mpanel__find');
@@ -1129,6 +1132,12 @@
     hint.hidden = !(F.pins && far);
   }
   // Tapping a community: its projects in the list (every district of ours that sits in it).
+  // The middle of each emirate's property areas, for the Emirate menu (29 Nov 2026).
+  const EMIRATE_AT = { Dubai: [25.13, 55.25], 'Abu Dhabi': [24.47, 54.45], Sharjah: [25.32, 55.43], Ajman: [25.41, 55.48], 'Ras al-Khaimah': [25.7, 55.82], 'Umm al-Quwain': [25.55, 55.62], Fujairah: [25.13, 56.33] };
+  function goEmirate(r) {
+    const at = EMIRATE_AT[r]; if (!at) return;
+    map.flyTo(at, Math.min(map.getZoom(), 12), { duration: 1.4, easeLinearity: 0.2 });
+  }
   // Bring the chosen district into view without zooming: pan only when none of its projects is on screen.
   function showArea() {
     const pts = data.filter((p) => (F.area.size ? F.area.has(p.a || p.r) : F.reg.has(p.r)) && p.la != null);
@@ -1249,7 +1258,7 @@
     $('[data-map-reset]').addEventListener('click', () => {
       if ($('[data-map-ai-hint]')) $('[data-map-ai-hint]').hidden = true;
       F.q = ''; q.value = ''; F.ai = null; F.aiLabel = ''; F.pmin = F.pmax = 0; F.sort = ''; F.c = 'United Arab Emirates'; F.ids = new Set(); LIST_KEYS.forEach((k) => { F[k] = new Set(k === 'st' ? DEFAULT_ST : []); });
-      hidePanel(); apply(); map.setView([25.13, 55.25], 11);
+      hidePanel(); apply(); // Clear all: the map stays where it is (29 Nov 2026)
     });
     document.querySelectorAll('[data-map-list-toggle], [data-map-list-tab]').forEach((b) => b.addEventListener('click', () => toggleList()));
     const lessB = $('[data-rows-less]'), moreB = $('[data-rows-more]'), topB = $('[data-map-top-toggle]');

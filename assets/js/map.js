@@ -29,7 +29,7 @@
   ];
 
   // Filter state. Sets for the multi-choice menus.
-  const F = { outl: false, pins: true, sort: '', c: 'United Arab Emirates', saved: false, ids: new Set(), q: '', area: new Set(), dev: new Set(), pmin: 0, pmax: 0, pay: new Set(), ho: new Set(), type: new Set(), beds: new Set(), st: new Set() };
+  const F = { outl: true, pins: true, sort: '', c: 'United Arab Emirates', saved: false, ids: new Set(), q: '', area: new Set(), dev: new Set(), pmin: 0, pmax: 0, pay: new Set(), ho: new Set(), type: new Set(), beds: new Set(), st: new Set() };
   const DEFAULT_ST = ['On Sale', 'Presale (EOI)', 'Start of Sales', 'Announced'];
 
   let data = [], pay = {}, cards = {}, logos = {}, map, cluster, markers = new Map(), listOpen = false;
@@ -43,7 +43,7 @@
     // A shared selection: ?ids=12.345.678 shows only those projects (from someone's saved list).
     F.ids = new Set((p.get('ids') || '').split('.').filter((x) => /^\d+$/.test(x)).slice(0, 200));
     F.pmin = +p.get('pmin') || 0; F.pmax = +p.get('pmax') || 0;
-    F.outl = p.get('outl') === '1'; F.pins = p.get('pins') !== '0';
+    F.outl = p.get('outl') !== '0'; F.pins = p.get('pins') !== '0'; // both layers on unless turned off (29 Nov 2026)
     F.sort = /^(asc|desc)$/.test(p.get('sort') || '') ? p.get('sort') : '';
     LIST_KEYS.forEach((k) => { F[k] = new Set((p.get(k) || '').split('|').filter(Boolean)); });
     if (!p.has('st')) F.st = new Set(DEFAULT_ST);
@@ -61,7 +61,7 @@
     if (F.pmin) p.set('pmin', F.pmin);
     if (F.pmax) p.set('pmax', F.pmax);
     if (F.sort) p.set('sort', F.sort);
-    if (F.outl) p.set('outl', '1');
+    if (!F.outl) p.set('outl', '0');
     if (!F.pins) p.set('pins', '0');
     LIST_KEYS.forEach((k) => {
       if (k === 'st' && sameSet(F.st, DEFAULT_ST)) return;
@@ -1146,7 +1146,7 @@
       const c = e.target.closest('[data-clear]');
       if (c) {
         const k = c.dataset.clear;
-        if (k === 'layers') { F.outl = false; F.pins = true; writeURL(); drawAreas(); updatePins(); return refreshPanel(); }
+        if (k === 'layers') { F.outl = true; F.pins = true; writeURL(); drawAreas(); updatePins(); return refreshPanel(); }
         if (k === 'price') { F.pmin = 0; F.pmax = 0; F.sort = ''; } else F[k] = new Set();
         apply(); return refreshPanel();
       }

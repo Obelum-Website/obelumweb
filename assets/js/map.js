@@ -257,6 +257,8 @@
   /* -------------------------------------------------------------- filter bar */
   // Each menu: chip label, how to summarise the current choice, and how to draw its panel.
   const MENUS = {
+    // Map layers (29 Nov 2026): the coloured communities and the project pins, in their own menu left of Districts.
+    layers: { label: 'Layers', panel: layersPanel },
     area: { label: 'Districts', panel: () => checklist('area', options((p) => p.a || p.r, 'area', true).sort((a, b) => a.l.localeCompare(b.l)), true) },
     dev: { label: 'Developers', panel: () => checklist('dev', topThenAlpha(options((p) => p.dv, 'dev', true).filter((o) => o.n > 0 || F.dev.has(o.v)), 15), true, true) },
     price: { label: 'Price', panel: pricePanel },
@@ -330,7 +332,6 @@
     box.className = 'mpanel__body';
     box.innerHTML = `
       ${searchable ? `<input class="mpanel__find" type="search" placeholder="Search ${esc(MENUS[key].label.toLowerCase())}…" aria-label="Search">` : ''}
-      ${key === 'area' ? `<div class="mcheck__opts"><label class="mcheck__all"><input type="checkbox" data-outl${F.outl ? ' checked' : ''}><span>Show communities</span></label><label class="mcheck__all"><input type="checkbox" data-pins${F.pins ? ' checked' : ''}><span>Show pins</span></label></div>` : ''}
       <ul class="mcheck" role="listbox" aria-multiselectable="true">
         ${opts.map((o) => `<li${o.first ? ' class="mcheck__split"' : ''}><label class="${o.n ? '' : 'is-zero'}">
           <input type="checkbox" value="${esc(o.v)}"${F[key].has(o.v) ? ' checked' : ''}>
@@ -340,8 +341,6 @@
       <div class="mpanel__foot"><button type="button" data-clear="${key}">Clear</button><button type="button" class="is-main" data-close-panel>Done</button></div>`;
     box.addEventListener('change', (e) => {
       const cb = e.target.closest('input[type=checkbox]'); if (!cb) return;
-      if (cb.hasAttribute('data-outl')) { F.outl = cb.checked; writeURL(); drawAreas(); return; }
-      if (cb.hasAttribute('data-pins')) { F.pins = cb.checked; writeURL(); updatePins(); return; }
       if (cb.checked) F[key].add(cb.value); else F[key].delete(cb.value);
       lastTick[key] = cb.value;
       // Ticking a district or developer with nothing under the current filters (another country, or
@@ -362,6 +361,22 @@
     return box;
   }
 
+  function layersPanel() {
+    const box = document.createElement('div');
+    box.className = 'mpanel__body mpanel__body--layers';
+    box.innerHTML = `
+      <ul class="mcheck">
+        <li><label><input type="checkbox" data-outl${F.outl ? ' checked' : ''}><span>Show communities</span></label></li>
+        <li><label><input type="checkbox" data-pins${F.pins ? ' checked' : ''}><span>Show pins</span></label></li>
+      </ul>
+      <div class="mpanel__foot"><button type="button" data-clear="layers">Clear</button><button type="button" class="is-main" data-close-panel>Done</button></div>`;
+    box.addEventListener('change', (e) => {
+      const cb = e.target.closest('input[type=checkbox]'); if (!cb) return;
+      if (cb.hasAttribute('data-outl')) { F.outl = cb.checked; writeURL(); drawAreas(); }
+      if (cb.hasAttribute('data-pins')) { F.pins = cb.checked; writeURL(); updatePins(); }
+    });
+    return box;
+  }
   function pricePanel() {
     const box = document.createElement('div');
     box.className = 'mpanel__body mpanel__body--price';
@@ -403,6 +418,7 @@
   }
 
   function summary(key) {
+    if (key === 'layers') return '';
     if (key === 'price') {
       const ord = F.sort === 'asc' ? 'Min < Max' : F.sort === 'desc' ? 'Max > Min' : '';
       if (!F.pmin && !F.pmax) return ord;
@@ -1097,6 +1113,7 @@
       const c = e.target.closest('[data-clear]');
       if (c) {
         const k = c.dataset.clear;
+        if (k === 'layers') { F.outl = false; F.pins = true; writeURL(); drawAreas(); updatePins(); return refreshPanel(); }
         if (k === 'price') { F.pmin = 0; F.pmax = 0; F.sort = ''; } else F[k] = new Set();
         apply(); return refreshPanel();
       }

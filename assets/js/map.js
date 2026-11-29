@@ -972,7 +972,9 @@
     if (!commLayer || !map) return;
     // Everything in screen pixels (works when the map is turned too); a margin keeps names off the edges and
     // clear of the buttons at the top and bottom of the map.
-    const ps = map.getSize(), X0 = 10, X1 = ps.x - 10, Y0 = 46, Y1 = ps.y - 56;
+    const ps = map.getSize(), rc = map.getContainer().getBoundingClientRect();
+    const X0 = Math.max(0, -rc.left) + 10, X1 = Math.min(ps.x, innerWidth - rc.left) - 10;
+    const Y0 = Math.max(0, -rc.top) + 46, Y1 = Math.min(ps.y, innerHeight - rc.top) - 56;
     commLayer.eachLayer((l) => {
       const t = l.getTooltip && l.getTooltip(); const el = t && t.getElement && t.getElement(); if (!el) return;
       const hide = () => { el.style.display = 'none'; };
@@ -982,7 +984,7 @@
       const y0 = Math.max(Y0, Math.min(...pts.map((q) => q.y))), y1 = Math.min(Y1, Math.max(...pts.map((q) => q.y)));
       const ibW = x1 - x0, ibH = y1 - y0;
       const n = l.feature.properties.n, two = l._lines;
-      const need = (lines) => [Math.max(...lines.map((x) => x.length)) * LBL * 0.84 + 12, lines.length * LBL * 1.3 + 4];
+      const need = (lines) => [Math.max(...lines.map((x) => x.length)) * LBL * 0.92 + 14, lines.length * LBL * 1.3 + 4];
       const n1 = need([n]), n2 = two.length > 1 ? need(two) : n1;
       if (ibW < Math.min(n1[0], n2[0]) || ibH < Math.min(n1[1], n2[1])) return hide(); // too small on screen: no maths
       // A grid over the visible part: which cells are inside the community, then the cell with the most room
@@ -1003,9 +1005,10 @@
       const w = best.w, h = best.h;
       const lines = w >= n1[0] && h >= n1[1] ? [n] : w >= n2[0] && h >= n2[1] ? two : null;
       if (!lines) return hide();
-      t.setLatLng(cell(best.r, best.c));
+      // Text first, then the position: Leaflet centres the name using its width at that moment.
       el.style.display = ''; el.style.fontSize = '';
       el.innerHTML = lines.map(esc).join('<br>');
+      t.setLatLng(cell(best.r, best.c)); if (t.update) t.update();
     });
   }
   // Pins (29 Nov 2026): with the communities on, far away the map shows only the coloured areas and their names;

@@ -884,7 +884,8 @@
   // Coloured community areas with their outline and name (29 Nov 2026, like GenieMap). Shown only on the map:
   // for the ticked districts, or for every community when "Dubai" or "Show all communities on the map" is ticked.
   // Tapping an area shows its projects in the list. Outlines: data/communities.json (200 Dubai communities,
-  // from github.com/QWCIA/data, sub-areas merged, a few filled from github.com/tdaduy2104/dubai-geojson). Districts without an outline there just keep their pins.
+  // from github.com/QWCIA/data, sub-areas merged, a few filled from github.com/tdaduy2104/dubai-geojson;
+  // other emirates from Who's On First neighbourhoods (github.com/whosonfirst-data/whosonfirst-data-admin-ae)). Districts without an outline there just keep their pins.
   const AREA_ALIAS = {
     'dubai hills': 'Dubai Hills Estate', 'dubai south': 'Dubai South Residential District', 'dubai motor city': 'Uptown Motorcity',
     'maritime city': 'Dubai Maritime City', 'mina rashid': 'Al Mina', 'world of islands': 'World Islands', 'meydan nad al sheba 1': 'Meydan City',
@@ -899,56 +900,87 @@
   const PASTEL = ['#F4A261', '#8AC27A', '#6FA8DC', '#C88FC4', '#E9C46A', '#5FB8A5', '#E07A5F', '#9D8EDB', '#BFCF5C', '#5DB4D0'];
   let comms = null, commLoad = null, commLayer = null;
   const nk = (s) => String(s || '').replace(/ /g, ' ').replace(/Н/g, 'H').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  // Outside Dubai (29 Nov 2026): our district names that differ from the outline names, per emirate.
+  const REG_ALIAS = {
+    Sharjah: { 'muwaileh commercial': 'Muwailih', 'maryam island': 'Al Khan', 'al khan 2': 'Al Khan', 'al hamriya': 'Hamriya West', 'al mamzar 1': 'Al Khan', 'al rifa ah': "Al Rifa'a", 'al bedea': "Albade'i" },
+    'Abu Dhabi': { 'reem island': 'Al Reem Island', 'al raha beach': 'Al Raha', 'al saadiyat island': 'Al Saadiyat Island' },
+    Ajman: { 'al zorah city': 'Al Zawarah', 'al yasmeen': 'Yasmeen', 'al heliow': 'Al Helio', 'al nuaimia 1 2': 'Al Nuaimia' },
+    'Umm al-Quwain': { 'al rawdah': 'Al Rowdah' },
+    'Ras al-Khaimah': { 'rak central': 'Rak City' },
+  };
+  // Each outline has an id: its name in Dubai, "Emirate|Name" elsewhere (names repeat between emirates).
+  const fid = (f) => (f.properties.r && f.properties.r !== 'Dubai' ? f.properties.r + '|' : '') + f.properties.n;
   const commCache = new Map();
-  function commOf(a) {
-    if (commCache.has(a)) return commCache.get(a);
+  function commOf(a, r) {
+    r = r || 'Dubai';
+    const ck = r + '|' + a;
+    if (commCache.has(ck)) return commCache.get(ck);
     let hit = '';
     if (comms) {
-      const by = comms._by;
+      const by = comms._by[r] || {}, al = r === 'Dubai' ? AREA_ALIAS : REG_ALIAS[r] || {};
       const m = /^(.*?)\s*\((.*)\)\s*$/.exec(a);
       const c = [a].concat(m ? [m[1], m[2]] : []);
       c.slice().forEach((x) => c.push(x.replace(/^(dubai|the)\s+/i, ''), 'The ' + x, x.replace(/\s+\d+$/, '')));
-      for (const x of c) { const k = nk(x); if (AREA_ALIAS[k]) { hit = AREA_ALIAS[k]; break; } if (by[k]) { hit = by[k]; break; } }
-      commCache.set(a, hit);
+      for (const x of c) {
+        const k = nk(x);
+        if (al[k] && by[nk(al[k])]) { hit = by[nk(al[k])]; break; }
+        if (by[k]) { hit = by[k]; break; }
+      }
+      commCache.set(ck, hit);
     }
     return hit;
   }
   function loadComms() {
     if (!commLoad) commLoad = fetch('data/communities.json').then((r) => (r.ok ? r.json() : null)).then((d) => {
-      if (d) { d._by = {}; d.features.forEach((f, i) => { f.properties.i = i; d._by[nk(f.properties.n)] = f.properties.n; const bare = f.properties.n.replace(/\s*\(.*\)\s*$/, ''); if (!d._by[nk(bare)]) d._by[nk(bare)] = f.properties.n; }); }
+      if (d) {
+        d._by = {};
+        d.features.forEach((f, i) => {
+          f.properties.i = i; f.properties.r = f.properties.r || 'Dubai'; f.properties.id = fid(f);
+          const by = d._by[f.properties.r] || (d._by[f.properties.r] = {});
+          by[nk(f.properties.n)] = f.properties.id;
+          const bare = f.properties.n.replace(/\s*\(.*\)\s*$/, ''); if (!by[nk(bare)]) by[nk(bare)] = f.properties.id;
+        });
+      }
       comms = d; return d;
     }).catch(() => null);
     return commLoad;
   }
+  // The emirate of one of our districts (from its projects); an emirate's own name stands for all of it.
+  const EMIRATES = ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Ras al-Khaimah', 'Umm al-Quwain', 'Fujairah'];
+  const areaReg = new Map();
+  function regionOf(a) {
+    if (!areaReg.size) data.forEach((p) => { if (p.a && !areaReg.has(p.a)) areaReg.set(p.a, p.r || 'Dubai'); });
+    return areaReg.get(a) || 'Dubai';
+  }
   function drawAreas() {
     if (!map) return;
-    const all = F.outl || F.area.has('Dubai');
-    if (!all && !F.area.size) { if (commLayer) { map.removeLayer(commLayer); commLayer = null; } updatePins(); return; }
+    if (!F.outl && !F.area.size) { if (commLayer) { map.removeLayer(commLayer); commLayer = null; } updatePins(); return; }
     loadComms().then((d) => {
       if (!d) return;
-      const all2 = F.outl || F.area.has('Dubai');
-      const sel = new Set(); F.area.forEach((a) => { const g = commOf(a); if (g) sel.add(g); });
+      const all2 = F.outl;
+      const regs = new Set([...F.area].filter((a) => EMIRATES.includes(a))); // e.g. "Dubai" or "Abu Dhabi" ticked: all of it
+      const sel = new Set(); F.area.forEach((a) => { if (EMIRATES.includes(a)) return; const g = commOf(a, regionOf(a)); if (g) sel.add(g); });
       if (commLayer) { map.removeLayer(commLayer); commLayer = null; }
-      const feats = d.features.filter((f) => all2 || sel.has(f.properties.n));
-      if (!feats.length) return;
+      const feats = d.features.filter((f) => all2 || regs.has(f.properties.r) || sel.has(f.properties.id));
+      if (!feats.length) { updatePins(); return; }
       if (!map.getPane('mcomm')) { const pn = map.createPane('mcomm', map.getPane('norotatePane') || undefined); pn.style.zIndex = 550; pn.style.pointerEvents = 'none'; }
       commLayer = L.geoJSON({ type: 'FeatureCollection', features: feats }, {
         style: (f) => {
-          const on = sel.has(f.properties.n);
+          const on = sel.has(f.properties.id);
           const col = PASTEL[f.properties.i % PASTEL.length];
           // The World and Dubai Islands (29 Nov 2026): the outline files have only one shape around all the islands, so it is drawn as a
           // light dashed ring with almost no fill, letting the real islands on the photo show through.
-          if (SEA_RINGS.has(f.properties.n)) return { color: '#F7F5F1', weight: on ? 2 : 1.3, opacity: 0.85, dashArray: '3 7', lineCap: 'round', fillColor: col, fillOpacity: on ? 0.16 : 0.05 };
+          if (SEA_RINGS.has(f.properties.id)) return { color: '#F7F5F1', weight: on ? 2 : 1.3, opacity: 0.85, dashArray: '3 7', lineCap: 'round', fillColor: col, fillOpacity: on ? 0.16 : 0.05 };
           return { color: col, weight: on ? 3 : 1.5, opacity: 1, fillColor: col, fillOpacity: on ? 0.6 : 0.42 };
         },
         onEachFeature: (f, l) => {
-          l.bindTooltip(esc(f.properties.n), { permanent: true, direction: 'center', className: 'mcomm-lbl' + (sel.has(f.properties.n) ? ' is-on' : ''), pane: 'mcomm' });
+          l.bindTooltip(esc(f.properties.n), { permanent: true, direction: 'center', className: 'mcomm-lbl' + (sel.has(f.properties.id) ? ' is-on' : ''), pane: 'mcomm' });
           l._lines = splitName(f.properties.n);
-          l.on('click', (e) => { if (e.originalEvent) L.DomEvent.stopPropagation(e); pickComm(f.properties.n); });
+          l.on('click', (e) => { if (e.originalEvent) L.DomEvent.stopPropagation(e); pickComm(f.properties.id); });
         },
       }).addTo(map);
       const ct = map.getContainer();
-      ct.classList.toggle('mcomm-all', all2);
+      ct.classList.toggle('mcomm-all', all2 || regs.size > 0);
       updatePins();
       fitLabels();
     });
@@ -1049,13 +1081,14 @@
     hint.hidden = !(F.pins && far);
   }
   // Tapping a community: its projects in the list (every district of ours that sits in it).
-  function pickComm(name) {
-    const areas = [...new Set(data.map((p) => p.a).filter((a) => a && commOf(a) === name))];
+  function pickComm(id) {
+    const areas = [...new Set(data.filter((p) => p.a && commOf(p.a, p.r || 'Dubai') === id).map((p) => p.a))];
     if (!areas.length) return;
     F.area = new Set(areas); F.c = 'United Arab Emirates';
     if (!listOpen) toggleList(true);
     apply(true); refreshPanel();
   }
+
 
   /* ------------------------------------------------------------------- start */
   function init() {

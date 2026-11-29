@@ -48,7 +48,23 @@ window.ObelumMenus = (() => {
   }
   addEventListener('pointerdown', down, true);
   addEventListener('click', click, true);
-  return { add: (m) => list.push(m) };
+  /* A grip line at the bottom middle of every open drop-down (29 Nov 2026): swipe it up, or tap it, to close. */
+  function grip(m) {
+    const box = (m.parts() || []).flat()[0]; if (!box || !box.isConnected || box.querySelector(':scope > .dd-grip')) return;
+    const g = document.createElement('div'); g.className = 'dd-grip'; g.setAttribute('role', 'button'); g.setAttribute('aria-label', 'Close'); g.tabIndex = 0;
+    g.innerHTML = '<span></span>';
+    let y0 = null, done = false;
+    const shut = () => { if (done) return; done = true; m.close(); };
+    g.addEventListener('pointerdown', (e) => { y0 = e.clientY; done = false; try { g.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); });
+    g.addEventListener('pointermove', (e) => { if (y0 !== null && y0 - e.clientY > 24) shut(); });
+    g.addEventListener('pointerup', (e) => { if (y0 !== null && Math.abs(y0 - e.clientY) < 8) shut(); y0 = null; });
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); shut(); } });
+    box.appendChild(g);
+  }
+  let raf = 0;
+  const check = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => open().forEach(grip)); };
+  new MutationObserver(check).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+  return { add: (m) => { list.push(m); check(); } };
 })();
 
 (() => {

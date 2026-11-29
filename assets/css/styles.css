@@ -3855,3 +3855,8 @@ header.site-header button.burger span:not(#_o):not(#_o):not(#_o) { background-co
   section.soon:has(.psearch) h1.soon__title:not(#_o):not(#_o):not(#_o) { margin-bottom: 1.4rem !important; }
   section.soon:has(.psearch) p.soon__lede:not(#_o):not(#_o):not(#_o) { margin-bottom: 2.4rem !important; }
 }
+
+/* Drop-down grip (29 Nov 2026): a short line at the bottom middle; swipe up or tap to close */
+.dd-grip { position: sticky; bottom: 0; grid-column: 1 / -1; flex-basis: 100%; width: 100%; display: flex; justify-content: center; align-items: center; height: 22px; margin-top: .25rem; cursor: grab; touch-action: none; background: inherit; z-index: 2; }
+.dd-grip span { width: 44px; height: 4px; border-radius: 4px; background: currentColor; opacity: .45; }
+.dd-grip:hover span { opacity: .7; }

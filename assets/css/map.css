@@ -691,3 +691,39 @@
 .mcheck__all input { accent-color: #4A3522; width: 16px; height: 16px; margin: 0; }
 /* The chosen district above the list count (29 Nov 2026) */
 .mlist__area { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; font: 700 .95rem/1.25 var(--sans, "Montserrat", sans-serif); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: #2D302F; margin-bottom: .15rem; }
+
+/* Map page on phones (29 Nov 2026): the Map | Projects switch top left in the header, as on the Projects page
+   (styles copied from buy-view.css); the one in the map's own top bar is hidden there. */
+.btswitch { display: inline-flex; flex-direction: column; align-items: center; gap: .22rem; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; }
+.btswitch__track {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  width: 3.5rem; height: 1.6rem; padding: 0 .38rem; border-radius: 999px;
+  background: linear-gradient(180deg, #232625 0%, #343736 100%);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .55), inset 0 -1px 1px rgba(255, 255, 255, .06), 0 0 0 1px rgba(179, 159, 116, .28);
+}
+.btswitch__track > .ic { width: .82rem; height: .82rem; color: rgba(215, 208, 199, .55); }
+.btswitch__knob {
+  position: absolute; top: .14rem; left: .14rem; width: 1.32rem; height: 1.32rem; border-radius: 50%;
+  display: grid; place-items: center; color: #2D302F;
+  background: radial-gradient(circle at 32% 28%, #F3E3B8 0%, #D2B97F 40%, #B39F74 66%, #8A7347 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .45), inset 0 1px 1px rgba(255, 246, 220, .8);
+  transition: transform .38s cubic-bezier(.3, 1.35, .5, 1);
+}
+.btswitch__knob .ic { grid-area: 1 / 1; width: .78rem; height: .78rem; transition: opacity .2s; }
+.btswitch__knob .ic-cat, .btswitch.is-on .btswitch__knob .ic-map { opacity: 0; }
+.btswitch.is-on .btswitch__knob .ic-cat { opacity: 1; }
+.btswitch.is-on .btswitch__knob { transform: translateX(1.9rem); }
+.btswitch__name {
+  align-self: flex-start; min-width: 1.32rem; text-align: center; transition: transform .38s cubic-bezier(.3, 1.35, .5, 1);
+  font: 600 .5rem/1 var(--sans, "Montserrat", sans-serif); letter-spacing: .14em; text-transform: uppercase;
+  background: linear-gradient(180deg, #E9D7A6 0%, #C7AE78 50%, #9C8355 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.btswitch.is-on .btswitch__name { align-self: flex-end; }
+.btswitch:hover .btswitch__knob { box-shadow: 0 2px 6px rgba(0, 0, 0, .45), 0 0 0 3px rgba(179, 159, 116, .3), inset 0 1px 1px rgba(255, 246, 220, .8); }
+.btswitch:focus-visible { outline: 2px solid #B39F74; outline-offset: 4px; border-radius: 6px; }
+.btswitch.is-busy .btswitch__knob { animation: btpulse .9s ease-in-out infinite; }
+@keyframes btpulse { 50% { box-shadow: 0 0 0 5px rgba(179, 159, 116, .35), 0 2px 6px rgba(0, 0, 0, .45); } }
+
+.site-header > .btswitch--map { position: absolute; z-index: 2; left: calc(1rem + env(safe-area-inset-left, 0px)); top: 50%; translate: 0 -50%; }
+@media (min-width: 60rem) { .site-header > .btswitch--map { display: none; } }
+@media (max-width: 59.99rem) { body.has-mapsw-head .mapsw[data-top-list] { display: none; } }

@@ -1040,6 +1040,19 @@
   /* ------------------------------------------------------------------- start */
   function init() {
     const root = $('.mapapp'); if (!root || !window.L) return;
+    // Map page on phones: the Map | Projects switch in the header, top left, like the Projects page (29 Nov 2026).
+    // Tapping it opens the Projects page. Not on the Projects page itself (it has its own, buy-view.js).
+    if (!document.querySelector('[data-view-switch]')) {
+      const hd = document.querySelector('.site-header');
+      const tpl = document.querySelector('[data-top-list] .mapsw__track');
+      if (hd && tpl) {
+        const sw = document.createElement('a');
+        const link = document.querySelector('a[href^="projects"]');
+        sw.href = link ? link.getAttribute('href') : 'projects'; sw.className = 'btswitch btswitch--map'; sw.setAttribute('aria-label', 'Switch to the projects');
+        sw.innerHTML = tpl.outerHTML.replace(/mapsw__/g, 'btswitch__') + '<span class="btswitch__name">Map</span>';
+        hd.appendChild(sw); document.body.classList.add('has-mapsw-head');
+      }
+    }
     readURL();
 
     // Two-finger rotate on phones and tablets (leaflet-rotate). A compass button appears while the map

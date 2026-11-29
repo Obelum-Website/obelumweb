@@ -679,10 +679,10 @@
 }
 
 /* Community areas (29 Nov 2026): the name in the middle of each area, text only */
-.leaflet-tooltip.mcomm-lbl { background: none; border: 0; box-shadow: none; padding: 0; color: #F7F5F1; font: 700 13px/1.25 var(--font-sans, inherit); letter-spacing: .05em; text-transform: uppercase; text-align: center; pointer-events: none; white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,.45); }
+.leaflet-tooltip.mcomm-lbl { background: none; border: 0; box-shadow: none; padding: 0; color: #F7F5F1; font-family: var(--sans, "Montserrat", sans-serif); font-size: 13px; font-weight: 700; line-height: 1.25; letter-spacing: .05em; text-transform: uppercase; text-align: center; pointer-events: none; white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,.55); }
 .leaflet-tooltip.mcomm-lbl::before { display: none; }
 .leaflet-tooltip.mcomm-lbl { letter-spacing: .04em; }
-.mzoom-hint { position: absolute; z-index: 800; left: 50%; bottom: 1.25rem; translate: -50% 0; padding: .55rem 1rem; border: 0; border-radius: 999px; background: rgba(45,48,47,.88); color: #F7F5F1; font: 500 .75rem/1 var(--font-sans, inherit); letter-spacing: .04em; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); white-space: nowrap; }
+.mzoom-hint { position: absolute; z-index: 800; left: 50%; bottom: 1.25rem; translate: -50% 0; padding: .55rem 1rem; border: 0; border-radius: 999px; background: rgba(45,48,47,.88); color: #F7F5F1; font: 500 .75rem/1 var(--sans, "Montserrat", sans-serif); letter-spacing: .04em; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); white-space: nowrap; }
 @media (max-width: 59.99rem) { .mzoom-hint { bottom: 5.5rem; font-size: .6875rem; padding: .5rem .9rem; } }
 .mzoom-hint[hidden] { display: none; }
 .mcheck__opts { display: flex; gap: 1.25rem; padding-bottom: .35rem; margin-bottom: .35rem; border-bottom: 1px solid rgba(45,48,47,.12); }
@@ -690,4 +690,4 @@
 .mcheck__all { display: flex; align-items: center; gap: .6rem; padding: .55rem .25rem .7rem; margin-bottom: .35rem; border-bottom: 1px solid rgba(45,48,47,.12); font-size: .8125rem; color: #2D302F; cursor: pointer; }
 .mcheck__all input { accent-color: #4A3522; width: 16px; height: 16px; margin: 0; }
 /* The chosen district above the list count (29 Nov 2026) */
-.mlist__area { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; font: 700 .95rem/1.25 var(--font-sans, inherit); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: #2D302F; margin-bottom: .15rem; }
+.mlist__area { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; font: 700 .95rem/1.25 var(--sans, "Montserrat", sans-serif); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: #2D302F; margin-bottom: .15rem; }

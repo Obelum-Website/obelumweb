@@ -981,7 +981,7 @@
       const ne = L.latLng(Math.min(vb.getNorth(), lb.getNorth()), Math.min(vb.getEast(), lb.getEast()));
       const ibW = (ne.lng - sw.lng) / degX, ibH = (ne.lat - sw.lat) / degY;
       const n = l.feature.properties.n, two = l._lines;
-      const need = (lines) => [Math.max(...lines.map((x) => x.length)) * LBL * 0.68 + 10, lines.length * LBL * 1.3 + 4];
+      const need = (lines) => [Math.max(...lines.map((x) => x.length)) * LBL * 0.76 + 10, lines.length * LBL * 1.3 + 4];
       const n1 = need([n]), n2 = two.length > 1 ? need(two) : n1;
       if (ibW < Math.min(n1[0], n2[0]) || ibH < Math.min(n1[1], n2[1])) return hide(); // too small on screen: no maths
       const ib = L.latLngBounds(sw, ne);

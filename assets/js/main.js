@@ -48,18 +48,33 @@ window.ObelumMenus = (() => {
   }
   addEventListener('pointerdown', down, true);
   addEventListener('click', click, true);
-  /* A grip line at the bottom middle of every open drop-down (29 Nov 2026): swipe it up, or tap it, to close. */
+  /* A grip line in every open drop-down (29 Nov 2026): in the middle of the Clear | Done row when the menu has one,
+     else at its bottom. Drag it up and the menu slides up with your finger; let go far enough (or flick) and it
+     closes, the same as Done; a short drag springs back. */
   function grip(m) {
-    const box = (m.parts() || []).flat()[0]; if (!box || !box.isConnected || box.querySelector(':scope > .dd-grip')) return;
-    const g = document.createElement('div'); g.className = 'dd-grip'; g.setAttribute('role', 'button'); g.setAttribute('aria-label', 'Close'); g.tabIndex = 0;
+    const box = (m.parts() || []).flat()[0]; if (!box || !box.isConnected || box.querySelector('.dd-grip')) return;
+    const g = document.createElement('div'); g.className = 'dd-grip'; g.setAttribute('aria-hidden', 'true');
     g.innerHTML = '<span></span>';
-    let y0 = null, done = false;
-    const shut = () => { if (done) return; done = true; m.close(); };
-    g.addEventListener('pointerdown', (e) => { y0 = e.clientY; done = false; try { g.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); });
-    g.addEventListener('pointermove', (e) => { if (y0 !== null && y0 - e.clientY > 24) shut(); });
-    g.addEventListener('pointerup', (e) => { if (y0 !== null && Math.abs(y0 - e.clientY) < 8) shut(); y0 = null; });
-    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); shut(); } });
-    box.appendChild(g);
+    const foot = box.querySelector('.mpanel__foot');
+    if (foot && foot.children.length > 1) { g.classList.add('dd-grip--foot'); foot.insertBefore(g, foot.children[1]); } else box.appendChild(g);
+    let y0 = null, t0 = 0, dy = 0;
+    const reset = () => { box.style.transition = ''; box.style.transform = ''; box.style.opacity = ''; };
+    g.addEventListener('pointerdown', (e) => { y0 = e.clientY; t0 = Date.now(); dy = 0; box.style.transition = 'none'; try { g.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); e.stopPropagation(); });
+    g.addEventListener('pointermove', (e) => {
+      if (y0 === null) return;
+      dy = Math.min(0, e.clientY - y0);
+      box.style.transform = `translateY(${dy}px)`; box.style.opacity = String(Math.max(0.35, 1 + dy / 400));
+    });
+    const end = () => {
+      if (y0 === null) return; y0 = null;
+      const fast = dy < -40 && Date.now() - t0 < 250;
+      box.style.transition = 'transform .22s ease, opacity .22s ease';
+      if (dy < -60 || fast) {
+        box.style.transform = `translateY(${-box.offsetHeight - 40}px)`; box.style.opacity = '0';
+        setTimeout(() => { m.close(); reset(); }, 200);
+      } else { box.style.transform = ''; box.style.opacity = ''; setTimeout(reset, 230); }
+    };
+    g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
   }
   let raf = 0;
   const check = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => open().forEach(grip)); };

@@ -879,6 +879,7 @@
     'dubai creek': 'Dubai Creek Harbour', 'azizi riviera at meydan one': 'Meydan One', 'jebel ali freezone extension': 'Jebel Ali Freezone',
     'hessyan first': 'Hessyan', 'beach front': 'Dubai Harbour', 'port de la mer': 'La Mer', 'dubai expo city': 'Expo City', 'al mamzar': 'Al Mamzar',
   };
+  const SEA_RINGS = new Set(['World Islands']);
   const PASTEL = ['#F4A261', '#8AC27A', '#6FA8DC', '#C88FC4', '#E9C46A', '#5FB8A5', '#E07A5F', '#9D8EDB', '#BFCF5C', '#5DB4D0'];
   let comms = null, commLoad = null, commLayer = null;
   const nk = (s) => String(s || '').replace(/ /g, ' ').replace(/Н/g, 'H').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -919,6 +920,9 @@
         style: (f) => {
           const on = sel.has(f.properties.n);
           const col = PASTEL[f.properties.i % PASTEL.length];
+          // The World (29 Nov 2026): the outline file has only one shape around all the islands, so it is drawn as a
+          // light dashed ring with almost no fill, letting the real islands on the photo show through.
+          if (SEA_RINGS.has(f.properties.n)) return { color: '#F7F5F1', weight: on ? 2 : 1.3, opacity: 0.85, dashArray: '3 7', lineCap: 'round', fillColor: col, fillOpacity: on ? 0.16 : 0.05 };
           return { color: col, weight: on ? 3 : 1.5, opacity: 1, fillColor: col, fillOpacity: on ? 0.6 : 0.42 };
         },
         onEachFeature: (f, l) => {

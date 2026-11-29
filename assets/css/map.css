@@ -730,3 +730,11 @@
 /* Phones (29 Nov 2026): no "… projects" count at the start of the map's top bar (the list header has it). */
 @media (max-width: 59.99rem) { .mtop__title .mcount, .mtop__title .mtop__name { display: none !important; } }
 .mcomm-rot { display: inline-block; white-space: nowrap; }
+/* Side list on desktop (29 Nov 2026): it slides in and out sideways at full width instead of squeezing its
+   width (the cards were re-flowing on every frame, and a swipe-close jumped back before shrinking). */
+@media (min-width: 52.01rem) {
+  .mapapp .mstage .mlist { width: var(--listw); transform: translateX(calc(100% + 2px)); visibility: hidden; }
+  .mapapp .mstage .mlist:not(.is-swiping) { transition: transform .3s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .3s; }
+  .mapapp.is-list .mstage .mlist { transform: none; visibility: visible; }
+  .mapapp.is-list .mstage .mlist:not(.is-swiping) { transition: transform .3s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
+}

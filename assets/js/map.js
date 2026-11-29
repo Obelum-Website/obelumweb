@@ -620,7 +620,7 @@
       list.classList.remove('is-swiping'); if (tab) tab.classList.remove('is-swiping');
       if (dx > w * 0.25 || (fast && dx > 30)) {
         list.style.transform = `translateX(${w}px)`; if (tab) tab.style.transform = `translate(${w}px, -50%)`;
-        setTimeout(() => { list.classList.add('is-swiping'); if (tab) tab.classList.add('is-swiping'); toggleList(false); follow(null); }, 200);
+        setTimeout(() => { list.classList.add('is-swiping'); if (tab) tab.classList.add('is-swiping'); toggleList(false); requestAnimationFrame(() => follow(null)); }, 300);
       } else follow(null);
     };
     let st = null;

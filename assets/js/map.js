@@ -938,6 +938,26 @@
     document.querySelectorAll('[data-map-list-toggle], [data-map-list-tab]').forEach((b) => b.addEventListener('click', () => toggleList()));
     const lessB = $('[data-rows-less]'), moreB = $('[data-rows-more]'), topB = $('[data-map-top-toggle]');
     sheetDrag(); listSwipe();
+    // Phones: a Sort button at the right of the list's title line (29 Nov 2026) -> Price: Min < Max / Max > Min.
+    (() => {
+      const head = $('.mlist__head'); if (!head || $('[data-map-sort]', head)) return;
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mlist__sort'; btn.dataset.mapSort = '';
+      btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 16.5V7.5M6.6 9.9L9 7.5l2.4 2.4M15 7.5v9M12.6 14.1L15 16.5l2.4-2.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sort</span>';
+      head.appendChild(btn);
+      const menu = document.createElement('div'); menu.className = 'msort'; menu.hidden = true; menu.setAttribute('role', 'menu');
+      head.appendChild(menu);
+      const draw = () => { menu.innerHTML = `<p class="msort__label">Price</p>${[['asc', 'Min &lt; Max'], ['desc', 'Max &gt; Min']].map(([v, l]) => `<button type="button" role="menuitemradio" aria-checked="${F.sort === v}" data-sort-pick="${v}" class="${F.sort === v ? 'is-on' : ''}">${l}</button>`).join('')}`; btn.classList.toggle('is-on', !!F.sort); };
+      const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+      btn.addEventListener('click', (e) => { e.stopPropagation(); if (!menu.hidden) return close(); draw(); menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); });
+      menu.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-sort-pick]'); if (!b) return;
+        F.sort = F.sort === b.dataset.sortPick ? '' : b.dataset.sortPick;
+        writeURL(); renderChips(); renderList(); draw(); close();
+      });
+      draw();
+      if (window.ObelumMenus) ObelumMenus.add({ isOpen: () => !menu.hidden, close, parts: () => [menu, btn] });
+    })();
     if (lessB) lessB.addEventListener('click', () => setRows(listOpen ? rows - 1 : 0));
     if (moreB) moreB.addEventListener('click', () => { if (justDragged($('[data-map-list-ctl]'))) return; setRows(listOpen ? rows + 1 : 1); });
     if (topB) topB.addEventListener('click', () => { if (justDragged(topB)) return; setTop($('.mapapp').classList.contains('is-topless')); });

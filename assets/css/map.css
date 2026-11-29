@@ -662,3 +662,18 @@
   .mpanel { position: absolute; left: .5rem !important; right: .5rem; bottom: auto; width: auto; height: auto !important; border-radius: 18px; }
   .mpanel__body { flex: 0 1 auto; }
 }
+/* Phones: Sort button on the list's title line + its small menu (29 Nov 2026) */
+.mlist__sort, .msort { display: none; }
+@media (max-width: 52rem) {
+  .mlist__head { position: relative; }
+  .mlist__head .mlist__sort { display: inline-flex; align-items: center; gap: .3rem; position: absolute; right: .7rem; top: calc(50% + .3rem); translate: 0 -50%;
+    padding: .3rem .55rem; border: 1px solid #D7D0C7; border-radius: 999px; background: rgba(255, 255, 255, .7); color: #2D302F; font: 500 .72rem/1 var(--sans, "Montserrat", sans-serif); }
+  .mlist__head .mlist__sort svg { color: #7A5938; }
+  .mlist__head .mlist__sort.is-on { background: #2D302F; border-color: #2D302F; color: #F7F5F1; }
+  .mlist__head .mlist__sort.is-on svg { color: #B39F74; }
+  .msort:not([hidden]) { display: block; position: absolute; right: .6rem; top: calc(100% - .2rem); z-index: 20; min-width: 10rem; padding: .5rem;
+    background: rgba(247, 245, 241, .95); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(179, 159, 116, .45); border-radius: 14px; box-shadow: 0 14px 34px rgba(45, 48, 47, .28); }
+  .msort__label { margin: .2rem .4rem .4rem; font: 500 .6rem/1 var(--sans, "Montserrat", sans-serif); letter-spacing: .14em; text-transform: uppercase; color: #8E8B85; }
+  .msort button { display: block; width: 100%; text-align: left; padding: .55rem .6rem; border: 0; border-radius: 9px; background: none; color: #2D302F; font: 400 .84rem/1 var(--sans, "Montserrat", sans-serif); }
+  .msort button.is-on { background: rgba(179, 159, 116, .2); font-weight: 600; }
+}

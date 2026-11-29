@@ -834,6 +834,7 @@
 
   /* Buy's Map/Catalogue switch (buy-view.js): what the map is showing, so the catalogue can show the same. */
   window.ObelumMap = {
+    leaflet: () => map, comm: () => commLayer,
     // any filter beyond the default map (all UAE projects on sale)
     active: () => {
       const lists = ['area', 'dev', 'pay', 'ho', 'type', 'beds'].some((k) => F[k].size);
@@ -974,9 +975,15 @@
         at = best;
       }
       // Room around that point inside the community (scanned left/right and up/down within the visible part).
-      const run = (dx, dy) => { let k = 0; for (; k < 24; k++) { const q = L.latLng(at.lat + dy * (k + 1), at.lng + dx * (k + 1)); if (!ib.contains(q) || !inside(l, q)) break; } return k; };
+      const run = (dx, dy) => { let k = 0; for (; k < 48; k++) { const q = L.latLng(at.lat + dy * (k + 1), at.lng + dx * (k + 1)); if (!ib.contains(q) || !inside(l, q)) break; } return k; };
       const sx = (ne.lng - sw.lng) / 24, sy = (ne.lat - sw.lat) / 24;
-      const cw = Math.min(run(-sx, 0), run(sx, 0)) * 2 + 1, ch = Math.min(run(0, -sy), run(0, sy)) * 2 + 1;
+      // Move the point to the middle of the room around it (twice), then measure that room.
+      let cw = 1, ch = 1;
+      for (let it = 0; it < 3; it++) {
+        const lf = run(-sx, 0), rt = run(sx, 0); at = L.latLng(at.lat, at.lng + ((rt - lf) / 2) * sx);
+        const dn = run(0, -sy), up = run(0, sy); at = L.latLng(at.lat + ((up - dn) / 2) * sy, at.lng);
+        cw = lf + rt + 1; ch = dn + up + 1;
+      }
       const a = map.latLngToContainerPoint(ib.getNorthWest()), z = map.latLngToContainerPoint(ib.getSouthEast());
       const w = (Math.abs(z.x - a.x) * cw) / 24 * 0.85, h = (Math.abs(z.y - a.y) * ch) / 24 * 0.6;
       const pick = (lines) => Math.min(22, w / (Math.max(...lines.map((x) => x.length)) * 0.66), h / (lines.length * 1.2));

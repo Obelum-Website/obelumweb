@@ -1112,7 +1112,8 @@
       townhouses: { keep: (p) => only(p, ['Townhouse']), by: newest },
       apartments: { keep: (p) => p.r === 'Dubai' && p.t.includes('Apartments') && p.b2 >= 1, by: () => 0, mix: true },
       studios: { keep: (p) => p.b1 === 0 && p.b2 === 0, by: newest },
-      offices: { keep: (p) => p.t.includes('Office'), by: newest },
+      // Office-only projects (offices and shops). Mixed towers like SOL Bay only list apartment prices, so they stay out.
+      offices: { keep: (p) => p.t.includes('Office') && p.t.every((t) => t === 'Office' || t === 'Retail'), by: newest },
     };
     // Picked by Nico (24 Nov 2026): these projects lead their row, in this order, then the row carries on as usual.
     // Ids from data/projects.json. Palm Springs is shown even while Reelly marks it out of stock.

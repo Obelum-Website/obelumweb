@@ -266,3 +266,11 @@ html.btsaved-open { overflow: hidden; }
   .btbar--two .btbar__ai, .btbar--two:not(.is-pinned) .btbar__ai, .btbar--two .btbar__ai.is-open { flex: 0 0 auto; width: var(--aiw, 24rem); }
   .btbar--two .btbar__group:not(.btbar__group--pref) { margin-left: auto; }
 }
+/* Projects band (30 Nov 2026): [Saved | Share] [Currency | Unit] above the Unit type and Bedrooms menus (positions from band-filters.js) */
+@media (min-width: 64rem) {
+  .btbar--two .btbar__in { position: relative; }
+  .btbar--two .btbar__group:not(.btbar__group--pref) { position: absolute; left: var(--btl, auto); right: auto; margin: 0; width: calc((var(--btw, 20rem) - .6rem) / 2); }
+  .btbar--two .btbar__group--pref { position: absolute; left: calc(var(--btl, auto) + (var(--btw, 20rem) - .6rem) / 2 + .6rem); width: calc((var(--btw, 20rem) - .6rem) / 2); }
+  .btbar--two .btbar__group > .btbar__btn { flex: 1 1 0; justify-content: center; padding: 0 .5rem; }
+}
+@media (min-width: 64rem) and (max-width: 82rem) { .btbar--two .btbar__group > .btbar__btn svg { display: none; } .btbar--two .btbar__group > .btbar__btn { gap: .3rem; font-size: .74rem; } }

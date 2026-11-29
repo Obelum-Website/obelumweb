@@ -154,7 +154,7 @@
   const ai = $('.btbar__ai', bar); if (ai) ai.after(wrap); else $('.btbar__in', bar).prepend(wrap);
   // Share before Saved
   const grp = $('[data-bt-saved]', bar) && $('[data-bt-saved]', bar).parentElement, sh = grp && $('[data-share]', grp);
-  if (grp && sh && $('[data-view-switch]')) grp.prepend(sh); // Projects: Share | Saved; Home keeps Saved | Share
+  // Saved | Share on both pages (Projects reordered 30 Nov 2026)
   bar.classList.add('btbar--filters');
   if (TWO) { const row = document.createElement('div'); row.className = 'btbar__row2'; row.appendChild(wrap); bar.appendChild(row); bar.classList.add('btbar--two'); }
   // A mouse wheel scrolls the menus sideways when they do not all fit.
@@ -293,6 +293,12 @@
     const d = $('[data-bmenu="dev"]', wrap); if (!d) return;
     const w = d.getBoundingClientRect().right - wrap.getBoundingClientRect().left;
     if (w > 100) bar.style.setProperty('--aiw', Math.round(w) + 'px');
+    // Saved | Share and currency | unit sit above Unit type and Bedrooms
+    const t = $('[data-bmenu="type"]', wrap), bd = $('[data-bmenu="beds"]', wrap), inn = $('.btbar__in', bar);
+    if (t && bd && inn) {
+      const L = t.getBoundingClientRect().left - inn.getBoundingClientRect().left, W = bd.getBoundingClientRect().right - t.getBoundingClientRect().left;
+      if (W > 100) { bar.style.setProperty('--btl', Math.round(L) + 'px'); bar.style.setProperty('--btw', Math.round(W) + 'px'); }
+    }
   };
   addEventListener('resize', fit);
   if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(bar);

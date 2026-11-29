@@ -3848,3 +3848,10 @@ header.site-header button.burger span:not(#_o):not(#_o):not(#_o) { background-co
   .page-sell #valuation .h2 br { display: none; }
   .page-sell #valuation .h2:not(#_o):not(#_o):not(#_o) { line-height: 1.2 !important; }
 }
+
+/* Projects header on phones (29 Nov): content centred in the full photo, not squeezed at the top */
+@media (max-width: 59.99rem) {
+  section.soon:has(.psearch) div.shell.soon__inner:not(#_o):not(#_o):not(#_o) { min-height: calc(100svh - 64px) !important; align-content: center !important; padding-top: 2.5rem !important; padding-bottom: 2.5rem !important; }
+  section.soon:has(.psearch) h1.soon__title:not(#_o):not(#_o):not(#_o) { margin-bottom: 1.4rem !important; }
+  section.soon:has(.psearch) p.soon__lede:not(#_o):not(#_o):not(#_o) { margin-bottom: 2.4rem !important; }
+}

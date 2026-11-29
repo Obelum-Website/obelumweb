@@ -146,7 +146,7 @@
     const toMap = view === 'map', fromCat = !document.body.classList.contains('bt-map');
     sw.classList.toggle('is-on', !toMap);
     sw.setAttribute('aria-checked', String(!toMap));
-    if (nameEl) nameEl.textContent = toMap ? 'Map' : 'Catalogue';
+    if (nameEl) nameEl.textContent = toMap ? 'Map' : 'Projects';
     if (slot.parentNode && introDone && !slot.classList.contains('is-leaving')) setOpen(true);
     document.body.classList.toggle('bt-map', toMap);
     markNav(toMap);

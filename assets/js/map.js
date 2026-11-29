@@ -864,7 +864,7 @@
     'dubai production city': 'Media Production Zone', 'dubai islands': 'Deira Islands', 'nadd al hamar': 'Nadd Al Hamar',
     'nad al sheba gardens': 'Nad Al Sheba', 'safa park': 'Al Safa', 'al jaddaf waterfront': 'Al Jaddaf', 'city walk': 'Al Wasl',
   };
-  const PASTEL = ['#F2D7C4', '#D7E6C6', '#CCDFEE', '#E8D2E4', '#F1E4B4', '#D2E7E0', '#E8D0C6', '#D9D3EC', '#E4E9C2', '#C9E1E8'];
+  const PASTEL = ['#F4A261', '#8AC27A', '#6FA8DC', '#C88FC4', '#E9C46A', '#5FB8A5', '#E07A5F', '#9D8EDB', '#BFCF5C', '#5DB4D0'];
   let comms = null, commLoad = null, commLayer = null;
   const nk = (s) => String(s || '').replace(/ /g, ' ').replace(/Н/g, 'H').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const commCache = new Map();
@@ -899,11 +899,11 @@
       if (commLayer) { map.removeLayer(commLayer); commLayer = null; }
       const feats = d.features.filter((f) => all2 || sel.has(f.properties.n));
       if (!feats.length) return;
-      if (!map.getPane('mcomm')) { const pn = map.createPane('mcomm'); pn.style.zIndex = 350; }
+      if (!map.getPane('mcomm')) { const pn = map.createPane('mcomm', map.getPane('norotatePane') || undefined); pn.style.zIndex = 550; pn.style.pointerEvents = 'none'; }
       commLayer = L.geoJSON({ type: 'FeatureCollection', features: feats }, {
         style: (f) => {
           const on = sel.has(f.properties.n);
-          return { color: '#4A3522', weight: on ? 2.2 : 1.2, opacity: on ? 0.95 : 0.7, fillColor: PASTEL[f.properties.i % PASTEL.length], fillOpacity: on ? 0.5 : 0.34 };
+          return { color: '#F7F5F1', weight: on ? 2.6 : 1.4, opacity: on ? 1 : 0.85, fillColor: PASTEL[f.properties.i % PASTEL.length], fillOpacity: on ? 0.62 : 0.5 };
         },
         onEachFeature: (f, l) => {
           l.bindTooltip(esc(f.properties.n), { permanent: true, direction: 'center', className: 'mcomm-lbl' + (sel.has(f.properties.n) ? ' is-on' : ''), pane: 'mcomm' });

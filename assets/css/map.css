@@ -727,3 +727,5 @@
 .site-header > .btswitch--map { position: absolute; z-index: 2; left: calc(1rem + env(safe-area-inset-left, 0px)); top: 50%; translate: 0 -50%; }
 @media (min-width: 60rem) { .site-header > .btswitch--map { display: none; } }
 @media (max-width: 59.99rem) { body.has-mapsw-head .mapsw[data-top-list] { display: none; } }
+/* Phones (29 Nov 2026): no "… projects" count at the start of the map's top bar (the list header has it). */
+@media (max-width: 59.99rem) { .mtop__title .mcount, .mtop__title .mtop__name { display: none !important; } }

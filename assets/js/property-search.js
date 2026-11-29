@@ -1256,7 +1256,7 @@
         // Area rows (Home): data-psearch-latest="area" data-area="Dubai Marina" = projects in that area, newest first.
         const areaName = el.dataset.area && norm(el.dataset.area.replace(/\u00a0/g, ' '));
         const r = areaName ? { keep: (p) => norm((p.a || '').replace(/\u00a0/g, ' ')) === areaName, by: newest } : (ROWS[el.dataset.psearchLatest] || ROWS.latest);
-        const tiles = !!el.closest('[data-row-style="tiles"]');
+        const tiles = !!el.closest('[data-row-style="tiles"]') || (!!el.closest('[data-row-style-phone="tiles"]') && matchMedia('(max-width: 59.99rem)').matches);
         const n = 48; // a long list per row; the row then repeats it endlessly as you scroll
         let list;
         if (r.mix) {

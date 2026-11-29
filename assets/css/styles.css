@@ -3829,7 +3829,8 @@ section.phero:not(.ag-hero) div.phero__bg:not(#_o):not(#_o):not(#_o):not(#_x)::a
   .fcol h4 { margin-bottom: .55rem; }
   .fcol ul { gap: 0; }
   .fcol a, .site-footer .fcol a { font-size: .875rem; min-height: 36px; }
-  .site-footer__top > .fcol:last-child { grid-column: 1 / -1; }
+  .site-footer__top > .fcol:nth-child(2) { grid-row: span 2; }
+  .site-footer__top > .fcol:last-child a { overflow-wrap: anywhere; }
   .site-footer__top > .fcol:last-child a { line-height: 1.35; }
   .site-footer__bar { padding-block: 1.25rem; gap: .6rem; font-size: .625rem; }
   .site-footer__bar nav { gap: 1.25rem; }

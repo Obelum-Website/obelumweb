@@ -71,6 +71,10 @@ for f in raws:
         if s["la"] is None or s["lo"] is None:
             continue
         db[p["id"]] = s
+# Pins Nico placed by hand (Reelly's point is wrong); these win over every sync.
+PIN_FIX = {2546: (24.90989, 54.89016), 3212: (24.90699, 54.88405)}  # Bayn by Ora, Y Views at Bayn (30 Nov 2026)
+for i, (la, lo) in PIN_FIX.items():
+    if i in db: db[i]["la"], db[i]["lo"] = la, lo
 projects = sorted(db.values(), key=lambda p: p["id"])
 latest = max((p["u"] or "" for p in projects), default="")
 json.dump({"updated": latest, "count": len(projects), "projects": [compact(p) for p in projects]},

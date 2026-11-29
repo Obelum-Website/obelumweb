@@ -95,6 +95,10 @@
     return (p._c = b ? b[0] : 'Other countries');
   }
   const hoKey = (p) => (p.st === 'ready' ? 'ready' : p.y ? (p.y >= 2031 ? '2031+' : String(p.y)) : 'tba');
+  // A district that sits inside a bigger one also counts there (30 Nov 2026): Emaar South is part of Dubai South.
+  const AREA_IN = { 'Emaar South': ['Dubai South'] };
+  const areaOf = (p) => { const a = p.a || p.r; return AREA_IN[a] ? [a, ...AREA_IN[a]] : a; };
+  const inAreas = (p) => [].concat(areaOf(p)).some((a) => F.area.has(a));
   function test(p, skip) {
     // Saved / shared selection: show exactly those projects, whatever the other filters say.
     if (F.saved) return !!(S().isSaved && S().isSaved(p.id));
@@ -104,7 +108,7 @@
     if (skip !== 'c' && F.c !== 'All' && countryOf(p) !== F.c) return false;
     if (skip !== 'st' && F.st.size && !F.st.has(p.ss)) return false;
     if (skip !== 'reg' && F.reg.size && !F.reg.has(p.r)) return false;
-    if (skip !== 'area' && F.area.size && !F.area.has(p.a || p.r)) return false;
+    if (skip !== 'area' && F.area.size && !inAreas(p)) return false;
     if (skip !== 'dev' && F.dev.size && !F.dev.has(p.dv)) return false;
     if (skip !== 'type' && F.type.size && !p.t.some((t) => F.type.has(t))) return false;
     if (skip !== 'ho' && F.ho.size && !F.ho.has(hoKey(p))) return false;
@@ -262,7 +266,7 @@
     layers: { label: 'Layers', panel: layersPanel },
     // Emirate (29 Nov 2026, desktop): Dubai, Abu Dhabi, Sharjah... The Districts menu then lists that emirate's districts.
     reg: { label: 'Emirate', panel: () => checklist('reg', UAE_R.map((v) => ({ v, l: v.replace('Ras al-Khaimah', 'Ras Al Khaimah').replace('Umm al-Quwain', 'Umm Al Quwain'), n: countWith('reg', v) }))) } /* all seven emirates always listed (30 Nov 2026) */,
-    area: { label: 'Districts', panel: () => checklist('area', options((p) => p.a || p.r, 'area', true).sort((a, b) => a.l.localeCompare(b.l)), true) },
+    area: { label: 'Districts', panel: () => checklist('area', options(areaOf, 'area', true).sort((a, b) => a.l.localeCompare(b.l)), true) },
     dev: { label: 'Developers', panel: () => checklist('dev', topThenAlpha(options((p) => p.dv, 'dev', true).filter((o) => o.n > 0 || F.dev.has(o.v)), 15), true, true) },
     price: { label: 'Price', panel: pricePanel },
     pay: { label: 'Payments', panel: () => checklist('pay', PAY_OPTS.map(([k, l]) => ({ v: k, l, n: countWith('pay', k) }))) },
@@ -478,8 +482,8 @@
       if (k === 'area' || k === 'dev') {
         let n = b.querySelector('.mchip__n');
         if (!n) { n = document.createElement('b'); n.className = 'mchip__n'; b.appendChild(n); }
-        const get = k === 'area' ? (p) => p.a || p.r : (p) => p.dv;
-        const seen = new Set(); data.forEach((p) => { const v = get(p); if (v) seen.add(v); }); // whole catalogue
+        const get = k === 'area' ? areaOf : (p) => p.dv;
+        const seen = new Set(); data.forEach((p) => { [].concat(get(p) || []).forEach((v) => seen.add(v)); }); // whole catalogue
         n.textContent = seen.size.toLocaleString(); n.hidden = !!s || !seen.size;
       }
     });
@@ -973,6 +977,7 @@
       const regs = new Set([...F.area].filter((a) => EMIRATES.includes(a))); // e.g. "Dubai" or "Abu Dhabi" ticked: all of it
       if (!F.area.size) F.reg.forEach((r) => regs.add(r)); // Emirate menu: all that emirate's districts
       const sel = new Set(); F.area.forEach((a) => { if (EMIRATES.includes(a)) return; const g = commOf(a, regionOf(a)); if (g) sel.add(g); });
+      Object.keys(AREA_IN).forEach((c) => { if (AREA_IN[c].some((x) => F.area.has(x))) { const g = commOf(c, 'Dubai'); if (g) sel.add(g); } }); // Dubai South also lights up Emaar South
       if (commLayer) { map.removeLayer(commLayer); commLayer = null; }
       // A district chosen: only that district is drawn (29 Nov 2026); none chosen: all of them (Show Districts).
       const chosen = sel.size || regs.size;
@@ -1149,7 +1154,7 @@
   }
   // Bring the chosen district into view without zooming: pan only when none of its projects is on screen.
   function showArea() {
-    const pts = data.filter((p) => (F.area.size ? F.area.has(p.a || p.r) : F.reg.has(p.r)) && p.la != null);
+    const pts = data.filter((p) => (F.area.size ? inAreas(p) : F.reg.has(p.r)) && p.la != null);
     if (!pts.length) return;
     const b = map.getBounds();
     if (pts.some((p) => b.contains([p.la, p.lo]))) return;

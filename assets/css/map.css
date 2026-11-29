@@ -729,3 +729,4 @@
 @media (max-width: 59.99rem) { body.has-mapsw-head .mapsw[data-top-list] { display: none; } }
 /* Phones (29 Nov 2026): no "… projects" count at the start of the map's top bar (the list header has it). */
 @media (max-width: 59.99rem) { .mtop__title .mcount, .mtop__title .mtop__name { display: none !important; } }
+.mcomm-rot { display: inline-block; white-space: nowrap; }

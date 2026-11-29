@@ -341,7 +341,9 @@
       <div class="mpanel__foot"><button type="button" data-clear="${key}">Clear</button><button type="button" class="is-main" data-close-panel>Done</button></div>`;
     box.addEventListener('change', (e) => {
       const cb = e.target.closest('input[type=checkbox]'); if (!cb) return;
-      if (cb.checked) F[key].add(cb.value); else F[key].delete(cb.value);
+      // Districts pick one at a time (29 Nov 2026): ticking one unticks the others.
+      if (key === 'area' && cb.checked) { F.area = new Set([cb.value]); box.querySelectorAll('input[type=checkbox]').forEach((x) => { if (x !== cb && !x.hasAttribute('data-outl') && !x.hasAttribute('data-pins')) x.checked = false; }); }
+      else if (cb.checked) F[key].add(cb.value); else F[key].delete(cb.value);
       lastTick[key] = cb.value;
       // Ticking a district or developer with nothing under the current filters (another country, or
       // only sold-out projects): widen the country and status so its projects appear.
@@ -1018,7 +1020,7 @@
   // Names (29 Nov 2026): always the same, readable size. A community shows its name only when the name fits
   // inside the part of it you can see (on one line, or on two), so far away only the big ones are named and
   // the others appear as you zoom in. The name sits in the middle of that visible part.
-  const LBL = 13;
+  const LBL = 13, LBL_MIN = 11;
   let fitRAF = 0;
   function fitLabels() { cancelAnimationFrame(fitRAF); fitRAF = requestAnimationFrame(fitNow); }
   function fitNow() {
@@ -1037,31 +1039,72 @@
       const y0 = Math.max(Y0, Math.min(...pts.map((q) => q.y))), y1 = Math.min(Y1, Math.max(...pts.map((q) => q.y)));
       const ibW = x1 - x0, ibH = y1 - y0;
       const n = l.feature.properties.n, two = l._lines;
-      const need = (lines) => [Math.max(...lines.map((x) => x.length)) * LBL * 0.92 + 14, lines.length * LBL * 1.3 + 4];
-      const n1 = need([n]), n2 = two.length > 1 ? need(two) : n1;
-      if (ibW < Math.min(n1[0], n2[0]) || ibH < Math.min(n1[1], n2[1])) return hide(); // too small on screen: no maths
-      // A grid over the visible part: which cells are inside the community, then the cell with the most room
-      // around it (equal on both sides, so the name is centred there) wins.
+      const need = (lines, fs) => [Math.max(...lines.map((x) => x.length)) * fs * 0.92 + 12, lines.length * fs * 1.3 + 2];
+      const sm = need(two.length > 1 ? two : [n], LBL_MIN);
+      if (Math.max(ibW, ibH) < Math.min(sm[0], need([n], LBL_MIN)[0]) * 0.7 || Math.min(ibW, ibH) < sm[1] * 0.6) return hide(); // far too small: no maths
+      // A grid over the visible part: which cells are inside the community.
       const C = 16, R = 16, cw = ibW / C, chh = ibH / R, B = [];
       const cell = (r, c) => map.containerPointToLatLng([x0 + cw * (c + 0.5), y0 + chh * (r + 0.5)]);
       for (let r = 0; r < R; r++) { B.push([]); for (let c = 0; c < C; c++) B[r].push(inside(l, cell(r, c))); }
       const cnt = (r, c, dr, dc) => { let k = 0; r += dr; c += dc; while (r >= 0 && r < R && c >= 0 && c < C && B[r][c]) { k++; r += dr; c += dc; } return k; };
-      let best = null;
+      // Does a name of this size, centred at (cx, cy) and turned by ang degrees, lie wholly inside the community
+      // and on screen? Checked on points along its edges and middle.
+      const inPx = (x, y) => x >= X0 && x <= X1 && y >= Y0 && y <= Y1 && inside(l, map.containerPointToLatLng([x, y]));
+      const rectOk = (cx, cy, w, h, ang) => {
+        const ca = Math.cos((ang * Math.PI) / 180), sa = Math.sin((ang * Math.PI) / 180);
+        for (let i = 0; i <= 6; i++) for (const j of [-1, 0, 1]) {
+          const dx = (i / 6 - 0.5) * w, dy = (j * h) / 2;
+          if (!inPx(cx + dx * ca - dy * sa, cy + dx * sa + dy * ca)) return false;
+        }
+        return true;
+      };
+      const options = (fs) => [[n], ...(two.length > 1 ? [two] : [])].map((lines) => ({ lines, fs, wh: need(lines, fs) }));
+      const tryAt = (cx, cy, ang) => {
+        for (const fs of [LBL, LBL_MIN]) for (const o of options(fs)) if (rectOk(cx, cy, o.wh[0] - 8, o.wh[1] - 2, ang)) return { ...o, cx, cy, ang };
+        return null;
+      };
+      // 1. Level: the best few cells by room around them.
+      const cand = [];
       for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
         if (!B[r][c]) continue;
         const w = (Math.min(cnt(r, c, 0, -1), cnt(r, c, 0, 1)) * 2 + 1) * cw, h = (Math.min(cnt(r, c, -1, 0), cnt(r, c, 1, 0)) * 2 + 1) * chh;
-        const sc = Math.max(Math.min(w / n1[0], h / n1[1]), Math.min(w / n2[0], h / n2[1]));
-        const mid = -((r - R / 2) ** 2 + (c - C / 2) ** 2) / 1000; // a little nearer the middle when equal
-        if (!best || sc + mid > best.s) best = { s: sc + mid, r, c, w, h };
+        cand.push({ s: Math.min(w, h * 3) - ((r - R / 2) ** 2 + (c - C / 2) ** 2) / 1000, x: x0 + cw * (c + 0.5), y: y0 + chh * (r + 0.5) });
       }
-      if (!best) return hide();
-      const w = best.w, h = best.h;
-      const lines = w >= n1[0] && h >= n1[1] ? [n] : w >= n2[0] && h >= n2[1] ? two : null;
-      if (!lines) return hide();
+      cand.sort((p1, p2) => p2.s - p1.s);
+      let pick = null;
+      for (const q of cand.slice(0, 6)) { pick = tryAt(q.x, q.y, 0); if (pick) break; }
+      // 2. Narrow or slanted communities (29 Nov 2026): the name turns to run along the community's length.
+      if (!pick) {
+        const P = [];
+        for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if (B[r][c]) P.push([x0 + cw * (c + 0.5), y0 + chh * (r + 0.5)]);
+        if (P.length >= 3) {
+          const mx = P.reduce((s2, q) => s2 + q[0], 0) / P.length, my = P.reduce((s2, q) => s2 + q[1], 0) / P.length;
+          let sxx = 0, syy = 0, sxy = 0; P.forEach(([x, y]) => { sxx += (x - mx) ** 2; syy += (y - my) ** 2; sxy += (x - mx) * (y - my); });
+          const th = 0.5 * Math.atan2(2 * sxy, sxx - syy);
+          const ux = Math.cos(th), uy = Math.sin(th), st = Math.max(3, Math.min(cw, chh) / 2);
+          const c0 = P.reduce((m, q) => (!m || (q[0] - mx) ** 2 + (q[1] - my) ** 2 < (m[0] - mx) ** 2 + (m[1] - my) ** 2 ? q : m), null);
+          const run = (x, y, dx, dy) => { let k = 0; while (k < 200 && inPx(x + dx * st * (k + 1), y + dy * st * (k + 1))) k++; return k; };
+          let [cx, cy] = c0;
+          for (let it = 0; it < 3; it++) {
+            const f = run(cx, cy, ux, uy), bk = run(cx, cy, -ux, -uy); cx += ((f - bk) / 2) * st * ux; cy += ((f - bk) / 2) * st * uy;
+            const up = run(cx, cy, -uy, ux), dn = run(cx, cy, uy, -ux); cx += ((up - dn) / 2) * st * -uy; cy += ((up - dn) / 2) * st * ux;
+          }
+          let ang = (th * 180) / Math.PI; if (ang > 90) ang -= 180; if (ang <= -90) ang += 180;
+          pick = tryAt(cx, cy, ang);
+          // A few more spots along the length.
+          for (let k = 1; !pick && k <= 4; k++) for (const sg of [1, -1]) { if (!pick) pick = tryAt(cx + sg * k * 3 * st * ux, cy + sg * k * 3 * st * uy, ang); }
+        }
+      }
+      if (pick) pick.at = map.containerPointToLatLng([pick.cx, pick.cy]);
+      const ang = pick ? pick.ang : 0, at = pick && pick.at;
+      if (!pick) return hide();
       // Text first, then the position: Leaflet centres the name using its width at that moment.
-      el.style.display = ''; el.style.fontSize = '';
-      el.innerHTML = lines.map(esc).join('<br>');
-      t.setLatLng(cell(best.r, best.c)); if (t.update) t.update();
+      el.style.display = ''; el.style.fontSize = pick.fs === LBL ? '' : pick.fs + 'px';
+      const txt = pick.lines.map(esc).join('<br>');
+      // Through Leaflet (setContent), so its own refresh never puts the plain one-line name back.
+      const html = Math.abs(ang) > 4 ? `<span class="mcomm-rot" style="transform:rotate(${ang.toFixed(1)}deg)">${txt}</span>` : txt;
+      if (t.getContent() !== html) t.setContent(html);
+      t.setLatLng(at); if (t.update) t.update();
     });
   }
   // Pins (29 Nov 2026): with the communities on, far away the map shows only the coloured areas and their names;
@@ -1137,6 +1180,7 @@
     map.addLayer(cluster);
     map.on('zoomend', updatePins);
     map.on('moveend', fitLabels);
+    map.on('rotate', fitLabels); // turning the map moves the names too (29 Nov 2026)
     map.on('moveend', renderList);
 
     // Filter bar

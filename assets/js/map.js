@@ -352,7 +352,8 @@
       }
       // No district or developer chosen any more: back to UAE projects.
       if (!F.area.size && !F.dev.size) F.c = 'United Arab Emirates';
-      apply(key === 'area' || key === 'dev');
+      // Districts (29 Nov 2026): the map stays where it is, no zoom; if the district is off screen it pans to it.
+      if (key === 'area') { apply(false); if (cb.checked) showArea(); } else apply(key === 'dev');
       refreshPanel();
     });
     const find = box.querySelector('.mpanel__find');
@@ -963,7 +964,9 @@
       const regs = new Set([...F.area].filter((a) => EMIRATES.includes(a))); // e.g. "Dubai" or "Abu Dhabi" ticked: all of it
       const sel = new Set(); F.area.forEach((a) => { if (EMIRATES.includes(a)) return; const g = commOf(a, regionOf(a)); if (g) sel.add(g); });
       if (commLayer) { map.removeLayer(commLayer); commLayer = null; }
-      const feats = d.features.filter((f) => all2 || regs.has(f.properties.r) || sel.has(f.properties.id));
+      // A district chosen: only that district is drawn (29 Nov 2026); none chosen: all of them (Show Districts).
+      const chosen = sel.size || regs.size;
+      const feats = d.features.filter((f) => (chosen ? regs.has(f.properties.r) || sel.has(f.properties.id) : all2));
       if (!feats.length) { updatePins(); return; }
       if (!map.getPane('mcomm')) { const pn = map.createPane('mcomm', map.getPane('norotatePane') || undefined); pn.style.zIndex = 550; pn.style.pointerEvents = 'none'; }
       commLayer = L.geoJSON({ type: 'FeatureCollection', features: feats }, {
@@ -1124,12 +1127,21 @@
     hint.hidden = !(F.pins && far);
   }
   // Tapping a community: its projects in the list (every district of ours that sits in it).
+  // Bring the chosen district into view without zooming: pan only when none of its projects is on screen.
+  function showArea() {
+    const pts = data.filter((p) => F.area.has(p.a || p.r) && p.la != null);
+    if (!pts.length) return;
+    const b = map.getBounds();
+    if (pts.some((p) => b.contains([p.la, p.lo]))) return;
+    const bb = L.latLngBounds(pts.map((p) => [p.la, p.lo]));
+    map.panTo(bb.getCenter(), { animate: true, duration: 0.6 });
+  }
   function pickComm(id) {
     const areas = [...new Set(data.filter((p) => p.a && commOf(p.a, p.r || 'Dubai') === id).map((p) => p.a))];
     if (!areas.length) return;
     F.area = new Set(areas); F.c = 'United Arab Emirates';
     if (!listOpen) toggleList(true);
-    apply(true); refreshPanel();
+    apply(false); refreshPanel();
   }
 
 

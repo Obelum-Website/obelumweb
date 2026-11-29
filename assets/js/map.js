@@ -29,13 +29,13 @@
   ];
 
   // Filter state. Sets for the multi-choice menus.
-  const F = { outl: true, pins: true, sort: '', c: 'United Arab Emirates', saved: false, ids: new Set(), q: '', area: new Set(), dev: new Set(), pmin: 0, pmax: 0, pay: new Set(), ho: new Set(), type: new Set(), beds: new Set(), st: new Set() };
+  const F = { outl: true, pins: true, sort: '', c: 'United Arab Emirates', saved: false, ids: new Set(), q: '', reg: new Set(), area: new Set(), dev: new Set(), pmin: 0, pmax: 0, pay: new Set(), ho: new Set(), type: new Set(), beds: new Set(), st: new Set() };
   const DEFAULT_ST = ['On Sale', 'Presale (EOI)', 'Start of Sales', 'Announced'];
 
   let data = [], pay = {}, cards = {}, logos = {}, map, cluster, markers = new Map(), listOpen = false;
 
   /* ------------------------------------------------------------ URL <-> filters */
-  const LIST_KEYS = ['area', 'dev', 'pay', 'ho', 'type', 'beds', 'st'];
+  const LIST_KEYS = ['reg', 'area', 'dev', 'pay', 'ho', 'type', 'beds', 'st'];
   function readURL() {
     const p = new URLSearchParams(location.search);
     F.q = p.get('q') || '';
@@ -103,6 +103,7 @@
     if (F.ai && S().matches && !S().matches(p, F.ai)) return false;
     if (skip !== 'c' && F.c !== 'All' && countryOf(p) !== F.c) return false;
     if (skip !== 'st' && F.st.size && !F.st.has(p.ss)) return false;
+    if (skip !== 'reg' && F.reg.size && !F.reg.has(p.r)) return false;
     if (skip !== 'area' && F.area.size && !F.area.has(p.a || p.r)) return false;
     if (skip !== 'dev' && F.dev.size && !F.dev.has(p.dv)) return false;
     if (skip !== 'type' && F.type.size && !p.t.some((t) => F.type.has(t))) return false;
@@ -259,6 +260,8 @@
   const MENUS = {
     // Map layers (29 Nov 2026): the coloured communities and the project pins, in their own menu left of Districts.
     layers: { label: 'Layers', panel: layersPanel },
+    // Emirate (29 Nov 2026, desktop): Dubai, Abu Dhabi, Sharjah... The Districts menu then lists that emirate's districts.
+    reg: { label: 'Emirate', panel: () => checklist('reg', UAE_R.map((v) => ({ v, l: v.replace('Ras al-Khaimah', 'Ras Al Khaimah').replace('Umm al-Quwain', 'Umm Al Quwain'), n: countWith('reg', v) })).filter((o) => o.n || F.reg.has(o.v))) },
     area: { label: 'Districts', panel: () => checklist('area', options((p) => p.a || p.r, 'area', true).sort((a, b) => a.l.localeCompare(b.l)), true) },
     dev: { label: 'Developers', panel: () => checklist('dev', topThenAlpha(options((p) => p.dv, 'dev', true).filter((o) => o.n > 0 || F.dev.has(o.v)), 15), true, true) },
     price: { label: 'Price', panel: pricePanel },
@@ -351,7 +354,7 @@
       // No district or developer chosen any more: back to UAE projects.
       if (!F.area.size && !F.dev.size) F.c = 'United Arab Emirates';
       // Districts (29 Nov 2026): the map stays where it is, no zoom; if the district is off screen it pans to it.
-      if (key === 'area') { apply(false); if (cb.checked) showArea(); } else apply(key === 'dev');
+      if (key === 'area' || key === 'reg') { apply(false); if (cb.checked) showArea(); } else apply(key === 'dev');
       refreshPanel();
     });
     const find = box.querySelector('.mpanel__find');
@@ -834,7 +837,7 @@
   }
   function applyAI(f, text) {
     const labels = [];
-    F.q = ''; F.area = new Set(); F.dev = new Set(); F.type = new Set(); F.beds = new Set(); F.ho = new Set(); F.pay = new Set();
+    F.q = ''; F.reg = new Set(); F.area = new Set(); F.dev = new Set(); F.type = new Set(); F.beds = new Set(); F.ho = new Set(); F.pay = new Set();
     F.pmin = 0; F.pmax = 0; F.saved = false; F.ids = new Set();
     // Statuses: the sentence decides (sold-out only when asked), as in the catalogue.
     F.st = new Set(f.sold ? STATUS_ORDER : DEFAULT_ST);
@@ -862,12 +865,12 @@
     leaflet: () => map, comm: () => commLayer,
     // any filter beyond the default map (all UAE projects on sale)
     active: () => {
-      const lists = ['area', 'dev', 'pay', 'ho', 'type', 'beds'].some((k) => F[k].size);
+      const lists = ['reg', 'area', 'dev', 'pay', 'ho', 'type', 'beds'].some((k) => F[k].size);
       const scope = !F.ai && (F.c !== 'United Arab Emirates' || !sameSet(F.st, DEFAULT_ST)); // set by hand (an AI search sets them itself)
       return !!(F.ai || F.q || F.saved || F.ids.size || F.pmin || F.pmax || lists || scope);
     },
     // only the catalogue's own search, unchanged (as handed over from the catalogue)
-    onlyAI: () => !!F.ai && !(F.q || F.saved || F.ids.size || F.pmin || F.pmax || ['area', 'dev', 'pay', 'ho', 'type', 'beds'].some((k) => F[k].size)),
+    onlyAI: () => !!F.ai && !(F.q || F.saved || F.ids.size || F.pmin || F.pmax || ['reg', 'area', 'dev', 'pay', 'ho', 'type', 'beds'].some((k) => F[k].size)),
     ai: () => (F.ai ? { ...F.ai } : null),
     ids: () => data.filter((p) => test(p)).map((p) => String(p.id)),
     label: () => {
@@ -955,11 +958,12 @@
   }
   function drawAreas() {
     if (!map) return;
-    if (!F.outl && !F.area.size) { if (commLayer) { map.removeLayer(commLayer); commLayer = null; } updatePins(); return; }
+    if (!F.outl && !F.area.size && !F.reg.size) { if (commLayer) { map.removeLayer(commLayer); commLayer = null; } updatePins(); return; }
     loadComms().then((d) => {
       if (!d) return;
       const all2 = F.outl;
       const regs = new Set([...F.area].filter((a) => EMIRATES.includes(a))); // e.g. "Dubai" or "Abu Dhabi" ticked: all of it
+      if (!F.area.size) F.reg.forEach((r) => regs.add(r)); // Emirate menu: all that emirate's districts
       const sel = new Set(); F.area.forEach((a) => { if (EMIRATES.includes(a)) return; const g = commOf(a, regionOf(a)); if (g) sel.add(g); });
       if (commLayer) { map.removeLayer(commLayer); commLayer = null; }
       // A district chosen: only that district is drawn (29 Nov 2026); none chosen: all of them (Show Districts).
@@ -1127,7 +1131,7 @@
   // Tapping a community: its projects in the list (every district of ours that sits in it).
   // Bring the chosen district into view without zooming: pan only when none of its projects is on screen.
   function showArea() {
-    const pts = data.filter((p) => F.area.has(p.a || p.r) && p.la != null);
+    const pts = data.filter((p) => (F.area.size ? F.area.has(p.a || p.r) : F.reg.has(p.r)) && p.la != null);
     if (!pts.length) return;
     const b = map.getBounds();
     if (pts.some((p) => b.contains([p.la, p.lo]))) return;
@@ -1250,6 +1254,14 @@
     document.querySelectorAll('[data-map-list-toggle], [data-map-list-tab]').forEach((b) => b.addEventListener('click', () => toggleList()));
     const lessB = $('[data-rows-less]'), moreB = $('[data-rows-more]'), topB = $('[data-map-top-toggle]');
     sheetDrag(); listSwipe();
+    // Desktop (29 Nov 2026): the AI search sits in the top bar, left of the Map | Projects switch; phones keep it
+    // above the filter buttons.
+    (() => {
+      const srch = $('.mbar__search'), bar = $('.mbar'), tools = $('.mtop__tools'); if (!srch || !bar || !tools) return;
+      const wide = matchMedia('(min-width: 52.01rem)');
+      const place = () => { if (wide.matches) { if (srch.parentNode !== tools) tools.insertBefore(srch, tools.firstChild); } else if (srch.parentNode !== bar) bar.insertBefore(srch, bar.firstChild); };
+      place(); wide.addEventListener('change', place);
+    })();
     // Phones: a Sort button at the right of the list's title line (29 Nov 2026) -> Price: Min < Max / Max > Min.
     (() => {
       const head = $('.mlist__head'); if (!head || $('[data-map-sort]', head)) return;

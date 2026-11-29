@@ -341,9 +341,7 @@
       <div class="mpanel__foot"><button type="button" data-clear="${key}">Clear</button><button type="button" class="is-main" data-close-panel>Done</button></div>`;
     box.addEventListener('change', (e) => {
       const cb = e.target.closest('input[type=checkbox]'); if (!cb) return;
-      // Districts pick one at a time (29 Nov 2026): ticking one unticks the others.
-      if (key === 'area' && cb.checked) { F.area = new Set([cb.value]); box.querySelectorAll('input[type=checkbox]').forEach((x) => { if (x !== cb && !x.hasAttribute('data-outl') && !x.hasAttribute('data-pins')) x.checked = false; }); }
-      else if (cb.checked) F[key].add(cb.value); else F[key].delete(cb.value);
+      if (cb.checked) F[key].add(cb.value); else F[key].delete(cb.value); // several districts can be chosen together
       lastTick[key] = cb.value;
       // Ticking a district or developer with nothing under the current filters (another country, or
       // only sold-out projects): widen the country and status so its projects appear.

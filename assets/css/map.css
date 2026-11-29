@@ -738,3 +738,15 @@
   .mapapp.is-list .mstage .mlist { transform: none; visibility: visible; }
   .mapapp.is-list .mstage .mlist:not(.is-swiping) { transition: transform .3s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
 }
+/* Desktop filter row (29 Nov 2026): every button, Status included, fits on screen: a narrower AI search box,
+   tighter buttons, and a chosen value is cut short ("Districts: JVC (Jum…") instead of widening the button. */
+@media (min-width: 52.01rem) {
+  .mapapp .mbar__search { flex: 0 1 16.5rem; }
+  .mapapp .mbar__chips { gap: .35rem; }
+  .mapapp .mchip { padding: 0 .7rem; gap: .35rem; font-size: .8rem; }
+  .mapapp .mchip > span { max-width: 7.6rem; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (min-width: 52.01rem) and (max-width: 1399px) {
+  .mapapp .mbar__search { flex-basis: 14.5rem; }
+  .mapapp .mchip > span { max-width: 6.6rem; }
+}

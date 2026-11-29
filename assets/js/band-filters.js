@@ -84,9 +84,7 @@
         <input type="checkbox" value="${esc(o.v)}"${F[key].has(o.v) ? ' checked' : ''}><span>${esc(o.l)}</span><em>${o.n.toLocaleString()}</em></label></li>`).join('')}</ul>${foot(key)}`;
     box.addEventListener('change', (e) => {
       const cb = e.target.closest('input[type=checkbox]'); if (!cb) return;
-      // Districts pick one at a time (29 Nov 2026): ticking one unticks the others.
-      if (key === 'area' && cb.checked) { F.area = new Set([cb.value]); box.querySelectorAll('input[type=checkbox]').forEach((x) => { if (x !== cb && !x.hasAttribute('data-outl') && !x.hasAttribute('data-pins')) x.checked = false; }); }
-      else if (cb.checked) F[key].add(cb.value); else F[key].delete(cb.value);
+      if (cb.checked) F[key].add(cb.value); else F[key].delete(cb.value); // several districts can be chosen together
       // A district or developer with nothing under the current filters (abroad, or only sold out): widen so it shows.
       if (cb.checked && (key === 'area' || key === 'dev') && cb.closest('label').classList.contains('is-zero')) { F.all = true; F.st = new Set(STATUS_ORDER); }
       if (!F.area.size && !F.dev.size) F.all = false;

@@ -762,3 +762,17 @@
   .mapapp .mbar__chips .mchip > span { max-width: 9rem; }
 }
 @media (max-width: 52rem) { .mapapp .mchip[data-menu="reg"] { display: none; } }
+/* Show / Hide list buttons (30 Nov 2026): they move in step with the list and keep their size when the
+   label changes, so nothing jumps. */
+@media (min-width: 52.01rem) {
+  .mapapp .mlist-tab { min-height: 8.2rem; justify-content: center; }
+  .mapapp .mlist-tab:not(.is-swiping) { transition: right .3s cubic-bezier(.2, .8, .2, 1), background .2s, color .2s, transform .2s ease; }
+}
+@media (max-width: 52rem) {
+  .mapapp .mlist-ctl { min-width: 13.5rem; }
+  .mapapp .mlist-ctl__btn { flex: 1 1 0; justify-content: center; }
+}
+@media (max-width: 52rem) {
+  .mapapp .mlist-ctl { transition: bottom .25s ease, opacity .2s ease; }
+  .mapapp .mlist-ctl.is-wait { opacity: 0; transition: none; }
+}

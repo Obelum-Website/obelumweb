@@ -601,6 +601,7 @@
     renderTop();
     const tab = $('[data-map-list-tab]');
     if (tab) { tab.setAttribute('aria-expanded', String(listOpen)); tab.setAttribute('aria-label', listOpen ? 'Hide project list' : 'Show project list'); tab.querySelector('span').textContent = listOpen ? 'Hide list' : 'Show list'; }
+    if (listOpen) renderList(); // cards first, so the list opens straight to its real height
     setTimeout(() => { map.invalidateSize(); renderList(); }, 260);
     sizeList();
   }
@@ -712,6 +713,8 @@
     const stage = $('.mstage'), app = $('.mapapp'); if (!stage) return;
     const ctl = $('[data-map-list-ctl]'), st = listOpen ? rows : 0;
     if (ctl) {
+      // Closing: the Show list button waits until the list has slid down, instead of popping up first.
+      if (st === 0 && ctl.dataset.rows && ctl.dataset.rows !== '0') { ctl.classList.add('is-wait'); clearTimeout(sizeList.t); sizeList.t = setTimeout(() => ctl.classList.remove('is-wait'), 260); }
       ctl.dataset.rows = String(st);
       const less = $('[data-rows-less] span', ctl), more = $('[data-rows-more] span', ctl);
       if (less) less.textContent = st === 2 ? 'Less' : 'Hide list';
@@ -726,7 +729,9 @@
     const stage = $('.mstage'); if (!n || !stage) return 0;
     const head = $('.mlist__head'), card = $('.mlist__body .mcard'), body = $('.mlist__body');
     const cs = body ? getComputedStyle(body) : null;
-    const cardH = card ? card.offsetHeight : 250, gap = cs ? parseFloat(cs.rowGap) || 11 : 11, pad = cs ? parseFloat(cs.paddingTop) || 11 : 11;
+    // The last card height seen is kept, so opening the list goes straight to its final height (no second hop).
+    if (card && card.offsetHeight) heightFor.cardH = card.offsetHeight;
+    const cardH = heightFor.cardH || (card ? card.offsetHeight : 250), gap = cs ? parseFloat(cs.rowGap) || 11 : 11, pad = cs ? parseFloat(cs.paddingTop) || 11 : 11;
     const want = (head ? head.offsetHeight : 46) + pad + n * cardH + (n - 1) * gap + pad;
     return Math.min(want, stage.offsetHeight - 56);
   }

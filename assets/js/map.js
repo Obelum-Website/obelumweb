@@ -910,12 +910,37 @@
         },
         onEachFeature: (f, l) => {
           l.bindTooltip(esc(f.properties.n), { permanent: true, direction: 'center', className: 'mcomm-lbl' + (sel.has(f.properties.n) ? ' is-on' : ''), pane: 'mcomm' });
+          l._lines = splitName(f.properties.n);
           l.on('click', (e) => { if (e.originalEvent) L.DomEvent.stopPropagation(e); pickComm(f.properties.n); });
         },
       }).addTo(map);
       const ct = map.getContainer();
       ct.classList.toggle('mcomm-all', all2);
       updatePins();
+      fitLabels();
+    });
+  }
+  // Names fit inside their own community (29 Nov 2026): the size follows the area on screen, so they grow as you
+  // zoom in; a name that cannot fit even small is hidden until you zoom in. Long names go on two lines.
+  function splitName(n) {
+    const w = n.split(' '); if (w.length < 2 || n.length < 12) return [n];
+    let best = [n], bl = n.length;
+    for (let i = 1; i < w.length; i++) { const a = w.slice(0, i).join(' '), b = w.slice(i).join(' '); const m = Math.max(a.length, b.length); if (m < bl) { bl = m; best = [a, b]; } }
+    return best;
+  }
+  function fitLabels() {
+    if (!commLayer || !map) return;
+    commLayer.eachLayer((l) => {
+      const t = l.getTooltip && l.getTooltip(); const el = t && t.getElement && t.getElement(); if (!el) return;
+      const b = l.getBounds(), a = map.latLngToContainerPoint(b.getNorthWest()), z = map.latLngToContainerPoint(b.getSouthEast());
+      const w = Math.abs(z.x - a.x) * 0.62, h = Math.abs(z.y - a.y) * 0.5;
+      const pick = (lines) => Math.min(20, w / (Math.max(...lines.map((x) => x.length)) * 0.66), h / (lines.length * 1.2));
+      const one = [l.feature.properties.n], two = l._lines;
+      const f1 = pick(one), f2 = two.length > 1 ? pick(two) : 0;
+      const lines = f2 > f1 ? two : one, fs = Math.max(f1, f2);
+      if (fs < 7.5) { el.style.display = 'none'; return; }
+      el.style.display = ''; el.style.fontSize = fs.toFixed(1) + 'px';
+      el.innerHTML = lines.map(esc).join('<br>');
     });
   }
   // Pins (29 Nov 2026): with the communities on, far away the map shows only the coloured areas and their names;
@@ -976,6 +1001,7 @@
     });
     map.addLayer(cluster);
     map.on('zoomend', updatePins);
+    map.on('zoomend', fitLabels);
     map.on('moveend', renderList);
 
     // Filter bar

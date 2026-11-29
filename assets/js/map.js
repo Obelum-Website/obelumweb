@@ -1127,7 +1127,7 @@
   function updatePins() {
     if (!map || !cluster) return;
     const ct = map.getContainer();
-    const far = !!commLayer && map.getZoom() < PIN_ZOOM;
+    const far = !!commLayer && map.getZoom() < PIN_ZOOM && !F.reg.size && !F.area.size; // a chosen emirate or district shows its pins at any zoom
     const show = F.pins && !far;
     if (show && !map.hasLayer(cluster)) map.addLayer(cluster);
     if (!show && map.hasLayer(cluster)) map.removeLayer(cluster);
@@ -1140,8 +1140,12 @@
   // The middle of each emirate's property areas, for the Emirate menu (29 Nov 2026).
   const EMIRATE_AT = { Dubai: [25.13, 55.25], 'Abu Dhabi': [24.47, 54.45], Sharjah: [25.32, 55.43], Ajman: [25.41, 55.48], 'Ras al-Khaimah': [25.7, 55.82], 'Umm al-Quwain': [25.55, 55.62], Fujairah: [25.13, 56.33] };
   function goEmirate(r) {
-    const at = EMIRATE_AT[r]; if (!at) return;
-    map.flyTo(at, Math.min(map.getZoom(), 12), { duration: 1.4, easeLinearity: 0.2 });
+    // To where that emirate's projects are (Fujairah's only one is up in Dibba, far from the city), so they are on screen.
+    const pts = data.filter((p) => p.r === r && p.la != null && test(p, 'reg'));
+    let at = EMIRATE_AT[r], z = Math.min(map.getZoom(), 12);
+    if (pts.length) { const bb = L.latLngBounds(pts.map((p) => [p.la, p.lo])); at = bb.getCenter(); z = Math.min(z, map.getBoundsZoom(bb.pad(0.15))); }
+    if (!at) return;
+    map.flyTo(at, z, { duration: 1.4, easeLinearity: 0.2 });
   }
   // Bring the chosen district into view without zooming: pan only when none of its projects is on screen.
   function showArea() {

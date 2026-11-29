@@ -366,8 +366,8 @@
     box.className = 'mpanel__body mpanel__body--layers';
     box.innerHTML = `
       <ul class="mcheck">
-        <li><label><input type="checkbox" data-outl${F.outl ? ' checked' : ''}><span>Show communities</span></label></li>
-        <li><label><input type="checkbox" data-pins${F.pins ? ' checked' : ''}><span>Show pins</span></label></li>
+        <li><label><input type="checkbox" data-outl${F.outl ? ' checked' : ''}><span>Show Districts</span></label></li>
+        <li><label><input type="checkbox" data-pins${F.pins ? ' checked' : ''}><span>Show Pins</span></label></li>
       </ul>
       <div class="mpanel__foot"><button type="button" data-clear="layers">Clear</button><button type="button" class="is-main" data-close-panel>Done</button></div>`;
     box.addEventListener('change', (e) => {

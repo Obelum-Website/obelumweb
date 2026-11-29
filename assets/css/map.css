@@ -677,3 +677,11 @@
   .msort button { display: block; width: 100%; text-align: left; padding: .55rem .6rem; border: 0; border-radius: 9px; background: none; color: #2D302F; font: 400 .84rem/1 var(--sans, "Montserrat", sans-serif); }
   .msort button.is-on { background: rgba(179, 159, 116, .2); font-weight: 600; }
 }
+
+/* Community areas (29 Nov 2026): name in the middle of each coloured area */
+.leaflet-tooltip.mcomm-lbl { background: none; border: 0; box-shadow: none; padding: 0; color: #2D302F; font: 600 .6875rem/1.2 var(--font-sans, inherit); letter-spacing: .06em; text-transform: uppercase; text-align: center; text-shadow: 0 0 3px rgba(247,245,241,.95), 0 0 6px rgba(247,245,241,.8); pointer-events: none; white-space: nowrap; }
+.leaflet-tooltip.mcomm-lbl::before { display: none; }
+.leaflet-tooltip.mcomm-lbl.is-on { font-size: .75rem; }
+.mcomm-all.mcomm-far .leaflet-tooltip.mcomm-lbl:not(.is-on) { display: none; }
+.mcheck__all { display: flex; align-items: center; gap: .6rem; padding: .55rem .25rem .7rem; margin-bottom: .35rem; border-bottom: 1px solid rgba(45,48,47,.12); font-size: .8125rem; color: #2D302F; cursor: pointer; }
+.mcheck__all input { accent-color: #4A3522; width: 16px; height: 16px; margin: 0; }

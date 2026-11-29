@@ -29,7 +29,7 @@
   ];
 
   // Filter state. Sets for the multi-choice menus.
-  const F = { sort: '', c: 'United Arab Emirates', saved: false, ids: new Set(), q: '', area: new Set(), dev: new Set(), pmin: 0, pmax: 0, pay: new Set(), ho: new Set(), type: new Set(), beds: new Set(), st: new Set() };
+  const F = { outl: false, sort: '', c: 'United Arab Emirates', saved: false, ids: new Set(), q: '', area: new Set(), dev: new Set(), pmin: 0, pmax: 0, pay: new Set(), ho: new Set(), type: new Set(), beds: new Set(), st: new Set() };
   const DEFAULT_ST = ['On Sale', 'Presale (EOI)', 'Start of Sales', 'Announced'];
 
   let data = [], pay = {}, cards = {}, logos = {}, map, cluster, markers = new Map(), listOpen = false;
@@ -43,6 +43,7 @@
     // A shared selection: ?ids=12.345.678 shows only those projects (from someone's saved list).
     F.ids = new Set((p.get('ids') || '').split('.').filter((x) => /^\d+$/.test(x)).slice(0, 200));
     F.pmin = +p.get('pmin') || 0; F.pmax = +p.get('pmax') || 0;
+    F.outl = p.get('outl') === '1';
     F.sort = /^(asc|desc)$/.test(p.get('sort') || '') ? p.get('sort') : '';
     LIST_KEYS.forEach((k) => { F[k] = new Set((p.get(k) || '').split('|').filter(Boolean)); });
     if (!p.has('st')) F.st = new Set(DEFAULT_ST);
@@ -60,6 +61,7 @@
     if (F.pmin) p.set('pmin', F.pmin);
     if (F.pmax) p.set('pmax', F.pmax);
     if (F.sort) p.set('sort', F.sort);
+    if (F.outl) p.set('outl', '1');
     LIST_KEYS.forEach((k) => {
       if (k === 'st' && sameSet(F.st, DEFAULT_ST)) return;
       if (F[k].size || k === 'st') p.set(k, [...F[k]].join('|'));
@@ -234,6 +236,7 @@
     $('[data-map-empty]').hidden = list.length > 0 || F.saved || F.ids.size > 0;
     renderChips();
     writeURL();
+    drawAreas();
     if ((fit || first) && list.length) {
       const b = L.latLngBounds(list.map((p) => [p.la, p.lo]));
       // With no place filter in the UAE, show Dubai rather than the whole world (also after a district is unticked).
@@ -326,6 +329,7 @@
     box.className = 'mpanel__body';
     box.innerHTML = `
       ${searchable ? `<input class="mpanel__find" type="search" placeholder="Search ${esc(MENUS[key].label.toLowerCase())}…" aria-label="Search">` : ''}
+      ${key === 'area' ? `<label class="mcheck__all"><input type="checkbox" data-outl${F.outl ? ' checked' : ''}><span>Show all communities on the map</span></label>` : ''}
       <ul class="mcheck" role="listbox" aria-multiselectable="true">
         ${opts.map((o) => `<li${o.first ? ' class="mcheck__split"' : ''}><label class="${o.n ? '' : 'is-zero'}">
           <input type="checkbox" value="${esc(o.v)}"${F[key].has(o.v) ? ' checked' : ''}>
@@ -335,6 +339,7 @@
       <div class="mpanel__foot"><button type="button" data-clear="${key}">Clear</button><button type="button" class="is-main" data-close-panel>Done</button></div>`;
     box.addEventListener('change', (e) => {
       const cb = e.target.closest('input[type=checkbox]'); if (!cb) return;
+      if (cb.hasAttribute('data-outl')) { F.outl = cb.checked; writeURL(); drawAreas(); return; }
       if (cb.checked) F[key].add(cb.value); else F[key].delete(cb.value);
       lastTick[key] = cb.value;
       // Ticking a district or developer with nothing under the current filters (another country, or
@@ -847,6 +852,78 @@
       return parts.join(' · ');
     },
   };
+
+  /* ------------------------------------------------------- community outlines */
+  // Coloured community areas with their outline and name (29 Nov 2026, like GenieMap). Shown only on the map:
+  // for the ticked districts, or for every community when "Dubai" or "Show all communities on the map" is ticked.
+  // Tapping an area shows its projects in the list. Outlines: data/communities.json (135 Dubai communities,
+  // from github.com/tdaduy2104/dubai-geojson). Districts without an outline there just keep their pins.
+  const AREA_ALIAS = {
+    'dubai investments park': 'Dubai Investment Park', 'maritime city': 'Dubai Maritime City', 'mina rashid': 'Port Rashid',
+    'world of islands': 'The World Islands', 'trade center': 'Trade Centre', 'zabeel 1 2': 'Zabeel', 'jumeirah second': 'Jumeirah',
+    'dubai production city': 'Media Production Zone', 'dubai islands': 'Deira Islands', 'nadd al hamar': 'Nadd Al Hamar',
+    'nad al sheba gardens': 'Nad Al Sheba', 'safa park': 'Al Safa', 'al jaddaf waterfront': 'Al Jaddaf', 'city walk': 'Al Wasl',
+  };
+  const PASTEL = ['#F2D7C4', '#D7E6C6', '#CCDFEE', '#E8D2E4', '#F1E4B4', '#D2E7E0', '#E8D0C6', '#D9D3EC', '#E4E9C2', '#C9E1E8'];
+  let comms = null, commLoad = null, commLayer = null;
+  const nk = (s) => String(s || '').replace(/ /g, ' ').replace(/Н/g, 'H').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const commCache = new Map();
+  function commOf(a) {
+    if (commCache.has(a)) return commCache.get(a);
+    let hit = '';
+    if (comms) {
+      const by = comms._by;
+      const m = /^(.*?)\s*\((.*)\)\s*$/.exec(a);
+      const c = [a].concat(m ? [m[1], m[2]] : []);
+      c.slice().forEach((x) => c.push(x.replace(/^(dubai|the)\s+/i, ''), 'The ' + x, x.replace(/\s+\d+$/, '')));
+      for (const x of c) { const k = nk(x); if (AREA_ALIAS[k]) { hit = AREA_ALIAS[k]; break; } if (by[k]) { hit = by[k]; break; } }
+      commCache.set(a, hit);
+    }
+    return hit;
+  }
+  function loadComms() {
+    if (!commLoad) commLoad = fetch('data/communities.json').then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (d) { d._by = {}; d.features.forEach((f, i) => { f.properties.i = i; d._by[nk(f.properties.n)] = f.properties.n; }); }
+      comms = d; return d;
+    }).catch(() => null);
+    return commLoad;
+  }
+  function drawAreas() {
+    if (!map) return;
+    const all = F.outl || F.area.has('Dubai');
+    if (!all && !F.area.size) { if (commLayer) { map.removeLayer(commLayer); commLayer = null; } return; }
+    loadComms().then((d) => {
+      if (!d) return;
+      const all2 = F.outl || F.area.has('Dubai');
+      const sel = new Set(); F.area.forEach((a) => { const g = commOf(a); if (g) sel.add(g); });
+      if (commLayer) { map.removeLayer(commLayer); commLayer = null; }
+      const feats = d.features.filter((f) => all2 || sel.has(f.properties.n));
+      if (!feats.length) return;
+      if (!map.getPane('mcomm')) { const pn = map.createPane('mcomm'); pn.style.zIndex = 350; }
+      commLayer = L.geoJSON({ type: 'FeatureCollection', features: feats }, {
+        style: (f) => {
+          const on = sel.has(f.properties.n);
+          return { color: '#4A3522', weight: on ? 2.2 : 1.2, opacity: on ? 0.95 : 0.7, fillColor: PASTEL[f.properties.i % PASTEL.length], fillOpacity: on ? 0.5 : 0.34 };
+        },
+        onEachFeature: (f, l) => {
+          l.bindTooltip(esc(f.properties.n), { permanent: true, direction: 'center', className: 'mcomm-lbl' + (sel.has(f.properties.n) ? ' is-on' : ''), pane: 'mcomm' });
+          l.on('click', (e) => { if (e.originalEvent) L.DomEvent.stopPropagation(e); pickComm(f.properties.n); });
+        },
+      }).addTo(map);
+      const ct = map.getContainer();
+      ct.classList.toggle('mcomm-all', all2);
+      const zoomCls = () => ct.classList.toggle('mcomm-far', map.getZoom() < 13);
+      zoomCls(); map.off('zoomend', drawAreas._z); drawAreas._z = zoomCls; map.on('zoomend', zoomCls);
+    });
+  }
+  // Tapping a community: its projects in the list (every district of ours that sits in it).
+  function pickComm(name) {
+    const areas = [...new Set(data.map((p) => p.a).filter((a) => a && commOf(a) === name))];
+    if (!areas.length) return;
+    F.area = new Set(areas); F.c = 'United Arab Emirates';
+    if (!listOpen) toggleList(true);
+    apply(true); refreshPanel();
+  }
 
   /* ------------------------------------------------------------------- start */
   function init() {

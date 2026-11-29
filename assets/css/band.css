@@ -246,3 +246,19 @@ html.btsaved-open { overflow: hidden; }
 /* Currency list in the band: the same on Home and Projects (Projects' design panel turns every <b> white) */
 .btbar__menu li[data-v] b:not(#_o):not(#_o):not(#_x) { color: #2D302F !important; font-weight: 600; }
 .btbar__menu li[aria-selected="true"] b:not(#_o):not(#_o):not(#_x) { color: #2D302F !important; }
+/* Projects page, desktop (30 Nov 2026): two bands, like the map's top.
+   Top: [AI search ............] [Share | Saved] [Currency | Unit]. Below: Emirate, Districts … Status, Clear all, spread full width. */
+@media (min-width: 64rem) {
+  .btbar.btbar--two { height: 5.75rem; margin-top: -2.9rem; }
+  #property-search .btbar--two div.btbar__in:not(#_o):not(#_o):not(#_x) { height: 2.9rem; gap: .6rem; margin-bottom: 0 !important; padding: .4rem 19px !important; }
+  .btbar--two .btbar__ai, .btbar--two:not(.is-pinned) .btbar__ai, .btbar--two .btbar__ai.is-open { flex: 1 1 auto; width: auto; min-width: 0; max-width: none; height: 2.1rem; }
+  .btbar--two .btbar__ai .psearch__mic:not([hidden]) { display: grid; }
+  .btbar--two .btbar__group:not(.btbar__group--pref) { margin-left: .4rem; }
+  .btbar__row2 { position: relative; z-index: 1; display: flex; align-items: center; height: 2.85rem; box-sizing: border-box; padding: 0 19px .45rem; border-top: 1px solid rgba(215, 208, 199, .12); }
+  .btbar--two .btf { flex: 1 1 auto; margin: 0; justify-content: space-between; gap: .5rem; }
+  .btbar--two .btf .btf__chip { flex: 1 1 auto; justify-content: center; }
+  .btbar--two .btf .btf__chip > span { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* both bands always showing (no slide-in on pin) */
+  .btbar--two:not(.is-pinned) .btbar__ai, .btbar--two:not(.is-pinned) .btf__chip, .btbar--two:not(.is-pinned) .btf__reset:not([hidden]) {
+    opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
+}

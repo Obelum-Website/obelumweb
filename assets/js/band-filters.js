@@ -20,9 +20,10 @@
   const PRICE_STEPS = [500000, 750000, 1000000, 1500000, 2000000, 3000000, 4000000, 6000000, 8000000, 10000000, 15000000, 20000000, 30000000, 50000000, 100000000];
   const PAY_OPTS = [['post', 'Post-handover payment plan'], ['b10', 'Down payment 10% or less'], ['b20', 'Down payment 20% or less'], ['h50', '50% or less paid by handover']];
   const UAE_R = ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Ras al-Khaimah', 'Umm al-Quwain', 'Fujairah'];
-  const LIST_KEYS = ['area', 'dev', 'pay', 'ho', 'type', 'beds', 'st'];
+  const TWO = !!$('[data-view-switch]'); // Projects page: two bands (search + buttons on top, menus below) and an Emirate menu (30 Nov 2026)
+  const LIST_KEYS = ['reg', 'area', 'dev', 'pay', 'ho', 'type', 'beds', 'st'];
 
-  const F = { sort: '', pmin: 0, pmax: 0, area: new Set(), dev: new Set(), pay: new Set(), ho: new Set(), type: new Set(), beds: new Set(), st: new Set(DEFAULT_ST), all: false };
+  const F = { sort: '', pmin: 0, pmax: 0, reg: new Set(), area: new Set(), dev: new Set(), pay: new Set(), ho: new Set(), type: new Set(), beds: new Set(), st: new Set(DEFAULT_ST), all: false };
   let data = [], pay = {};
   const uae = (p) => (p.r ? UAE_R.includes(p.r) : p.la >= 22.5 && p.la <= 26.3 && p.lo >= 51.5 && p.lo <= 56.5);
   const hoKey = (p) => (p.st === 'ready' ? 'ready' : p.y ? (p.y >= 2031 ? '2031+' : String(p.y)) : 'tba');
@@ -30,6 +31,7 @@
   function test(p, skip) {
     if (!F.all && !uae(p)) return false;
     if (skip !== 'st' && F.st.size && !F.st.has(p.ss)) return false;
+    if (skip !== 'reg' && F.reg.size && !F.reg.has(p.r)) return false;
     if (skip !== 'area' && F.area.size && !F.area.has(p.a || p.r)) return false;
     if (skip !== 'dev' && F.dev.size && !F.dev.has(p.dv)) return false;
     if (skip !== 'type' && F.type.size && !p.t.some((t) => F.type.has(t))) return false;
@@ -119,6 +121,7 @@
     return box;
   }
   const MENUS = {
+    ...(TWO ? { reg: { label: 'Emirate', panel: () => checklist('reg', UAE_R.map((v) => ({ v, l: v.replace('Ras al-Khaimah', 'Ras Al Khaimah').replace('Umm al-Quwain', 'Umm Al Quwain'), n: countWith('reg', v) })).filter((o) => o.n || F.reg.has(o.v))) } } : {}),
     area: { label: 'Districts', panel: () => checklist('area', topThenAlpha(options((p) => p.a || p.r, 'area', true), 8), true) },
     dev: { label: 'Developers', panel: () => checklist('dev', topThenAlpha(options((p) => p.dv, 'dev', true), 8), true) },
     price: { label: 'Price', panel: pricePanel },
@@ -153,6 +156,7 @@
   const grp = $('[data-bt-saved]', bar) && $('[data-bt-saved]', bar).parentElement, sh = grp && $('[data-share]', grp);
   if (grp && sh && $('[data-view-switch]')) grp.prepend(sh); // Projects: Share | Saved; Home keeps Saved | Share
   bar.classList.add('btbar--filters');
+  if (TWO) { const row = document.createElement('div'); row.className = 'btbar__row2'; row.appendChild(wrap); bar.appendChild(row); bar.classList.add('btbar--two'); }
   // A mouse wheel scrolls the menus sideways when they do not all fit.
   wrap.addEventListener('wheel', (e) => { if (wrap.scrollWidth <= wrap.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; e.preventDefault(); wrap.scrollLeft += e.deltaY; }, { passive: false });
   // The AI search: compact on the left; a click opens it to full width over the filters (a spacer keeps the
@@ -216,7 +220,7 @@
     if (sel.value !== want) { sel.value = want; sel.dispatchEvent(new Event('change')); }
   }
   function clearAll(silent) {
-    F.sort = ''; F.pmin = 0; F.pmax = 0; F.all = false; ['area', 'dev', 'pay', 'ho', 'type', 'beds'].forEach((k) => F[k].clear()); F.st = new Set(DEFAULT_ST);
+    F.sort = ''; F.pmin = 0; F.pmax = 0; F.all = false; ['reg', 'area', 'dev', 'pay', 'ho', 'type', 'beds'].forEach((k) => F[k].clear()); F.st = new Set(DEFAULT_ST);
     if (silent) { mine = false; renderChips(); } else apply();
   }
   // The results' "Filters: …" chip removed, or another search run: the band's menus start over.

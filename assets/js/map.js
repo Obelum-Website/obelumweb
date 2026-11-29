@@ -29,7 +29,7 @@
   ];
 
   // Filter state. Sets for the multi-choice menus.
-  const F = { outl: false, sort: '', c: 'United Arab Emirates', saved: false, ids: new Set(), q: '', area: new Set(), dev: new Set(), pmin: 0, pmax: 0, pay: new Set(), ho: new Set(), type: new Set(), beds: new Set(), st: new Set() };
+  const F = { outl: false, pins: true, sort: '', c: 'United Arab Emirates', saved: false, ids: new Set(), q: '', area: new Set(), dev: new Set(), pmin: 0, pmax: 0, pay: new Set(), ho: new Set(), type: new Set(), beds: new Set(), st: new Set() };
   const DEFAULT_ST = ['On Sale', 'Presale (EOI)', 'Start of Sales', 'Announced'];
 
   let data = [], pay = {}, cards = {}, logos = {}, map, cluster, markers = new Map(), listOpen = false;
@@ -43,7 +43,7 @@
     // A shared selection: ?ids=12.345.678 shows only those projects (from someone's saved list).
     F.ids = new Set((p.get('ids') || '').split('.').filter((x) => /^\d+$/.test(x)).slice(0, 200));
     F.pmin = +p.get('pmin') || 0; F.pmax = +p.get('pmax') || 0;
-    F.outl = p.get('outl') === '1';
+    F.outl = p.get('outl') === '1'; F.pins = p.get('pins') !== '0';
     F.sort = /^(asc|desc)$/.test(p.get('sort') || '') ? p.get('sort') : '';
     LIST_KEYS.forEach((k) => { F[k] = new Set((p.get(k) || '').split('|').filter(Boolean)); });
     if (!p.has('st')) F.st = new Set(DEFAULT_ST);
@@ -62,6 +62,7 @@
     if (F.pmax) p.set('pmax', F.pmax);
     if (F.sort) p.set('sort', F.sort);
     if (F.outl) p.set('outl', '1');
+    if (!F.pins) p.set('pins', '0');
     LIST_KEYS.forEach((k) => {
       if (k === 'st' && sameSet(F.st, DEFAULT_ST)) return;
       if (F[k].size || k === 'st') p.set(k, [...F[k]].join('|'));
@@ -329,7 +330,7 @@
     box.className = 'mpanel__body';
     box.innerHTML = `
       ${searchable ? `<input class="mpanel__find" type="search" placeholder="Search ${esc(MENUS[key].label.toLowerCase())}…" aria-label="Search">` : ''}
-      ${key === 'area' ? `<label class="mcheck__all"><input type="checkbox" data-outl${F.outl ? ' checked' : ''}><span>Show all communities on the map</span></label>` : ''}
+      ${key === 'area' ? `<div class="mcheck__opts"><label class="mcheck__all"><input type="checkbox" data-outl${F.outl ? ' checked' : ''}><span>Show communities</span></label><label class="mcheck__all"><input type="checkbox" data-pins${F.pins ? ' checked' : ''}><span>Show pins</span></label></div>` : ''}
       <ul class="mcheck" role="listbox" aria-multiselectable="true">
         ${opts.map((o) => `<li${o.first ? ' class="mcheck__split"' : ''}><label class="${o.n ? '' : 'is-zero'}">
           <input type="checkbox" value="${esc(o.v)}"${F[key].has(o.v) ? ' checked' : ''}>
@@ -340,6 +341,7 @@
     box.addEventListener('change', (e) => {
       const cb = e.target.closest('input[type=checkbox]'); if (!cb) return;
       if (cb.hasAttribute('data-outl')) { F.outl = cb.checked; writeURL(); drawAreas(); return; }
+      if (cb.hasAttribute('data-pins')) { F.pins = cb.checked; writeURL(); updatePins(); return; }
       if (cb.checked) F[key].add(cb.value); else F[key].delete(cb.value);
       lastTick[key] = cb.value;
       // Ticking a district or developer with nothing under the current filters (another country, or
@@ -891,7 +893,7 @@
   function drawAreas() {
     if (!map) return;
     const all = F.outl || F.area.has('Dubai');
-    if (!all && !F.area.size) { if (commLayer) { map.removeLayer(commLayer); commLayer = null; } return; }
+    if (!all && !F.area.size) { if (commLayer) { map.removeLayer(commLayer); commLayer = null; } updatePins(); return; }
     loadComms().then((d) => {
       if (!d) return;
       const all2 = F.outl || F.area.has('Dubai');
@@ -903,7 +905,8 @@
       commLayer = L.geoJSON({ type: 'FeatureCollection', features: feats }, {
         style: (f) => {
           const on = sel.has(f.properties.n);
-          return { color: '#F7F5F1', weight: on ? 2.6 : 1.4, opacity: on ? 1 : 0.85, fillColor: PASTEL[f.properties.i % PASTEL.length], fillOpacity: on ? 0.62 : 0.5 };
+          const col = PASTEL[f.properties.i % PASTEL.length];
+          return { color: col, weight: on ? 3 : 1.5, opacity: 1, fillColor: col, fillOpacity: on ? 0.6 : 0.42 };
         },
         onEachFeature: (f, l) => {
           l.bindTooltip(esc(f.properties.n), { permanent: true, direction: 'center', className: 'mcomm-lbl' + (sel.has(f.properties.n) ? ' is-on' : ''), pane: 'mcomm' });
@@ -912,9 +915,24 @@
       }).addTo(map);
       const ct = map.getContainer();
       ct.classList.toggle('mcomm-all', all2);
-      const zoomCls = () => ct.classList.toggle('mcomm-far', map.getZoom() < 13);
-      zoomCls(); map.off('zoomend', drawAreas._z); drawAreas._z = zoomCls; map.on('zoomend', zoomCls);
+      updatePins();
     });
+  }
+  // Pins (29 Nov 2026): with the communities on, far away the map shows only the coloured areas and their names;
+  // from PIN_ZOOM in, the project pins appear. "Show pins" off hides them at every zoom. The list always shows
+  // the projects in the map window.
+  const PIN_ZOOM = 13;
+  function updatePins() {
+    if (!map || !cluster) return;
+    const ct = map.getContainer();
+    const far = !!commLayer && map.getZoom() < PIN_ZOOM;
+    const show = F.pins && !far;
+    if (show && !map.hasLayer(cluster)) map.addLayer(cluster);
+    if (!show && map.hasLayer(cluster)) map.removeLayer(cluster);
+    ct.classList.toggle('mcomm-far', far);
+    let hint = ct.querySelector('.mzoom-hint');
+    if (!hint) { hint = document.createElement('button'); hint.type = 'button'; hint.className = 'mzoom-hint'; hint.textContent = 'Zoom in to see the projects'; hint.addEventListener('click', () => map.setZoom(PIN_ZOOM)); ct.appendChild(hint); }
+    hint.hidden = !(F.pins && far);
   }
   // Tapping a community: its projects in the list (every district of ours that sits in it).
   function pickComm(name) {
@@ -957,6 +975,7 @@
       },
     });
     map.addLayer(cluster);
+    map.on('zoomend', updatePins);
     map.on('moveend', renderList);
 
     // Filter bar

@@ -858,13 +858,17 @@
   /* ------------------------------------------------------- community outlines */
   // Coloured community areas with their outline and name (29 Nov 2026, like GenieMap). Shown only on the map:
   // for the ticked districts, or for every community when "Dubai" or "Show all communities on the map" is ticked.
-  // Tapping an area shows its projects in the list. Outlines: data/communities.json (135 Dubai communities,
-  // from github.com/tdaduy2104/dubai-geojson). Districts without an outline there just keep their pins.
+  // Tapping an area shows its projects in the list. Outlines: data/communities.json (200 Dubai communities,
+  // from github.com/QWCIA/data, sub-areas merged, a few filled from github.com/tdaduy2104/dubai-geojson). Districts without an outline there just keep their pins.
   const AREA_ALIAS = {
-    'dubai investments park': 'Dubai Investment Park', 'maritime city': 'Dubai Maritime City', 'mina rashid': 'Port Rashid',
-    'world of islands': 'The World Islands', 'trade center': 'Trade Centre', 'zabeel 1 2': 'Zabeel', 'jumeirah second': 'Jumeirah',
-    'dubai production city': 'Media Production Zone', 'dubai islands': 'Deira Islands', 'nadd al hamar': 'Nadd Al Hamar',
-    'nad al sheba gardens': 'Nad Al Sheba', 'safa park': 'Al Safa', 'al jaddaf waterfront': 'Al Jaddaf', 'city walk': 'Al Wasl',
+    'dubai hills': 'Dubai Hills Estate', 'dubai south': 'Dubai South Residential District', 'dubai motor city': 'Uptown Motorcity',
+    'maritime city': 'Dubai Maritime City', 'mina rashid': 'Al Mina', 'world of islands': 'World Islands', 'meydan nad al sheba 1': 'Meydan City',
+    'mbr district 1': 'District One', 'mbr district 11 meydan south': 'District Eleven', 'damac suncity': 'Damac Sun City', 'damac riverside': 'Riverside',
+    'al jaddaf waterfront': 'Al Jaddaf', 'dubai land residence complex': 'Dubailand Residence Complex', 'nadd al hamar': 'Nad Al Hamar',
+    'nad al sheba gardens': 'Nad Al Sheba', 'safa park': 'Al Safa', 'saih shuaib': 'Saih Shuaib 1', 'zabeel 1 2': 'Zabeel', 'jumeirah second': 'Jumeirah',
+    'dubai investments park': 'Dubai Investment Park', 'dubai international city': 'International City', 'green gate at dubai creek harbour': 'Dubai Creek Harbour',
+    'dubai creek': 'Dubai Creek Harbour', 'azizi riviera at meydan one': 'Meydan One', 'jebel ali freezone extension': 'Jebel Ali Freezone',
+    'hessyan first': 'Hessyan', 'beach front': 'Dubai Harbour', 'port de la mer': 'La Mer', 'dubai expo city': 'Expo City', 'al mamzar': 'Al Mamzar',
   };
   const PASTEL = ['#F4A261', '#8AC27A', '#6FA8DC', '#C88FC4', '#E9C46A', '#5FB8A5', '#E07A5F', '#9D8EDB', '#BFCF5C', '#5DB4D0'];
   let comms = null, commLoad = null, commLayer = null;
@@ -885,7 +889,7 @@
   }
   function loadComms() {
     if (!commLoad) commLoad = fetch('data/communities.json').then((r) => (r.ok ? r.json() : null)).then((d) => {
-      if (d) { d._by = {}; d.features.forEach((f, i) => { f.properties.i = i; d._by[nk(f.properties.n)] = f.properties.n; }); }
+      if (d) { d._by = {}; d.features.forEach((f, i) => { f.properties.i = i; d._by[nk(f.properties.n)] = f.properties.n; const bare = f.properties.n.replace(/\s*\(.*\)\s*$/, ''); if (!d._by[nk(bare)]) d._by[nk(bare)] = f.properties.n; }); }
       comms = d; return d;
     }).catch(() => null);
     return commLoad;
@@ -928,17 +932,59 @@
     for (let i = 1; i < w.length; i++) { const a = w.slice(0, i).join(' '), b = w.slice(i).join(' '); const m = Math.max(a.length, b.length); if (m < bl) { bl = m; best = [a, b]; } }
     return best;
   }
+  // Outer rings of a community as [lng, lat] lists, for "is this point inside it?".
+  function ringsOf(l) {
+    if (l._rg) return l._rg;
+    const g = l.feature.geometry, polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+    return (l._rg = polys.map((pp) => pp[0]));
+  }
+  function inside(l, ll) {
+    const x = ll.lng, y = ll.lat;
+    return ringsOf(l).some((r) => {
+      let c = false;
+      for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+        const [xi, yi] = r[i], [xj, yj] = r[j];
+        if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
+      }
+      return c;
+    });
+  }
+  // The name sits in the middle of the part of the community you can see, so a community you are zoomed into
+  // always shows its name on screen, and its size follows that visible part.
   function fitLabels() {
     if (!commLayer || !map) return;
+    const vb = map.getBounds();
     commLayer.eachLayer((l) => {
       const t = l.getTooltip && l.getTooltip(); const el = t && t.getElement && t.getElement(); if (!el) return;
-      const b = l.getBounds(), a = map.latLngToContainerPoint(b.getNorthWest()), z = map.latLngToContainerPoint(b.getSouthEast());
-      const w = Math.abs(z.x - a.x) * 0.62, h = Math.abs(z.y - a.y) * 0.5;
-      const pick = (lines) => Math.min(20, w / (Math.max(...lines.map((x) => x.length)) * 0.66), h / (lines.length * 1.2));
+      const lb = l.getBounds();
+      if (!vb.intersects(lb)) { el.style.display = 'none'; return; }
+      const sw = L.latLng(Math.max(vb.getSouth(), lb.getSouth()), Math.max(vb.getWest(), lb.getWest()));
+      const ne = L.latLng(Math.min(vb.getNorth(), lb.getNorth()), Math.min(vb.getEast(), lb.getEast()));
+      const ib = L.latLngBounds(sw, ne);
+      // A point inside the community, as near the middle of the visible part as possible.
+      let at = ib.getCenter();
+      if (!inside(l, at)) {
+        let best = null, bd = Infinity; const c = at;
+        for (let i = 1; i < 8; i++) for (let j = 1; j < 8; j++) {
+          const q = L.latLng(sw.lat + ((ne.lat - sw.lat) * i) / 8, sw.lng + ((ne.lng - sw.lng) * j) / 8);
+          if (!inside(l, q)) continue;
+          const d = (q.lat - c.lat) ** 2 + (q.lng - c.lng) ** 2; if (d < bd) { bd = d; best = q; }
+        }
+        if (!best) { el.style.display = 'none'; return; }
+        at = best;
+      }
+      // Room around that point inside the community (scanned left/right and up/down within the visible part).
+      const run = (dx, dy) => { let k = 0; for (; k < 24; k++) { const q = L.latLng(at.lat + dy * (k + 1), at.lng + dx * (k + 1)); if (!ib.contains(q) || !inside(l, q)) break; } return k; };
+      const sx = (ne.lng - sw.lng) / 24, sy = (ne.lat - sw.lat) / 24;
+      const cw = Math.min(run(-sx, 0), run(sx, 0)) * 2 + 1, ch = Math.min(run(0, -sy), run(0, sy)) * 2 + 1;
+      const a = map.latLngToContainerPoint(ib.getNorthWest()), z = map.latLngToContainerPoint(ib.getSouthEast());
+      const w = (Math.abs(z.x - a.x) * cw) / 24 * 0.85, h = (Math.abs(z.y - a.y) * ch) / 24 * 0.6;
+      const pick = (lines) => Math.min(22, w / (Math.max(...lines.map((x) => x.length)) * 0.66), h / (lines.length * 1.2));
       const one = [l.feature.properties.n], two = l._lines;
       const f1 = pick(one), f2 = two.length > 1 ? pick(two) : 0;
       const lines = f2 > f1 ? two : one, fs = Math.max(f1, f2);
       if (fs < 7.5) { el.style.display = 'none'; return; }
+      t.setLatLng(at);
       el.style.display = ''; el.style.fontSize = fs.toFixed(1) + 'px';
       el.innerHTML = lines.map(esc).join('<br>');
     });
@@ -1001,7 +1047,7 @@
     });
     map.addLayer(cluster);
     map.on('zoomend', updatePins);
-    map.on('zoomend', fitLabels);
+    map.on('moveend', fitLabels);
     map.on('moveend', renderList);
 
     // Filter bar

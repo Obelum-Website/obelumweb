@@ -776,3 +776,6 @@
   .mapapp .mlist-ctl { transition: bottom .25s ease, opacity .2s ease; }
   .mapapp .mlist-ctl.is-wait { opacity: 0; transition: none; }
 }
+/* Done in every drop-down: medium grey (Smoke), desktop and phone (30 Nov 2026) */
+.mpanel__foot button.is-main:not(#_o):not(#_o) { background: #8E8B85 !important; border-color: #8E8B85 !important; color: #F7F5F1 !important; }
+.mpanel__foot button.is-main:not(#_o):not(#_o):hover { background: #7A7772 !important; border-color: #7A7772 !important; color: #F7F5F1 !important; }

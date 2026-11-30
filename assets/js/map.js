@@ -1156,9 +1156,23 @@
     const bb = L.latLngBounds(pts.map((p) => [p.la, p.lo]));
     map.panTo(bb.getCenter(), { animate: true, duration: 0.6 });
   }
+  // 'No projects in this area.' — a small banner that goes after 2 s, or at the next tap/click anywhere (30 Nov 2026)
+  function noProjects() {
+    const stage = $('.mapapp .mstage'); if (!stage) return;
+    let t = $('.mtoast', stage);
+    if (!t) { t = document.createElement('div'); t.className = 'mtoast'; t.setAttribute('role', 'status'); t.textContent = 'No projects in this area.'; stage.appendChild(t); }
+    clearTimeout(noProjects.t); document.removeEventListener('pointerdown', noProjects.off, true);
+    const hide = () => { t.classList.remove('is-on'); clearTimeout(noProjects.t); document.removeEventListener('pointerdown', noProjects.off, true); };
+    noProjects.off = (e) => { if (!t.contains(e.target)) hide(); };
+    void t.offsetWidth; t.classList.add('is-on'); // reflow first so it fades in
+    setTimeout(() => document.addEventListener('pointerdown', noProjects.off, true), 0);
+    noProjects.t = setTimeout(hide, 2000);
+  }
   function pickComm(id) {
-    const areas = [...new Set(data.filter((p) => p.a && commOf(p.a, p.r || 'Dubai') === id).map((p) => p.a))];
-    if (!areas.length) return;
+    const inIt = data.filter((p) => p.a && commOf(p.a, p.r || 'Dubai') === id);
+    const areas = [...new Set(inIt.map((p) => p.a))];
+    if (!inIt.some((p) => test(p, 'area'))) { noProjects(); return; } // nothing there (with the other filters): say so, keep the selection as it is
+
     F.area = new Set(areas); F.c = 'United Arab Emirates';
     if (!listOpen) toggleList(true);
     apply(false); refreshPanel();

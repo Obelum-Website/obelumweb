@@ -779,3 +779,6 @@
 /* Done in every drop-down: medium grey (Smoke), desktop and phone (30 Nov 2026) */
 .mpanel__foot button.is-main:not(#_o):not(#_o) { background: #8E8B85 !important; border-color: #8E8B85 !important; color: #F7F5F1 !important; }
 .mpanel__foot button.is-main:not(#_o):not(#_o):hover { background: #7A7772 !important; border-color: #7A7772 !important; color: #F7F5F1 !important; }
+/* 'No projects in this area.' banner (30 Nov 2026) */
+.mapapp .mtoast { position: absolute; left: 50%; top: 4.5rem; z-index: 900; transform: translate(-50%, -.4rem); padding: .6rem 1.1rem; border-radius: 999px; background: rgba(45, 48, 47, .94); color: #F7F5F1; font: 600 .82rem/1.2 var(--sans, "Montserrat", sans-serif); letter-spacing: .02em; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.3); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.mapapp .mtoast.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }

@@ -1172,10 +1172,18 @@
   function goEmirate(r) {
     // To where that emirate's projects are (Fujairah's only one is up in Dibba, far from the city), so they are on screen.
     const pts = data.filter((p) => p.r === r && p.la != null && test(p, 'reg'));
-    let at = EMIRATE_AT[r], z = Math.min(map.getZoom(), 12);
-    if (pts.length) { const bb = L.latLngBounds(pts.map((p) => [p.la, p.lo])); at = bb.getCenter(); z = Math.min(z, map.getBoundsZoom(bb.pad(0.15))); }
-    if (!at) return;
-    map.flyTo(at, z, { duration: 1.4, easeLinearity: 0.2 });
+    // 30 Nov 2026: zooms in (or out) so the emirate's projects fill the part of the map you can see, list aside.
+    if (pts.length) {
+      // the main cluster: a few far-off projects (an island resort, Al Ain) don't zoom the whole emirate out
+      const q = (arr, f) => { const v = arr.slice().sort((x, y) => x - y); return v[Math.min(v.length - 1, Math.max(0, Math.round(f * (v.length - 1))))]; };
+      const las = pts.map((p) => p.la), los = pts.map((p) => p.lo), cut = pts.length >= 12 ? 0.04 : 0;
+      const bb = L.latLngBounds([q(las, cut), q(los, cut)], [q(las, 1 - cut), q(los, 1 - cut)]), vm = visMid(), mr = map.getContainer().getBoundingClientRect();
+      const padR = Math.max(0, mr.right - (2 * vm.x - mr.left)) + 40;
+      map.flyToBounds(bb, { paddingTopLeft: [60, 70], paddingBottomRight: [padR, 70], maxZoom: 14, duration: 1.4, easeLinearity: 0.2 });
+      return;
+    }
+    const at = EMIRATE_AT[r]; if (!at) return;
+    map.flyTo(at, 11, { duration: 1.4, easeLinearity: 0.2 });
   }
   // Bring the chosen district into view without zooming: pan only when none of its projects is on screen.
   function showArea() {

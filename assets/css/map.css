@@ -861,3 +861,21 @@
   .mapapp .mlist__head strong .mlist__area { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
 .mlist__sold { white-space: nowrap; }
+/* Desktop side list (30 Nov 2026): cards 25% smaller, still two across; the list itself narrower */
+@media (min-width: 52.01rem) {
+  .mapapp .mstage { --listw: min(30rem, 34vw); }
+  .mapapp.is-narrow .mstage { --listw: min(16rem, 30vw); }
+  .mapapp .mlist__body { grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: .75rem; padding: .75rem; }
+  .mapapp.is-narrow .mlist__body { grid-template-columns: 1fr; }
+  .mapapp .mlist__body .mcard { zoom: .75; }
+}
+@media (min-width: 52.01rem) {
+  .mapapp .mstage { --listw: min(28rem, 32vw); }
+  /* narrower list head: count on the left (may wrap), Sort and Hide list on the right */
+  .mapapp .mlist__head { grid-template-columns: 1fr auto; gap: .5rem; padding: .6rem .75rem; }
+  .mapapp .mlist__head > span:first-child { display: none; }
+  .mapapp .mlist__head strong { grid-column: 1; text-align: left; white-space: normal; font-size: .76rem; line-height: 1.35; min-width: 0; }
+  .mapapp .mlist__acts { grid-column: 2; gap: .35rem; }
+  .mapapp .mlist__head .mlist__sort, .mapapp .mlist__head .mlist__hide { padding: .3rem .55rem; font-size: .58rem; }
+  .mapapp .msort:not([hidden]) { right: 6.5rem; }
+}

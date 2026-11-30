@@ -497,6 +497,8 @@
     pn.classList.toggle('mpanel--layers', key === 'layers'); // compact Layers menu (30 Nov 2026)
     pn.innerHTML = `<div class="mpanel__head"><strong>${esc(MENUS[key].label)}</strong></div>`;
     pn.appendChild(MENUS[key].panel());
+    // Desktop (30 Nov 2026): no Clear / Done row; Clear sits top right, level with the menu's title. A click outside closes it.
+    { const fc = pn.querySelector('.mpanel__foot [data-clear]'); if (fc) { const hc = fc.cloneNode(true); hc.className = 'mpanel__hclear'; pn.querySelector('.mpanel__head').appendChild(hc); } }
     pn.hidden = false;
     document.querySelectorAll('[data-menu]').forEach((b) => b.setAttribute('aria-expanded', String(b === btn)));
     // The panel drops down under its chip, only as tall as its content (desktop and phones).
@@ -1253,7 +1255,7 @@
         rotateControl: { closeOnZeroBearing: true, position: 'bottomright' } } : {})).setView([25.13, 55.25], 11);
     L.control.zoom({ position: 'bottomright' }).addTo(map);
     // With districts chosen, a tap or click on the map outside them clears the districts and every district shows again.
-    map.on('click', () => { if (F.area.size) { F.area.clear(); picked = null; apply(false); refreshPanel(); } }); // desktop too (30 Nov 2026)
+    map.on('click', () => { if (openKey) return hidePanel(); /* a click on the map first closes an open menu */ if (F.area.size) { F.area.clear(); picked = null; apply(false); refreshPanel(); } }); // desktop too (30 Nov 2026)
     // The compass (point north again) sits top left, right after the locate button (28 Nov 2026).
     if (map.rotateControl && map.rotateControl.getContainer) { const rc = map.rotateControl.getContainer(), tools = $('.mtools'); if (rc && tools) { rc.classList.add('mtools__north'); tools.appendChild(rc); } }
     // Layers button between Locate and the compass: opens the Layers menu (Show Districts / Show Pins), desktop and phones (30 Nov 2026)
@@ -1307,6 +1309,7 @@
     cluster.on('animationend', () => setTimeout(fitLabels, 60)); // names re-placed once the pins have settled
     map.on('zoomend', updatePins);
     map.on('moveend', fitLabels);
+    map.on('dragstart', () => { if (openKey) hidePanel(); });
     const reMid = () => { const h = $('.mzoom-hint'); if (h) placeMid(h, map.getContainer()); };
     addEventListener('resize', reMid); map.on('moveend', reMid); setTimeout(reMid, 600); setTimeout(reMid, 1500);
     { const li = $('.mapapp .mlist'); if (li) li.addEventListener('transitionend', reMid); }

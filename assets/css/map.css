@@ -907,3 +907,6 @@
   .mapapp .mtop__group .mtop__btn { padding-left: .7rem; padding-right: .7rem; }
   .mapapp .mtop__name { font-size: .92rem; }
 }
+/* DIMeX logo in place of the title (30 Nov 2026) */
+.mapapp .mtop__name .mtop__logo { display: block; height: 2.85rem; width: auto; }
+@media (min-width: 52.01rem) and (max-width: 82rem) { .mapapp .mtop__name .mtop__logo { height: 2.5rem; } }

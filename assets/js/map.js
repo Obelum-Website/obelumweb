@@ -355,7 +355,7 @@
       if (!F.area.size && !F.dev.size) F.c = 'United Arab Emirates';
       // Districts (29 Nov 2026): the map stays where it is, no zoom; if the district is off screen it pans to it.
       // Districts (29 Nov 2026): the map stays exactly where it is. Emirate: it glides over to that emirate.
-      if (key === 'area') apply(false);
+      if (key === 'area') { apply(false); if (cb.checked) goDistrict(cb.value); } // ticked: glide over to it; unticked: the map stays (30 Nov 2026)
       else if (key === 'reg') { apply(false); if (cb.checked) goEmirate(cb.value); }
       else apply(key === 'dev');
       refreshPanel();
@@ -1184,6 +1184,16 @@
     setTimeout(() => document.addEventListener('pointerdown', noProjects.off, true), 0);
     noProjects.t = setTimeout(hide, 2000);
   }
+  // A district ticked in the menu: the map glides to it, never zooming in (zooms out only if it would not fit).
+  function goDistrict(a) {
+    const pts = data.filter((p) => (p.a || p.r) === a && p.la != null && p.lo != null).map((p) => [p.la, p.lo]);
+    let bb = pts.length ? L.latLngBounds(pts) : null;
+    const id = commOf(a, regionOf(a));
+    if (commLayer && id) commLayer.eachLayer((l) => { if (l.feature && l.feature.properties.id === id) bb = bb ? bb.extend(l.getBounds()) : l.getBounds(); });
+    if (!bb || !bb.isValid()) return;
+    const z = Math.min(map.getZoom(), map.getBoundsZoom(bb.pad(0.1)));
+    map.flyTo(bb.getCenter(), z, { duration: 0.9, easeLinearity: 0.25 });
+  }
   let picked = null;
   function pickComm(id, lay) {
     // Projects of this community: by their district's name, and also every pin that stands inside its outline
@@ -1351,13 +1361,14 @@
       const place = () => { if (wide.matches) { if (srch.parentNode !== tools) tools.insertBefore(srch, tools.firstChild); } else if (srch.parentNode !== bar) bar.insertBefore(srch, bar.firstChild); };
       place(); wide.addEventListener('change', place);
     })();
-    // Phones: a Sort button at the right of the list's title line (29 Nov 2026) -> Price: Min < Max / Max > Min.
+    // Sort button (phones 29 Nov, desktop 30 Nov 2026) -> Price: Min < Max / Max > Min.
     (() => {
       const head = $('.mlist__head'); if (!head || $('[data-map-sort]', head)) return;
       const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mlist__sort'; btn.dataset.mapSort = '';
       btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
       btn.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 16.5V7.5M6.6 9.9L9 7.5l2.4 2.4M15 7.5v9M12.6 14.1L15 16.5l2.4-2.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sort</span>';
-      head.appendChild(btn);
+      const hideB = $('.mlist__hide', head);
+      if (hideB) { const acts = document.createElement('div'); acts.className = 'mlist__acts'; hideB.before(acts); acts.append(btn, hideB); } else head.appendChild(btn); // desktop: Sort left of Hide list (30 Nov 2026)
       const menu = document.createElement('div'); menu.className = 'msort'; menu.hidden = true; menu.setAttribute('role', 'menu');
       head.appendChild(menu);
       const draw = () => { menu.innerHTML = `<p class="msort__label">Price</p>${[['asc', 'Min &lt; Max'], ['desc', 'Max &gt; Min']].map(([v, l]) => `<button type="button" role="menuitemradio" aria-checked="${F.sort === v}" data-sort-pick="${v}" class="${F.sort === v ? 'is-on' : ''}">${l}</button>`).join('')}`; btn.classList.toggle('is-on', !!F.sort); };

@@ -825,3 +825,18 @@
   .mtool--rot button:hover { background: rgba(179, 159, 116, .28); }
   .mtool--rot button:active { background: rgba(179, 159, 116, .5); }
 }
+/* Sort on desktop (30 Nov 2026): left of Hide list, same pill style; its small menu drops under it */
+.mlist__acts { display: contents; }
+@media (min-width: 52.01rem) {
+  .mapapp .mlist__head { position: relative; }
+  .mapapp .mlist__acts { display: flex; align-items: center; gap: .45rem; justify-self: end; grid-column: 3; }
+  .mapapp .mlist__head .mlist__sort { display: inline-flex; align-items: center; gap: .35rem; padding: .32rem .7rem; border: 1px solid #D7D0C7; border-radius: 999px; background: #fff; color: #2D302F; font: 600 .62rem/1 var(--sans, "Montserrat", sans-serif); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+  .mapapp .mlist__head .mlist__sort svg { width: 14px !important; height: 14px !important; min-width: 14px; flex: none; display: block !important; color: #7A5938; }
+  .mapapp .mlist__head .mlist__sort:hover { border-color: #B39F74; }
+  .mapapp .mlist__head .mlist__sort.is-on { background: #D7D0C7; border-color: #D7D0C7; }
+  .mapapp .msort:not([hidden]) { display: block; position: absolute; right: 7.5rem; top: calc(100% - .2rem); z-index: 20; min-width: 10rem; padding: .5rem; border-radius: 14px; background: rgba(247, 245, 241, .97); border: 1px solid #D7D0C7; box-shadow: 0 10px 28px rgba(0,0,0,.18); }
+  .mapapp .msort__label { margin: .2rem .4rem .4rem; font: 500 .6rem/1 var(--sans, "Montserrat", sans-serif); letter-spacing: .14em; text-transform: uppercase; color: #8E8B85; }
+  .mapapp .msort button { display: block; width: 100%; text-align: left; padding: .55rem .6rem; border: 0; border-radius: 9px; background: none; color: #2D302F; font: 400 .84rem/1 var(--sans, "Montserrat", sans-serif); cursor: pointer; }
+  .mapapp .msort button:hover { background: rgba(215, 208, 199, .5); }
+  .mapapp .msort button.is-on { background: rgba(179, 159, 116, .2); font-weight: 600; }
+}

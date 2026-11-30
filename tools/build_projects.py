@@ -75,6 +75,21 @@ for f in raws:
 PIN_FIX = {2546: (24.90989, 54.89016), 3212: (24.90699, 54.88405)}  # Bayn by Ora, Y Views at Bayn (30 Nov 2026)
 for i, (la, lo) in PIN_FIX.items():
     if i in db: db[i]["la"], db[i]["lo"] = la, lo
+# Card prices from the project's own unit list (30 Nov 2026): Reelly's project summary price is sometimes out of date
+# (e.g. Jumeirah Residences Emirates Towers said "from 20.66M" while its units list a 2-bed at 6.78M), so the price,
+# size and bedroom ranges come from data/p/<id>.json units when there are any, the same numbers the details page shows.
+def from_units(p):
+    f = os.path.join(os.path.dirname(os.path.abspath(out)), "p", f"{p['id']}.json")
+    if not os.path.exists(f): return
+    try: units = [u for u in json.load(open(f)).get("units", []) if u.get("p1")]
+    except Exception: return
+    if not units: return
+    p["p1"] = min(u["p1"] for u in units); p["p2"] = max(u.get("p2") or u["p1"] for u in units)
+    sz = [v for u in units for v in (u.get("s1"), u.get("s2")) if v]
+    if sz: p["s1"], p["s2"] = min(sz), max(sz)
+    bd = [u["beds"] for u in units if isinstance(u.get("beds"), (int, float))]
+    if bd: p["b1"], p["b2"] = min(bd), max(bd)
+for p in db.values(): from_units(p)
 projects = sorted(db.values(), key=lambda p: p["id"])
 latest = max((p["u"] or "" for p in projects), default="")
 json.dump({"updated": latest, "count": len(projects), "projects": [compact(p) for p in projects]},

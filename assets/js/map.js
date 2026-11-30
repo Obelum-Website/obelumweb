@@ -1228,8 +1228,8 @@
       canRotate ? { rotate: true, touchRotate: true, shiftKeyRotate: true, bearing: 0,
         rotateControl: { closeOnZeroBearing: true, position: 'bottomright' } } : {})).setView([25.13, 55.25], 11);
     L.control.zoom({ position: 'bottomright' }).addTo(map);
-    // Phone (30 Nov 2026): with districts chosen, a tap on the map outside them clears the districts and every district shows again.
-    map.on('click', () => { if (phone.matches && F.area.size) { F.area.clear(); apply(false); refreshPanel(); } });
+    // With districts chosen, a tap or click on the map outside them clears the districts and every district shows again.
+    map.on('click', () => { if (F.area.size) { F.area.clear(); picked = null; apply(false); refreshPanel(); } }); // desktop too (30 Nov 2026)
     // The compass (point north again) sits top left, right after the locate button (28 Nov 2026).
     if (map.rotateControl && map.rotateControl.getContainer) { const rc = map.rotateControl.getContainer(), tools = $('.mtools'); if (rc && tools) { rc.classList.add('mtools__north'); tools.appendChild(rc); } }
     // Layers button between Locate and the compass: opens the Layers menu (Show Districts / Show Pins), desktop and phones (30 Nov 2026)

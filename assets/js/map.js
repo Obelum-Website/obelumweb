@@ -988,7 +988,7 @@
           // The World and Dubai Islands (29 Nov 2026): the outline files have only one shape around all the islands, so it is drawn as a
           // light dashed ring with almost no fill, letting the real islands on the photo show through.
           if (SEA_RINGS.has(f.properties.id)) return { color: '#F7F5F1', weight: on ? 2 : 1.3, opacity: 0.85, dashArray: '3 7', lineCap: 'round', fillColor: col, fillOpacity: on ? 0.16 : 0.05 };
-          return { color: col, weight: on ? 3 : 1.5, opacity: 1, fillColor: col, fillOpacity: on ? 0.6 : 0.42 };
+          return { color: col, weight: on ? 3 : 1.5, opacity: 1, fillColor: col, fillOpacity: on ? (phone.matches ? 0.6 : 0.27) : 0.42 }; // desktop: a chosen district gets lighter (15 points less), not darker (30 Nov 2026)
         },
         onEachFeature: (f, l) => {
           l.bindTooltip(esc(f.properties.n), { permanent: true, direction: 'center', className: 'mcomm-lbl' + (sel.has(f.properties.id) ? ' is-on' : ''), pane: 'mcomm' });

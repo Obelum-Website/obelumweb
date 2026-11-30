@@ -897,7 +897,7 @@
   /* ------------------------------------------------------- community outlines */
   // Coloured community areas with their outline and name (29 Nov 2026, like GenieMap). Shown only on the map:
   // for the ticked districts, or for every community when "Dubai" or "Show all communities on the map" is ticked.
-  // Tapping an area shows its projects in the list. Outlines: data/communities.json (200 Dubai communities,
+  // Tapping an area shows its projects in the list. Outlines: data/communities.json (249 Dubai communities — 49 more from Dubai Municipality's map on 30 Nov 2026, the airport and desert ones too —
   // from github.com/QWCIA/data, sub-areas merged, a few filled from github.com/tdaduy2104/dubai-geojson;
   // other emirates from Who's On First neighbourhoods (github.com/whosonfirst-data/whosonfirst-data-admin-ae)). Districts without an outline there just keep their pins.
   const AREA_ALIAS = {
@@ -945,7 +945,7 @@
     return hit;
   }
   function loadComms() {
-    if (!commLoad) commLoad = fetch('data/communities.json').then((r) => (r.ok ? r.json() : null)).then((d) => {
+    if (!commLoad) commLoad = fetch('data/communities.json?v=3').then((r) => (r.ok ? r.json() : null)).then((d) => {
       if (d) {
         d._by = {};
         d.features.forEach((f, i) => {

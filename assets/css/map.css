@@ -795,3 +795,11 @@
 /* 'No Projects in this area.' (30 Nov 2026): light grey at 80%, in the middle of the map showing */
 .mapapp .mtoast { background: rgba(215, 208, 199, .8); color: #2D302F; transform: translate(-50%, calc(-50% - .4rem)); }
 .mapapp .mtoast.is-on { transform: translate(-50%, -50%); }
+/* Phones (30 Nov 2026): locate, compass and layers closer and a bit smaller, clear of the Hide menu tab */
+@media (max-width: 52rem) {
+  .mapapp .mtools { left: .6rem; top: .6rem; gap: .25rem; }
+  .mapapp .mtools .mtool, .mapapp .mtools .mtools__north a, .mapapp .mtools .mtool--layers { width: 1.9rem !important; height: 1.9rem !important; min-width: 0; }
+  .mapapp .mtools .mtool { padding: 0 !important; display: grid; place-items: center; }
+  .mapapp .mtools .mtool svg { width: 15px !important; height: 15px !important; flex: none; }
+  .mapapp .mtools .mtools__north a { background-size: 60% !important; }
+}

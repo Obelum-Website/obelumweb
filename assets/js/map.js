@@ -974,6 +974,7 @@
       const regs = new Set([...F.area].filter((a) => EMIRATES.includes(a))); // e.g. "Dubai" or "Abu Dhabi" ticked: all of it
       if (!F.area.size) F.reg.forEach((r) => regs.add(r)); // Emirate menu: all that emirate's districts
       const sel = new Set(); F.area.forEach((a) => { if (EMIRATES.includes(a)) return; const g = commOf(a, regionOf(a)); if (g) sel.add(g); });
+      if (picked && picked.key === [...F.area].sort().join('|')) sel.add(picked.id);
       if (commLayer) { map.removeLayer(commLayer); commLayer = null; }
       // A district chosen: only that district is drawn (29 Nov 2026); none chosen: all of them (Show Districts).
       const chosen = sel.size || regs.size;
@@ -992,7 +993,7 @@
         onEachFeature: (f, l) => {
           l.bindTooltip(esc(f.properties.n), { permanent: true, direction: 'center', className: 'mcomm-lbl' + (sel.has(f.properties.id) ? ' is-on' : ''), pane: 'mcomm' });
           l._lines = splitName(f.properties.n);
-          l.on('click', (e) => { if (e.originalEvent) L.DomEvent.stopPropagation(e); pickComm(f.properties.id); });
+          l.on('click', (e) => { if (e.originalEvent) L.DomEvent.stopPropagation(e); pickComm(f.properties.id, l); });
         },
       }).addTo(map);
       const ct = map.getContainer();
@@ -1044,6 +1045,10 @@
     const ps = map.getSize(), rc = map.getContainer().getBoundingClientRect();
     const X0 = Math.max(0, -rc.left) + 10, X1 = Math.min(ps.x, innerWidth - rc.left) - 10;
     const Y0 = Math.max(0, -rc.top) + 46, Y1 = Math.min(ps.y, innerHeight - rc.top) - 56;
+    // Pins on screen (30 Nov 2026): a name is placed clear of them where it can be.
+    const pinR = cluster && map.hasLayer(cluster) ? [...map.getContainer().querySelectorAll('.leaflet-marker-pane .leaflet-marker-icon')].map((e) => { const r = e.getBoundingClientRect(); return [r.left - rc.left - 4, r.top - rc.top - 4, r.right - rc.left + 4, r.bottom - rc.top + 4]; }).filter((r) => r[2] > r[0]) : [];
+    const onPin = (x, y) => pinR.some((r) => x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]);
+    let avoid = true;
     commLayer.eachLayer((l) => {
       const t = l.getTooltip && l.getTooltip(); const el = t && t.getElement && t.getElement(); if (!el) return;
       const hide = () => { el.style.display = 'none'; };
@@ -1068,7 +1073,8 @@
         const ca = Math.cos((ang * Math.PI) / 180), sa = Math.sin((ang * Math.PI) / 180);
         for (let i = 0; i <= 6; i++) for (const j of [-1, 0, 1]) {
           const dx = (i / 6 - 0.5) * w, dy = (j * h) / 2;
-          if (!inPx(cx + dx * ca - dy * sa, cy + dx * sa + dy * ca)) return false;
+          const px = cx + dx * ca - dy * sa, py = cy + dx * sa + dy * ca;
+          if (!inPx(px, py) || (avoid && onPin(px, py))) return false;
         }
         return true;
       };
@@ -1086,7 +1092,7 @@
       }
       cand.sort((p1, p2) => p2.s - p1.s);
       let pick = null;
-      for (const q of cand.slice(0, 6)) { pick = tryAt(q.x, q.y, 0); if (pick) break; }
+      for (const q of cand.slice(0, pinR.length ? 120 : 6)) { pick = tryAt(q.x, q.y, 0); if (pick) break; }
       // 2. Narrow or slanted communities (29 Nov 2026): the name turns to run along the community's length.
       if (!pick) {
         const P = [];
@@ -1108,6 +1114,12 @@
           // A few more spots along the length.
           for (let k = 1; !pick && k <= 4; k++) for (const sg of [1, -1]) { if (!pick) pick = tryAt(cx + sg * k * 3 * st * ux, cy + sg * k * 3 * st * uy, ang); }
         }
+      }
+      if (!pick && avoid && pinR.length) { // no spot clear of every pin: the one covering the fewest
+        avoid = false; let best = 1e9;
+        const hits = (o) => pinR.filter((r) => r[2] > o.cx - o.wh[0] / 2 && r[0] < o.cx + o.wh[0] / 2 && r[3] > o.cy - o.wh[1] / 2 && r[1] < o.cy + o.wh[1] / 2).length;
+        for (const q of cand.slice(0, 60)) { const o = tryAt(q.x, q.y, 0); if (o) { const h = hits(o); if (h < best) { best = h; pick = o; if (!h) break; } } }
+        avoid = true;
       }
       if (pick) pick.at = map.containerPointToLatLng([pick.cx, pick.cy]);
       const ang = pick ? pick.ang : 0, at = pick && pick.at;
@@ -1172,12 +1184,20 @@
     setTimeout(() => document.addEventListener('pointerdown', noProjects.off, true), 0);
     noProjects.t = setTimeout(hide, 2000);
   }
-  function pickComm(id) {
-    const inIt = data.filter((p) => p.a && commOf(p.a, p.r || 'Dubai') === id);
+  let picked = null;
+  function pickComm(id, lay) {
+    // Projects of this community: by their district's name, and also every pin that stands inside its outline
+    // (some projects carry a district name that differs from the outline's, 30 Nov 2026).
+    const byName = data.filter((p) => p.a && commOf(p.a, p.r || 'Dubai') === id);
+    const bb = lay && lay.getBounds && lay.getBounds();
+    const byPin = bb ? data.filter((p) => p.la != null && p.lo != null && bb.contains([p.la, p.lo]) && test(p, 'area') && p.ss !== 'Out of Stock' && inside(lay, L.latLng(p.la, p.lo))) : [];
+    const inIt = [...new Set([...byName, ...byPin])];
+    byPin.forEach((p) => { if (!p.a && lay.feature) p.a = lay.feature.properties.n; }); // a pin with no district name takes the outline's
     const areas = [...new Set(inIt.map((p) => p.a))];
     if (!inIt.some((p) => test(p, 'area') && p.ss !== 'Out of Stock' && p.la != null && p.lo != null)) { noProjects(); return; } // none available (sold out never counts): banner, no empty list // nothing there (with the other filters): say so, keep the selection as it is
 
     F.area = new Set(areas); F.c = 'United Arab Emirates';
+    picked = { id, key: [...F.area].sort().join('|') }; // the tapped outline stays lit even when its projects' district names differ
     if (!listOpen) toggleList(true);
     apply(false); refreshPanel();
   }
@@ -1238,6 +1258,7 @@
       },
     });
     map.addLayer(cluster);
+    cluster.on('animationend', () => setTimeout(fitLabels, 60)); // names re-placed once the pins have settled
     map.on('zoomend', updatePins);
     map.on('moveend', fitLabels);
     map.on('rotate', fitLabels); // turning the map moves the names too (29 Nov 2026)

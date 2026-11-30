@@ -792,3 +792,6 @@
 /* Layers button, right of the compass (30 Nov 2026): same round see-through button as locate and north */
 .mtools .mtool--layers { width: 2.3rem; height: 2.3rem; padding: 0; display: grid; place-items: center; border-radius: 50%; background: rgba(247, 245, 241, .7) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #2D302F; }
 .mtools .mtool--layers[aria-expanded="true"] { background: #2D302F !important; color: #F7F5F1; }
+/* 'No Projects in this area.' (30 Nov 2026): light grey at 80%, in the middle of the map showing */
+.mapapp .mtoast { background: rgba(215, 208, 199, .8); color: #2D302F; transform: translate(-50%, calc(-50% - .4rem)); }
+.mapapp .mtoast.is-on { transform: translate(-50%, -50%); }

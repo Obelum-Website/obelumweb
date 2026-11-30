@@ -1164,6 +1164,9 @@
     clearTimeout(noProjects.t); document.removeEventListener('pointerdown', noProjects.off, true);
     const hide = () => { t.classList.remove('is-on'); clearTimeout(noProjects.t); document.removeEventListener('pointerdown', noProjects.off, true); };
     noProjects.off = (e) => { if (!t.contains(e.target)) hide(); };
+    // In the middle of the map that is showing (the list, when open, takes part of the stage)
+    const mr = map.getContainer().getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    t.style.left = `${mr.left - sr.left + mr.width / 2}px`; t.style.top = `${mr.top - sr.top + mr.height / 2}px`;
     void t.offsetWidth; t.classList.add('is-on'); // reflow first so it fades in
     setTimeout(() => document.addEventListener('pointerdown', noProjects.off, true), 0);
     noProjects.t = setTimeout(hide, 2000);

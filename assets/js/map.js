@@ -1190,6 +1190,8 @@
       canRotate ? { rotate: true, touchRotate: true, shiftKeyRotate: true, bearing: 0,
         rotateControl: { closeOnZeroBearing: true, position: 'bottomright' } } : {})).setView([25.13, 55.25], 11);
     L.control.zoom({ position: 'bottomright' }).addTo(map);
+    // Phone (30 Nov 2026): with districts chosen, a tap on the map outside them clears the districts and every district shows again.
+    map.on('click', () => { if (phone.matches && F.area.size) { F.area.clear(); apply(false); refreshPanel(); } });
     // The compass (point north again) sits top left, right after the locate button (28 Nov 2026).
     if (map.rotateControl && map.rotateControl.getContainer) { const rc = map.rotateControl.getContainer(), tools = $('.mtools'); if (rc && tools) { rc.classList.add('mtools__north'); tools.appendChild(rc); } }
     if (map.attributionControl) map.attributionControl.setPrefix(false); // no 'Leaflet' link; the imagery credit stays (tiny, see map.css)

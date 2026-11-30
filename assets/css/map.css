@@ -846,10 +846,12 @@
   .mapapp .mzoom-hint:hover { background: rgba(215, 208, 199, .85); }
 }
 /* Desktop map menus (30 Nov 2026): no Clear / Done row at the bottom; Clear top right beside the title */
-.mpanel__hclear { display: none; }
+/* Every drop-down menu, desktop and phone (30 Nov 2026): Clear in the top right corner; the bottom row keeps the grip and Done */
+.mpanel .mpanel__head { position: relative; }
+.mpanel .mpanel__head .mpanel__hclear { position: absolute; top: .75rem; right: .9rem; display: inline-block; margin: 0; padding: .25rem 0; border: 0; background: none; color: #7A5938; font: 600 .62rem/1 var(--sans, "Montserrat", sans-serif) !important; letter-spacing: .14em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.mpanel .mpanel__head .mpanel__hclear:hover { color: #2D302F; }
+.mpanel .mpanel__foot [data-clear] { visibility: hidden; }
 @media (min-width: 52.01rem) {
   .mapapp .mpanel .mpanel__foot { display: none !important; }
-  .mapapp .mpanel .mpanel__head .mpanel__hclear { display: inline-block; margin-left: auto; padding: .2rem 0; border: 0; background: none; color: #7A5938; font: 600 .62rem/1 var(--sans, "Montserrat", sans-serif) !important; letter-spacing: .14em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  .mapapp .mpanel .mpanel__head .mpanel__hclear:hover { color: #2D302F; }
   .mapapp .mpanel .mpanel__body { padding-bottom: .5rem; }
 }

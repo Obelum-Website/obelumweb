@@ -253,6 +253,7 @@
     }
     pn.innerHTML = `<div class="mpanel__head"><strong>${esc(MENUS[key].label)}</strong></div>`;
     pn.appendChild(MENUS[key].panel());
+    { const fc = pn.querySelector('.mpanel__foot [data-clear]'); if (fc) { const hc = fc.cloneNode(true); hc.className = 'mpanel__hclear'; pn.querySelector('.mpanel__head').appendChild(hc); } } // Clear: top right corner (30 Nov 2026)
     pn.hidden = false;
     wrap.querySelectorAll('[data-bmenu]').forEach((b) => b.setAttribute('aria-expanded', String(b === btn)));
     const r = btn.getBoundingClientRect();

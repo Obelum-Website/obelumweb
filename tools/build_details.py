@@ -52,6 +52,9 @@ def detailed(p):
         g["n"] += 1
         for lo, hi, a, z in (("p1", "p2", "from_price_aed", "to_price_aed"), ("s1", "s2", "from_size_sqft", "to_size_sqft")):
             for v in (num(u.get(a)), num(u.get(z))):
+                # 30 Nov 2026: sizes no unit of that kind can have (a 2-bed of 100 sq ft) are typing slips in the source: skipped
+                if v and lo == "s1" and isinstance(b, (int, float)) and ((b <= 1 and v < 200) or (b >= 2 and v < 400) or (b >= 3 and v < 650)):
+                    continue
                 if v:
                     g[lo] = v if g[lo] is None else min(g[lo], v)
                     g[hi] = v if g[hi] is None else max(g[hi], v)

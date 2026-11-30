@@ -89,7 +89,30 @@ def from_units(p):
     if sz: p["s1"], p["s2"] = min(sz), max(sz)
     bd = [u["beds"] for u in units if isinstance(u.get("beds"), (int, float))]
     if bd: p["b1"], p["b2"] = min(bd), max(bd)
-for p in db.values(): from_units(p)
+# Handover (30 Nov 2026): the year used by the Handover filter is the year the card and details show (the developer's
+# handover, data/p/<id>.json "handover"), not Reelly's construction end; a project whose handover is still to come
+# is never marked Ready.
+MON = {m: i for i, m in enumerate(["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"], 1)}
+TODAY = (2026, 11)
+def handover(p):
+    f = os.path.join(os.path.dirname(os.path.abspath(out)), "p", f"{p['id']}.json")
+    if not os.path.exists(f): return
+    try: det = json.load(open(f))
+    except Exception: return
+    h = (det.get("handover") or "").strip().upper()
+    if not h and det.get("end"): # no handover written: the construction end date ("2027-03-13")
+        y, mo = int(det["end"][:4]), int(det["end"][5:7])
+        if (y, mo) > TODAY and p.get("st") == "ready": p["st"] = "offplan"
+        return
+    if not h: return
+    if h == "READY": p["st"] = "ready"; return
+    m = re.search(r"(20\d\d)", h)
+    if not m: return
+    y = int(m.group(1)); q = re.search(r"Q([1-4])", h); mo = re.search(r"\b([A-Z]{3})\b", h)
+    month = (int(q.group(1)) * 3) if q else MON.get(mo.group(1), 12) if mo else 12
+    p["y"] = y
+    if (y, month) > TODAY and p.get("st") == "ready": p["st"] = "offplan"
+for p in db.values(): from_units(p); handover(p)
 projects = sorted(db.values(), key=lambda p: p["id"])
 latest = max((p["u"] or "" for p in projects), default="")
 json.dump({"updated": latest, "count": len(projects), "projects": [compact(p) for p in projects]},

@@ -923,7 +923,7 @@
     'Abu Dhabi': { 'reem island': 'Al Reem Island', 'al raha beach': 'Al Raha', 'al saadiyat island': 'Al Saadiyat Island' },
     Ajman: { 'al zorah city': 'Al Zawarah', 'al yasmeen': 'Yasmeen', 'al heliow': 'Al Helio', 'al nuaimia 1 2': 'Al Nuaimia' },
     'Umm al-Quwain': { 'al rawdah': 'Al Rowdah' },
-    'Ras al-Khaimah': { 'rak central': 'Rak City' },
+    'Ras al-Khaimah': { 'rak central': 'Rak City', 'al hamra village': 'Al Jazeera Al Hamra', 'al jazeera al hamra industrial': 'Al Jazeera Al Hamra' },
   };
   // Each outline has an id: its name in Dubai, "Emirate|Name" elsewhere (names repeat between emirates).
   const fid = (f) => (f.properties.r && f.properties.r !== 'Dubai' ? f.properties.r + '|' : '') + f.properties.n;
@@ -948,7 +948,7 @@
     return hit;
   }
   function loadComms() {
-    if (!commLoad) commLoad = fetch('data/communities.json?v=3').then((r) => (r.ok ? r.json() : null)).then((d) => {
+    if (!commLoad) commLoad = fetch('data/communities.json?v=4').then((r) => (r.ok ? r.json() : null)).then((d) => {
       if (d) {
         d._by = {};
         d.features.forEach((f, i) => {

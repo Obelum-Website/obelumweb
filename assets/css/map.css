@@ -879,7 +879,7 @@
   .mapapp .mlist__head .mlist__sort, .mapapp .mlist__head .mlist__hide { padding: .3rem .55rem; font-size: .58rem; }
   .mapapp .msort:not([hidden]) { right: 6.5rem; }
 }
-/* Desktop title "DIME — Dubai Investor Map Explorer." (30 Nov 2026): two short lines, so the AI search keeps its room */
+/* Desktop title "DIMeX — Dubai Investor Map & Estates eXplorer" (30 Nov 2026): two short lines, so the AI search keeps its room */
 @media (min-width: 52.01rem) {
-  .mapapp .mtop__name { white-space: normal; max-width: 13.5rem; font-size: 1.05rem; line-height: 1.15; }
+  .mapapp .mtop__name { white-space: normal; max-width: 15.5rem; font-size: 1.05rem; line-height: 1.15; }
 }

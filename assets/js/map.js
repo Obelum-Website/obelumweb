@@ -1140,7 +1140,7 @@
   // Pins (29 Nov 2026): with the communities on, far away the map shows only the coloured areas and their names;
   // from PIN_ZOOM in, the project pins appear. "Show pins" off hides them at every zoom. The list always shows
   // the projects in the map window.
-  const PIN_ZOOM = 13;
+  const PIN_ZOOM = 12.5; // half steps allowed (zoomSnap 0.5) so Palm Jumeirah to Arabian Ranches fits with its pins
   function updatePins() {
     if (!map || !cluster) return;
     const ct = map.getContainer();
@@ -1150,8 +1150,21 @@
     if (!show && map.hasLayer(cluster)) map.removeLayer(cluster);
     ct.classList.toggle('mcomm-far', far);
     let hint = ct.querySelector('.mzoom-hint');
-    if (!hint) { hint = document.createElement('button'); hint.type = 'button'; hint.className = 'mzoom-hint'; hint.textContent = 'Zoom in to see the projects'; hint.addEventListener('click', () => map.setZoom(PIN_ZOOM)); ct.appendChild(hint); }
-    hint.hidden = !(F.pins && far);
+    if (!hint) {
+      hint = document.createElement('button'); hint.type = 'button'; hint.className = 'mzoom-hint'; hint.textContent = 'Zoom in to see the projects';
+      // 30 Nov 2026: flies in over Palm Jumeirah to Arabian Ranches (close enough for the pins); once used, never shown again
+      hint.addEventListener('click', () => {
+        hintDone = true; try { localStorage.setItem('obelum-zoomhint', '1'); } catch (e) { /* private mode */ }
+        hint.hidden = true;
+        const bb = L.latLngBounds([25.03, 55.11], [25.145, 55.31]), vm = visMid(), mr = map.getContainer().getBoundingClientRect();
+        const padR = Math.max(0, mr.right - (2 * vm.x - mr.left));
+        const cz = map._getBoundsCenterZoom ? map._getBoundsCenterZoom(bb, { paddingTopLeft: [40, 60], paddingBottomRight: [padR + 40, 60] }) : { center: bb.getCenter(), zoom: PIN_ZOOM };
+        prefetchView(bb, Math.max(PIN_ZOOM, cz.zoom));
+        map.flyTo(cz.center, Math.max(PIN_ZOOM, cz.zoom), { duration: 1.4, easeLinearity: 0.2 });
+      });
+      ct.appendChild(hint);
+    }
+    hint.hidden = hintDone || !(F.pins && far);
     placeMid(hint, ct);
   }
   // The middle of the part of the map you can see: on desktop the side list covers the map's right side (30 Nov 2026).
@@ -1185,6 +1198,7 @@
       n++;
     }
   }
+  let hintDone = false; try { hintDone = localStorage.getItem('obelum-zoomhint') === '1'; } catch (e) { /* private mode */ }
   function prefetchView(bb, z) { prefetch(bb, z); prefetch(bb, z - 1, 40); }
   function prefetchEmirates() {
     const go = () => UAE_R.forEach((r, i) => setTimeout(() => {
@@ -1287,7 +1301,7 @@
     // Two-finger rotate on phones and tablets (leaflet-rotate). A compass button appears while the map
     // is turned; tapping it points north again. On desktop: hold Shift and drag, or Shift+Alt+arrows.
     const canRotate = !!(L.Map.prototype.setBearing);
-    map = L.map($('[data-map]'), Object.assign({ zoomControl: false, worldCopyJump: !canRotate, minZoom: 3 },
+    map = L.map($('[data-map]'), Object.assign({ zoomControl: false, worldCopyJump: !canRotate, minZoom: 3, zoomSnap: 0.5 },
       canRotate ? { rotate: true, touchRotate: true, shiftKeyRotate: true, bearing: 0,
         rotateControl: { closeOnZeroBearing: true, position: 'bottomright' } } : {})).setView([25.13, 55.25], 11);
     L.control.zoom({ position: 'bottomright' }).addTo(map);

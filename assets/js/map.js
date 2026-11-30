@@ -224,7 +224,7 @@
     return near.length >= list.length * 0.6 ? L.latLngBounds(near.map((p) => [p.la, p.lo])) : null;
   }
 
-  let first = true, totalShown = 0;
+  let first = true, totalShown = 0, soldShown = 0;
   function apply(fit) {
     // "Saved" with nothing saved (e.g. an old ?saved=1 link): show every project instead of an empty map.
     if (F.saved && !(S().saved && S().saved.size)) { F.saved = false; fit = true; }
@@ -232,6 +232,7 @@
     // The total counts every project under the other filters whatever its sale status (On sale, EOI, Start of sales,
     // Announced and Sold out), as Nico asked on 29 Nov 2026.
     totalShown = data.reduce((n, p) => n + (test(p, 'st') ? 1 : 0), 0);
+    soldShown = data.reduce((n, p) => n + (p.ss === 'Out of Stock' && test(p, 'st') && !test(p) ? 1 : 0), 0); // in the total but hidden by Status
     cluster.clearLayers();
     cluster.addLayers(list.map((p) => markers.get(p.id)).filter(Boolean));
     $('[data-map-count]').textContent = `${totalShown.toLocaleString()} ${totalShown === 1 ? 'project' : 'projects'}`;
@@ -585,7 +586,7 @@
       nm.textContent = ar.length <= 2 ? ar.join(' · ') : `${ar.slice(0, 2).join(' · ')} +${ar.length - 2}`;
       $('[data-map-list-count]').prepend(nm);
     }
-    if (!fixed) { const of = document.createElement('span'); of.className = 'mlist__of'; of.textContent = `, of ${totalShown.toLocaleString()} ${totalShown === 1 ? 'project' : 'projects'}`; $('[data-map-list-count]').appendChild(of); }
+    if (!fixed) { const of = document.createElement('span'); of.className = 'mlist__of'; of.textContent = `, of ${totalShown.toLocaleString()} ${totalShown === 1 ? 'project' : 'projects'}` + (soldShown ? '. ' : ''); if (soldShown) { const so = document.createElement('span'); so.className = 'mlist__sold'; so.textContent = `(${soldShown.toLocaleString()} Sold out)`; of.appendChild(so); } /* sold-out count, 30 Nov 2026 */ $('[data-map-list-count]').appendChild(of); }
     // 1–3 projects: a narrow one-card-wide list; 4 or more: the wide two-column list.
     const narrow = inView.length <= 3, app = $('.mapapp');
     if (app.classList.contains('is-narrow') !== narrow) {

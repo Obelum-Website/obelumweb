@@ -855,3 +855,9 @@
   .mapapp .mpanel .mpanel__foot { display: none !important; }
   .mapapp .mpanel .mpanel__body { padding-bottom: .5rem; }
 }
+/* Phones: the count line may wrap ("… (40 Sold out)"), the district name stays on one line */
+@media (max-width: 52rem) {
+  .mapapp .mlist__head strong { white-space: normal; line-height: 1.35; }
+  .mapapp .mlist__head strong .mlist__area { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+.mlist__sold { white-space: nowrap; }

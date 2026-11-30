@@ -604,6 +604,7 @@
     if (tab) { tab.setAttribute('aria-expanded', String(listOpen)); tab.setAttribute('aria-label', listOpen ? 'Hide project list' : 'Show project list'); tab.querySelector('span').textContent = listOpen ? 'Hide list' : 'Show list'; }
     if (listOpen) renderList(); // cards first, so the list opens straight to its real height
     setTimeout(() => { map.invalidateSize(); renderList(); }, 260);
+    setTimeout(() => { const h = $('.mzoom-hint'); if (h) placeMid(h, map.getContainer()); }, 330); // re-centred once the list has slid
     sizeList();
   }
 
@@ -1148,6 +1149,19 @@
     let hint = ct.querySelector('.mzoom-hint');
     if (!hint) { hint = document.createElement('button'); hint.type = 'button'; hint.className = 'mzoom-hint'; hint.textContent = 'Zoom in to see the projects'; hint.addEventListener('click', () => map.setZoom(PIN_ZOOM)); ct.appendChild(hint); }
     hint.hidden = !(F.pins && far);
+    placeMid(hint, ct);
+  }
+  // The middle of the part of the map you can see: on desktop the side list covers the map's right side (30 Nov 2026).
+  function visMid() {
+    const mr = map.getContainer().getBoundingClientRect(); let right = mr.right;
+    const li = $('.mapapp .mlist');
+    if (li && $('.mapapp').classList.contains('is-list') && matchMedia('(min-width: 52.01rem)').matches) { const lr = li.getBoundingClientRect(); if (lr.width && lr.left > mr.left && lr.left < right) right = lr.left; }
+    return { x: (mr.left + right) / 2, y: mr.top + mr.height / 2 };
+  }
+  function placeMid(el, host) {
+    if (!el || !matchMedia('(min-width: 52.01rem)').matches) { if (el) { el.style.left = ''; el.style.top = ''; } return; }
+    const m = visMid(), hr = host.getBoundingClientRect();
+    el.style.left = `${m.x - hr.left}px`; el.style.top = `${m.y - hr.top}px`;
   }
   // Tapping a community: its projects in the list (every district of ours that sits in it).
   // The middle of each emirate's property areas, for the Emirate menu (29 Nov 2026).
@@ -1178,8 +1192,8 @@
     const hide = () => { t.classList.remove('is-on'); clearTimeout(noProjects.t); document.removeEventListener('pointerdown', noProjects.off, true); };
     noProjects.off = (e) => { if (!t.contains(e.target)) hide(); };
     // In the middle of the map that is showing (the list, when open, takes part of the stage)
-    const mr = map.getContainer().getBoundingClientRect(), sr = stage.getBoundingClientRect();
-    t.style.left = `${mr.left - sr.left + mr.width / 2}px`; t.style.top = `${mr.top - sr.top + mr.height / 2}px`;
+    const vm = visMid(), sr = stage.getBoundingClientRect();
+    t.style.left = `${vm.x - sr.left}px`; t.style.top = `${vm.y - sr.top}px`;
     void t.offsetWidth; t.classList.add('is-on'); // reflow first so it fades in
     setTimeout(() => document.addEventListener('pointerdown', noProjects.off, true), 0);
     noProjects.t = setTimeout(hide, 2000);
@@ -1293,6 +1307,9 @@
     cluster.on('animationend', () => setTimeout(fitLabels, 60)); // names re-placed once the pins have settled
     map.on('zoomend', updatePins);
     map.on('moveend', fitLabels);
+    const reMid = () => { const h = $('.mzoom-hint'); if (h) placeMid(h, map.getContainer()); };
+    addEventListener('resize', reMid); map.on('moveend', reMid); setTimeout(reMid, 600); setTimeout(reMid, 1500);
+    { const li = $('.mapapp .mlist'); if (li) li.addEventListener('transitionend', reMid); }
     map.on('rotate', fitLabels); // turning the map moves the names too (29 Nov 2026)
     map.on('moveend', renderList);
 

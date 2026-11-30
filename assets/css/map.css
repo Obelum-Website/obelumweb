@@ -883,3 +883,11 @@
 @media (min-width: 52.01rem) {
   .mapapp .mtop__name { white-space: normal; max-width: 15.5rem; font-size: 1.05rem; line-height: 1.15; }
 }
+/* Desktop narrow list (1–3 projects, 30 Nov 2026): Sort and Hide list on top, the district and count below at full width */
+@media (min-width: 52.01rem) {
+  .mapapp.is-narrow .mlist__head { grid-template-columns: 1fr; row-gap: .45rem; }
+  .mapapp.is-narrow .mlist__acts { grid-column: 1; grid-row: 1; justify-self: end; }
+  .mapapp.is-narrow .mlist__head strong { grid-column: 1; grid-row: 2; }
+  .mapapp.is-narrow .mlist__head strong .mlist__area { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mapapp.is-narrow .msort:not([hidden]) { top: 2.6rem; right: 6.5rem; }
+}

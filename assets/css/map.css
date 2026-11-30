@@ -803,3 +803,15 @@
   .mapapp .mtools .mtool svg { width: 15px !important; height: 15px !important; flex: none; }
   .mapapp .mtools .mtools__north a { background-size: 60% !important; }
 }
+/* Layers menu, compact (30 Nov 2026): narrow card, small title, tight rows, slim footer — same look as the other menus */
+.mapapp .mpanel.mpanel--layers { width: 14.5rem !important; min-width: 0 !important; max-width: calc(100% - 1rem); }
+.mapapp .mpanel--layers .mpanel__head { padding: .7rem .9rem .3rem !important; }
+.mapapp .mpanel--layers .mpanel__head strong { font-size: 1.15rem !important; }
+.mapapp .mpanel--layers .mpanel__head strong::after { width: 1.6rem !important; margin-top: .3rem !important; }
+.mapapp .mpanel--layers .mcheck { margin: .2rem .55rem .5rem !important; padding: 0 !important; }
+.mapapp .mpanel--layers .mcheck { gap: .25rem !important; }
+.mapapp .mpanel--layers .mcheck label { padding: .45rem .6rem !important; font-size: .82rem !important; min-height: 0 !important; }
+.mapapp .mpanel--layers .mcheck input { width: 1.05rem !important; height: 1.05rem !important; }
+.mapapp .mpanel--layers .mpanel__foot { padding: .45rem .8rem !important; min-height: 0 !important; }
+.mapapp .mpanel--layers .mpanel__foot button { padding: .4rem .9rem !important; font-size: .62rem !important; }
+.mapapp .mpanel--layers .dd-grip { width: 2.2rem !important; }

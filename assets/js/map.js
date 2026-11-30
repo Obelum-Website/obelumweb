@@ -494,6 +494,7 @@
     if (openKey === key) return hidePanel();
     openKey = key;
     const pn = panel();
+    pn.classList.toggle('mpanel--layers', key === 'layers'); // compact Layers menu (30 Nov 2026)
     pn.innerHTML = `<div class="mpanel__head"><strong>${esc(MENUS[key].label)}</strong></div>`;
     pn.appendChild(MENUS[key].panel());
     pn.hidden = false;
@@ -1174,7 +1175,7 @@
   function pickComm(id) {
     const inIt = data.filter((p) => p.a && commOf(p.a, p.r || 'Dubai') === id);
     const areas = [...new Set(inIt.map((p) => p.a))];
-    if (!inIt.some((p) => test(p, 'area'))) { noProjects(); return; } // nothing there (with the other filters): say so, keep the selection as it is
+    if (!inIt.some((p) => test(p, 'area') && p.ss !== 'Out of Stock' && p.la != null && p.lo != null)) { noProjects(); return; } // none available (sold out never counts): banner, no empty list // nothing there (with the other filters): say so, keep the selection as it is
 
     F.area = new Set(areas); F.c = 'United Arab Emirates';
     if (!listOpen) toggleList(true);
@@ -1211,13 +1212,13 @@
     map.on('click', () => { if (phone.matches && F.area.size) { F.area.clear(); apply(false); refreshPanel(); } });
     // The compass (point north again) sits top left, right after the locate button (28 Nov 2026).
     if (map.rotateControl && map.rotateControl.getContainer) { const rc = map.rotateControl.getContainer(), tools = $('.mtools'); if (rc && tools) { rc.classList.add('mtools__north'); tools.appendChild(rc); } }
-    // Layers button right of the compass: opens the Layers menu (Show Districts / Show Pins), desktop and phones (30 Nov 2026)
+    // Layers button between Locate and the compass: opens the Layers menu (Show Districts / Show Pins), desktop and phones (30 Nov 2026)
     { const tools = $('.mtools');
       if (tools && !$('[data-map-layers]', tools)) {
         const lb = document.createElement('button'); lb.type = 'button'; lb.className = 'mtool mtool--layers'; lb.dataset.mapLayers = ''; lb.dataset.menu = 'layers';
         lb.setAttribute('aria-label', 'Map layers'); lb.setAttribute('aria-expanded', 'false');
         lb.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5 21 8.5l-9 5-9-5z"/><path d="M5.6 11.1 3 12.5l9 5 9-5-2.6-1.4"/><path d="M5.6 15.1 3 16.5l9 5 9-5-2.6-1.4"/></svg>';
-        tools.appendChild(lb);
+        const loc = $('[data-map-locate]', tools); tools.insertBefore(lb, loc ? loc.nextSibling : tools.firstChild); // Locate, Layers, compass
       } }
     if (map.attributionControl) map.attributionControl.setPrefix(false); // no 'Leaflet' link; the imagery credit stays (tiny, see map.css)
     const sat = L.layerGroup([

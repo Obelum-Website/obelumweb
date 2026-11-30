@@ -122,7 +122,7 @@
   }
   const MENUS = {
     ...(TWO ? { reg: { label: 'Emirate', panel: () => checklist('reg', UAE_R.map((v) => ({ v, l: v.replace('Ras al-Khaimah', 'Ras Al Khaimah').replace('Umm al-Quwain', 'Umm Al Quwain'), n: countWith('reg', v) }))) } /* all seven emirates always listed (30 Nov 2026) */ } : {}),
-    area: { label: 'Districts', panel: () => checklist('area', topThenAlpha(options((p) => p.a || p.r, 'area', true), 8), true) },
+    area: { label: 'Districts', panel: () => checklist('area', topThenAlpha(options((p) => p.a || p.r, 'area', true).filter((o) => !UAE_R.includes(o.v) || F.area.has(o.v)), 8), true) },
     dev: { label: 'Developers', panel: () => checklist('dev', topThenAlpha(options((p) => p.dv, 'dev', true), 8), true) },
     price: { label: 'Price', panel: pricePanel },
     pay: { label: 'Payments', panel: () => checklist('pay', PAY_OPTS.map(([v, l]) => ({ v, l, n: countWith('pay', v) }))) },
@@ -184,7 +184,7 @@
       if (k === 'area' || k === 'dev') {
         let n = b.querySelector('.mchip__n'); if (!n) { n = document.createElement('b'); n.className = 'mchip__n'; b.appendChild(n); }
         const get = k === 'area' ? (p) => p.a || p.r : (p) => p.dv;
-        const seen = new Set(); data.forEach((p) => { const v = get(p); if (v) seen.add(v); });
+        const seen = new Set(); data.forEach((p) => { const v = get(p); if (v && !(k === 'area' && UAE_R.includes(v))) seen.add(v); });
         n.textContent = seen.size.toLocaleString(); n.hidden = !!s || !seen.size;
       }
     });

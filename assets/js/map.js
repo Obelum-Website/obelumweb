@@ -263,7 +263,7 @@
     layers: { label: 'Layers', panel: layersPanel },
     // Emirate (29 Nov 2026, desktop): Dubai, Abu Dhabi, Sharjah... The Districts menu then lists that emirate's districts.
     reg: { label: 'Emirate', panel: () => checklist('reg', UAE_R.map((v) => ({ v, l: v.replace('Ras al-Khaimah', 'Ras Al Khaimah').replace('Umm al-Quwain', 'Umm Al Quwain'), n: countWith('reg', v) }))) } /* all seven emirates always listed (30 Nov 2026) */,
-    area: { label: 'Districts', panel: () => checklist('area', options((p) => p.a || p.r, 'area', true).sort((a, b) => a.l.localeCompare(b.l)), true) },
+    area: { label: 'Districts', panel: () => checklist('area', options((p) => p.a || p.r, 'area', true).filter((o) => !UAE_R.includes(o.v) || F.area.has(o.v)).sort((a, b) => a.l.localeCompare(b.l)), true) },
     dev: { label: 'Developers', panel: () => checklist('dev', topThenAlpha(options((p) => p.dv, 'dev', true).filter((o) => o.n > 0 || F.dev.has(o.v)), 15), true, true) },
     price: { label: 'Price', panel: pricePanel },
     pay: { label: 'Payments', panel: () => checklist('pay', PAY_OPTS.map(([k, l]) => ({ v: k, l, n: countWith('pay', k) }))) },
@@ -480,7 +480,7 @@
         let n = b.querySelector('.mchip__n');
         if (!n) { n = document.createElement('b'); n.className = 'mchip__n'; b.appendChild(n); }
         const get = k === 'area' ? (p) => p.a || p.r : (p) => p.dv;
-        const seen = new Set(); data.forEach((p) => { const v = get(p); if (v) seen.add(v); }); // whole catalogue
+        const seen = new Set(); data.forEach((p) => { const v = get(p); if (v && !(k === 'area' && UAE_R.includes(v))) seen.add(v); }); // whole catalogue
         n.textContent = seen.size.toLocaleString(); n.hidden = !!s || !seen.size;
       }
     });

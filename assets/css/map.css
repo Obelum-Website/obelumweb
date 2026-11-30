@@ -782,3 +782,13 @@
 /* 'No projects in this area.' banner (30 Nov 2026) */
 .mapapp .mtoast { position: absolute; left: 50%; top: 4.5rem; z-index: 900; transform: translate(-50%, -.4rem); padding: .6rem 1.1rem; border-radius: 999px; background: rgba(45, 48, 47, .94); color: #F7F5F1; font: 600 .82rem/1.2 var(--sans, "Montserrat", sans-serif); letter-spacing: .02em; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.3); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
 .mapapp .mtoast.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+/* Phones (30 Nov 2026): list title never runs under Sort. District name on its own line, full width, cut with "…";
+   the count below it on the left, with Sort beside it on the right. */
+@media (max-width: 52rem) {
+  .mapapp .mlist__head strong { display: block; min-width: 0; overflow: hidden; text-align: left; white-space: nowrap; text-overflow: ellipsis; padding-right: 6rem; }
+  .mapapp .mlist__head strong .mlist__area { margin-right: -6rem; text-overflow: ellipsis; }
+  .mapapp .mlist__head .mlist__sort { top: auto; bottom: .55rem; translate: none; }
+}
+/* Layers button, right of the compass (30 Nov 2026): same round see-through button as locate and north */
+.mtools .mtool--layers { width: 2.3rem; height: 2.3rem; padding: 0; display: grid; place-items: center; border-radius: 50%; background: rgba(247, 245, 241, .7) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #2D302F; }
+.mtools .mtool--layers[aria-expanded="true"] { background: #2D302F !important; color: #F7F5F1; }

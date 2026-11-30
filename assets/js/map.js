@@ -1208,6 +1208,14 @@
     map.on('click', () => { if (phone.matches && F.area.size) { F.area.clear(); apply(false); refreshPanel(); } });
     // The compass (point north again) sits top left, right after the locate button (28 Nov 2026).
     if (map.rotateControl && map.rotateControl.getContainer) { const rc = map.rotateControl.getContainer(), tools = $('.mtools'); if (rc && tools) { rc.classList.add('mtools__north'); tools.appendChild(rc); } }
+    // Layers button right of the compass: opens the Layers menu (Show Districts / Show Pins), desktop and phones (30 Nov 2026)
+    { const tools = $('.mtools');
+      if (tools && !$('[data-map-layers]', tools)) {
+        const lb = document.createElement('button'); lb.type = 'button'; lb.className = 'mtool mtool--layers'; lb.dataset.mapLayers = ''; lb.dataset.menu = 'layers';
+        lb.setAttribute('aria-label', 'Map layers'); lb.setAttribute('aria-expanded', 'false');
+        lb.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5 21 8.5l-9 5-9-5z"/><path d="M5.6 11.1 3 12.5l9 5 9-5-2.6-1.4"/><path d="M5.6 15.1 3 16.5l9 5 9-5-2.6-1.4"/></svg>';
+        tools.appendChild(lb);
+      } }
     if (map.attributionControl) map.attributionControl.setPrefix(false); // no 'Leaflet' link; the imagery credit stays (tiny, see map.css)
     const sat = L.layerGroup([
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics' }),

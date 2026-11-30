@@ -1240,6 +1240,28 @@
         lb.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5 21 8.5l-9 5-9-5z"/><path d="M5.6 11.1 3 12.5l9 5 9-5-2.6-1.4"/><path d="M5.6 15.1 3 16.5l9 5 9-5-2.6-1.4"/></svg>';
         const loc = $('[data-map-locate]', tools); tools.insertBefore(lb, loc ? loc.nextSibling : tools.firstChild); // Locate, Layers, compass
       } }
+    // Desktop (30 Nov 2026): a round button in two halves after the compass. Left half turns the map clockwise,
+    // right half counter-clockwise, 15 degrees a click (held down: keeps turning).
+    { const tools = $('.mtools');
+      if (canRotate && tools && !$('.mtool--rot', tools)) {
+        const rot = document.createElement('div'); rot.className = 'mtool--rot'; rot.setAttribute('role', 'group'); rot.setAttribute('aria-label', 'Turn the map');
+        rot.innerHTML = '<button type="button" data-rot="15" aria-label="Turn the map clockwise"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 19.6A8 8 0 0 1 9.2 4.6"/><path d="M8.2 2.6 11.6 4.4 9.6 7.6" /></svg></button>'
+          + '<button type="button" data-rot="-15" aria-label="Turn the map counter-clockwise"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 19.6A8 8 0 0 0 14.8 4.6"/><path d="M15.8 2.6 12.4 4.4 14.4 7.6" /></svg></button>';
+        tools.appendChild(rot);
+        let hold = null;
+        const turn = (d) => { // steps add up even while the last one is still turning
+          const to = (((turn.to != null ? turn.to : map.getBearing()) + d) % 360 + 360) % 360; turn.to = to;
+          clearTimeout(turn.t); turn.t = setTimeout(() => { turn.to = null; }, 320);
+          map.setBearing(to, { animate: true, duration: 0.25 });
+        };
+        rot.querySelectorAll('[data-rot]').forEach((b) => {
+          const d = +b.dataset.rot;
+          b.addEventListener('pointerdown', (e) => { e.preventDefault(); turn(d); clearInterval(hold); hold = setTimeout(() => { hold = setInterval(() => turn(d), 260); }, 420); });
+          ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => b.addEventListener(ev, () => { clearTimeout(hold); clearInterval(hold); }));
+          b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); turn(d); } });
+        });
+        L.DomEvent.disableClickPropagation(rot);
+      } }
     if (map.attributionControl) map.attributionControl.setPrefix(false); // no 'Leaflet' link; the imagery credit stays (tiny, see map.css)
     const sat = L.layerGroup([
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics' }),

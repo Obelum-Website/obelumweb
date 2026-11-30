@@ -815,3 +815,13 @@
 .mapapp .mpanel--layers .mpanel__foot { padding: .45rem .8rem !important; min-height: 0 !important; }
 .mapapp .mpanel--layers .mpanel__foot button { padding: .4rem .9rem !important; font-size: .62rem !important; }
 .mapapp .mpanel--layers .dd-grip { width: 2.2rem !important; }
+/* Desktop (30 Nov 2026): compass always showing, and the two-half turn button after it */
+.mtool--rot { display: none; }
+@media (min-width: 52.01rem) {
+  .mapapp .mtools .mtools__north { display: block !important; }
+  .mapapp .mtools .mtool--rot { display: flex; width: 3.4rem; height: 2.3rem; border-radius: 999px; overflow: hidden; background: rgba(247, 245, 241, .7); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  .mtool--rot button { flex: 1 1 50%; display: grid; place-items: center; border: 0; background: transparent; color: #2D302F; cursor: pointer; padding: 0; transition: background .15s; }
+  .mtool--rot button + button { border-left: 1px solid rgba(45, 48, 47, .18); }
+  .mtool--rot button:hover { background: rgba(179, 159, 116, .28); }
+  .mtool--rot button:active { background: rgba(179, 159, 116, .5); }
+}

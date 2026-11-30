@@ -891,3 +891,19 @@
   .mapapp.is-narrow .mlist__head strong .mlist__area { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .mapapp.is-narrow .msort:not([hidden]) { top: 2.6rem; right: 6.5rem; }
 }
+/* The title on one line (30 Nov 2026) */
+@media (min-width: 52.01rem) {
+  .mapapp .mtop__name { white-space: nowrap; max-width: none; font-size: 1rem; }
+}
+/* Room for the one-line title (30 Nov 2026): no empty space at the bar's right end; on smaller laptops the
+   buttons drop their little icons and the search gets a little narrower before anything overlaps */
+@media (min-width: 52.01rem) {
+  .mapapp .mtop { padding-right: 1.2rem; }
+  .mapapp .mtop__tools { min-width: 0; justify-content: flex-end; }
+  .mapapp .mtop__tools .mbar__search { flex: 1 1 22rem; min-width: 11rem; }
+}
+@media (min-width: 52.01rem) and (max-width: 82rem) {
+  .mapapp .mtop__group .mtop__btn svg { display: none; }
+  .mapapp .mtop__group .mtop__btn { padding-left: .7rem; padding-right: .7rem; }
+  .mapapp .mtop__name { font-size: .92rem; }
+}

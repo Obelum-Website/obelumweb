@@ -1160,7 +1160,7 @@
   function noProjects() {
     const stage = $('.mapapp .mstage'); if (!stage) return;
     let t = $('.mtoast', stage);
-    if (!t) { t = document.createElement('div'); t.className = 'mtoast'; t.setAttribute('role', 'status'); t.textContent = 'No projects in this area.'; stage.appendChild(t); }
+    if (!t) { t = document.createElement('div'); t.className = 'mtoast'; t.setAttribute('role', 'status'); t.textContent = 'No Projects in this area.'; stage.appendChild(t); }
     clearTimeout(noProjects.t); document.removeEventListener('pointerdown', noProjects.off, true);
     const hide = () => { t.classList.remove('is-on'); clearTimeout(noProjects.t); document.removeEventListener('pointerdown', noProjects.off, true); };
     noProjects.off = (e) => { if (!t.contains(e.target)) hide(); };

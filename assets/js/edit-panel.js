@@ -751,6 +751,14 @@
     // a click on a full-bleed background wrapper (its veil sits over the photo) selects the photo itself
     let t = e.target; const bw = t.closest && t.closest('[class*="__bg"], [class*="__media"]'); const bi = bw && bw.querySelector(':scope > img, :scope > picture img');
     if (bi && (t === bw || bw.contains(t)) && !t.closest('a, button, h1, h2, h3, p')) t = bi;
+    // a click on the empty part of a photo header (its inner layout boxes) selects the whole header section,
+    // so it can be made taller or shorter, photo and dark tint together (30 Nov 2026)
+    else {
+      const sec = t.closest && t.closest('section');
+      const hasBg = sec && sec.querySelector(':scope > [class*="__bg"]');
+      const bare = t !== sec && /^(DIV|SECTION)$/.test(t.tagName) && !t.closest('a, button, h1, h2, h3, h4, p, li, label, input, form') && ![...t.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+      if (hasBg && bare) t = sec;
+    }
     if (e.detail < 2) select(t);
   }, true);
   document.addEventListener('keydown', (e) => {

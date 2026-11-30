@@ -1169,6 +1169,31 @@
   // Tapping a community: its projects in the list (every district of ours that sits in it).
   // The middle of each emirate's property areas, for the Emirate menu (29 Nov 2026).
   const EMIRATE_AT = { Dubai: [25.13, 55.25], 'Abu Dhabi': [24.47, 54.45], Sharjah: [25.32, 55.43], Ajman: [25.41, 55.48], 'Ras al-Khaimah': [25.7, 55.82], 'Umm al-Quwain': [25.55, 55.62], Fujairah: [25.13, 56.33] };
+  // Map photos (30 Nov 2026): the tiles of a place are fetched before the map flies there, and the seven
+  // emirates' views are fetched quietly once the page is idle, so a jump to another emirate shows it at once.
+  const TILE_URLS = ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'];
+  const fetched = new Set();
+  function prefetch(bb, z, cap = 90) {
+    if (!map || !bb || !bb.isValid()) return;
+    z = Math.max(3, Math.min(18, Math.round(z)));
+    const a = map.project(bb.getNorthWest(), z).divideBy(256).floor(), b2 = map.project(bb.getSouthEast(), z).divideBy(256).floor();
+    let n = 0;
+    for (let x = a.x - 1; x <= b2.x + 1; x++) for (let y = a.y - 1; y <= b2.y + 1; y++) {
+      if (n >= cap) return;
+      TILE_URLS.forEach((u) => { const url = u.replace('{z}', z).replace('{y}', y).replace('{x}', x); if (fetched.has(url)) return; fetched.add(url); const im = new Image(); im.decoding = 'async'; im.src = url; });
+      n++;
+    }
+  }
+  function prefetchView(bb, z) { prefetch(bb, z); prefetch(bb, z - 1, 40); }
+  function prefetchEmirates() {
+    const go = () => UAE_R.forEach((r, i) => setTimeout(() => {
+      const pts = data.filter((p) => p.r === r && p.la != null && p.lo != null).map((p) => [p.la, p.lo]);
+      if (!pts.length) return;
+      const bb = L.latLngBounds(pts); prefetch(bb.pad(0.1), Math.min(11, map.getBoundsZoom(bb)), 40);
+    }, 1500 * i));
+    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 6000 }); else setTimeout(go, 4000);
+  }
   function goEmirate(r) {
     // To where that emirate's projects are (Fujairah's only one is up in Dibba, far from the city), so they are on screen.
     const pts = data.filter((p) => p.r === r && p.la != null && test(p, 'reg'));
@@ -1179,10 +1204,12 @@
       const las = pts.map((p) => p.la), los = pts.map((p) => p.lo), cut = pts.length >= 12 ? 0.04 : 0;
       const bb = L.latLngBounds([q(las, cut), q(los, cut)], [q(las, 1 - cut), q(los, 1 - cut)]), vm = visMid(), mr = map.getContainer().getBoundingClientRect();
       const padR = Math.max(0, mr.right - (2 * vm.x - mr.left)) + 40;
+      prefetchView(bb.pad(0.15), Math.min(14, map.getBoundsZoom(bb, false, L.point(padR + 60, 140))));
       map.flyToBounds(bb, { paddingTopLeft: [60, 70], paddingBottomRight: [padR, 70], maxZoom: 14, duration: 1.4, easeLinearity: 0.2 });
       return;
     }
     const at = EMIRATE_AT[r]; if (!at) return;
+    prefetchView(L.latLng(at).toBounds(30000), 11);
     map.flyTo(at, 11, { duration: 1.4, easeLinearity: 0.2 });
   }
   // Bring the chosen district into view without zooming: pan only when none of its projects is on screen.
@@ -1217,6 +1244,7 @@
     if (commLayer && id) commLayer.eachLayer((l) => { if (l.feature && l.feature.properties.id === id) bb = bb ? bb.extend(l.getBounds()) : l.getBounds(); });
     if (!bb || !bb.isValid()) return;
     const z = Math.min(map.getZoom(), map.getBoundsZoom(bb.pad(0.1)));
+    prefetchView(bb.pad(0.6), z);
     map.flyTo(bb.getCenter(), z, { duration: 0.9, easeLinearity: 0.25 });
   }
   let picked = null;
@@ -1299,8 +1327,8 @@
       } }
     if (map.attributionControl) map.attributionControl.setPrefix(false); // no 'Leaflet' link; the imagery credit stays (tiny, see map.css)
     const sat = L.layerGroup([
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics' }),
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }),
+      L.tileLayer(TILE_URLS[0], { maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics', keepBuffer: 6, updateWhenZooming: false }),
+      L.tileLayer(TILE_URLS[1], { maxZoom: 19, keepBuffer: 6, updateWhenZooming: false }),
     ]);
     sat.addTo(map); // satellite only (the street-map switch was removed 25 Nov 2026)
 
@@ -1459,6 +1487,7 @@
         buildMarkers();
         adoptAI();
         apply();
+        prefetchEmirates(); // the other emirates' map photos, quietly, once the page is idle
         // A new catalogue search while the map was already open (Buy): read the address again.
         // It waits until the map is on screen and has measured itself again (it was hidden behind the
         // catalogue, size 0), otherwise it frames the wrong place: "27 projects" but 0 in the area.

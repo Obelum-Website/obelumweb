@@ -3861,3 +3861,37 @@ header.site-header button.burger span:not(#_o):not(#_o):not(#_o) { background-co
 .dd-grip span { width: 44px; height: 4px; border-radius: 4px; background: currentColor; opacity: .45; }
 .dd-grip:hover span { opacity: .7; }
 .dd-grip.dd-grip--foot { position: static; width: auto; flex: 1 1 auto; height: 34px; min-height: 34px; margin: 0 .5rem; background: none; }
+
+/* ---- Sell page: "Tell me about my property" (3 Dec 2026) ---- */
+.insights-open { margin-top: 1.6rem; gap: .6rem; }
+.insights { position: fixed; inset: 0; margin: auto; height: fit-content; width: min(36rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 1px solid var(--gold); border-radius: 4px; background: var(--chalk-white); color: var(--ink); box-shadow: 0 24px 60px rgba(0,0,0,.35); overflow: auto; }
+.insights::backdrop { background: rgba(45, 48, 47, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.insights__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.3rem 1.5rem 1rem; border-bottom: 1px solid #D7D0C7; }
+.insights__title { margin: 0; font: 400 1.7rem/1.1 var(--serif); }
+.insights__x { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border: 1px solid #D7D0C7; border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; }
+.insights__x:hover { border-color: var(--gold); }
+.insights__body { display: grid; gap: 1rem; padding: 1.3rem 1.5rem 1.5rem; }
+.insights__row { display: grid; grid-template-columns: 1.4fr 1fr; gap: .9rem; }
+.insights__field { display: grid; gap: .45rem; font: 500 .72rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #7A5938; }
+.insights__field input { width: 100%; box-sizing: border-box; min-height: 3rem; padding: 0 1rem; border: 1px solid #D7D0C7; border-radius: 2px; background: #fff; color: var(--ink); font: 400 .95rem var(--sans); letter-spacing: 0; text-transform: none; }
+.insights__field input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(179, 159, 116, .25); }
+.insights__field input[aria-invalid="true"] { border-color: #B5523B; }
+.insights__who { display: grid; grid-template-columns: 1fr 1fr; padding: .25rem; border: 1px solid #D7D0C7; border-radius: 2px; background: #fff; }
+.insights__who label { position: relative; cursor: pointer; }
+.insights__who input { position: absolute; opacity: 0; pointer-events: none; }
+.insights__who span { display: grid; place-items: center; min-height: 2.6rem; border-radius: 1px; font: 500 .72rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); transition: background .2s, color .2s; }
+.insights__who input:checked + span { background: var(--anthracite, #2D302F); color: var(--chalk-white); font-weight: 600; }
+.insights__who input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+.insights__send { justify-content: center; width: 100%; gap: .55rem; }
+.insights__card { padding: 1rem 1.1rem; border: 1px solid #D7D0C7; border-radius: 2px; background: #fff; }
+.insights__card h3 { margin: 0 0 .6rem; font: 400 1.25rem/1.2 var(--serif); }
+.insights__card dl { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem 1rem; margin: 0; }
+.insights__card dl div { min-width: 0; }
+.insights__card dt { font: 500 .62rem/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #8E8B85; }
+.insights__card dd { margin: .15rem 0 0; font: 500 .86rem/1.3 var(--sans); color: var(--ink); }
+.insights__sub { margin: .9rem 0 .4rem; font: 500 .62rem/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #8E8B85; }
+.insights__units { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.insights__units li { display: grid; grid-template-columns: 4.5rem 1fr auto; gap: .5rem; font: 400 .84rem var(--sans); padding: .35rem 0; border-top: 1px solid #EFEBE5; }
+.insights__units em { font-style: normal; font-weight: 600; }
+.insights__note { margin: .9rem 0 0; font: 400 .8rem/1.45 var(--sans); color: #7A5938; }
+@media (max-width: 40rem) { .insights__row { grid-template-columns: 1fr; } .insights__title { font-size: 1.4rem; } }

@@ -910,3 +910,12 @@
 /* DIMeX logo in place of the title (30 Nov 2026) */
 .mapapp .mtop__name .mtop__logo { display: block; height: 2.85rem; width: auto; }
 @media (min-width: 52.01rem) and (max-width: 82rem) { .mapapp .mtop__name .mtop__logo { height: 2.5rem; } }
+/* Layers menu: Satellite | Map switch (3 Dec 2026) */
+.mbase { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: .3rem .55rem .35rem; padding: .2rem; border: 1px solid #D7D0C7; border-radius: 10px; background: #fff; }
+.mbase label { position: relative; cursor: pointer; }
+.mbase input { position: absolute; opacity: 0; pointer-events: none; }
+.mbase span { display: grid; place-items: center; min-height: 2.1rem; border-radius: 8px; font: 600 .66rem/1 var(--sans, "Montserrat", sans-serif); letter-spacing: .12em; text-transform: uppercase; color: #2D302F; }
+.mbase input:checked + span { background: #2D302F; color: #F7F5F1; }
+.mbase input:focus-visible + span { outline: 2px solid #B39F74; outline-offset: 1px; }
+/* street map: district names dark on light streets */
+.mapapp.is-street .leaflet-tooltip.mcomm-lbl { color: #2D302F; text-shadow: 0 0 3px #fff, 0 0 6px #fff; }

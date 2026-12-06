@@ -731,6 +731,15 @@ window.ObelumMenus = (() => {
       }
       return v.length < 2 ? 'Please enter the full community name.' : '';
     },
+    building: (v) => {
+      if (!v) return 'Please enter the building name.';
+      if (!/\p{L}/u.test(v) || /[<>{}]/.test(v)) return 'Please enter a building name, e.g. Marina Gate.';
+      return v.length < 2 ? 'Please enter the full building name.' : '';
+    },
+    unit: (v) => {
+      if (!v) return 'Please enter the unit number.';
+      return /^[\p{L}\d][\p{L}\d .\/\-]*$/u.test(v) ? '' : 'Use letters and numbers only, e.g. 1204 or V-12.';
+    },
     message: (v) => {
       if (!v) return 'Please write a message.';
       if (v.length < 10) return 'Please write a little more (at least 10 characters).';
@@ -1087,6 +1096,23 @@ window.ObelumMenus = (() => {
       const v = (n) => (brief.elements[n] ? brief.elements[n].value.trim().replace(/\s+/g, ' ') : '');
       const picked = $('.intent__input:checked', brief);
       const intent = $('.intent__title', picked.parentElement).textContent.trim();
+      // The sell page's form is a call to action: it opens WhatsApp with the
+      // details filled in rather than emailing a brief. Only forms marked
+      // data-wa do this; the brief on the other pages still sends as before.
+      if (brief.hasAttribute('data-wa')) {
+        const opener = picked.value === 'sell'
+          ? 'Hi Obelum, I am looking to sell my property.'
+          : 'Hi Obelum, I would like a valuation of my property.';
+        const msg = opener + '\n\nLooking to: ' + intent +
+          '\nName: ' + v('name') +
+          '\nPhone: ' + readPhone(brief.elements.phone).e164 +
+          '\nEmail: ' + v('email') +
+          '\nBuilding: ' + v('building') +
+          '\nUnit: ' + v('unit');
+        window.open('https://wa.me/971586033881?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        if (note) note.textContent = 'WhatsApp is open with your details. Press send there.';
+        return;
+      }
       const submitBtn = $('[data-brief-submit]', brief);
       submitWith(brief, submitBtn, note, {
         'Looking to': intent,
@@ -1105,6 +1131,128 @@ window.ObelumMenus = (() => {
           showThanks();
         });
     });
+  }
+
+  /* --- Building name suggestions (sell page) ----------------------------- */
+  // A combobox over a free-text field. Empty, it lists ten popular buildings;
+  // typing searches those plus every Dubai project name in data/projects.json
+  // (loaded on first focus, not with the page). Always exactly ten at most.
+  const bField = $('[data-building]');
+  if (bField) {
+    const input = $('input', bField);
+    const list  = $('[role="listbox"]', bField);
+    const POPULAR = [
+      ['Burj Khalifa', 'Downtown Dubai'], ['Marina Gate', 'Dubai Marina'], ['Cayan Tower', 'Dubai Marina'],
+      ['Princess Tower', 'Dubai Marina'], ['Executive Towers', 'Business Bay'], ['Burj Vista', 'Downtown Dubai'],
+      ['Damac Heights', 'Dubai Marina'], ['Bay Square', 'Business Bay'], ['Index Tower', 'DIFC'],
+      ['Bluewaters Residences', 'Bluewaters Island'],
+      // Searchable, not in the opening ten.
+      ['Burj Crown', 'Downtown Dubai'], ['Act One | Act Two', 'Downtown Dubai'], ['23 Marina', 'Dubai Marina'],
+      ['Elite Residence', 'Dubai Marina'], ['The Torch', 'Dubai Marina'], ['Marina Promenade', 'Dubai Marina'],
+      ['Jumeirah Living Marina Gate', 'Dubai Marina'], ['Vida Residence Downtown', 'Downtown Dubai'],
+      ['Churchill Towers', 'Business Bay'], ['Marquise Square', 'Business Bay'], ['Peninsula One', 'Business Bay'],
+    ].map(([n, a]) => ({ n, a }));
+    let all = POPULAR.slice(), loaded = false, items = [], active = -1;
+
+    const load = () => {
+      if (loaded) return; loaded = true;
+      fetch('data/projects.json').then((r) => r.json()).then((d) => {
+        const ps = ((window.ObelumUnpack ? window.ObelumUnpack(d) : d).projects) || [];
+        const seen = new Set(all.map((b) => b.n.toLowerCase()));
+        ps.forEach((p) => {
+          if (p.r !== 'Dubai' || !p.n) return;
+          const k = p.n.toLowerCase();
+          if (seen.has(k)) return; seen.add(k);
+          all.push({ n: p.n, a: p.a || '' });
+        });
+        if (!list.hidden) render();
+      }).catch(() => { loaded = false; });
+    };
+
+    const matches = (q) => {
+      if (!q) return POPULAR.slice(0, 10);
+      const starts = [], words = [], inside = [];
+      all.forEach((b) => {
+        const n = b.n.toLowerCase(), i = n.indexOf(q);
+        if (i === 0) starts.push(b);
+        else if (i > 0 && /[\s\-(|&]/.test(n[i - 1])) words.push(b);
+        else if (i > 0 || (b.a && b.a.toLowerCase().startsWith(q))) inside.push(b);
+      });
+      return starts.concat(words, inside).slice(0, 10);
+    };
+
+    const setActive = (i) => {
+      active = i;
+      $$('[role="option"]', list).forEach((li, j) => li.setAttribute('aria-selected', String(j === i)));
+      if (i >= 0 && list.children[i]) {
+        input.setAttribute('aria-activedescendant', list.children[i].id);
+        list.children[i].scrollIntoView({ block: 'nearest' });
+      } else input.removeAttribute('aria-activedescendant');
+    };
+    const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); setActive(-1); };
+    const render = () => {
+      items = matches(input.value.trim().toLowerCase().replace(/\s+/g, ' '));
+      list.textContent = '';
+      items.forEach((b, i) => {
+        const li = document.createElement('li');
+        li.id = 'v-building-opt-' + i;
+        li.setAttribute('role', 'option');
+        li.className = 'building-list__item';
+        const n = document.createElement('span'); n.className = 'building-list__name'; n.textContent = b.n;
+        li.appendChild(n);
+        if (b.a) { const a = document.createElement('span'); a.className = 'building-list__area'; a.textContent = b.a; li.appendChild(a); }
+        list.appendChild(li);
+      });
+      list.hidden = !items.length;
+      input.setAttribute('aria-expanded', String(!!items.length));
+      setActive(-1);
+    };
+    const pick = (i) => {
+      if (!items[i]) return;
+      input.value = items[i].n;
+      close();
+      input.dispatchEvent(new Event('input'));   // clears a stale error
+    };
+
+    input.addEventListener('focus', () => { load(); render(); });
+    input.addEventListener('input', (e) => { if (e.isTrusted) render(); });
+    input.addEventListener('blur', close);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (list.hidden) { render(); return; }
+        const n = items.length; if (!n) return;
+        setActive(e.key === 'ArrowDown' ? (active + 1) % n : (active <= 0 ? n - 1 : active - 1));
+      } else if (e.key === 'Enter' && !list.hidden && active >= 0) {
+        e.preventDefault();   // pick, don't submit the form
+        pick(active);
+      } else if (e.key === 'Escape' && !list.hidden) {
+        e.preventDefault(); close();
+      }
+    });
+    // mousedown, not click: it lands before the input's blur closes the list.
+    list.addEventListener('mousedown', (e) => {
+      const li = e.target.closest('[role="option"]');
+      if (!li) return;
+      e.preventDefault();
+      pick([...list.children].indexOf(li));
+    });
+  }
+
+  /* --- Sell form: copy block as tall as the form, so they line up ---------- */
+  // Desktop only (CSS uses it from 64rem). The form's height changes with
+  // error messages, so it is measured, not hard-coded.
+  const waForm = $('form[data-wa]');
+  const waSection = waForm && waForm.closest('.cta');
+  if (waSection && 'ResizeObserver' in window) {
+    const legend = $('.intents__legend', waForm), last = $('.valuation__note', waForm);
+    const fit = () => {
+      if (!legend || !last) return;
+      const h = last.getBoundingClientRect().bottom - legend.getBoundingClientRect().top;
+      waSection.style.setProperty('--brief-h', Math.round(h) + 'px');
+    };
+    new ResizeObserver(fit).observe(waForm);
+    fit();
   }
 
   /* --- "Your 3 best options" form (process page) ------------------------- */

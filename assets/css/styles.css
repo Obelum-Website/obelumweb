@@ -3895,3 +3895,66 @@ header.site-header button.burger span:not(#_o):not(#_o):not(#_o) { background-co
 .insights__units em { font-style: normal; font-weight: 600; }
 .insights__note { margin: .9rem 0 0; font: 400 .8rem/1.45 var(--sans); color: #7A5938; }
 @media (max-width: 40rem) { .insights__row { grid-template-columns: 1fr; } .insights__title { font-size: 1.4rem; } }
+
+/* ==========================================================================
+   Sell page form (#valuation, .cta--sell)
+   ========================================================================== */
+/* The headline balances its lines rather than leaving one word alone. */
+.cta--sell .h2 { text-wrap: balance; }
+
+/* Side by side, the copy block is made as tall as the form's content (legend
+   to note, measured by main.js into --brief-h). Both are centred in the same
+   row, so the eyebrow lines up with the legend and the last line of copy with
+   the note. Four :not(#_o) so this outranks the design panel's offsets.
+   From 60rem, where the form becomes the absolute panel that starts 64px down
+   (under the menu bar), its centre is 32px below the section's: the copy moves
+   down the same 32px. A shift, not padding, so the section keeps its height. */
+@media (min-width: 60rem) {
+  .page-sell .cta--sell .cta__copy:not(#_o):not(#_o):not(#_o):not(#_o) { translate: 0 32px !important; }
+  .cta--sell .intent-copy:not([hidden]):not(#_o):not(#_o):not(#_o):not(#_o) {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    min-height: var(--brief-h, auto) !important;
+  }
+  .cta--sell .intent-copy:not([hidden]) > *:not(#_o):not(#_o):not(#_o):not(#_o),
+  .cta--sell .intent-copy:not([hidden]) > .h2 > .italic:not(#_o):not(#_o):not(#_o):not(#_o) {
+    translate: none !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+}
+
+/* Building name + Unit Number share a row; the name gets the wider share. */
+@media (min-width: 30rem) { .valuation__row--unit { grid-template-columns: 1.6fr 1fr; } }
+
+/* Building suggestions: a list under the field, up to ten rows. */
+.field--building { position: relative; }
+.building-list {
+  position: absolute; z-index: 30;
+  top: calc(100% + 1px); left: -1px; right: -1px;
+  margin: 0; padding: 0.35rem 0; list-style: none;
+  /* The section clips overflow, so the list scrolls inside ~6 rows rather
+     than running past the photo. */
+  max-height: 16rem; overflow-y: auto; overscroll-behavior: contain;
+  background: rgba(45, 48, 47, 0.97);
+  border: 1px solid rgba(247, 245, 241, 0.26);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+.building-list[hidden] { display: none; }
+.building-list__item {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+  padding: 0.6rem 1.125rem;
+  cursor: pointer;
+  color: var(--chalk-white);
+  font-size: 0.9rem; line-height: 1.3;
+}
+.building-list__name { min-width: 0; }
+.building-list__area {
+  flex: none;
+  font: 400 0.625rem/1.3 var(--mono); letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(215, 208, 199, 0.6);
+}
+.building-list__item:hover,
+.building-list__item[aria-selected="true"] { background: rgba(179, 159, 116, 0.2); }
+.building-list__item[aria-selected="true"] .building-list__name { color: var(--gold); }

@@ -751,12 +751,11 @@
   .mapapp .mchip > span { max-width: 6.6rem; }
 }
 /* Desktop map menu (29 Nov 2026): AI search in the top bar left of Map | Projects; the row below is
-   Layers, Emirate, Districts, Price, Payments, Handover, Unit type, Bedrooms, Status, Clear all,
+   Layers, Emirate, Districts, Developers (back 6 Dec 2026), Price, Payments, Handover, Unit type, Bedrooms, Status, Clear all,
    spread across the full width like the band on Home and Projects. Phones keep their layout. */
 @media (min-width: 52.01rem) {
   .mapapp .mtop__tools .mbar__search { flex: 0 1 22rem; min-width: 14rem; height: 2.5rem; }
   .mapapp .mtop__tools { flex: 1 1 auto; justify-content: flex-end; }
-  .mapapp .mbar .mchip[data-menu="dev"] { display: none; }
   .mapapp .mbar__chips { justify-content: space-between; gap: .5rem; }
   .mapapp .mbar__chips .mchip:not(.mchip--reset) { flex: 1 1 auto; justify-content: center; }
   .mapapp .mbar__chips .mchip > span { max-width: 9rem; }

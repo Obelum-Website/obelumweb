@@ -99,6 +99,17 @@
   }
   $('[data-cq]', root).addEventListener('input', charges); $('[data-cf="r"]', root).addEventListener('change', charges);
 
+  // ---- DLD transactions: the 50 latest sales, from our stored copy (6 Dec 2026)
+  fetch('data/dld-latest.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
+    const box = $('[data-dld]', root); if (!box || !d.rows) return;
+    const when = (t) => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const sqft = (m) => m * 10.7639;
+    const upd = $('[data-dld-note]', root);
+    if (upd && d.updated) upd.textContent = `The 50 latest sales registered with the Dubai Land Department. Updated ${new Date(d.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}.`;
+    box.innerHTML = '<div class="mtx__row mtx__row--head"><span>Date</span><span>Project / area</span><span>Type</span><span>Size</span><span>Price</span><span>AED / sq ft</span><span>Status</span></div>' +
+      d.rows.map((x) => `<div class="mtx__row"><span class="mtx__d">${esc(when(x.d))}</span><span class="mtx__p"><b>${esc(x.p || x.a)}</b>${x.p ? `<small>${esc(x.a)}</small>` : ''}</span><span>${esc([x.b, x.t].filter(Boolean).join(' · '))}</span><span>${num(sqft(x.m))} sq ft</span><span class="mtx__v">${aed(x.v)}</span><span>${num(x.v / sqft(x.m))}</span><span><i class="mtx__tag${x.o ? ' is-op' : ''}">${x.o ? 'Off-plan' : 'Ready'}</i></span></div>`).join('');
+  }).catch(() => {});
+
   // ---- data
   fetch('data/market.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
     rows = d.projects;

@@ -965,16 +965,20 @@ window.ObelumMenus = (() => {
     const defaultSubmit = submit ? submit.textContent.trim() : '';
     const defaultNote   = note ? note.textContent.trim() : '';
 
+    // The sell page keeps its valuation copy whichever option is picked (6 Dec 2026).
+    const fixedCopy = brief.hasAttribute('data-wa') ? 'valuation' : '';
     const show = (key) => {
       if (copyBox) {
         const blocks = $$('[data-for]', copyBox);
-        const wanted = blocks.find(b => b.dataset.for === key)
+        const copyKey = fixedCopy || key;
+        const already = blocks.find(b => !b.hidden);
+        const wanted = blocks.find(b => b.dataset.for === copyKey)
                     || blocks.find(b => b.dataset.for === 'default');
         blocks.forEach(b => {
           const on = b === wanted;
           b.hidden = !on;
           // Re-trigger the entrance each time rather than only on first paint.
-          if (on) { b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; }
+          if (on && b !== already) { b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; }
         });
       }
       const picked = $(`.intent__input[value="${key}"]`, brief);

@@ -266,7 +266,7 @@
     // Emirate (29 Nov 2026, desktop): Dubai, Abu Dhabi, Sharjah... The Districts menu then lists that emirate's districts.
     reg: { label: 'Emirate', panel: () => checklist('reg', UAE_R.map((v) => ({ v, l: v.replace('Ras al-Khaimah', 'Ras Al Khaimah').replace('Umm al-Quwain', 'Umm Al Quwain'), n: countWith('reg', v) }))) } /* all seven emirates always listed (30 Nov 2026) */,
     area: { label: 'Districts', panel: () => checklist('area', options((p) => p.a || p.r, 'area', true).filter((o) => !UAE_R.includes(o.v) || F.area.has(o.v)).sort((a, b) => a.l.localeCompare(b.l)), true) },
-    dev: { label: 'Developers', panel: () => checklist('dev', topThenAlpha(options((p) => p.dv, 'dev', true).filter((o) => o.n > 0 || F.dev.has(o.v)), 15), true, true) },
+    dev: { label: 'Developers', panel: () => checklist('dev', topDevsThenAlpha(options((p) => p.dv, 'dev', true)), true, true) },
     price: { label: 'Price', panel: pricePanel },
     pay: { label: 'Payments', panel: () => checklist('pay', PAY_OPTS.map(([k, l]) => ({ v: k, l, n: countWith('pay', k) }))) },
     ho: { label: 'Handover', panel: () => checklist('ho', handoverOptions()) },
@@ -298,6 +298,14 @@
   }
 
   // The N with the most projects first, then everything else A–Z (a thin line marks the split).
+  // Developers (6 Dec 2026): Dubai's top 10 first, in this order, then every other developer A-Z.
+  const TOP_DEVS = ['Emaar', 'DAMAC', 'Nakheel', 'Sobha', 'Meraas', 'Binghatti', 'Azizi', 'Ellington', 'Danube', 'Omniyat'];
+  function topDevsThenAlpha(opts) {
+    const top = TOP_DEVS.map((n) => opts.find((o) => o.v === n)).filter(Boolean);
+    const rest = opts.filter((o) => !TOP_DEVS.includes(o.v)).sort((a, b) => a.l.localeCompare(b.l));
+    if (rest.length && top.length) rest[0] = { ...rest[0], first: true };
+    return [...top, ...rest];
+  }
   function topThenAlpha(opts, n) {
     const top = opts.slice(0, n), rest = opts.slice(n).sort((a, b) => a.l.localeCompare(b.l));
     if (rest.length) rest[0] = { ...rest[0], first: true };
@@ -313,8 +321,9 @@
       [].concat(get(p) || []).forEach((v) => { if (v) c.set(v, (c.get(v) || 0) + 1); });
     });
     F[key].forEach((v) => { if (!c.has(v)) c.set(v, 0); });
-    // Districts and developers with no projects under the other filters are left out (28 Nov 2026), unless ticked.
-    if (key === 'area' || key === 'dev') [...c].forEach(([v, n]) => { if (!n && !F[key].has(v)) c.delete(v); });
+    // Districts with no projects under the other filters are left out (28 Nov 2026), unless ticked.
+    // Developers all stay listed (6 Dec 2026), like on Projects.
+    if (key === 'area') [...c].forEach(([v, n]) => { if (!n && !F[key].has(v)) c.delete(v); });
     return [...c].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(b[0])).map(([v, n]) => ({ v, l: v, n }));
   }
   function countWith(key, val) {

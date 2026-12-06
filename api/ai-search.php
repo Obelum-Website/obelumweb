@@ -43,6 +43,12 @@ if ($q === '') out(['error' => 'Empty query.'], 400);
 $dir = dirname(__DIR__, 2) . '/obelum-ai-usage';
 if (!is_dir($dir) && !@mkdir($dir, 0700, true)) $dir = sys_get_temp_dir();
 
+// Bots (6 Dec 2026): an address that keeps searching after its limit (40+ tries in 10 minutes)
+// is blocked from AI search for 24 hours. Checked first, so a blocked bot gets nothing at all.
+$ip = $_SERVER['REMOTE_ADDR'] ?? 'x';
+$banFile = $dir . '/ban-' . md5($ip) . '.txt';
+if (is_file($banFile) && filemtime($banFile) > time() - 86400) out(['error' => 'Blocked.'], 403);
+
 // Remembered answers: the same sentence gets the saved filters (30 days), costs nothing and counts for nothing.
 $norm = preg_replace('/\s+/', ' ', mb_strtolower($q));
 $cacheFile = $dir . '/answer-' . md5($norm) . '.json';
@@ -52,14 +58,16 @@ if (is_file($cacheFile) && filemtime($cacheFile) > time() - 30 * 86400) {
 }
 
 // Per visitor: 20 AI searches per 10 minutes and 40 per day. Past that the page uses its built-in reader.
-$ip = $_SERVER['REMOTE_ADDR'] ?? 'x';
 foreach ([[600, 20], [86400, 40]] as [$win, $max]) {
   $bucket = $dir . '/ip-' . md5($ip . '|' . $win . '|' . floor(time() / $win)) . '.txt';
-  $n = (int)@file_get_contents($bucket);
-  if ($n >= $max) out(['error' => 'Too many searches, try again later.'], 429);
-  @file_put_contents($bucket, $n + 1);
+  $n = (int)@file_get_contents($bucket) + 1;   // tries past the limit count too
+  @file_put_contents($bucket, $n);
+  if ($n > $max) {
+    if ($win === 600 && $n >= 2 * $max) @touch($banFile);
+    out(['error' => 'Too many searches, try again later.'], 429);
+  }
 }
-if (mt_rand(1, 200) === 1) foreach ((array)glob($dir . '/ip-*.txt') as $old) if (filemtime($old) < time() - 2 * 86400) @unlink($old);
+if (mt_rand(1, 200) === 1) foreach ((array)glob($dir . '/{ip,ban}-*.txt', GLOB_BRACE) as $old) if (filemtime($old) < time() - 2 * 86400) @unlink($old);
 
 // Daily cap for the whole site: past it, the AI is skipped until midnight (Dubai time) and the
 // page quietly uses its built-in reader instead. Default 300 a day (Nico, 23 Nov 2026); to change it, add

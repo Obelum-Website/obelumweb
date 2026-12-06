@@ -1,0 +1,4239 @@
+{
+  "count": 2426,
+  "next_offset": 30,
+  "results": [
+    {
+      "id": 4317,
+      "slug_name": "zazen-acacia-residences",
+      "name": "Zazen Acacia Residences",
+      "developer": "ZāZEN Properties",
+      "construction_status": "under_construction",
+      "construction_status_display": "Under Construction",
+      "sale_status": "on_sale",
+      "sale_status_display": "On Sale",
+      "overview": "##### Project general facts\n\nZazen Acacia Residences is a boutique residential building inspired by the acacia tree, a symbol of resilience, longevity and calm, and shaped around a philosophy of mindful, wellbeing-focused living. The low-rise building combines a light stone facade with warm timber accents, slender vertical fins and deep balconies dressed with planting, while a landscaped entrance with a shaded canopy leads into a grand lobby with a reception desk. The residence collection includes one-bedroom and two-bedroom apartments, two-bedroom apartments with a study and three-bedroom apartments with a study, many of them planned in line with Vastu principles.\n\nAmenities are concentrated on the rooftop, which is designed as a resort-style deck with a temperature-controlled adult pool and a temperature-controlled kids' pool with a splash pad. Residents can use a modern gymnasium, an outdoor gymnasium and yoga area, a wellness zone with a sauna and a cold plunge, a barbecue and entertainment area, a residents' lounge with a reading nook, a multipurpose court and a golf putting green. Families have a shaded kids' play area with a climbing wall, pet owners have a dedicated pet play area, and the building also offers EV charging stations, bicycle racks, Wi-Fi-enabled common areas and round-the-clock smart security.\n\nInteriors feature high ceilings in the living rooms and bedrooms, window-walls with double-glazed sliding doors, vitrified porcelain floors, oak wood main doors and false ceilings with shadow grooves. Kitchens are open or semi-open, finished with quartz stone countertops and anti-fingerprint cabinets with cove lighting, and come fitted with built-in appliances, a free-standing refrigerator and a washing machine, while bedrooms have custom fitted wardrobes. Bathrooms are finished with Italian sanitaryware and mixers, quartz vanity counters, illuminated mirrors and teak wood storage niches.\n\n##### Location description and benefits\n\nDubai South is a master-planned city in the south of Dubai, built around Al Maktoum International Airport and Expo City Dubai, and its Residential District is a family-oriented neighbourhood of low-rise apartment buildings, townhouses, parks and community facilities. The district sits between Expo City Dubai and Emirates Road, with Dubai South Business Park, the logistics district and Al Maktoum International Airport close by.\n\nDaily needs are covered within the community, where residents find a hypermarket, a supermarket, cafes, pharmacies, sports pitches, a football ground, a central park and several community parks. GEMS Founders School Dubai South is within the district, Expo City Dubai and Dubai South Business Park are a short drive away, and Emirates Road and Sheikh Mohammed Bin Zayed Road connect the area with Jebel Ali Port, Dubai Marina and Downtown Dubai. A metro station is planned next to the district.\n\nThe area benefits from the expansion of Al Maktoum International Airport, which is set to become one of the largest aviation hubs in the world, and from the growth of Expo City Dubai as a business and events destination. Steady demand from aviation, logistics and business park professionals supports the rental market, and freehold ownership is open to international buyers, making the district attractive both for end users and for long-term investors.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2028-06-30T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2026-05-01",
+      "construction_end_date": "2028-06-30",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 6,
+      "location": {
+        "id": 3311,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "Dubai South",
+        "sector": "Madinat Al Mataar",
+        "village": null,
+        "latitude": 24.941406612243185,
+        "longitude": 55.21912724514402,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.2187651,
+              24.9420521
+            ],
+            [
+              55.2191338,
+              24.9416471
+            ],
+            [
+              55.2193983,
+              24.9412607
+            ],
+            [
+              55.2196292,
+              24.9408829
+            ]
+          ]
+        }
+      },
+      "min_price": 1067876.99005,
+      "max_price": 2332611.989175,
+      "min_size": 734.64579777888,
+      "max_size": 1624.3928196069598,
+      "min_bedrooms": 1.0,
+      "max_bedrooms": 3.5,
+      "min_bathrooms": 2,
+      "max_bathrooms": 5,
+      "available_unit_types": [
+        "apartments"
+      ],
+      "available_unit_types_display": [
+        "Apartments"
+      ],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4317/images/c42b3bba22eb41c8b49247fa72f33b7f.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 159766,
+          "width": 1500,
+          "height": 844
+        }
+      },
+      "updated_at": "2026-12-06T09:46:40.677035Z",
+      "url": "https://app.reelly.ai/projects/4317"
+    },
+    {
+      "id": 4315,
+      "slug_name": "meriden-gate",
+      "name": "Meriden Gate",
+      "developer": "Green Horizon Development",
+      "construction_status": "under_construction",
+      "construction_status_display": "Under Construction",
+      "sale_status": "presale",
+      "sale_status_display": "Presale (EOI)",
+      "overview": "##### Project general facts\n\nMeriden Gate Residences is a residential development by Green Horizon Developments in Downtown Jebel Ali, set along Sheikh Zayed Road with Refine acting as the sales and marketing partner. The tower is shaped by sculpted volumes, bold geometric forms and expansive glazing, with a podium base that holds retail at street level and residential floors rising above it. The architecture draws on contemporary urban design, balancing strong lines with a carefully composed palette of materials and an emphasis on natural light.\n\nThe residence collection includes studios, one-bedroom and two-bedroom apartments, with selected two-bedroom layouts offering a store room or a maid's room. Every home is delivered fully furnished with built-in appliances, so residents can move in without a fit-out stage. Interiors continue the language of the facade through layered textures, warm wood finishes, considered contrasts and generous windows, while open-plan living and dining areas connect to fitted kitchens and calm bedroom suites.\n\nAmenities are arranged across the podium and the rooftop. The podium level features a swimming pool, a children's splash area, a gymnasium, an outdoor padel court, an outdoor sports area, sitting areas, indoor and outdoor children's play areas and a multipurpose hall with an outdoor seating area. The rooftop is dedicated to open-air leisure with a barbecue area and an outdoor cinema, while a reception lobby welcomes residents and guests at the entrance.\n\n##### Location description and benefits\n\nDowntown Jebel Ali is a growing district on the western side of Dubai, set along Sheikh Zayed Road between Dubai Marina and the Jebel Ali Free Zone. The area brings together business hubs, residential towers, retail and leisure in one connected neighbourhood, and benefits from the wider growth of Jebel Ali driven by the port, the free zone, Expo City Dubai, the expansion of Al Maktoum International Airport and the transformation of Palm Jebel Ali.\n\nConnectivity is a key strength of the district, with Dubai Metro Red Line stations close by and direct access to Sheikh Zayed Road and Emirates Road. Ibn Battuta Mall, Expo City Dubai, The Winchester School and Aster Cedars Hospital are within a short drive, while Jumeirah Lakes Towers, Dubai Internet City, Dubai Media City, Mall of the Emirates and Dubai Marina are easily reached along the main highway.\n\nThe neighbourhood appeals to professionals working in the Jebel Ali Free Zone, Dubai Investments Park and the business districts of New Dubai, which supports steady rental demand. Nearby beaches, waterfront promenades and dining destinations add to everyday life, and Al Maktoum International Airport is reachable by road for frequent travellers.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2029-09-30T00:00:00Z",
+      "brand": null,
+      "construction_start_date": null,
+      "construction_end_date": "2029-09-30",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 3,
+      "location": {
+        "id": 3309,
+        "country": 219,
+        "region": "Dubai",
+        "city": 30350,
+        "district": "Jebel Ali Freezone Extension",
+        "sector": "Jabal Ali Industrial 2",
+        "village": null,
+        "latitude": 24.97794,
+        "longitude": 55.0917943,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.088305,
+              24.9685002
+            ],
+            [
+              55.0881993,
+              24.9684564
+            ],
+            [
+              55.0880853,
+              24.9684226
+            ],
+            [
+              55.0879677,
+              24.9684085
+            ],
+            [
+              55.0878491,
+              24.9684106
+            ],
+            [
+              55.0877321,
+              24.9684325
+            ],
+            [
+              55.0876332,
+              24.9684689
+            ],
+            [
+              55.0875377,
+              24.9685126
+            ],
+            [
+              55.0874454,
+              24.9685618
+            ],
+            [
+              55.0873569,
+              24.9686163
+            ],
+            [
+              55.0872724,
+              24.9686759
+            ],
+            [
+              55.0872197,
+              24.9687439
+            ],
+            [
+              55.0871845,
+              24.9688213
+            ],
+            [
+              55.0871664,
+              24.9689034
+            ],
+            [
+              55.0871662,
+              24.9689871
+            ],
+            [
+              55.0871812,
+              24.9690692
+            ],
+            [
+              55.0872852,
+              24.9696999
+            ],
+            [
+              55.0873099,
+              24.969784
+            ],
+            [
+              55.0873469,
+              24.9698689
+            ],
+            [
+              55.0873858,
+              24.9699346
+            ],
+            [
+              55.0875697,
+              24.9702224
+            ],
+            [
+              55.0884964,
+              24.9717839
+            ],
+            [
+              55.0893385,
+              24.9733217
+            ],
+            [
+              55.0895297,
+              24.9736658
+            ],
+            [
+              55.0896563,
+              24.9739091
+            ],
+            [
+              55.0898452,
+              24.9742735
+            ],
+            [
+              55.0899595,
+              24.9744914
+            ],
+            [
+              55.0905908,
+              24.9757494
+            ],
+            [
+              55.0907019,
+              24.9759884
+            ],
+            [
+              55.0908992,
+              24.9764149
+            ],
+            [
+              55.0909281,
+              24.9764874
+            ],
+            [
+              55.0909755,
+              24.9766064
+            ],
+            [
+              55.0912194,
+              24.9771998
+            ],
+            [
+              55.0912731,
+              24.9773431
+            ],
+            [
+              55.0913036,
+              24.9774274
+            ],
+            [
+              55.0914775,
+              24.9779327
+            ],
+            [
+              55.0915364,
+              24.9780746
+            ],
+            [
+              55.0916143,
+              24.9782622
+            ],
+            [
+              55.0917979,
+              24.9787544
+            ],
+            [
+              55.0918748,
+              24.978972
+            ],
+            [
+              55.0921669,
+              24.9798582
+            ],
+            [
+              55.0922298,
+              24.9800601
+            ],
+            [
+              55.0922744,
+              24.9802029
+            ],
+            [
+              55.0924659,
+              24.9808085
+            ],
+            [
+              55.0928873,
+              24.9822681
+            ],
+            [
+              55.0930262,
+              24.9829398
+            ],
+            [
+              55.0930633,
+              24.9831259
+            ]
+          ]
+        }
+      },
+      "min_price": 580000.018325,
+      "max_price": 1400000.004975,
+      "min_size": 380.00299895999996,
+      "max_size": 1065.0084049799998,
+      "min_bedrooms": 0.0,
+      "max_bedrooms": 2.0,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [
+        "apartments"
+      ],
+      "available_unit_types_display": [
+        "Apartments"
+      ],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4315/images/c22d0d849522463fb4ad457b5fe079ad.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 123532,
+          "width": 1500,
+          "height": 1125
+        }
+      },
+      "updated_at": "2026-12-06T09:48:19.947042Z",
+      "url": "https://app.reelly.ai/projects/4315"
+    },
+    {
+      "id": 4314,
+      "slug_name": "the-cosmopolitan",
+      "name": "The Cosmopolitan",
+      "developer": "DAMAC",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\n\nThe Cosmopolitan is a completed hotel apartment tower by DAMAC, today operated as DAMAC Maison Cour Jardin, offering fully furnished studios and one-, two- and three-bedroom suites with hotel services. Residences feature contemporary interiors with custom kitchen cabinetry, built-in wardrobes, en-suite bathrooms and private balconies overlooking the city skyline, the canal or the landscaped pool terrace. Owners can live in their apartment or place it in a managed rental pool run by the developer's hospitality team.\n\nResidents enjoy the services of a five-star hotel in a home setting, with round-the-clock reception and concierge, housekeeping, room service and valet parking. A spacious pool terrace with lush greenery and a temperature-controlled pool forms the social heart of the building, complemented by a children's pool, an indoor pool and a kids' club. A fully equipped gym and a spa with saunas, steam rooms and jacuzzis support a balanced, relaxed routine.\n\nEveryday convenience is built into the tower, with an on-site café, a restaurant and a supermarket on the ground floor. Covered parking is provided on underground levels, and a grand lobby with a lounge welcomes residents and guests. The building has been fully completed and handed over, offering ready serviced homes in an established, central part of the city.\n\n##### Location description and benefits\n\nBusiness Bay is a vibrant central district of Dubai set along the Dubai Canal, combining business towers, residences, hotels and waterfront promenades. The area is known for its dynamic urban lifestyle, with a wide choice of restaurants, cafés, shops and leisure venues within walking distance. Its canal-side walkways and landscaped spaces add a relaxed atmosphere to a busy metropolitan setting.\n\nThe district sits next to Downtown Dubai, putting the city's best-known landmarks, shopping destinations and entertainment venues within a short drive. Major road networks, including Sheikh Zayed Road and Al Khail Road, connect residents quickly to the financial centre, the airport and other key areas, while a metro station and local transport options make getting around easy.\n\nBusiness Bay appeals equally to professionals, families and investors thanks to its central position, steady rental demand and wide range of everyday services. Schools, nurseries, medical facilities and supermarkets are close at hand, making the area a practical and attractive choice for both long-term living and short stays in the heart of Dubai.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2014-03-13T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2010-04-01",
+      "construction_end_date": "2014-03-13",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 0,
+      "location": {
+        "id": 3308,
+        "country": 219,
+        "region": "Dubai",
+        "city": 30350,
+        "district": "Business Bay",
+        "sector": "Business Bay",
+        "village": null,
+        "latitude": 25.1876091,
+        "longitude": 55.2674575,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.265163,
+              25.186387
+            ],
+            [
+              55.2652516,
+              25.1864969
+            ],
+            [
+              55.2654152,
+              25.1866981
+            ],
+            [
+              55.2656231,
+              25.186914
+            ],
+            [
+              55.2657477,
+              25.1870351
+            ],
+            [
+              55.2658779,
+              25.1871512
+            ],
+            [
+              55.2660192,
+              25.1872654
+            ],
+            [
+              55.2661674,
+              25.1873798
+            ],
+            [
+              55.2663003,
+              25.1874672
+            ],
+            [
+              55.2664507,
+              25.1875612
+            ],
+            [
+              55.2666055,
+              25.1876491
+            ],
+            [
+              55.2667644,
+              25.187731
+            ],
+            [
+              55.266927,
+              25.1878065
+            ],
+            [
+              55.2670931,
+              25.1878755
+            ],
+            [
+              55.2672624,
+              25.187938
+            ],
+            [
+              55.2674078,
+              25.1879851
+            ],
+            [
+              55.2674345,
+              25.1879938
+            ],
+            [
+              55.2677006,
+              25.1880731
+            ],
+            [
+              55.267859,
+              25.1881151
+            ],
+            [
+              55.2680192,
+              25.1881512
+            ],
+            [
+              55.2681806,
+              25.1881832
+            ],
+            [
+              55.2683609,
+              25.1882066
+            ],
+            [
+              55.268542,
+              25.1882236
+            ],
+            [
+              55.2687237,
+              25.1882343
+            ],
+            [
+              55.2689057,
+              25.1882387
+            ],
+            [
+              55.2690878,
+              25.1882366
+            ],
+            [
+              55.2692697,
+              25.1882282
+            ],
+            [
+              55.2694511,
+              25.1882134
+            ],
+            [
+              55.2696317,
+              25.1881925
+            ],
+            [
+              55.2698322,
+              25.18816
+            ],
+            [
+              55.2700311,
+              25.1881202
+            ],
+            [
+              55.2702281,
+              25.1880729
+            ],
+            [
+              55.2704227,
+              25.1880184
+            ],
+            [
+              55.2706147,
+              25.1879568
+            ],
+            [
+              55.2708037,
+              25.187888
+            ],
+            [
+              55.2709895,
+              25.1878123
+            ],
+            [
+              55.2711716,
+              25.1877298
+            ],
+            [
+              55.2713493,
+              25.1876349
+            ],
+            [
+              55.2713817,
+              25.1876176
+            ],
+            [
+              55.2714841,
+              25.1875625
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4314/images/232e88771404466bb077b2bb535604ba.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 134322,
+          "width": 1024,
+          "height": 768
+        }
+      },
+      "updated_at": "2026-12-05T05:48:53.891123Z",
+      "url": "https://app.reelly.ai/projects/4314"
+    },
+    {
+      "id": 4313,
+      "slug_name": "damac-hills-2-coursetia",
+      "name": "Damac Hills 2 - Coursetia",
+      "developer": "DAMAC",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\n\nCoursetia is a completed gated cluster of townhouses and villas by DAMAC, set close to the main entrance of a green golf community and surrounded by parkland. The collection offers three-, four- and five-bedroom townhouses in several layouts, together with a limited number of six-bedroom detached villas, and every home includes a maid's room. Most residences are arranged over two levels, while selected townhouses add a third floor with private terraces, and all homes come with gardens and covered parking for two cars.\n\nResidents enjoy a self-contained lifestyle with everyday essentials and leisure close at hand. A championship-standard golf course with professional coaching, a pro shop and a clubhouse with dining sit alongside shopping, restaurants and entertainment venues within the wider community. Schools and nurseries serve young families, while landscaped parks, green open spaces and nature-inspired amenities encourage an active routine and make it easy to spend time outdoors without leaving the neighbourhood.\n\nThe architecture follows a clean modern style with large glass windows, white volumes and warm timber accents that bring natural light deep into the interiors. Layouts place living, dining and kitchen areas on the ground floor next to the garden, with en-suite bedrooms and a master suite on the upper levels, while the detached villas add a guest suite and a private pool setting. The cluster has been fully completed and handed over, offering ready family homes with mature landscaping and quick access in and out of the community.\n\n##### Location description and benefits\n\nDamac Hills 2 is a prestigious residential enclave situated at the core of Dubai, embracing verdant landscapes and seamlessly integrating opulence, comfort, and practicality. The community is meticulously crafted to deliver a comprehensive living experience that prioritizes leisure and well-being, with top-tier golf courses, state-of-the-art fitness centers, and inviting swimming pools. Inhabitants of Damac Hills 2 enjoy a plethora of amenities, including expansive parks, creating a unique and desirable living environment.\n\nThe central locale of Damac Hills 2 ensures effortless access to key destinations across the city, including business districts, shopping complexes, and entertainment hubs. The community is conveniently positioned near major road networks, further elevating the overall convenience of residing in this dynamic community. With its esteemed reputation and prime location, Damac Hills 2 stands as a true reflection of contemporary urban living, offering a unique blend of luxury, comfort, and practicality.\n\nDamac Hills 2 is a haven for those seeking a luxurious and convenient lifestyle, with its array of amenities and services catering to the needs of its inhabitants. The community is surrounded by verdant landscapes, creating a peaceful and serene atmosphere that is perfect for relaxation and entertainment. With its prestigious reputation and prime location, Damac Hills 2 is the epitome of modern living, offering a unique and desirable living experience that is unmatched in the city.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2022-03-22T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2015-02-01",
+      "construction_end_date": "2022-03-22",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 0,
+      "location": {
+        "id": 3307,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "Damac Hills 2",
+        "sector": "Damac Hills 2",
+        "village": null,
+        "latitude": 24.986429270970795,
+        "longitude": 55.39605197286356,
+        "polygon": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                55.3951894,
+                24.9863255
+              ],
+              [
+                55.3951904,
+                24.9862975
+              ],
+              [
+                55.3951974,
+                24.9862703
+              ],
+              [
+                55.3952102,
+                24.9862448
+              ],
+              [
+                55.3952283,
+                24.9862221
+              ],
+              [
+                55.3955009,
+                24.9858309
+              ],
+              [
+                55.3957875,
+                24.9854198
+              ],
+              [
+                55.3958072,
+                24.9854026
+              ],
+              [
+                55.3958303,
+                24.9853892
+              ],
+              [
+                55.3958559,
+                24.9853803
+              ],
+              [
+                55.395891,
+                24.9853759
+              ],
+              [
+                55.3959263,
+                24.9853799
+              ],
+              [
+                55.3959592,
+                24.9853919
+              ],
+              [
+                55.3972439,
+                24.9860896
+              ],
+              [
+                55.3972615,
+                24.9861066
+              ],
+              [
+                55.397275,
+                24.9861263
+              ],
+              [
+                55.3972842,
+                24.986148
+              ],
+              [
+                55.3972888,
+                24.986175
+              ],
+              [
+                55.3972865,
+                24.9862022
+              ],
+              [
+                55.3972775,
+                24.9862282
+              ],
+              [
+                55.3970387,
+                24.9866516
+              ],
+              [
+                55.3963849,
+                24.9878268
+              ],
+              [
+                55.3963612,
+                24.9878551
+              ],
+              [
+                55.3963292,
+                24.9878758
+              ],
+              [
+                55.396292,
+                24.987887
+              ],
+              [
+                55.3962619,
+                24.9878885
+              ],
+              [
+                55.3962322,
+                24.9878838
+              ],
+              [
+                55.3962045,
+                24.987873
+              ],
+              [
+                55.3961802,
+                24.9878568
+              ],
+              [
+                55.3961607,
+                24.987836
+              ],
+              [
+                55.3961469,
+                24.9878117
+              ],
+              [
+                55.3960697,
+                24.9876514
+              ],
+              [
+                55.3959884,
+                24.9874929
+              ],
+              [
+                55.3959015,
+                24.9873368
+              ],
+              [
+                55.3958774,
+                24.9872967
+              ],
+              [
+                55.3958085,
+                24.9871821
+              ],
+              [
+                55.3957101,
+                24.9870301
+              ],
+              [
+                55.3955366,
+                24.9867353
+              ],
+              [
+                55.3954789,
+                24.9866617
+              ],
+              [
+                55.3952309,
+                24.986413
+              ],
+              [
+                55.3952098,
+                24.9863869
+              ],
+              [
+                55.3951957,
+                24.9863573
+              ],
+              [
+                55.3951894,
+                24.9863255
+              ]
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4313/images/ad6ebafc08204e1f9d2d0838cef1fdd8.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 140914,
+          "width": 1500,
+          "height": 705
+        }
+      },
+      "updated_at": "2026-12-05T02:34:30.670341Z",
+      "url": "https://app.reelly.ai/projects/4313"
+    },
+    {
+      "id": 4312,
+      "slug_name": "sobha-daffodil",
+      "name": "Sobha Daffodil",
+      "developer": "Sobha",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\n\nSobha Daffodil is a completed residential complex in Jumeirah Village Circle and the first residential development delivered in Dubai by Sobha. The complex combines a mid-rise front wing and a taller rear wing set above basement parking, with warm cream facades, generous balconies and a lively ground floor of shops and cafes. The collection comprises studios and one-, two- and three-bedroom apartments, planned for families and professionals seeking comfortable, practical homes in an established community.\n\nApartments feature open living and dining areas, fitted kitchens, built-in wardrobes and private balconies, with larger layouts offering study rooms, guest washrooms and closed kitchens. Bright interiors and efficient floor plans make the homes easy to furnish and maintain, while covered parking and high-speed elevators add everyday convenience. The building is known for the construction quality associated with the developer, which controls design and delivery in-house.\n\nResidents enjoy a temperature-controlled swimming pool, a fully equipped gym, a sauna, steam rooms and a jacuzzi, together with a clubhouse and a landscaped rooftop garden. Families benefit from a children's play area and a barbecue area, while a business centre, a lobby with a round-the-clock concierge and on-site security support daily life. Restaurants, salons and minimarkets on the ground level keep essentials within a few steps of home.\n\n##### Location description and benefits\n\nJumeirah Village Circle is a master-planned community at the heart of new Dubai, arranged in a circular layout of residential districts around landscaped parks and walking paths. The neighbourhood combines apartment buildings, townhouses and villas with community retail, giving residents a relaxed suburban setting. Al Khail Road and Sheikh Mohammed Bin Zayed Road run alongside the community, linking it to Dubai Marina, Al Barsha, Downtown Dubai and both of the city's airports.\n\nCircle Mall serves the community with shopping, dining and entertainment, while larger destinations such as Mall of the Emirates and Dubai Marina are reached by a short drive. Families have a wide choice of nurseries and schools in and around the community, along with clinics, supermarkets and fitness studios. Dubai Sports City, Motor City and the Butterfly Garden add leisure options close to home.\n\nJumeirah Village Circle remains one of the most active rental markets in Dubai, drawing young professionals and families with its accessible prices and central position. Steady tenant demand and a mature community infrastructure make the area attractive to investors seeking reliable rental income, while end users value its calm streets, green spaces and growing range of everyday amenities.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2010-11-20T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2008-01-28",
+      "construction_end_date": "2010-11-20",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 0,
+      "location": {
+        "id": 3306,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "JVC (Jumeirah Village Circle)",
+        "sector": "Al Barsha South 4",
+        "village": null,
+        "latitude": 25.047207599337856,
+        "longitude": 55.20662117355513,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.2060984,
+              25.0470575
+            ],
+            [
+              55.2071274,
+              25.0468503
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4312/images/4b07f147e0ff41eda6212775d3419c8e.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 41298,
+          "width": 740,
+          "height": 370
+        }
+      },
+      "updated_at": "2026-12-05T02:52:17.902723Z",
+      "url": "https://app.reelly.ai/projects/4312"
+    },
+    {
+      "id": 4311,
+      "slug_name": "damac-signature-downtow",
+      "name": "DAMAC Signature Downtown",
+      "developer": "DAMAC",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\n\nDamac Signature Downtown is a completed tower of fully furnished serviced hotel apartments by DAMAC, set directly across from The Dubai Mall with views towards Burj Khalifa. Conceived as the developer's first luxury serviced apartment address and operated today under the DAMAC Maison hospitality brand, the building rises above a basement and podium parking levels and offers one-, two- and three-bedroom residences, including spacious upper-floor homes with wide terraces and panoramic skyline views.\n\nEvery apartment is delivered fully furnished and equipped, with fitted kitchens including refrigerator, washer dryer, hob and oven, wardrobes in the bedrooms, en-suite bathrooms, balconies and double-glazed windows. Living and dining areas come complete with sofas, dining sets, televisions and tableware, so residents can move in immediately. Hotel-style services include regular housekeeping, a change of linen and towels, daily amenities, room service and a round-the-clock concierge at the lobby desk.\n\nShared facilities follow a five-star hospitality concept, with a swimming pool, a fully equipped gym, a spa with sauna, steam room, jacuzzi and massage rooms, and a residents' lounge. A restaurant, coffee lounge and juice bar sit within the building, alongside a landscaped garden, a children's play area and a barbecue area. Valet parking, secure access control and a dedicated prayer room complete a convenient, low-maintenance lifestyle in the heart of the city.\n\n##### Location description and benefits\n\nDowntown Dubai is the city's landmark district, home to Burj Khalifa, The Dubai Mall, The Dubai Fountain and Dubai Opera. The tower stands on Emaar Boulevard opposite The Dubai Mall, placing world-class shopping, dining and entertainment within walking distance. The boulevard's cafes, Souk Al Bahar and the waterfront promenade around the fountain lake create a lively urban atmosphere throughout the day and evening.\n\nThe location offers quick access to Financial Centre Road and Sheikh Zayed Road, connecting residents to the Dubai International Financial Centre, Business Bay and the rest of the city. The Burj Khalifa and Dubai Mall metro station is close by, while Dubai International Airport, City Walk and the beaches of Jumeirah are reached by a short drive, making the address equally practical for professionals and frequent travellers.\n\nDowntown Dubai consistently attracts tourists, business visitors and long-term residents, supporting strong demand for serviced and short-stay accommodation. Fully furnished hotel apartments with professional management appeal to investors seeking a hands-off holiday-home model, while the prestige of a Burj Khalifa address and the depth of nearby amenities make the district one of the most sought-after places to live and invest in the city.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2013-05-21T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2010-03-15",
+      "construction_end_date": "2013-05-21",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 0,
+      "location": {
+        "id": 3305,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": 30350,
+        "district": "Downtown Dubai",
+        "sector": "Burj Khalifa",
+        "village": null,
+        "latitude": 25.195013,
+        "longitude": 55.283797,
+        "polygon": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                55.2834537,
+                25.1950288
+              ],
+              [
+                55.2834964,
+                25.1949943
+              ],
+              [
+                55.2835863,
+                25.1949373
+              ],
+              [
+                55.2836358,
+                25.1949027
+              ],
+              [
+                55.2836938,
+                25.1948763
+              ],
+              [
+                55.2837174,
+                25.1948763
+              ],
+              [
+                55.2837527,
+                25.1948877
+              ],
+              [
+                55.2838362,
+                25.1949883
+              ],
+              [
+                55.283875,
+                25.1950626
+              ],
+              [
+                55.2838863,
+                25.1950882
+              ],
+              [
+                55.2838522,
+                25.1951267
+              ],
+              [
+                55.2836644,
+                25.1952432
+              ],
+              [
+                55.2836178,
+                25.1952527
+              ],
+              [
+                55.2835684,
+                25.195216
+              ],
+              [
+                55.2835316,
+                25.1951757
+              ],
+              [
+                55.2834919,
+                25.1951204
+              ],
+              [
+                55.2834649,
+                25.1950818
+              ],
+              [
+                55.2834537,
+                25.1950533
+              ],
+              [
+                55.2834537,
+                25.1950288
+              ]
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4311/images/f4b618effbd844809dc8edbc3789cda6.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 246278,
+          "width": 1024,
+          "height": 720
+        }
+      },
+      "updated_at": "2026-12-05T02:37:02.546699Z",
+      "url": "https://app.reelly.ai/projects/4311"
+    },
+    {
+      "id": 4310,
+      "slug_name": "damac-hills-2-mimosa",
+      "name": "Damac Hills 2 - Mimosa",
+      "developer": "DAMAC",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\n\nMimosa is a completed gated cluster of contemporary three-bedroom townhouses by DAMAC, originally introduced as AKOYA Fresh within the green golf community now known as DAMAC Hills 2. Homes are arranged in terraces of corner, inner-corner and middle units, each set over two levels with private front and back yards, a covered garage for two cars and a plot title deed included with every home. The crisp white facades with vertical green accents give the cluster a fresh, colourful character.\n\nInteriors are planned around separate living and dining areas and a dedicated kitchen on the ground floor, with a powder room, a storage room and direct access to a covered outdoor seating area and the garden. The upper level holds a master bedroom with its own bathroom, two further bedrooms with a shared bathroom, a balcony and a generous terrace. Large windows bring natural light deep into the home, while the layouts leave owners free to style the interiors to their own taste.\n\nResidents enjoy resort-style shared facilities, including expansive swimming pools, a lazy river and landscaped parks. The wider community offers a championship golf course designed by Tiger Woods Design with a clubhouse, a pro shop and professional coaching, alongside retail, dining and entertainment, a tropical rainforest, a desert-inspired spa, a yoga enclave, an organic fresh market, and schools and nurseries for young families.\n\n##### Location description and benefits\n\nDamac Hills 2 is a prestigious residential enclave situated at the core of Dubai, embracing verdant landscapes and seamlessly integrating opulence, comfort, and practicality. The community is meticulously crafted to deliver a comprehensive living experience that prioritizes leisure and well-being, with top-tier golf courses, state-of-the-art fitness centers, and inviting swimming pools. Inhabitants of Damac Hills 2 enjoy a plethora of amenities, including expansive parks, creating a unique and desirable living environment.\n\nThe central locale of Damac Hills 2 ensures effortless access to key destinations across the city, including business districts, shopping complexes, and entertainment hubs. The community is conveniently positioned near major road networks, further elevating the overall convenience of residing in this dynamic community. With its esteemed reputation and prime location, Damac Hills 2 stands as a true reflection of contemporary urban living, offering a unique blend of luxury, comfort, and practicality.\n\nDamac Hills 2 is a haven for those seeking a luxurious and convenient lifestyle, with its array of amenities and services catering to the needs of its inhabitants. The community is surrounded by verdant landscapes, creating a peaceful and serene atmosphere that is perfect for relaxation and entertainment. With its prestigious reputation and prime location, Damac Hills 2 is the epitome of modern living, offering a unique and desirable living experience that is unmatched in the city.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2021-08-23T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2017-02-01",
+      "construction_end_date": "2021-08-23",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 0,
+      "location": {
+        "id": 3304,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "Damac Hills 2",
+        "sector": "Damac Hills 2",
+        "village": null,
+        "latitude": 24.9799016368829,
+        "longitude": 55.38336782707041,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.3832611,
+              24.9797024
+            ],
+            [
+              55.3832515,
+              24.9798772
+            ],
+            [
+              55.3832518,
+              24.9799178
+            ],
+            [
+              55.3832587,
+              24.979958
+            ],
+            [
+              55.383272,
+              24.9799968
+            ],
+            [
+              55.3832915,
+              24.9800333
+            ],
+            [
+              55.3833167,
+              24.9800669
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4310/images/a4d1fd53625d438a9897b50ccef7a91b.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 87590,
+          "width": 806,
+          "height": 620
+        }
+      },
+      "updated_at": "2026-12-05T02:56:23.541620Z",
+      "url": "https://app.reelly.ai/projects/4310"
+    },
+    {
+      "id": 4309,
+      "slug_name": "ryah-living",
+      "name": "Ryah Living",
+      "developer": "Alyakka Developers",
+      "construction_status": "under_construction",
+      "construction_status_display": "Under Construction",
+      "sale_status": "on_sale",
+      "sale_status_display": "On Sale",
+      "overview": "##### Project general facts\n\nRyah Living is a lifestyle-driven residential building by Alyakka Developers, a homegrown UAE developer focused on thoughtful design and wellness-oriented communities. The concept balances contemporary architecture with a calm atmosphere, inspired by flow and vitality.\n\nThe building rises above a basement and ground level and offers studios, one-bedroom and two-bedroom apartments, including two-bedroom duplex homes. Ground-floor retail units bring everyday services right to the doorstep, while homes feature modern interiors, fitted kitchens with Bosch appliances and modern security systems.\n\nResidents enjoy a landscaped podium with a swimming pool, kids' pool and sun deck, along with a multi-purpose gym, yoga studio, steam room and sauna. A kids' play area and a café and leisure lounge complete the amenity offer, and selected apartments overlook the neighbouring park.\n\n##### Location description and benefits\n\nThe project is located in Dubai Studio City, a designated free zone for media and creative businesses that also offers a relaxed residential environment. Its tax benefits and business-friendly setup make the area attractive for entrepreneurs, freelancers and professionals in the creative industries.\n\nResidents benefit from quick access to Sheikh Mohammed Bin Zayed Road and Sheikh Zayed Road, connecting the community with Dubai Sports City, Motor City, Dubai Marina, Palm Jumeirah, Business Bay and Downtown Dubai. Both Dubai International Airport and Al Maktoum International Airport are within easy reach.\n\nSupermarkets, pharmacies, gyms, salons and cafés are close by, while GEMS Metropole School, Dubai Autodrome, Dubai Polo and Equestrian Club and Arabian Ranches are a short drive away. The combination of convenience and connectivity makes Ryah Living appealing for end users and investors alike.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2026-12-31T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2025-05-01",
+      "construction_end_date": "2026-12-31",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 0,
+      "location": {
+        "id": 3303,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "Dubai Studio City",
+        "sector": "Dubai Studio City",
+        "village": null,
+        "latitude": 25.043161,
+        "longitude": 55.248919,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.243662,
+              25.0407742
+            ],
+            [
+              55.2438962,
+              25.0409134
+            ],
+            [
+              55.2441274,
+              25.0410568
+            ],
+            [
+              55.2443553,
+              25.0412043
+            ],
+            [
+              55.2446145,
+              25.0413641
+            ],
+            [
+              55.2448778,
+              25.0415183
+            ],
+            [
+              55.2451451,
+              25.0416668
+            ],
+            [
+              55.2459669,
+              25.0421083
+            ],
+            [
+              55.2469436,
+              25.0426386
+            ],
+            [
+              55.2484789,
+              25.0434947
+            ],
+            [
+              55.2488677,
+              25.0437216
+            ],
+            [
+              55.2490636,
+              25.043833
+            ],
+            [
+              55.2492543,
+              25.0439516
+            ],
+            [
+              55.2493585,
+              25.0440209
+            ],
+            [
+              55.2494609,
+              25.0440924
+            ],
+            [
+              55.2495468,
+              25.0441496
+            ],
+            [
+              55.2496371,
+              25.0442029
+            ],
+            [
+              55.2497305,
+              25.0442516
+            ],
+            [
+              55.2498158,
+              25.0442949
+            ],
+            [
+              55.2498992,
+              25.0443434
+            ],
+            [
+              55.2499791,
+              25.0443964
+            ],
+            [
+              55.2500553,
+              25.0444538
+            ],
+            [
+              55.2501275,
+              25.0445153
+            ],
+            [
+              55.2502579,
+              25.0446342
+            ],
+            [
+              55.250352,
+              25.0447266
+            ],
+            [
+              55.250441,
+              25.0448231
+            ],
+            [
+              55.2505246,
+              25.0449235
+            ],
+            [
+              55.2506025,
+              25.0450275
+            ],
+            [
+              55.2506746,
+              25.0451349
+            ],
+            [
+              55.2507761,
+              25.0452968
+            ],
+            [
+              55.2508718,
+              25.045452
+            ],
+            [
+              55.2508987,
+              25.0454973
+            ],
+            [
+              55.2509315,
+              25.0455392
+            ],
+            [
+              55.2509698,
+              25.0455772
+            ],
+            [
+              55.2510133,
+              25.0456103
+            ],
+            [
+              55.2510602,
+              25.045639
+            ],
+            [
+              55.251111,
+              25.0456619
+            ],
+            [
+              55.2511649,
+              25.0456781
+            ],
+            [
+              55.2512182,
+              25.0456936
+            ],
+            [
+              55.2512732,
+              25.0457033
+            ],
+            [
+              55.251329,
+              25.0457069
+            ],
+            [
+              55.251385,
+              25.0457045
+            ],
+            [
+              55.2514402,
+              25.0456961
+            ],
+            [
+              55.2514939,
+              25.0456817
+            ],
+            [
+              55.2515453,
+              25.0456617
+            ],
+            [
+              55.2515938,
+              25.0456362
+            ],
+            [
+              55.2516385,
+              25.0456057
+            ],
+            [
+              55.2517195,
+              25.045535
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4309/images/c0961dabe6da4c63b96faf58c6c522be.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 269642,
+          "width": 1536,
+          "height": 864
+        }
+      },
+      "updated_at": "2026-12-04T02:34:07.550109Z",
+      "url": "https://app.reelly.ai/projects/4309"
+    },
+    {
+      "id": 4307,
+      "slug_name": "izzzi-life-lime",
+      "name": "Izzzi Life Lime",
+      "developer": "Orange",
+      "construction_status": "under_construction",
+      "construction_status_display": "Under Construction",
+      "sale_status": "presale",
+      "sale_status_display": "Presale (EOI)",
+      "overview": "##### Project general facts\n\nIzzzi Life Lime is a residential investment development by Orange.Life! that combines private serviced apartments with a co-living concept and professional management by IZZZI. The building pairs a contemporary façade of stepped terraces and glazed balconies with a well-considered functional plan that links the residential floors to shared community spaces. The residence collection includes studios, one-bedroom and two-bedroom apartments, designed as income-generating homes suited to short, mid and long stays, with the in-house management company running bookings, guest services and daily operations.\n\nAmenities are arranged across two social levels. The ground floor serves as the heart of community living, with a reception and lobby lounge, a café, a coworking space with focus capsules, a library for quiet mornings, a cinema room, a recording studio and a communal kitchen designed for shared meals. The rooftop is dedicated to leisure and wellness, featuring an infinity pool with sun loungers and shaded cabanas, a pool lounge, a sky bar, a chill-out area, an open-air yoga and fitness deck, a gym and a multipurpose hall, all framed by sunset views over the Downtown Dubai skyline.\n\nInteriors follow a warm, natural palette of exposed concrete, walnut veneer, glass block and greenery, creating a relaxed urban atmosphere throughout. Every apartment is delivered fully furnished and ready for living or letting, with a fitted kitchen, built-in storage, a dedicated work area and contemporary bathrooms finished in calm, earthy tones. Public areas share the same material language, giving residents and guests a consistent, design-led experience from the lobby to the rooftop.\n\n##### Location description and benefits\n\nJumeirah Garden City is a central residential district of Dubai positioned between Al Satwa, Al Bada'a and Sheikh Zayed Road. The neighbourhood sits beside the World Trade Centre business area and within easy reach of Downtown Dubai, Dubai Mall, the Museum of the Future and Dubai Frame, while the beaches of Jumeirah and La Mer lie a short drive to the west.\n\nConnectivity is a key strength of the area, with the World Trade Centre station of the Dubai Metro Red Line close at hand and direct access to Sheikh Zayed Road, Al Wasl Road and the main routes into Bur Dubai. Residents benefit from established schools, clinics, supermarkets and the busy cafés and eateries of Al Satwa and Jumeirah, while the Dubai International Financial Centre and the city's main office hubs are within a short commute.\n\nThe district appeals strongly to young professionals, business travellers and tourists who want a central base close to work and leisure, which supports steady rental demand across short and long stays. Property in Jumeirah Garden City is offered on a freehold basis, allowing international buyers to invest in one of the most centrally located master-planned neighbourhoods of the city.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2029-09-30T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2026-11-03",
+      "construction_end_date": "2029-09-30",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 3,
+      "location": {
+        "id": 3301,
+        "country": 219,
+        "region": "Dubai",
+        "city": 30350,
+        "district": "Al Satwa",
+        "sector": "Al Satwa",
+        "village": null,
+        "latitude": 25.228,
+        "longitude": 55.2822,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.28203,
+              25.2275646
+            ],
+            [
+              55.2820789,
+              25.2276106
+            ],
+            [
+              55.2820964,
+              25.2276319
+            ],
+            [
+              55.2821099,
+              25.2276554
+            ],
+            [
+              55.2821192,
+              25.2276806
+            ],
+            [
+              55.2821238,
+              25.2277068
+            ],
+            [
+              55.2821238,
+              25.2277334
+            ],
+            [
+              55.2821192,
+              25.2277596
+            ],
+            [
+              55.28211,
+              25.2277848
+            ],
+            [
+              55.2820964,
+              25.2278083
+            ],
+            [
+              55.2820789,
+              25.2278296
+            ],
+            [
+              55.2820579,
+              25.2278481
+            ],
+            [
+              55.2820076,
+              25.2278733
+            ]
+          ]
+        }
+      },
+      "min_price": 829999.9838,
+      "max_price": 2300000.00555,
+      "min_size": 300.00236759999996,
+      "max_size": 1213.0095729959999,
+      "min_bedrooms": 0.0,
+      "max_bedrooms": 2.0,
+      "min_bathrooms": 1,
+      "max_bathrooms": 2,
+      "available_unit_types": [
+        "apartments"
+      ],
+      "available_unit_types_display": [
+        "Apartments"
+      ],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4307/images/f8b96b4046de4f27801c6373159d63bb.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 154142,
+          "width": 1500,
+          "height": 844
+        }
+      },
+      "updated_at": "2026-12-04T11:27:44.734782Z",
+      "url": "https://app.reelly.ai/projects/4307"
+    },
+    {
+      "id": 4306,
+      "slug_name": "south-park-residences-2",
+      "name": "South Park Residences 2",
+      "developer": "Wellington Developments",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\nSouth Park Residences 2 by Wellington Developments is an exclusive residential project featuring a collection of beautifully designed four-bedroom townhouses, created to offer a modern and comfortable family lifestyle. The development combines contemporary architecture, spacious layouts and elegant design, providing residents with plenty of room to enjoy everyday life. Each townhouse is thoughtfully planned to offer an excellent balance of privacy, functionality and luxury, making it an attractive choice for families seeking a high-quality home.\n\nThe project offers an impressive selection of lifestyle amenities designed to provide comfort, relaxation and entertainment for residents of all ages. Residents can enjoy swimming pools, fully equipped fitness facilities, children's play areas, landscaped gardens, walking paths and dedicated outdoor relaxation spaces. Additional facilities include multipurpose spaces, and secure parking, creating a welcoming environment where residents can enjoy an active and enjoyable lifestyle without leaving the community.\n\nThe interiors are designed with a modern aesthetic, featuring spacious open-plan living and dining areas, high ceilings and large windows that allow plenty of natural light. Each home comes with a contemporary open-plan kitchen equipped with stylish cabinetry, practical storage solutions and modern fittings, combining elegance with everyday functionality. High-quality materials, premium finishes, spacious bedrooms with en-suite bathrooms, and carefully selected neutral colour palettes create a refined and inviting atmosphere throughout every townhouse.\n\n##### Location description and benefits\nDubai Industrial City is a large mixed-use district in the south of Dubai, forming part of the city's southern growth corridor between the coast and the Dubai South area. The neighbourhood of Saih Shuaib combines modern residential communities with business and logistics zones, offering a quieter suburban setting with direct access to the main highways that link the southern districts with the rest of the emirate.\n\nAl Maktoum International Airport and Expo City Dubai are close by, making the area convenient for frequent travellers and professionals working in the surrounding business hubs. Everyday shopping and leisure are covered by nearby malls such as Sapphire Mall and Ibn Battuta Mall, while Dubai Marina, Dubai Marina Mall and Dubai International Airport are reachable by car. Schools, clinics and community retail are spread across the wider Dubai South area.\n\nThe district is positioned around the long-term development of Dubai South and Al Maktoum International Airport, which supports steady interest from end users and tenants looking for spacious family homes outside the city centre. Property in the area is offered on a freehold basis, open to both local and international buyers, and the combination of larger homes, quieter surroundings and improving infrastructure appeals to families seeking more space at accessible entry points.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2026-11-10T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2025-03-20",
+      "construction_end_date": "2026-11-10",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 0,
+      "location": {
+        "id": 3300,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "Dubai Industrial City",
+        "sector": "Saih Shuaib 2",
+        "village": null,
+        "latitude": 24.888757334606364,
+        "longitude": 55.069149981251016,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.0702786,
+              24.8888794
+            ],
+            [
+              55.0678797,
+              24.8873054
+            ],
+            [
+              55.0671082,
+              24.8867992
+            ],
+            [
+              55.0664584,
+              24.8864093
+            ],
+            [
+              55.0664243,
+              24.886395
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4306/images/397201ef46ac48158c476f616892bb9e.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 172892,
+          "width": 1500,
+          "height": 1071
+        }
+      },
+      "updated_at": "2026-12-04T01:55:42.403536Z",
+      "url": "https://app.reelly.ai/projects/4306"
+    },
+    {
+      "id": 4304,
+      "slug_name": "south-park-residences",
+      "name": "South Park Residences",
+      "developer": "Wellington Developments",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "on_sale",
+      "sale_status_display": "On Sale",
+      "overview": "##### Project general facts\nSouth Park Residences is a boutique townhouse community by Wellington Developments, designed to combine private family living with a strong sense of neighbourhood. The project consists of four-bedroom townhouses arranged in semi-detached pairs along a landscaped internal street. Contemporary white facades with angular overhangs, timber-toned screens, glass balustrades and generous glazing give the homes a clean, modern character, while each residence opens onto its own private outdoor spaces at the front and rear.\n\nShared amenities are gathered in a dedicated leisure zone that brings residents together for wellness, sport and family time. A swimming pool surrounded by a sun deck with loungers and shaded seating offers space to unwind, while a padel tennis court provides a social and active pastime for residents of all ages. A fenced children's playground with colourful play structures keeps the youngest residents entertained, and a gym supports everyday fitness, complemented by green landscaped areas throughout the community.\n\nInside, the townhouses follow a practical layout across ground and upper floors. The ground level brings together an open living and dining area that flows towards the rear garden, a kitchen with a stone-clad island, a guest bedroom, a powder room, a laundry and a storage room, with covered parking at the front. The upper level holds the master suite with a dressing area and an en-suite bathroom, further bedrooms with their own bathrooms and balconies. Interiors use a calm palette of marble-effect surfaces, warm neutral tones and refined fittings, and the homes are offered semi-furnished.\n\n##### Location description and benefits\nDubai Industrial City is a large mixed-use district in the south of Dubai, forming part of the city's southern growth corridor between the coast and the Dubai South area. The neighbourhood of Saih Shuaib combines modern residential communities with business and logistics zones, offering a quieter suburban setting with direct access to the main highways that link the southern districts with the rest of the emirate.\n\nAl Maktoum International Airport and Expo City Dubai are close by, making the area convenient for frequent travellers and professionals working in the surrounding business hubs. Everyday shopping and leisure are covered by nearby malls such as Sapphire Mall and Ibn Battuta Mall, while Dubai Marina, Dubai Marina Mall and Dubai International Airport are reachable by car. Schools, clinics and community retail are spread across the wider Dubai South area.\n\nThe district is positioned around the long-term development of Dubai South and Al Maktoum International Airport, which supports steady interest from end users and tenants looking for spacious family homes outside the city centre. Property in the area is offered on a freehold basis, open to both local and international buyers, and the combination of larger homes, quieter surroundings and improving infrastructure appeals to families seeking more space at accessible entry points.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2026-11-13T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2024-12-16",
+      "construction_end_date": "2026-11-13",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 1,
+      "location": {
+        "id": 3298,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "Dubai Industrial City",
+        "sector": "Saih Shuaib 2",
+        "village": null,
+        "latitude": 24.892276,
+        "longitude": 55.073083,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.0719555,
+              24.8927346
+            ],
+            [
+              55.0729658,
+              24.891382
+            ]
+          ]
+        }
+      },
+      "min_price": 2599999.9935,
+      "max_price": 2599999.9935,
+      "min_size": 2785.6119838762797,
+      "max_size": 2785.6119838762797,
+      "min_bedrooms": 4.0,
+      "max_bedrooms": 4.0,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [
+        "townhouse"
+      ],
+      "available_unit_types_display": [
+        "Townhouse"
+      ],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4304/images/e7d7008435df4b2aa4ae35069f0da79b.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 191418,
+          "width": 1500,
+          "height": 710
+        }
+      },
+      "updated_at": "2026-12-04T08:48:44.354376Z",
+      "url": "https://app.reelly.ai/projects/4304"
+    },
+    {
+      "id": 4303,
+      "slug_name": "elan",
+      "name": "Elan",
+      "developer": "Majid Al Futtaim",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\nElan is a gated residential enclave by Majid Al Futtaim within Tilal Al Ghaf, conceived as a quiet retreat from the pace of the city. The neighbourhood consists of three- and four-bedroom duplex townhouses arranged along landscaped streets and shaded pedestrian lanes. Contemporary white facades with dark framed openings, generous glazing and private gardens give the homes a calm, resort-like character, while the layout keeps cars to the front of each plot and opens living spaces towards green outdoor areas.\n\nCommunity life inside Elan is built around wellness, leisure and family time. Residents have resort-style swimming pools, a fitness centre and children's play areas, complemented by parks and open green spaces laid out across the neighbourhood. Cycling and jogging tracks wind through the community and link to wider trails, and every townhouse comes with complimentary family bicycles under an eco-travel initiative. Everyday convenience is covered by a nursery and a convenience retail outlet with a cafe, all within a secure gated setting.\n\nInside, the townhouses follow open-plan arrangements with living, dining and kitchen areas flowing towards the garden through full-height sliding glass doors. Kitchens feature sleek cabinetry, while bedrooms open onto terraces and master suites include walk-in showers with frameless glass screens. Layouts provide a maid's room, a utility room and a covered carport, and the larger homes add a ground-floor bedroom. The homes are offered semi-furnished, with a light, neutral palette that leaves room for personal styling.\n\n##### Location description and benefits\nTilal Al Ghaf is a master-planned mixed-use community by Majid Al Futtaim set around Lagoon Al Ghaf, a recreational lagoon with white sandy beaches. The district sits at the junction of Hessa Street and Sheikh Zayed Bin Hamdan Al Nahyan Street, between Dubai Sports City, Dubai Motor City, Arabian Ranches and Jumeirah Golf Estates, with quick road links to Al Barsha, Jumeirah Village and Sheikh Mohammed Bin Zayed Road.\n\nThe community offers beaches, cabanas, beach volleyball and water sports, a central park, outdoor cinema, skate and trampoline parks, a water splash park and basketball, tennis and table tennis courts. An international school, a daycare, a holistic healthcare facility, mosques, beach restaurants and a community town centre serve daily needs. Mall of the Emirates, Downtown Dubai, Dubai Expo, the Al Qudra cycling track and both Dubai International Airport and Al Maktoum International Airport are within convenient driving distance.\n\nTilal Al Ghaf is positioned as a family-oriented resort-style destination with walkable neighbourhoods, green corridors and a mix of villas, townhouses and apartments. Property in the community is offered on a freehold basis, open to both local and international buyers. The combination of a lagoon lifestyle, extensive leisure infrastructure and a well-connected address makes the area attractive to end users and tenants looking for spacious family homes.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2023-11-03T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2020-07-01",
+      "construction_end_date": "2023-11-03",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 2,
+      "location": {
+        "id": 3297,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "Tilal Al Ghaf",
+        "sector": "Al Hebiah 4",
+        "village": null,
+        "latitude": 25.02648745122,
+        "longitude": 55.23419618868,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.2338011,
+              25.0273509
+            ],
+            [
+              55.2341099,
+              25.0268848
+            ],
+            [
+              55.2344267,
+              25.0264065
+            ],
+            [
+              55.2347334,
+              25.0259434
+            ],
+            [
+              55.2355762,
+              25.0246709
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4303/images/b4268957d7844f13aacad4dd88675f7f.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 170930,
+          "width": 1500,
+          "height": 750
+        }
+      },
+      "updated_at": "2026-12-03T06:16:48.439559Z",
+      "url": "https://app.reelly.ai/projects/4303"
+    },
+    {
+      "id": 4302,
+      "slug_name": "al-durrah-tower",
+      "name": "Al Durrah Tower",
+      "developer": "Aabar Properties",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\nAl Durrah Tower is a residential complex by Aabar Properties, made up of twin high-rise towers set within a secure, landscaped environment. The residences range from one- to four-bedroom apartments, with selected two- and three-bedroom layouts adding a study, alongside a limited collection of penthouses. Each typical floor is arranged around a central core, so the apartments spread outward in separate wings with broad living and dining areas and an enclosed kitchen. Homes look out across open water and the city skyline, and every residence is fitted with a centralised smart-home system.\n\nDaily wellness is covered by a fully equipped gym, while leisure centres on an open-air swimming pool in the landscaped courtyard. Families have a splash pool for younger children and an outdoor play area with slides and climbing equipment. Convenience comes from basement parking for residents, a designated outdoor area for guests, high-speed elevators and a concierge service. Round-the-clock security with video surveillance and on-site property management support residents throughout the complex.\n\nInteriors are finished to a high standard across all residences. The typical plans keep bedrooms beside their own bathrooms and add a guest washroom near the living area. In the one-bedroom apartments, a separate galley kitchen is lined with mahogany-finish wooden cabinetry. District cooling serves the towers, and the smart-home system lets residents manage electricity use from within the apartment.\n\n##### Location description and benefits\nMarina Square is a waterfront district on Al Reem Island, overlooking a sheltered bay with boat berths and the wider marina developments beyond. Hazza Bin Zayed Street links the island directly to central Abu Dhabi, putting downtown a short drive away. Neighbouring Al Maryah Island hosts The Galleria, a large retail and dining destination, while Sheikh Zayed Grand Mosque, Louvre Abu Dhabi and Abu Dhabi International Airport are all reachable by car.\n\nThe Hazza Bin Zayed Street bus station is within walking distance, and taxis and private cars reach the rest of the city easily. Carrefour at Paragon Bay and a Zoom convenience store are a short walk away, with Waitrose a brief drive. Schools nearby include The Pearl Academy, Al Bateen Scientific Private School, Repton School and Hummingbird Early Learning Centre, and Sorbonne University Abu Dhabi is close by. Burjeel Hospital and Cleveland Clinic Abu Dhabi are within a short drive, and cafes and casual restaurants around Marina Square cover everyday dining.\n\nAl Reem Island is an established residential address with developed infrastructure and quick access to the business districts of Al Maryah Island and downtown Abu Dhabi. Apartments in Marina Square attract long-term tenants who value the central location, nearby schools and everyday retail within walking distance. Large family layouts and penthouses suit both end users looking for space in a completed community and investors seeking steady rental demand in an established part of the capital.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2013-12-01T00:00:00Z",
+      "brand": null,
+      "construction_start_date": null,
+      "construction_end_date": "2013-12-01",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 0,
+      "location": {
+        "id": 3296,
+        "country": 219,
+        "region": "Abu Dhabi Emirate",
+        "city": 30354,
+        "district": "Abu Dhabi",
+        "sector": "Marina Square",
+        "village": null,
+        "latitude": 24.4890422,
+        "longitude": 54.3944267,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              54.395254,
+              24.4885399
+            ],
+            [
+              54.3951277,
+              24.4885658
+            ],
+            [
+              54.3945449,
+              24.4886409
+            ],
+            [
+              54.3940523,
+              24.4887113
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4302/images/2dc72bac3e864a559fff98e9d17c5e62.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 133980,
+          "width": 1500,
+          "height": 837
+        }
+      },
+      "updated_at": "2026-12-03T03:48:34.285532Z",
+      "url": "https://app.reelly.ai/projects/4302"
+    },
+    {
+      "id": 4301,
+      "slug_name": "dar-al-aiham-one",
+      "name": "Dar Al Aiham One",
+      "developer": "Dar Al Aiham Properties",
+      "construction_status": "under_construction",
+      "construction_status_display": "Under Construction",
+      "sale_status": "on_sale",
+      "sale_status_display": "On Sale",
+      "overview": "##### Project general facts\n\nDar Al Aiham One is a boutique residential building by Dar Al Aiham Properties, designed as a modern address that pairs elegant architecture with comfortable everyday living. The building features a soft, rounded facade with layered horizontal balconies, warm neutral tones and a sculpted podium base framing an arched main entrance. The residences range from studio to three-bedroom apartments, and many homes open onto generous balconies or wide landscaped terraces, giving residents a strong connection to the outdoors.\n\nAmenities are concentrated on a landscaped podium deck designed as the social heart of the building. For wellness and fitness, residents have a gym, a swimming pool and a jogging track, complemented by wellbeing-focused design throughout the shared spaces. Families can use a dedicated kids' area and outdoor family seating zones shaded by umbrellas and greenery. Lush landscaping softens the common areas, while round-the-clock security and regular maintenance support a calm and well-kept residential environment.\n\nInteriors are defined by natural light, premium finishes and modern fixtures. Floor-to-ceiling windows draw daylight deep into the living spaces and connect them with the balconies and terraces. Layouts are planned to balance openness and privacy, with combined living and dining areas, dressing areas in selected homes and well-proportioned bathrooms. Apartments come with fully fitted kitchens, and the entrance lobby is finished in premium marble with natural veining, creating a refined first impression for residents and guests.\n\n##### Location description and benefits\n\nWarsan Fourth is a residential district in the east of Dubai, forming part of the second phase of International City. The area sits between Dubai Silicon Oasis and Mirdif, with convenient road access towards Dubai International Airport, Dubai Festival City and the city's central districts, including Downtown Dubai and Dubai Creek. The surrounding neighbourhood combines established residential communities with modern mid-rise developments and everyday retail.\n\nPublic transport is within easy reach, with a nearby bus station and a station on the planned Dubai Metro Blue Line close by, improving links to the wider metro network. A hospital is a short drive away, and City Centre Mirdif and Mirdif Hills offer shopping, dining and entertainment. For leisure, Al Warsan Lake and the Ras Al Khor Wildlife Sanctuary provide green and waterside escapes, while Dubai Silicon Oasis adds further schools, offices and services nearby.\n\nWarsan Fourth is a freehold area, open to ownership by international buyers. Its accessible positioning compared with central districts, combined with improving transport links, attracts steady rental demand from young professionals, small families and employees of nearby business and logistics hubs. This makes the district appealing both for end users seeking practical, well-connected homes and for investors focused on rental income and long-term capital growth.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2027-06-30T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2025-12-30",
+      "construction_end_date": "2027-06-30",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 51,
+      "location": {
+        "id": 3295,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": 30350,
+        "district": "Dubai International City",
+        "sector": "Warsan 4",
+        "village": null,
+        "latitude": 25.1445710693,
+        "longitude": 55.39375547,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.3938041,
+              25.1453245
+            ],
+            [
+              55.3938287,
+              25.1451294
+            ],
+            [
+              55.3938587,
+              25.1449312
+            ],
+            [
+              55.3938941,
+              25.1447338
+            ],
+            [
+              55.3939349,
+              25.1445373
+            ],
+            [
+              55.393981,
+              25.1443417
+            ],
+            [
+              55.3940326,
+              25.1441472
+            ],
+            [
+              55.3941655,
+              25.1436906
+            ],
+            [
+              55.3942913,
+              25.1433313
+            ],
+            [
+              55.3943007,
+              25.1432825
+            ],
+            [
+              55.3942973,
+              25.1432331
+            ],
+            [
+              55.3942811,
+              25.1431858
+            ],
+            [
+              55.3942531,
+              25.1431433
+            ],
+            [
+              55.3942149,
+              25.143108
+            ]
+          ]
+        }
+      },
+      "min_price": 665971.0031,
+      "max_price": 2161949.99605,
+      "min_size": 427.11337075212,
+      "max_size": 1647.2129997023999,
+      "min_bedrooms": 0.0,
+      "max_bedrooms": 3.0,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [
+        "apartments"
+      ],
+      "available_unit_types_display": [
+        "Apartments"
+      ],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4301/images/231dd509e02f475db51caae80993d6da.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 201936,
+          "width": 1500,
+          "height": 1000
+        }
+      },
+      "updated_at": "2026-12-03T06:24:13.932048Z",
+      "url": "https://app.reelly.ai/projects/4301"
+    },
+    {
+      "id": 4300,
+      "slug_name": "la-rosa",
+      "name": "La Rosa",
+      "developer": "Dubai Properties",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\nLa Rosa is a townhouse neighbourhood by Dubai Properties, built in a series of consecutive phases with a shared architectural language and common community facilities. The design is contemporary: white rendered volumes over ground and upper floors with flat roofs, deep framed window bays, dark accent panels and slim metal balcony railings, set behind low garden walls and clipped hedges. The range covers three-bedroom mid units and four-bedroom end units, each with a maid's room. The homes are arranged in terraced rows along landscaped streets and paved walking paths lined with palms and mature trees.\n\nShared facilities centre on a pool house with swimming pools, sun loungers, cabanas and shaded seating set among palms. For an active routine, residents have a sports court, outdoor fitness stations beside a paved jogging path and a fitness centre in the wider community. Families use a children's playground with climbing frames and slides under shade sails, a community park, a linear park and a dedicated park for pets. Day-to-day convenience comes from a mosque and a community centre whose facade signage shows a gym, a spa, a market and a café.\n\nEach home is laid out over a ground and an upper level. The ground level combines an open living and dining area with a kitchen, a laundry, a powder room and a maid's room with its own bathroom, with a garage at the front and a private garden with a paved patio at the rear. End units add a ground-floor guest room with a guest bathroom. Upstairs, the master suite adds a dressing room, an en-suite bathroom and a private terrace. Interiors are bright, and the renders show a light neutral palette, a fitted kitchen with a breakfast counter and full-height sliding doors that open onto the garden.\n\n##### Location description and benefits\nVillanova is a family-oriented master community in Dubailand, planned around landscaped walking trails, open lawns, community parks and recreational centres. It runs along Emirates Road close to its intersection with Al Ain Road, while Sheikh Mohammed Bin Zayed Road and Sheikh Zayed Bin Hamdan Al Nahyan Street pass nearby. Neighbouring residential communities include The Villa, Mudon, Layan, Serena and Cherrywoods, and Academic City and Global Village are both a short drive away. Inside the community, pedestrian walkways and a linear park link the individual neighbourhoods.\n\nEmirates Road and Sheikh Mohammed Bin Zayed Road connect the area with Downtown Dubai, Dubai International Airport, Al Maktoum International Airport and the Expo City Dubai district. Dubai Outlet Mall on Al Ain Road covers shopping close by, and Academic City hosts university campuses. Within Villanova, the community centre brings together a gym, a spa, a market and a café, alongside a mosque, swimming pools, sports courts and running paths that support an outdoor family routine.\n\nVillanova is planned for family living, with townhouse and villa neighbourhoods grouped around shared parks and facilities within walking distance of the homes. Access to Emirates Road and Al Ain Road keeps the business districts and both airports within reach, while the internal streets stay residential and quiet. The surrounding parts of Dubailand keep developing as neighbouring master communities expand. This mix of green space, community facilities and road links supports rental demand from families looking for townhouse homes and suits buyers who target long-term family tenants.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2024-12-01T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2019-07-14",
+      "construction_end_date": "2024-12-01",
+      "is_partner_project": false,
+      "building_count": 6,
+      "units_count": 0,
+      "location": {
+        "id": 3294,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "Dubai Land",
+        "sector": "Wadi Al Safa 5",
+        "village": null,
+        "latitude": 25.07276,
+        "longitude": 55.35731,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.353446,
+              25.071347
+            ],
+            [
+              55.3534967,
+              25.0713603
+            ],
+            [
+              55.3535495,
+              25.0713745
+            ],
+            [
+              55.3535904,
+              25.0713864
+            ],
+            [
+              55.3542561,
+              25.0715756
+            ],
+            [
+              55.3547965,
+              25.0717205
+            ],
+            [
+              55.3548337,
+              25.0717299
+            ],
+            [
+              55.3549592,
+              25.0717619
+            ],
+            [
+              55.3557513,
+              25.0719633
+            ],
+            [
+              55.3559354,
+              25.0720101
+            ],
+            [
+              55.3564409,
+              25.0721424
+            ],
+            [
+              55.3573596,
+              25.0724084
+            ],
+            [
+              55.3579256,
+              25.0725688
+            ],
+            [
+              55.3583308,
+              25.0727315
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4300/images/4f28fc5d382a49bea18fd39e2f4b188e.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 362452,
+          "width": 1500,
+          "height": 938
+        }
+      },
+      "updated_at": "2026-12-03T03:53:21.392246Z",
+      "url": "https://app.reelly.ai/projects/4300"
+    },
+    {
+      "id": 4299,
+      "slug_name": "amaranta",
+      "name": "Amaranta",
+      "developer": "Dubai Properties",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\nAmaranta is a townhouse neighbourhood by Dubai Properties, delivered in a series of phases. The concept centres on a family-oriented community and a healthy setting in which households can grow together in their own homes. The townhouses follow a modern Spanish design, with sand-toned rendered facades, terracotta-tiled pitched roofs, arched openings, recessed loggias and wrought-iron balcony railings, set behind low boundary walls along landscaped streets. The range covers two-, three- and four-bedroom townhouses, each with a maid's room, in mid and end units arranged over ground and upper levels.\n\nThe community layout and integrated design create an intimate neighbourhood with open green spaces between the homes. For wellness and leisure, residents use a palm-lined swimming pool with sun loungers and shaded seating, a fitness centre, sports courts, and running and cycling tracks. Family facilities include children's play areas, a family and BBQ area, a community park and a pet park. Everyday convenience comes from a mosque, a community centre and a retail area, all linked by a pedestrian path and a linear park that runs through the neighbourhood.\n\nOn the ground level, each home has an open living and dining area, a kitchen, a laundry, a powder room and the maid's room, while the upper level holds the bedrooms, including a master bedroom with a walk-in wardrobe and an en-suite bathroom. Every unit has a covered carport at the front and a private garden at the rear, and end units add a ground-floor guest bedroom and a storage room. Interior renders show a light, neutral palette, large windows and full-height sliding doors that open onto the garden, together with a fitted kitchen.\n\n##### Location description and benefits\nVillanova is a family-friendly master community in Dubailand, laid out around lush landscaping, neighbourhood parks and open green spaces. It sits close to the intersection of Emirates Road, Al Ain Road and Sheikh Mohammed Bin Zayed Road, which gives direct access to the city's main highway network. Neighbouring residential communities include Mudon, The Villa, Layan, Serena and Cherrywoods, while Academic City and Al Qudra Road lie nearby. A pedestrian path and a linear park connect the individual neighbourhoods inside the community.\n\nEmirates Road and Sheikh Mohammed Bin Zayed Road link the area with Downtown Dubai, Business Bay and the Dubai World Trade Centre district, as well as Dubai International Airport and Al Maktoum International Airport. Global Village is a short drive away, and La Mer on the coast is reachable by road. Dubai Outlet Mall covers shopping nearby, and Academic City hosts university campuses. Inside the community, parks, swimming pools, a mosque, sports courts and running and cycling tracks support an active outdoor routine for families.\n\nVillanova is planned for family living, with a community-centred layout, landscaped streets and neighbourhood facilities within walking distance of the homes. Its position near Emirates Road and Sheikh Mohammed Bin Zayed Road keeps the business districts and both airports within reach, while the residential streets stay quiet. The surrounding parts of Dubailand are evolving quickly as neighbouring master communities grow. This mix of space, greenery and highway access supports demand from end users and from investors looking for family tenants in townhouse homes within a settled suburban community.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2022-06-30T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2017-01-30",
+      "construction_end_date": "2022-06-30",
+      "is_partner_project": false,
+      "building_count": 5,
+      "units_count": 0,
+      "location": {
+        "id": 3293,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "The Villa",
+        "sector": "Wadi Al Safa 5",
+        "village": null,
+        "latitude": 25.075875,
+        "longitude": 55.35325,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.3538839,
+              25.0754932
+            ],
+            [
+              55.3536873,
+              25.0756967
+            ],
+            [
+              55.3536406,
+              25.075745
+            ],
+            [
+              55.3535456,
+              25.0758434
+            ],
+            [
+              55.3534599,
+              25.075932
+            ],
+            [
+              55.3532355,
+              25.0761643
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4299/images/460c289f72b34de990bc52038d8ac185.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 94956,
+          "width": 1500,
+          "height": 760
+        }
+      },
+      "updated_at": "2026-12-03T03:49:07.800235Z",
+      "url": "https://app.reelly.ai/projects/4299"
+    },
+    {
+      "id": 4298,
+      "slug_name": "the-ellington-collection",
+      "name": "The Ellington Collection",
+      "developer": "Ellington",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\n\nThe Ellington Collection is an exclusive enclave of signature beachfront villas, each conceived as a one-of-a-kind residence for buyers who value privacy, craftsmanship and refined coastal living. The homes were designed by Melzer Deckert and Ruder Architects, a firm known for innovative and sustainable architecture, and present a contemporary language of clean horizontal lines, deep overhangs, timber screens and expansive glazing that opens every level towards the sea. Each villa is a spacious residence complemented by a maid's room, a driver's room and a private garage.\n\nOutdoor living is central to the concept. Every residence enjoys a beachfront setting and features a private swimming pool set within a timber deck, a garden and an outdoor seating area for relaxed dining and entertaining. Generous balconies on the upper level extend the living spaces outdoors and frame sea views, while the secluded setting offers a tranquil retreat.\n\nInteriors are defined by elegant proportions, double-height spaces and a sculptural floating staircase that links the levels. Living and dining areas flow into an open kitchen with integrated appliances and warm wood joinery, while the master suite enjoys a spa-inspired bathroom with a freestanding bathtub, marble surfaces and floor-to-ceiling windows. Finishes combine natural stone, rich timber and soft neutral tones, with both modern and neutral colour schemes offered to suit different tastes.\n\n##### Location description and benefits\n\nPalm Jumeirah is one of the most recognisable addresses in Dubai, an iconic man-made island shaped like a palm tree with a central trunk, residential fronds and an outer crescent lined with world-class resorts. The fronds are home to private beachfront villas with seafront living and wide views of the Arabian Gulf, creating a secluded residential atmosphere within easy reach of the city.\n\nThe island lies a short drive from Sheikh Zayed Road and is served by the Palm Monorail, which links to the Dubai Tram network. Residents enjoy Al Ittihad Park with its jogging trails, the attractions of Atlantis The Palm, Aquaventure Waterpark and The Pointe, and a wide choice of fine dining and spas. Madinat Jumeirah, Mall of the Emirates, Knowledge Village and leading international schools such as Dubai College and GEMS Wellington International School are located close by, along with Al Zahra Hospital and Saudi German Hospital.\n\nPalm Jumeirah is a freehold destination open to international buyers and is among the most sought-after locations in Dubai for prime real estate. Beachfront villas on the fronds are in limited supply, which sustains steady demand from high-net-worth families, holiday-home owners and the luxury rental market.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": null,
+      "brand": null,
+      "construction_start_date": null,
+      "construction_end_date": null,
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 0,
+      "location": {
+        "id": 3292,
+        "country": 219,
+        "region": "Dubai",
+        "city": null,
+        "district": "Palm Jumeirah",
+        "sector": "Palm Jumeirah",
+        "village": null,
+        "latitude": 25.1121,
+        "longitude": 55.1272,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.1252462,
+              25.1044688
+            ],
+            [
+              55.1253019,
+              25.1052926
+            ],
+            [
+              55.1253468,
+              25.1057259
+            ],
+            [
+              55.1254023,
+              25.1061582
+            ],
+            [
+              55.1254685,
+              25.1065892
+            ],
+            [
+              55.1255454,
+              25.1070188
+            ],
+            [
+              55.1256382,
+              25.1074457
+            ],
+            [
+              55.1257298,
+              25.1078577
+            ],
+            [
+              55.1258307,
+              25.1082678
+            ],
+            [
+              55.1259408,
+              25.1086761
+            ],
+            [
+              55.1260601,
+              25.1090822
+            ],
+            [
+              55.1261884,
+              25.109486
+            ],
+            [
+              55.1263258,
+              25.1098874
+            ],
+            [
+              55.1264722,
+              25.1102862
+            ],
+            [
+              55.1266275,
+              25.1106821
+            ],
+            [
+              55.1267916,
+              25.1110752
+            ],
+            [
+              55.1269646,
+              25.1114651
+            ],
+            [
+              55.1271463,
+              25.1118518
+            ],
+            [
+              55.1273366,
+              25.112235
+            ],
+            [
+              55.1275355,
+              25.1126147
+            ],
+            [
+              55.1277429,
+              25.1129906
+            ],
+            [
+              55.1279587,
+              25.1133626
+            ],
+            [
+              55.1281828,
+              25.1137305
+            ],
+            [
+              55.1284152,
+              25.1140943
+            ],
+            [
+              55.1286556,
+              25.1144537
+            ],
+            [
+              55.1289041,
+              25.1148086
+            ],
+            [
+              55.1291605,
+              25.1151588
+            ],
+            [
+              55.1294248,
+              25.1155043
+            ],
+            [
+              55.1296967,
+              25.1158448
+            ],
+            [
+              55.1299762,
+              25.1161802
+            ],
+            [
+              55.1302632,
+              25.1165104
+            ],
+            [
+              55.1305576,
+              25.1168352
+            ],
+            [
+              55.1308592,
+              25.1171546
+            ],
+            [
+              55.1311679,
+              25.1174683
+            ],
+            [
+              55.1314836,
+              25.1177763
+            ],
+            [
+              55.1318061,
+              25.1180784
+            ],
+            [
+              55.1320174,
+              25.1182842
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4298/images/3c2c4542c1314e4eaf2842370d5f4518.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 136614,
+          "width": 1500,
+          "height": 712
+        }
+      },
+      "updated_at": "2026-12-03T03:12:01.319877Z",
+      "url": "https://app.reelly.ai/projects/4298"
+    },
+    {
+      "id": 4297,
+      "slug_name": "wilton-terraces",
+      "name": "Wilton Terraces",
+      "developer": "Ellington",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\n\nWilton Terraces is a residential development by Ellington Properties, comprising twin contemporary towers that rise above a ground floor and podium levels to a roof. The project offers one and two-bedroom apartments arranged around a landscaped central courtyard with a long linear pool. The architecture combines warm stone-toned facades with framed balconies and generous glazing, while a double-height lobby with full-height windows and soft drapery sets a calm, hotel-like tone from the entrance.\n\nResidents enjoy a resort-style swimming pool with sun loungers, shaded seating and landscaped lawns set within the courtyard. A fully equipped gymnasium with changing rooms supports an active lifestyle, while a library lounge and a lobby lounge with areas for business and personal meetings offer quiet spaces to work and socialise. Families benefit from indoor and outdoor kids' play areas, and an outdoor barbecue area adds a relaxed setting for gatherings with friends and neighbours.\n\nThe apartments feature heightened ceilings in the living rooms and bedrooms, finely crafted fitted wardrobes with walk-in closets and dressing rooms, and premium tile floors throughout. Kitchens are fitted with custom-designed cabinetry in wood laminate and lacquer finishes, elegant metal fittings and professional-standard appliances from an international brand, including a gas cooktop, oven, ventilation hood, microwave, fridge freezer and dishwasher. Bathrooms offer generous walk-in showers, designer faucets and sinks, and ample storage space.\n\n##### Location description and benefits\n\nMohammed Bin Rashid City is a master-planned district in the heart of Dubai, positioned between Downtown Dubai and Meydan along Al Khail Road and Ras Al Khor Road. The area blends residential neighbourhoods and extensive green spaces, with Dubai Creek and the Ras Al Khor wetlands nearby. Its central position places the city's main business and leisure hubs within easy reach.\n\nDowntown Dubai, Burj Khalifa, Dubai Mall, Business Bay and Dubai International Financial Centre are a short drive away, as is Meydan Racecourse. Dubai International Airport is conveniently accessible via the major highways that frame the district. The wider community offers international schools, nurseries, healthcare facilities, supermarkets, cafes and parks.\n\nMohammed Bin Rashid City attracts professionals and families who value a central address combined with greenery and a calmer residential atmosphere. Freehold ownership is available to buyers of all nationalities. Proximity to the city's financial and commercial centres supports steady rental demand, while the area's established infrastructure and landscaped environment underpin lasting investment appeal.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2021-12-31T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2017-10-03",
+      "construction_end_date": "2021-12-31",
+      "is_partner_project": false,
+      "building_count": 2,
+      "units_count": 0,
+      "location": {
+        "id": 3291,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": 30350,
+        "district": "Sobha Hartland",
+        "sector": "Meydan",
+        "village": null,
+        "latitude": 25.17808027,
+        "longitude": 55.31016447,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.3103721,
+              25.1785955
+            ],
+            [
+              55.3104342,
+              25.1785307
+            ],
+            [
+              55.3104935,
+              25.1784687
+            ],
+            [
+              55.3105487,
+              25.1784037
+            ],
+            [
+              55.3106011,
+              25.1783363
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4297/images/d45d5e9a20ef40889d0892cd6827fdb6.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 141552,
+          "width": 1500,
+          "height": 843
+        }
+      },
+      "updated_at": "2026-12-03T03:13:55.879813Z",
+      "url": "https://app.reelly.ai/projects/4297"
+    },
+    {
+      "id": 4296,
+      "slug_name": "somerset-mews",
+      "name": "Somerset Mews",
+      "developer": "Ellington",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\r\n\r\nSomerset Mews is a boutique community of three-bedroom townhouses by Ellington Properties, created with community living in mind and aimed at families who want the space of a house within a lively neighbourhood. The contemporary terraced homes are arranged in rows with clean white facades, timber-toned screens and private front gardens. Each townhouse is laid out over several levels with a covered parking bay, a private lift and balconies on the upper floors.\r\n\r\nThe heart of the community is a beautifully landscaped central court, a place to enjoy fresh air and socialise with neighbours. Residents have access to an outdoor swimming pool surrounded by lush greenery, a well-equipped fitness centre with changing rooms, and dedicated play areas for children, including indoor play spaces. Garden courts and private terraces add further outdoor space, while round-the-clock security and card access control provide peace of mind.\r\n\r\nInteriors are designed by Ellington in a light, contemporary palette with large windows that bring in natural daylight. Kitchens are fitted with wood-toned and soft grey cabinetry, marble-effect countertops and integrated appliances, while living spaces open onto terraces and gardens. Bathrooms feature walk-in glass showers, deep bathtubs, wood-finish vanities and neutral stone-look tiles.\r\n\r\n##### Location description and benefits\r\n\r\nJumeirah Village Circle is a popular residential community in the heart of Dubai, set between Al Khail Road and Sheikh Mohammed Bin Zayed Road. The district follows a circular master plan with landscaped streets and a calm village character, combining apartment buildings, townhouses and villas around parks and open green spaces. Its central position provides convenient road links to Dubai Marina, Al Barsha, Palm Jumeirah and Downtown Dubai.\r\n\r\nEveryday needs in Jumeirah Village Circle are covered by Circle Mall, neighbourhood supermarkets, cafes, restaurants and fitness studios. The community is served by several schools, nurseries and medical clinics, while parks, jogging tracks and sports facilities encourage an active outdoor lifestyle. Mall of the Emirates, Dubai Autodrome, Dubai Miracle Garden and Emirates Golf Club are among the major destinations within easy reach.\r\n\r\nJumeirah Village Circle is a freehold area open to international buyers and attracts both end users and investors. Steady rental demand from families and young professionals is supported by its accessible location, mid-market positioning and well-developed community infrastructure. The area suits buyers seeking reliable rental income and lasting value in a fully serviced, well-connected neighbourhood.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2018-05-30T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2017-10-29",
+      "construction_end_date": "2018-05-30",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 0,
+      "location": {
+        "id": 3290,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "JVC (Jumeirah Village Circle)",
+        "sector": "Al Barsha South 4",
+        "village": null,
+        "latitude": 25.06344284,
+        "longitude": 55.20746088,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.2000868,
+              25.0569746
+            ],
+            [
+              55.2001435,
+              25.0571718
+            ],
+            [
+              55.2001711,
+              25.0572718
+            ],
+            [
+              55.2002157,
+              25.0574284
+            ],
+            [
+              55.2003754,
+              25.0580702
+            ],
+            [
+              55.2004962,
+              25.058512
+            ],
+            [
+              55.2005578,
+              25.0586975
+            ],
+            [
+              55.2007133,
+              25.0591338
+            ],
+            [
+              55.2007736,
+              25.0592598
+            ],
+            [
+              55.2008482,
+              25.0594094
+            ],
+            [
+              55.2008654,
+              25.0594422
+            ],
+            [
+              55.2008859,
+              25.0594859
+            ],
+            [
+              55.2009914,
+              25.0596925
+            ],
+            [
+              55.2013151,
+              25.0602396
+            ],
+            [
+              55.2014063,
+              25.0604135
+            ],
+            [
+              55.2015362,
+              25.0606049
+            ],
+            [
+              55.2016815,
+              25.0607869
+            ],
+            [
+              55.2018413,
+              25.0609586
+            ],
+            [
+              55.2020149,
+              25.0611191
+            ],
+            [
+              55.2020612,
+              25.0611671
+            ],
+            [
+              55.2021746,
+              25.0612807
+            ],
+            [
+              55.2022405,
+              25.0613523
+            ],
+            [
+              55.2023327,
+              25.0614484
+            ],
+            [
+              55.202522,
+              25.0616351
+            ],
+            [
+              55.2026602,
+              25.0617585
+            ],
+            [
+              55.2028034,
+              25.0618772
+            ],
+            [
+              55.2029514,
+              25.0619906
+            ],
+            [
+              55.203094,
+              25.0620917
+            ],
+            [
+              55.2035053,
+              25.0623807
+            ],
+            [
+              55.2038184,
+              25.0625661
+            ],
+            [
+              55.2040175,
+              25.0626754
+            ],
+            [
+              55.2045567,
+              25.0629456
+            ],
+            [
+              55.2048604,
+              25.0630718
+            ],
+            [
+              55.2051988,
+              25.0632034
+            ],
+            [
+              55.2055639,
+              25.0633241
+            ],
+            [
+              55.2056982,
+              25.063362
+            ],
+            [
+              55.2058551,
+              25.0634073
+            ],
+            [
+              55.2058969,
+              25.0634175
+            ],
+            [
+              55.2060419,
+              25.0634487
+            ],
+            [
+              55.2062229,
+              25.0634897
+            ],
+            [
+              55.2065212,
+              25.0635444
+            ],
+            [
+              55.2066434,
+              25.0635667
+            ],
+            [
+              55.2068357,
+              25.0635942
+            ],
+            [
+              55.2071208,
+              25.063634
+            ],
+            [
+              55.2073361,
+              25.0636487
+            ],
+            [
+              55.2074469,
+              25.0636563
+            ],
+            [
+              55.207918,
+              25.0636728
+            ],
+            [
+              55.2081385,
+              25.0636749
+            ],
+            [
+              55.208364,
+              25.0636717
+            ],
+            [
+              55.2088753,
+              25.0636294
+            ],
+            [
+              55.2090589,
+              25.0636131
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4296/images/36bbcd2364714f77a4915a009d1fde59.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 132422,
+          "width": 1500,
+          "height": 1000
+        }
+      },
+      "updated_at": "2026-12-03T03:11:37.828739Z",
+      "url": "https://app.reelly.ai/projects/4296"
+    },
+    {
+      "id": 4295,
+      "slug_name": "hamilton-house",
+      "name": "Hamilton House",
+      "developer": "Ellington",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\n\nHamilton House by Ellington is an elegant mid-rise residential building with a contemporary facade in a contrasting palette of white and grey with hints of copper. The main entrance is highlighted by rich, textural travertine that opens onto a double-height lobby with full-length windows, designed as an extension of the residents' living space with a reception, a lounge, a communal table and a library wall. The building offers a curated collection of studios, one-bedroom and two-bedroom apartments, complemented by a landscaped podium with resort-style amenities.\n\nResidents enjoy a resort-style lifestyle centred on a leisure and lounge pool with a sun deck, cabanas, a baja shelf and hospitality-inspired sun loungers, alongside a shaded children's pool. The amenity offering includes a fitness centre with pool views, a dedicated yoga studio, changing rooms with steam showers and an outdoor shower. Families benefit from an outdoor children's play area, while a barbecue area with sunken seating, an activity deck and indoor and outdoor lounge areas create space for relaxation and socialising, complemented by electric vehicle charging stations and bicycle parking with a maintenance area.\n\nInteriors follow a warm, sunset-inspired colour palette that combines walnut woods, tinted glass, warm tiling and layered lighting for a sophisticated yet vibrant urban feel. Open-plan kitchens are fitted with custom-designed contemporary cabinetry, ample storage and counter space and integrated high-quality appliances. Bathrooms feature sintered countertops, feature mosaic walls and generous storage and display spaces for a calm, spa-like ambience.\n\n##### Location description and benefits\n\nJumeirah Village Circle is a well-established residential community in the heart of Dubai, bordered by Al Khail Road and Sheikh Mohammed Bin Zayed Road. The district is known for its circular master plan, tree-lined streets and a relaxed village atmosphere, blending apartment buildings, townhouses and villas around abundant parks and green spaces. Its central position offers quick road access to Dubai Marina, Jumeirah Lake Towers, Al Barsha and Downtown Dubai.\n\nDaily life in Jumeirah Village Circle is supported by a wide range of neighbourhood conveniences, including Circle Mall, supermarkets, cafes, restaurants and fitness studios. Several schools, nurseries and medical clinics serve the community, while parks, jogging tracks and sports fields encourage an active outdoor lifestyle. Major destinations such as Mall of the Emirates, Dubai Hills Mall, Dubai Autodrome and Jumeirah Beach are within easy reach.\n\nJumeirah Village Circle is a freehold area open to international buyers and is popular with both end users and investors. Consistent rental demand from young professionals and families is driven by its accessible location, mid-market positioning and strong community infrastructure. The area appeals to buyers seeking dependable rental income and long-term value in a well-connected, fully serviced neighbourhood.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2025-01-30T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2023-01-26",
+      "construction_end_date": "2025-01-30",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 0,
+      "location": {
+        "id": 3289,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "JVC (Jumeirah Village Circle)",
+        "sector": "Al Barsha South 4",
+        "village": null,
+        "latitude": 25.046721,
+        "longitude": 55.204826,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.2051928,
+              25.0495754
+            ],
+            [
+              55.2051441,
+              25.0493631
+            ],
+            [
+              55.205114,
+              25.0492314
+            ],
+            [
+              55.2050181,
+              25.0488072
+            ],
+            [
+              55.2049409,
+              25.0484201
+            ],
+            [
+              55.2048189,
+              25.0478425
+            ],
+            [
+              55.2048054,
+              25.0477859
+            ],
+            [
+              55.2047961,
+              25.0477469
+            ],
+            [
+              55.2046638,
+              25.0471924
+            ],
+            [
+              55.2046297,
+              25.0470593
+            ],
+            [
+              55.2046051,
+              25.046966
+            ],
+            [
+              55.2045501,
+              25.0468841
+            ],
+            [
+              55.2044699,
+              25.0468215
+            ],
+            [
+              55.2043724,
+              25.0467842
+            ],
+            [
+              55.2043093,
+              25.0467638
+            ],
+            [
+              55.2042645,
+              25.0467563
+            ],
+            [
+              55.2042088,
+              25.046767
+            ],
+            [
+              55.2041671,
+              25.0467837
+            ],
+            [
+              55.2041463,
+              25.0468025
+            ],
+            [
+              55.2041305,
+              25.0468326
+            ],
+            [
+              55.2041148,
+              25.0468739
+            ],
+            [
+              55.2040562,
+              25.0470699
+            ],
+            [
+              55.2040182,
+              25.0471158
+            ],
+            [
+              55.2039709,
+              25.047154
+            ],
+            [
+              55.2039162,
+              25.047183
+            ],
+            [
+              55.2038509,
+              25.0472059
+            ],
+            [
+              55.2036419,
+              25.0472551
+            ],
+            [
+              55.2029939,
+              25.0474111
+            ],
+            [
+              55.2028418,
+              25.047448
+            ],
+            [
+              55.2027523,
+              25.0474882
+            ],
+            [
+              55.2026713,
+              25.0475411
+            ],
+            [
+              55.2026008,
+              25.0476052
+            ],
+            [
+              55.2025523,
+              25.047665
+            ],
+            [
+              55.2025131,
+              25.04773
+            ],
+            [
+              55.2022645,
+              25.0481784
+            ],
+            [
+              55.2021888,
+              25.0483174
+            ],
+            [
+              55.2020904,
+              25.0484443
+            ],
+            [
+              55.2019717,
+              25.0485559
+            ],
+            [
+              55.2018354,
+              25.0486497
+            ],
+            [
+              55.2017032,
+              25.0487412
+            ],
+            [
+              55.2012866,
+              25.0490297
+            ],
+            [
+              55.201151,
+              25.0491236
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4295/images/c079f9d36bcd4833a88b1836b83579fe.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 209944,
+          "width": 1500,
+          "height": 1125
+        }
+      },
+      "updated_at": "2026-12-03T03:07:47.792605Z",
+      "url": "https://app.reelly.ai/projects/4295"
+    },
+    {
+      "id": 4294,
+      "slug_name": "ellington-house-ii",
+      "name": "Ellington House II",
+      "developer": "Ellington",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\n\nEllington House II is a boutique residential building designed around natural light, calm minimalist interiors and open views over the golf course and the city skyline. The architecture combines reflective glass, natural stone and metal with light-toned rendered walls, while spacious balconies extend the living space outdoors. The residences comprise one, two and three bedroom apartments, with signature three bedroom homes on the upper level featuring generous private terraces.\n\nThe building offers a wide range of shared facilities for residents of all ages. A double-height lobby and lounge with a mezzanine combines concierge service, a communal workspace and reading areas, while the clubhouse provides quiet corners and a gaming zone. The pool deck features an infinity lap pool, a jetted pool, a children's pool and an elevated spa, complemented by change rooms with steam showers and saunas. Residents also enjoy a fitness centre with a yoga room, a kids' clubhouse, an activity garden with barbecue areas and a mini-putt, golf lockers, bicycle storage with a maintenance and wash station, and electric vehicle charging points.\n\nInteriors are finished in a soft natural palette of stone, reflective surfaces and light tones. Kitchens are crafted with high-quality fittings and appliances, including a fridge, freezer, oven and gas cooktop, while bedrooms feature built-in wardrobes with soft-close drawers and full-height mirrors. Bathrooms and powder rooms are designed with elegant minimalist fixtures and water-saving fittings.\n\n##### Location description and benefits\n\nDubai Hills Estate is a master-planned green community set between Al Khail Road and Umm Suqeim Road, known for its championship golf course, landscaped parks and a central boulevard. The neighbourhood combines residential districts with retail, healthcare and education facilities, offering a self-contained lifestyle within easy reach of the city's main business and leisure destinations.\n\nDaily needs are covered by Dubai Hills Mall, Dubai Hills Park, King's College Hospital and GEMS International School, along with neighbourhood retail, nurseries and a business park. Cycle lanes, pedestrian walkways and jogging tracks run throughout the community, and quick road connections lead to Downtown Dubai, Dubai Marina, Mall of the Emirates and Dubai International Airport.\n\nDubai Hills Estate is one of the most sought-after family communities in the city, attracting steady demand from both end users and tenants thanks to its greenery, schools and golf course setting. Properties are offered on a freehold basis, available to buyers of all nationalities, and the area holds a strong reputation as a premium address for long-term living and investment.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2025-04-30T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2023-02-13",
+      "construction_end_date": "2025-04-30",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 0,
+      "location": {
+        "id": 3288,
+        "country": 219,
+        "region": "Dubai",
+        "city": null,
+        "district": "Dubai Hills",
+        "sector": "Hadaeq Sheikh Mohammed Bin Rashid",
+        "village": null,
+        "latitude": 25.117634,
+        "longitude": 55.258494,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.2592309,
+              25.1191356
+            ],
+            [
+              55.2592364,
+              25.1190888
+            ],
+            [
+              55.2592372,
+              25.1190418
+            ],
+            [
+              55.2592354,
+              25.1190134
+            ],
+            [
+              55.2592319,
+              25.1189851
+            ],
+            [
+              55.2591957,
+              25.1187385
+            ],
+            [
+              55.2591577,
+              25.118496
+            ],
+            [
+              55.2591151,
+              25.1182173
+            ],
+            [
+              55.2590799,
+              25.1180034
+            ],
+            [
+              55.2590402,
+              25.1177626
+            ],
+            [
+              55.2589958,
+              25.1175224
+            ],
+            [
+              55.2589199,
+              25.1171956
+            ],
+            [
+              55.2588727,
+              25.1170116
+            ],
+            [
+              55.2588221,
+              25.1168284
+            ],
+            [
+              55.258768,
+              25.116646
+            ],
+            [
+              55.2587106,
+              25.1164644
+            ],
+            [
+              55.2586502,
+              25.1162835
+            ],
+            [
+              55.2585599,
+              25.1160495
+            ],
+            [
+              55.2584636,
+              25.1158175
+            ],
+            [
+              55.2583614,
+              25.1155875
+            ],
+            [
+              55.2582533,
+              25.1153598
+            ],
+            [
+              55.2581395,
+              25.1151343
+            ],
+            [
+              55.2580202,
+              25.1149206
+            ],
+            [
+              55.2578769,
+              25.1146786
+            ],
+            [
+              55.2577256,
+              25.1144406
+            ],
+            [
+              55.2575665,
+              25.1142069
+            ],
+            [
+              55.2574008,
+              25.1139716
+            ],
+            [
+              55.2572626,
+              25.1137768
+            ],
+            [
+              55.2571573,
+              25.1136121
+            ],
+            [
+              55.2570205,
+              25.1134307
+            ],
+            [
+              55.2568736,
+              25.1132536
+            ],
+            [
+              55.2567857,
+              25.1131514
+            ],
+            [
+              55.2566891,
+              25.113039
+            ],
+            [
+              55.2566077,
+              25.1129611
+            ],
+            [
+              55.256303,
+              25.1126696
+            ],
+            [
+              55.2560956,
+              25.1124856
+            ],
+            [
+              55.2558828,
+              25.1123067
+            ],
+            [
+              55.2556648,
+              25.1121318
+            ],
+            [
+              55.2554947,
+              25.1120034
+            ],
+            [
+              55.2554418,
+              25.1119634
+            ],
+            [
+              55.2552139,
+              25.1118016
+            ],
+            [
+              55.2551301,
+              25.1117483
+            ],
+            [
+              55.2550384,
+              25.1117068
+            ],
+            [
+              55.2549409,
+              25.1116772
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4294/images/4ff3dee039d44a1bbe2f13ae617548fe.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 204240,
+          "width": 1500,
+          "height": 844
+        }
+      },
+      "updated_at": "2026-12-03T03:07:10.359103Z",
+      "url": "https://app.reelly.ai/projects/4294"
+    },
+    {
+      "id": 4293,
+      "slug_name": "ellington-house",
+      "name": "Ellington House",
+      "developer": "Ellington",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\n\nEllington House is a design-led residential building offering one, two and three-bedroom apartments alongside penthouses on the upper level. Selected two-bedroom homes include a maid's room. The architecture pairs clean modern lines with stone and metal vertical features, light-toned rendered walls and tinted low-emission glazing, while glass balustrades frame generous balconies and terraces with open views.\n\nThe double-height entrance lobby combines a lounge, coworking stations, a coffee station and a mezzanine with a feature staircase and library wall, complemented by art installations from regional artists. A landscaped podium deck holds an illuminated infinity lap pool with a Baja shelf, an elevated pool spa, sunken fire-pit seating, cabanas and a children's pool. Residents also enjoy a fitness studio with indoor and outdoor zones, a yoga room, change rooms with steam showers and saunas, a clubhouse with a games zone, a kids' clubhouse with an outdoor play area, a mini-putt green, outdoor yoga and barbecue areas, as well as bicycle parking with a maintenance area, golf lockers, a pet wash and EV charging stations.\n\nThe apartments are defined by large windows, a soft natural palette and porcelain flooring throughout. Kitchens are fitted with quartz countertops, lacquer cabinetry and integrated energy-efficient appliances, with island layouts in two-bedroom homes, while bedrooms feature wardrobes with full-height integrated mirrors and soft-close drawers. Bathrooms and powder rooms are finished with quartz vanities, wall-mounted sanitaryware and porcelain tiling, and one and two-bedroom homes include a separate laundry room. The homes are delivered with a fully equipped kitchen and otherwise unfurnished.\n\n##### Location description and benefits\n\nDubai Hills Estate is a green master-planned community between Al Khail Road and Umm Suqeim Road, centred on a championship golf course and the landscaped Dubai Hills Park. The district combines residential neighbourhoods, villa enclaves and a central boulevard, with Downtown Dubai and Business Bay reachable by car within a short drive. Dubai Marina, Palm Jumeirah and both of the city's airports are accessible through the surrounding highway network.\n\nDaily needs are covered by Dubai Hills Mall, neighbourhood retail, nurseries and supermarkets, while King's College Hospital and several international schools are located within the community. Dubai Hills Golf Club, cycle lanes, jogging tracks, sports courts and parks with play areas shape an active outdoor lifestyle. Mall of the Emirates and Meydan Racecourse are located nearby.\n\nDubai Hills Estate is a freehold community open to buyers of all nationalities and is among the most sought-after residential addresses in the city. Its family orientation, golf course setting and complete social infrastructure attract professionals and families seeking long-term homes. Strong tenant demand and a premium positioning support both rental income and capital appreciation potential.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2025-02-28T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2022-08-26",
+      "construction_end_date": "2025-02-28",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 0,
+      "location": {
+        "id": 3287,
+        "country": 219,
+        "region": "Dubai",
+        "city": null,
+        "district": "Dubai Hills",
+        "sector": "Hadaeq Sheikh Mohammed Bin Rashid",
+        "village": null,
+        "latitude": 25.1168,
+        "longitude": 55.258,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.2592309,
+              25.1191356
+            ],
+            [
+              55.2592364,
+              25.1190888
+            ],
+            [
+              55.2592372,
+              25.1190418
+            ],
+            [
+              55.2592354,
+              25.1190134
+            ],
+            [
+              55.2592319,
+              25.1189851
+            ],
+            [
+              55.2591957,
+              25.1187385
+            ],
+            [
+              55.2591577,
+              25.118496
+            ],
+            [
+              55.2591151,
+              25.1182173
+            ],
+            [
+              55.2590799,
+              25.1180034
+            ],
+            [
+              55.2590402,
+              25.1177626
+            ],
+            [
+              55.2589958,
+              25.1175224
+            ],
+            [
+              55.2589199,
+              25.1171956
+            ],
+            [
+              55.2588727,
+              25.1170116
+            ],
+            [
+              55.2588221,
+              25.1168284
+            ],
+            [
+              55.258768,
+              25.116646
+            ],
+            [
+              55.2587106,
+              25.1164644
+            ],
+            [
+              55.2586502,
+              25.1162835
+            ],
+            [
+              55.2585599,
+              25.1160495
+            ],
+            [
+              55.2584636,
+              25.1158175
+            ],
+            [
+              55.2583614,
+              25.1155875
+            ],
+            [
+              55.2582533,
+              25.1153598
+            ],
+            [
+              55.2581395,
+              25.1151343
+            ],
+            [
+              55.2580202,
+              25.1149206
+            ],
+            [
+              55.2578769,
+              25.1146786
+            ],
+            [
+              55.2577256,
+              25.1144406
+            ],
+            [
+              55.2575665,
+              25.1142069
+            ],
+            [
+              55.2574008,
+              25.1139716
+            ],
+            [
+              55.2572626,
+              25.1137768
+            ],
+            [
+              55.2571573,
+              25.1136121
+            ],
+            [
+              55.2570205,
+              25.1134307
+            ],
+            [
+              55.2568736,
+              25.1132536
+            ],
+            [
+              55.2567857,
+              25.1131514
+            ],
+            [
+              55.2566891,
+              25.113039
+            ],
+            [
+              55.2566077,
+              25.1129611
+            ],
+            [
+              55.256303,
+              25.1126696
+            ],
+            [
+              55.2560956,
+              25.1124856
+            ],
+            [
+              55.2558828,
+              25.1123067
+            ],
+            [
+              55.2556648,
+              25.1121318
+            ],
+            [
+              55.2554947,
+              25.1120034
+            ],
+            [
+              55.2554418,
+              25.1119634
+            ],
+            [
+              55.2552139,
+              25.1118016
+            ],
+            [
+              55.2551301,
+              25.1117483
+            ],
+            [
+              55.2550384,
+              25.1117068
+            ],
+            [
+              55.2549409,
+              25.1116772
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4293/images/30b3c502ff0e4202ae71d9685e655b8e.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 213050,
+          "width": 1500,
+          "height": 844
+        }
+      },
+      "updated_at": "2026-12-03T03:06:32.570374Z",
+      "url": "https://app.reelly.ai/projects/4293"
+    },
+    {
+      "id": 4292,
+      "slug_name": "eaton-place",
+      "name": "Eaton Place",
+      "developer": "Ellington",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\n\nEaton Place is a low-rise residential building by Ellington Properties, created with community living in mind and aimed at families looking for well-designed homes in the mid-market segment. The building comprises a ground level, a podium and residential floors above, and is centred on a landscaped central court. It offers a collection of studio, one-bedroom and two-bedroom apartments, many of them overlooking the resort-style pool courtyard.\n\nThe heart of the development is the landscaped central court, complemented by pocket gardens and a swimming pool with sun loungers, creating a relaxed space for residents to unwind and socialise. A well-equipped fitness centre with changing rooms supports an active lifestyle, while indoor and outdoor play areas cater to children. An elegant art-filled lobby welcomes residents, and the entire development benefits from round-the-clock security and card access control.\n\nInteriors are soft and serene, with a palette of pastel neutrals inspired by the tones of a desert rose. Wood-effect beige porcelain tiles bring warmth and texture to the floors, while mushroom-toned joinery is paired with white marble-effect sintered stone countertops and mirrored splashbacks. Bathrooms combine taupe porcelain with white ceramics and subway wall tiles for a clean and contemporary finish.\n\n##### Location description and benefits\n\nJumeirah Village Circle is a popular residential community in the heart of Dubai, set between Al Khail Road and Sheikh Mohammed Bin Zayed Road. The district follows a circular master plan with landscaped streets and a calm village character, combining apartment buildings, townhouses and villas around parks and open green spaces. Its central position provides convenient road links to Dubai Marina, Al Barsha, Palm Jumeirah and Downtown Dubai.\n\nEveryday needs in Jumeirah Village Circle are covered by The Circle Mall, neighbourhood supermarkets, cafes, restaurants and fitness studios. The community is served by several schools, nurseries and medical clinics, while parks, jogging tracks and sports facilities encourage an active outdoor lifestyle. Mall of the Emirates, Dubai Autodrome and Emirates Golf Club are among the major destinations within easy reach.\n\nJumeirah Village Circle is a freehold area open to international buyers and attracts both end users and investors. Steady rental demand from young professionals and families is supported by its accessible location, mid-market positioning and well-developed community infrastructure. The area suits buyers seeking reliable rental income and lasting value in a fully serviced, well-connected neighbourhood.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2019-09-30T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2017-05-25",
+      "construction_end_date": "2019-09-30",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 0,
+      "location": {
+        "id": 3286,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "JVC (Jumeirah Village Circle)",
+        "sector": "Al Barsha South 4",
+        "village": null,
+        "latitude": 25.06039966,
+        "longitude": 55.20010835,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.2007124,
+              25.0595656
+            ],
+            [
+              55.200535,
+              25.0596984
+            ],
+            [
+              55.2003989,
+              25.0598307
+            ],
+            [
+              55.1995803,
+              25.0604771
+            ],
+            [
+              55.1991791,
+              25.0607381
+            ],
+            [
+              55.1982566,
+              25.0612558
+            ],
+            [
+              55.198166,
+              25.0613046
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4292/images/b6063da2d6c74e3082ebeae36246ffe7.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 125452,
+          "width": 1500,
+          "height": 1214
+        }
+      },
+      "updated_at": "2026-12-03T03:05:02.784253Z",
+      "url": "https://app.reelly.ai/projects/4292"
+    },
+    {
+      "id": 4291,
+      "slug_name": "belgravia-square",
+      "name": "Belgravia Square",
+      "developer": "Ellington",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\n\nBelgravia Square is a residential community by Ellington Properties, offering studios, one and two-bedroom apartments complemented by a landscaped courtyard. The contemporary L-shaped architecture pairs a grey facade with bold horizontal lines, warm wood textures and vibrant lighting. Grand lobbies with dynamic lighting and sculptures by local artists set a refined tone from the entrance.\n\nResidents enjoy a resort-style adults' swimming pool and a separate kids' pool with sun-bathing decks, set within landscaped courtyard and garden areas. A fully equipped fitness centre with male and female changing rooms, a clubhouse with a games room and TV lounge, and a lobby lounge with working stations provide space to socialise and unwind. Families benefit from an indoor kids' playroom and an outdoor children's play area, complemented by outdoor seating areas.\n\nThe apartments feature heightened ceilings, expansive windows and generous balconies, with porcelain hardwood-effect main flooring. Kitchens come fitted with custom-designed cabinetry, premium quartz countertops and professional-standard European appliances, including an integrated dishwasher. Bedrooms offer bespoke fitted wardrobes and walk-in closets, while bathrooms feature porcelain tiling with herringbone feature walls and vanity units with storage.\n\n##### Location description and benefits\n\nJumeirah Village Circle is a family-oriented, centrally connected freehold community in Dubai, set between Al Khail Road and Sheikh Mohammed Bin Zayed Road. The district is organised around a central circle park and a network of green community parks and landscaped walkways. Dubai Marina, Jumeirah Lake Towers, Al Barsha and Downtown Dubai are reachable by car via the two main highways.\n\nThe community offers a wide choice of nurseries and international schools, clinics, supermarkets and neighbourhood cafes, with Circle Mall serving as its main shopping and dining destination. Mall of the Emirates, Emirates Golf Club and Dubai Autodrome are within a short drive. The area also offers easy access to Palm Jumeirah, Burj Al Arab and the leisure attractions of Dubai Marina.\n\nJumeirah Village Circle is a sought-after rental community, attracting young professionals and families who value space, greenery and connectivity. Freehold ownership is available to buyers of all nationalities. The combination of a central location, established infrastructure and mid-market positioning supports steady tenant demand and long-term investment appeal.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2023-11-08T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2018-11-25",
+      "construction_end_date": "2023-11-08",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 0,
+      "location": {
+        "id": 3285,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "JVC (Jumeirah Village Circle)",
+        "sector": "Al Barsha South 4",
+        "village": null,
+        "latitude": 25.0485635,
+        "longitude": 55.2039968,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.2030371,
+              25.0483726
+            ],
+            [
+              55.2033247,
+              25.0482808
+            ],
+            [
+              55.2044481,
+              25.0479406
+            ],
+            [
+              55.2048189,
+              25.0478425
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4291/images/e90f88ac924e46cea9199eec18aec9c0.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 149026,
+          "width": 1500,
+          "height": 1061
+        }
+      },
+      "updated_at": "2026-12-03T03:02:32.253806Z",
+      "url": "https://app.reelly.ai/projects/4291"
+    },
+    {
+      "id": 4289,
+      "slug_name": "at-85-residences",
+      "name": "At 85 Residences",
+      "developer": "Scope Properties",
+      "construction_status": "under_construction",
+      "construction_status_display": "Under Construction",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\nAt 85 Residences is a mid-rise residential development by Scope Properties, the real estate arm of Scope Investment. The project takes its name from astatine, and its design approach is shaped by precision, balance and proportion. The building is organised around a central landscaped courtyard, with inward-facing balconies overlooking the gardens and pool. The residential mix includes studios, one- and two-bedroom simplex apartments, three-bedroom podium villas and three-bedroom townhouses with private gardens. Onsite retail adds everyday convenience at the base of the building.\n\nResidents have access to a complete suite of shared facilities focused on wellness and family life. The courtyard is anchored by a circular swimming pool framed by landscaped greenery, integrated seating and shaded pergolas. A health and fitness club, a rooftop gym and a yoga studio support active routines, while a rooftop lounge and residents' lounges provide space to relax and socialise. Children's play areas serve younger residents, and round-the-clock security and professional community management complete the offer.\n\nThe architecture combines a contemporary façade with stone- and wood-inspired detailing, full-height glazing, patterned metal elements and clear vertical articulation. Interiors focus on spatial clarity, with layouts that separate living, dining and private areas. Real marble finishes anchor key spaces, wood elements add warmth, and mosaic detailing is used selectively. Powder rooms feature wall panelling and full-length mirrors, and the lobby is finished with veined marble flooring, pale wood wall panels, integrated lighting and a sculpted reception counter.\n\n##### Location description and benefits\nWasl Gate is a master-planned mixed-use community in Jebel Ali, positioned directly on Sheikh Zayed Road. The district sits steps from Energy Metro Station and offers quick access to Ibn Battuta Mall, Expo City Dubai and Dubai Marina. Strong road links connect the community to Al Maktoum International Airport and to the wider city.\n\nDaily needs are covered by Festival Plaza, which brings together retail and dining, including IKEA and everyday essentials. The community features walkable green spaces, parks and outdoor routes, along with pools, gyms, jogging and cycling tracks and sports courts. Schools, nurseries and healthcare options are within close reach, and the nearby Corridor of Tolerance brings a temple, a mosque and a church together in one location.\n\nWasl Gate is developed as a freehold district with long-term growth potential. Proximity to Jebel Ali Free Zone, Dubai Internet City and major retail and lifestyle hubs supports sustained demand from tenants working across the area. Direct metro access and walkable surroundings make the community appealing to long-term residents and investors seeking a self-contained urban setting with transit and retail on the doorstep.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2028-03-31T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2026-01-15",
+      "construction_end_date": "2028-03-31",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 0,
+      "location": {
+        "id": 3283,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "Jebel Ali Village",
+        "sector": "Jabal Ali 1",
+        "village": null,
+        "latitude": 25.021474,
+        "longitude": 55.109072,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.1096244,
+              25.0220979
+            ],
+            [
+              55.1096319,
+              25.0219895
+            ],
+            [
+              55.1095983,
+              25.0207751
+            ],
+            [
+              55.1095856,
+              25.019968
+            ],
+            [
+              55.1095831,
+              25.0199121
+            ],
+            [
+              55.1095749,
+              25.0198149
+            ],
+            [
+              55.109561,
+              25.0197535
+            ],
+            [
+              55.1095311,
+              25.0196913
+            ],
+            [
+              55.109485,
+              25.019646
+            ],
+            [
+              55.1094136,
+              25.0196128
+            ],
+            [
+              55.1093261,
+              25.019598
+            ],
+            [
+              55.1088126,
+              25.0196463
+            ],
+            [
+              55.1085811,
+              25.0196781
+            ],
+            [
+              55.1083746,
+              25.0197132
+            ],
+            [
+              55.1081622,
+              25.0197563
+            ],
+            [
+              55.1079608,
+              25.0198038
+            ],
+            [
+              55.1074351,
+              25.0199559
+            ],
+            [
+              55.1069599,
+              25.0201118
+            ],
+            [
+              55.1067553,
+              25.020198
+            ],
+            [
+              55.1065645,
+              25.0202844
+            ],
+            [
+              55.1061823,
+              25.0204801
+            ],
+            [
+              55.1059896,
+              25.0205893
+            ],
+            [
+              55.1058151,
+              25.0206979
+            ],
+            [
+              55.1054549,
+              25.0209358
+            ],
+            [
+              55.1051755,
+              25.0211338
+            ],
+            [
+              55.1049234,
+              25.021344
+            ],
+            [
+              55.1047397,
+              25.0215068
+            ],
+            [
+              55.1045988,
+              25.0216466
+            ],
+            [
+              55.1044312,
+              25.0218192
+            ],
+            [
+              55.1042957,
+              25.0219638
+            ],
+            [
+              55.1040986,
+              25.0222044
+            ],
+            [
+              55.1039362,
+              25.0224337
+            ],
+            [
+              55.1036889,
+              25.0227819
+            ],
+            [
+              55.1035917,
+              25.022942
+            ],
+            [
+              55.1035061,
+              25.0230942
+            ],
+            [
+              55.1033484,
+              25.0234031
+            ],
+            [
+              55.103211,
+              25.02372
+            ],
+            [
+              55.1030944,
+              25.0240436
+            ],
+            [
+              55.1029693,
+              25.0244476
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4289/images/3839a264779b439393514d4221416e09.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 236532,
+          "width": 1536,
+          "height": 864
+        }
+      },
+      "updated_at": "2026-12-03T06:19:51.317904Z",
+      "url": "https://app.reelly.ai/projects/4289"
+    },
+    {
+      "id": 4288,
+      "slug_name": "belgravia-iii",
+      "name": "Belgravia III",
+      "developer": "Ellington",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\n\nBelgravia III by Ellington is a design-led residential development that continues the distinctive Belgravia identity with a bold contemporary facade and a community-focused character. The building is arranged around a landscaped central courtyard and offers a mix of studio, one-bedroom and two-bedroom apartments alongside two-bedroom townhouse-style maisonettes arranged over two levels. Heightened ceilings in focal rooms, generous outdoor balconies and three-dimensional art pieces by local artists give the residences a refined and individual feel.\n\nResidents enjoy a resort-style lifestyle within the courtyard, centred on a large swimming pool with a dedicated children's pool. The amenity offering includes a fitness centre, a yoga studio, a club lounge and games room, outdoor communal kitchen and dining areas, and a landscaped terrace with a lawn and deck. Families benefit from indoor and shaded outdoor play areas for children, while a double-height lobby lounge, changing rooms, Wi-Fi in public areas and round-the-clock security complete the everyday experience.\n\nInteriors follow a fresh, cool palette with white joinery, light wood accents and pennyround tiles, creating a relaxed and airy atmosphere throughout. Homes are finished with porcelain hardwood-effect flooring, durable quartz countertops and bespoke fitted wardrobes with walk-in closets in selected layouts. Kitchens feature custom-designed cabinetry with professional-standard European appliances and an integrated dishwasher.\n\n##### Location description and benefits\n\nJumeirah Village Circle is a well-established residential community in the heart of new Dubai, bordered by Al Khail Road and Sheikh Mohammed Bin Zayed Road. The district is known for its circular master plan, tree-lined streets and a relaxed village atmosphere, blending apartment buildings, townhouses and villas around abundant parks and green spaces. Its central position offers quick road access to Dubai Marina, Jumeirah Lake Towers, Al Barsha and Downtown Dubai.\n\nDaily life in Jumeirah Village Circle is supported by a wide range of neighbourhood conveniences, including The Circle Mall, supermarkets, cafes, restaurants and fitness studios. Several schools, nurseries and medical clinics serve the community, while parks, jogging tracks and sports fields encourage an active outdoor lifestyle. Major leisure destinations such as Mall of the Emirates, Dubai Autodrome and Dubai Sports City are a short drive away.\n\nJumeirah Village Circle is a freehold area open to international buyers and is popular with both end users and investors. Consistent rental demand from young professionals and families is driven by its accessible location, mid-market positioning and strong community infrastructure. The area appeals to buyers seeking dependable rental income and long-term value in a well-connected, fully serviced neighbourhood.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2021-12-29T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2017-07-26",
+      "construction_end_date": "2021-12-29",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 0,
+      "location": {
+        "id": 3282,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "JVC (Jumeirah Village Circle)",
+        "sector": "Al Barsha South 4",
+        "village": null,
+        "latitude": 25.05965172,
+        "longitude": 55.19973239,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.2007124,
+              25.0595656
+            ],
+            [
+              55.200535,
+              25.0596984
+            ],
+            [
+              55.2003989,
+              25.0598307
+            ],
+            [
+              55.1995803,
+              25.0604771
+            ],
+            [
+              55.1991791,
+              25.0607381
+            ],
+            [
+              55.1982566,
+              25.0612558
+            ],
+            [
+              55.198166,
+              25.0613046
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4288/images/4439e458c115493d80f5a3b4c6059bce.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 168366,
+          "width": 1500,
+          "height": 1000
+        }
+      },
+      "updated_at": "2026-12-03T03:02:02.157767Z",
+      "url": "https://app.reelly.ai/projects/4288"
+    },
+    {
+      "id": 4287,
+      "slug_name": "the-sloane-by-belgravia-heights",
+      "name": "The Sloane by Belgravia Heights",
+      "developer": "Ellington",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\n\nThe Sloane by Belgravia Heights is a residential tower by Ellington Properties, conceived as a calm, design-led retreat with a relaxed coastal character. Its crisp white Miami-inspired facade is contrasted with warm timber accents and rich dark travertine, while generous lobby windows offer a glimpse of the art-filled spaces within. The building offers a collection of studios as well as one- and two-bedroom apartments.\n\nResidents enjoy a complete suite of lifestyle amenities, including a leisure lounge pool alongside a dedicated lap pool, a sun deck with loungers, and barbecue and picnic areas. A well-equipped indoor gym with zones for cardio, resistance training, free weights, boxing and stretching is complemented by an outdoor gym, while the changing rooms feature chromatherapy steam showers and a sauna. Open-air entertainment zones host outdoor cinema and events, a hospitality-style lobby lounge provides space to socialise and work, and a rooftop pets' playground with a dedicated washing area caters to residents with pets.\n\nInteriors follow a soft coastal palette of bright whites, coffee tones and warm wood, accented by subtle touches of black and textured art. Living areas feature heightened ceilings and hardwood-effect porcelain flooring, while bedrooms open onto spacious balconies and are finished with fitted wardrobes and walk-in closets. Kitchens come fitted with integrated European-brand appliances, two-tone cabinetry and quartz waterfall countertops around a signature island, and bathrooms offer spa-like walk-in showers framed by woven white feature tiles.\n\n##### Location description and benefits\n\nJumeirah Village Circle is a well-established master-planned community in the heart of Dubai, laid out in a tranquil, village-like pattern of landscaped streets, parks and residential neighbourhoods. The community sits between Al Barsha South, Arjan and Motor City, giving easy access to Dubai Marina, Mall of the Emirates, Palm Jumeirah and Downtown Dubai.\n\nJumeirah Village Circle is framed by Sheikh Mohammed Bin Zayed Road, Al Khail Road and Hessa Street, which connect the community with the wider city as well as with Dubai World Central and its airport. Within the area, Circle Mall, numerous neighbourhood parks, sports fields, mosques, nurseries and schools sit alongside a wide choice of cafes, restaurants and everyday services, while Dubai Autodrome, Dubai International Cricket Stadium and Dubai Miracle Garden add further leisure options nearby.\n\nJumeirah Village Circle is a freehold area and a well-known investment destination, valued for its central position, accessible entry points and strong rental demand from professionals and families. A diverse mix of homes, from villas to modern apartments, supports consistent occupancy, while a mature retail and community infrastructure underpins its long-term appeal.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2024-09-27T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2018-06-13",
+      "construction_end_date": "2024-09-27",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 0,
+      "location": {
+        "id": 3281,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "JVC (Jumeirah Village Circle)",
+        "sector": "Al Barsha South 4",
+        "village": null,
+        "latitude": 25.0531734,
+        "longitude": 55.2197548,
+        "polygon": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                55.2192751,
+                25.0527333
+              ],
+              [
+                55.2196974,
+                25.0525329
+              ],
+              [
+                55.2198378,
+                25.052781
+              ],
+              [
+                55.2197673,
+                25.0528125
+              ],
+              [
+                55.2196823,
+                25.0528501
+              ],
+              [
+                55.2193887,
+                25.052978
+              ],
+              [
+                55.2192751,
+                25.0527333
+              ]
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4287/images/a46b86f570224a96b7031b04c52e9286.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 324868,
+          "width": 1500,
+          "height": 1500
+        }
+      },
+      "updated_at": "2026-12-03T03:47:09.499549Z",
+      "url": "https://app.reelly.ai/projects/4287"
+    },
+    {
+      "id": 4286,
+      "slug_name": "belgravia-heights-i",
+      "name": "Belgravia Heights I",
+      "developer": "Ellington",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\n\nBelgravia Heights I by Ellington is a residential tower offering a collection of studios, one-bedroom and two-bedroom apartments. Slender stone-clad fins draw the eye upward from the podium to the crown of the building, while crisp horizontal breaks on key floors balance its proportions. The fins also give each balcony a sense of privacy, while generous outdoor living areas and window-walls frame open neighbourhood views.\n\nResidents enjoy a resort-style swimming pool with a separate kids' pool, an outdoor children's play area and landscaped gardens with barbecue and outdoor dining spaces. The health club level features a fitness and games centre with state-of-the-art equipment, an elegant clubhouse, an outdoor gym and spa-inspired changing rooms, while the rooftop terrace offers a landscaped roof deck and a dedicated yoga retreat. A lobby lounge with hotel-style furnishings and concierge service welcomes residents, and art pieces curated from local artists are displayed throughout the property.\n\nThe interiors follow a soft and serene palette of whites, warm grey quartz countertops and beige porcelain-tiled floors, complemented by high ceilings in the living rooms and bedrooms. Kitchens are equipped with high-standard European brand appliances and quality international fixtures, alongside bespoke fitted wardrobes for walk-in closets and dressing rooms, and full pre-wiring for high-speed internet and home automation.\n\n##### Location description and benefits\n\nJumeirah Village Circle is a well-established freehold community in the heart of New Dubai, set between Al Khail Road and Sheikh Mohammed Bin Zayed Road. The neighbourhood is known for its circular layout of landscaped parks, tree-lined streets and a relaxed residential atmosphere, combining apartment buildings, townhouses and villas with everyday retail and leisure facilities.\n\nThe area offers convenient road links to Dubai Marina, Mall of the Emirates, Downtown Dubai and Palm Jumeirah, as well as to both Dubai International Airport and Al Maktoum International Airport. The community offers nurseries, schools, clinics, supermarkets and Circle Mall, while Dubai Autodrome, Emirates Golf Club and The Walk at Jumeirah Beach Residence are within easy reach for sport and leisure.\n\nJumeirah Village Circle is a popular choice among tenants, supported by its central position, family-friendly environment and wide choice of amenities. Freehold ownership is available to international buyers, and steady rental demand from young professionals and families makes the community an attractive option for investors seeking consistent yields.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2022-10-30T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2018-04-10",
+      "construction_end_date": "2022-10-30",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 0,
+      "location": {
+        "id": 3280,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "JVC (Jumeirah Village Circle)",
+        "sector": "Al Barsha South 4",
+        "village": null,
+        "latitude": 25.05371987,
+        "longitude": 55.22011402,
+        "polygon": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                55.2197855,
+                25.0540508
+              ],
+              [
+                55.2199602,
+                25.0540259
+              ],
+              [
+                55.219968,
+                25.0540708
+              ],
+              [
+                55.2199536,
+                25.0540729
+              ],
+              [
+                55.2197932,
+                25.0540956
+              ],
+              [
+                55.2197855,
+                25.0540508
+              ]
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4286/images/667a3a7848b24754a0a1b351e0de0a25.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 229184,
+          "width": 1500,
+          "height": 1500
+        }
+      },
+      "updated_at": "2026-12-03T03:01:34.019065Z",
+      "url": "https://app.reelly.ai/projects/4286"
+    },
+    {
+      "id": 4285,
+      "slug_name": "belgravia-2",
+      "name": "Belgravia 2",
+      "developer": "Ellington",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "overview": "##### Project general facts\n\nBelgravia 2 by Ellington is a boutique low-rise residential building whose wings are arranged around a landscaped central courtyard. The architecture follows a restrained palette of white and warm wood tones framed by black accents, creating a refined play of light and shadow across the facades. The collection includes studios, one, two and three-bedroom apartments.\n\nAt the heart of the community lies a leisure and lounge pool surrounded by palm-lined planters, sun loungers and a generous pool deck. Residents also have access to a well-equipped fitness studio, an indoor children's play area, a landscaped central court with open lawns, and several outdoor seating areas designed for relaxing and socialising. A double-height lobby welcomes residents, and round-the-clock security adds to a calm and private atmosphere.\n\nInteriors are bright and minimalist, with wood-effect flooring, crisp white walls and full-height built-in wardrobes in the bedrooms. Bathrooms combine white herringbone wall tiles with dark vanity units and modern fixtures, while kitchens are delivered fitted with cabinetry and appliances, so owners can move in and add their own furniture.\n\n##### Location description and benefits\n\nJumeirah Village Circle is a well-established master-planned community in the heart of new Dubai, set between Al Khail Road and Sheikh Mohammed Bin Zayed Road. The district is laid out around a central circle of parks and residential neighbourhoods, blending a quiet village character with urban convenience. Its central position gives quick road access to Dubai Marina, Jumeirah Lakes Towers, Al Barsha and Downtown Dubai.\n\nDaily life in the area is supported by neighbourhood retail centres, Circle Mall, supermarkets, cafés and restaurants, as well as a choice of nurseries and international schools. Numerous community parks, jogging tracks and sports courts encourage an active outdoor lifestyle, while Mall of the Emirates, Dubai Miracle Garden and Dubai Hills Mall are within easy driving distance.\n\nJumeirah Village Circle is a freehold area open to international buyers and is one of the most sought-after communities in Dubai for rental demand. Its mix of apartments, townhouses and villas attracts young professionals and families, supporting healthy occupancy and stable rental returns. Well-developed infrastructure and retail make the community an attractive choice for both investors and end users.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2019-02-06T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2016-12-07",
+      "construction_end_date": "2019-02-06",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 0,
+      "location": {
+        "id": 3279,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "JVC (Jumeirah Village Circle)",
+        "sector": "Al Barsha South 4",
+        "village": null,
+        "latitude": 25.04953353,
+        "longitude": 55.20429465,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.2050181,
+              25.0488072
+            ],
+            [
+              55.2046524,
+              25.0489147
+            ],
+            [
+              55.203714,
+              25.0491872
+            ],
+            [
+              55.2034098,
+              25.0492798
+            ]
+          ]
+        }
+      },
+      "min_price": 0.0,
+      "max_price": 0.0,
+      "min_size": 0.0,
+      "max_size": 0.0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4285/images/a9d164dd50e14fada1e770262636bb47.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 190316,
+          "width": 1500,
+          "height": 1000
+        }
+      },
+      "updated_at": "2026-12-03T03:01:00.426157Z",
+      "url": "https://app.reelly.ai/projects/4285"
+    },
+    {
+      "id": 4284,
+      "slug_name": "celeste-by-meraki",
+      "name": "Celeste by Meraki",
+      "developer": "Meraki Developers",
+      "construction_status": "under_construction",
+      "construction_status_display": "Under Construction",
+      "sale_status": "start_of_sales",
+      "sale_status_display": "Start of Sales",
+      "overview": "##### Project general facts\nCeleste by Meraki is a residential building with a retail arcade at street level, offering studio, one-bedroom and two-bedroom apartments. The name comes from the Latin caelestis, meaning \"of the sky\", and the architecture follows that idea. Mirrored wings branch from a single vertical core and fold into a U-shape around a landscaped podium courtyard, so most homes look towards the pool, planting and open sky rather than the street. The residential floors rise above the retail frontage, and rhythmic recesses and projections across the façade create depth, with balconies set across the elevations.\n\nOn the podium, an infinity-edge pool has a shallow ledge, a transition zone, a deep end, underwater seating and an ankle-depth wet deck, with a separate kids' pool in sight of the seating. Cabanas and shaded sunbeds line a teak and porcelain poolside. An outdoor cinema sits within the greenery, while an outdoor gym and yoga deck occupy the quieter side of the podium near a children's play area. Indoors there is a fitness studio with male and female changing rooms, a yoga studio, a spa treatment room, a co-working space with communal work tables, a community hall with a pool table and pantry, and a nature-themed kids' playroom.\n\nThe arrival is landscaped with feature trees, gravel beds and layered planting, leading to a lobby with a waiting lounge, a communal table and reception joinery in oak and brushed bronze against soft neutral stone. Common areas use a palette of neutral tones, rich woods, brushed bronze and burnt orange accents, with stucco, stone, mosaic and leather textures. Inside the apartments, kitchens have wood-finish cabinetry with glass-front upper units and integrated appliances. The apartment material palette combines porcelain tile, laminate, glass, fluted glass and stone-look countertops, while living areas and bedrooms open to full-height glazing that brings in natural light.\n\n##### Location description and benefits\nDubai South is a master-planned community organised around Al Maktoum International Airport, combining an aviation, logistics and business ecosystem with residential neighbourhoods that were part of the plan from the outset. Roads, utilities and district infrastructure were planned together with the community. The Residential District sits within this framework, with Expo City Dubai and the airport among the closest major destinations. The surrounding road network includes Expo Road, Sheikh Mohammed bin Zayed Road and Emirates Road, which connect the district with Jebel Ali, Sheikh Zayed Road and the rest of Dubai.\n\nDaily needs are covered close to home: Grand Express Supermarket and GEMS Foundation School are a short walk away, and Lulu Hypermarket is a brief drive. Healthcare is available at Medcare Medical Centre and NMC Specialty Hospital. For leisure, Dubai Parks and Resorts is within easy driving distance, while Dubai Mall, Dubai Marina and Palm Jumeirah are reachable by car for dining, shopping and waterfront activities.\n\nThe investment case for Dubai South rests on its link to Al Maktoum International Airport and the aviation, logistics and business activity planned around it. These are permanent, physical demand drivers that support long-term interest from tenants working in the district and from end users who want to live close to their workplace. The master-planned layout, with infrastructure delivered alongside housing, positions the Residential District as a practical base for residents and as a rental option for investors who follow the growth of the airport and its business zones.",
+      "short_description": null,
+      "managing_company": null,
+      "completion_date": null,
+      "completion_datetime": "2029-12-31T00:00:00Z",
+      "brand": null,
+      "construction_start_date": "2027-02-01",
+      "construction_end_date": "2029-12-31",
+      "is_partner_project": false,
+      "building_count": 1,
+      "units_count": 3,
+      "location": {
+        "id": 3278,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "Dubai South",
+        "sector": "Madinat Al Mataar",
+        "village": null,
+        "latitude": 24.9448125,
+        "longitude": 55.2148125,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.2157644,
+              24.9437007
+            ],
+            [
+              55.2149566,
+              24.9441387
+            ],
+            [
+              55.2146843,
+              24.9443006
+            ],
+            [
+              55.2140184,
+              24.9446705
+            ],
+            [
+              55.212978,
+              24.9452392
+            ],
+            [
+              55.2126091,
+              24.9454435
+            ],
+            [
+              55.2120347,
+              24.9457606
+            ],
+            [
+              55.2118584,
+              24.9458577
+            ],
+            [
+              55.2116744,
+              24.9459723
+            ],
+            [
+              55.2115149,
+              24.9460609
+            ],
+            [
+              55.2114034,
+              24.9461228
+            ],
+            [
+              55.21129,
+              24.9461858
+            ],
+            [
+              55.2112647,
+              24.9461999
+            ],
+            [
+              55.2112402,
+              24.9462135
+            ],
+            [
+              55.2107106,
+              24.9464958
+            ]
+          ]
+        }
+      },
+      "min_price": 683000.01835,
+      "max_price": 1397000.013175,
+      "min_size": 412.04325181967994,
+      "max_size": 888.78701425176,
+      "min_bedrooms": 0.0,
+      "max_bedrooms": 2.0,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [
+        "apartments"
+      ],
+      "available_unit_types_display": [
+        "Apartments"
+      ],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "video_reviews": [],
+      "is_published": true,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4284/images/7a7517874a934c07abc8a7c196717a02.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 187612,
+          "width": 1500,
+          "height": 844
+        }
+      },
+      "updated_at": "2026-12-03T03:56:56.657595Z",
+      "url": "https://app.reelly.ai/projects/4284"
+    }
+  ],
+  "match": "exact"
+}

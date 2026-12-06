@@ -61,8 +61,16 @@
     if (full) data.forEach((p) => [].concat(get(p) || []).forEach((v) => { if (v && !c.has(v)) c.set(v, 0); }));
     data.forEach((p) => { if (test(p, key)) [].concat(get(p) || []).forEach((v) => { if (v) c.set(v, (c.get(v) || 0) + 1); }); });
     F[key].forEach((v) => { if (!c.has(v)) c.set(v, 0); });
-    if (key === 'area' || key === 'dev') [...c].forEach(([v, n]) => { if (!n && !F[key].has(v)) c.delete(v); }); // none with 0 projects, unless ticked
+    if (key === 'area') [...c].forEach(([v, n]) => { if (!n && !F[key].has(v)) c.delete(v); }); // none with 0 projects, unless ticked; developers all listed (6 Dec 2026)
     return [...c].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(b[0])).map(([v, n]) => ({ v, l: v, n }));
+  }
+  // Developers (6 Dec 2026): Dubai's top 10 first, in this order, then every other developer A-Z.
+  const TOP_DEVS = ['Emaar', 'DAMAC', 'Nakheel', 'Sobha', 'Meraas', 'Binghatti', 'Azizi', 'Ellington', 'Danube', 'Omniyat'];
+  function topDevsThenAlpha(opts) {
+    const top = TOP_DEVS.map((n) => opts.find((o) => o.v === n)).filter(Boolean);
+    const rest = opts.filter((o) => !TOP_DEVS.includes(o.v)).sort((a, b) => a.l.localeCompare(b.l));
+    if (rest.length && top.length) rest[0] = { ...rest[0], first: true };
+    return [...top, ...rest];
   }
   function topThenAlpha(opts, n) {
     const top = opts.slice(0, n), rest = opts.slice(n).sort((a, b) => a.l.localeCompare(b.l));
@@ -123,7 +131,7 @@
   const MENUS = {
     ...(TWO ? { reg: { label: 'Emirate', panel: () => checklist('reg', UAE_R.map((v) => ({ v, l: v.replace('Ras al-Khaimah', 'Ras Al Khaimah').replace('Umm al-Quwain', 'Umm Al Quwain'), n: countWith('reg', v) }))) } /* all seven emirates always listed (30 Nov 2026) */ } : {}),
     area: { label: 'Districts', panel: () => checklist('area', topThenAlpha(options((p) => p.a || p.r, 'area', true).filter((o) => !UAE_R.includes(o.v) || F.area.has(o.v)), 8), true) },
-    dev: { label: 'Developers', panel: () => checklist('dev', topThenAlpha(options((p) => p.dv, 'dev', true), 8), true) },
+    dev: { label: 'Developers', panel: () => checklist('dev', topDevsThenAlpha(options((p) => p.dv, 'dev', true)), true) },
     price: { label: 'Price', panel: pricePanel },
     pay: { label: 'Payments', panel: () => checklist('pay', PAY_OPTS.map(([v, l]) => ({ v, l, n: countWith('pay', v) }))) },
     ho: { label: 'Handover', panel: () => checklist('ho', handoverOptions()) },

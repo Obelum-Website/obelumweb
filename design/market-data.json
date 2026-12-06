@@ -1,6 +1,6 @@
 {
  "page": "market-data",
- "updated": "2026-12-06T13:24:22.124Z",
+ "updated": "2026-12-06T13:25:27.299Z",
  "changes": {
   "section.phero a.pbtn.pbtn--line:nth-of-type(3)": {
    "_label": "“SERVICE CHARGES”",
@@ -61,7 +61,7 @@
    "text-align-last": "center",
    "justify-self": "center",
    "color": "#B39F74",
-   "translate": "0px -12px"
+   "translate": "0px -18px"
   },
   "_add:mxbtqpyb": {
    "_after": "section.phero div.pstat.pstat--sales > span.pstat__text",
@@ -169,6 +169,10 @@
   "section.phero div.pstat:nth-of-type(3) > span.pstat__src": {
    "_label": "“Live inventory” (moved)",
    "translate": "0px -7px"
+  },
+  "section.phero div.pstat:nth-of-type(5) > span.pstat__src": {
+   "_label": "“A year, as published by developers” (moved)",
+   "translate": "0px -13px"
   }
  }
 }

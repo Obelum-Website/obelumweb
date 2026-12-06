@@ -1,6 +1,6 @@
 {
  "page": "market-data",
- "updated": "2026-12-06T12:44:48.274Z",
+ "updated": "2026-12-06T13:24:22.124Z",
  "changes": {
   "section.phero a.pbtn.pbtn--line:nth-of-type(3)": {
    "_label": "“SERVICE CHARGES”",
@@ -56,11 +56,12 @@
    "_html": "Dubai gross sales, last<br>",
    "_origText": "Dubai gross sales, last 30 days",
    "_newText": "Dubai gross sales, last",
-   "_label": "“Dubai gross sales, last”",
+   "_label": "“Dubai gross sales, last” (moved)",
    "text-align": "center",
    "text-align-last": "center",
    "justify-self": "center",
-   "color": "#B39F74"
+   "color": "#B39F74",
+   "translate": "0px -12px"
   },
   "_add:mxbtqpyb": {
    "_after": "section.phero div.pstat.pstat--sales > span.pstat__text",
@@ -83,7 +84,7 @@
    "text-align-last": "center",
    "display": "block",
    "width": "100%",
-   "translate": "0px -10px"
+   "translate": "0px -29px"
   },
   "section.phero div.pstat.pstat--sales > span.pstat__src": {
    "_origHtml": "DLD · November 2026 · 10,641 sales",
@@ -94,7 +95,7 @@
    "text-align": "center",
    "text-align-last": "center",
    "justify-self": "center",
-   "translate": "0px -18px"
+   "translate": "0px -35px"
   },
   "section.phero div.pstat.pstat--sales > span.pstat__big": {
    "_origHtml": "<small class=\"pstat__cur\">AED</small>32.18B",
@@ -157,6 +158,17 @@
    "_html": "by Dubai Land Department.",
    "_origText": "Developers & Reelly",
    "_newText": "by Dubai Land Department."
+  },
+  "section.phero div.pstat:nth-of-type(5) > span.pstat__text": {
+   "_origHtml": "Median service charge, Dubai, AED per sq ft",
+   "_html": "Median service charge, Dubai. (AED per sq ft)",
+   "_origText": "Median service charge, Dubai, AED per sq ft",
+   "_newText": "Median service charge, Dubai. (AED per sq ft)",
+   "_label": "“Median service charge, Dubai, AED per sq ft”"
+  },
+  "section.phero div.pstat:nth-of-type(3) > span.pstat__src": {
+   "_label": "“Live inventory” (moved)",
+   "translate": "0px -7px"
   }
  }
 }

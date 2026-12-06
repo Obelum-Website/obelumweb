@@ -1,0 +1,162 @@
+{
+ "page": "market-data",
+ "updated": "2026-12-06T12:44:48.274Z",
+ "changes": {
+  "section.phero a.pbtn.pbtn--line:nth-of-type(3)": {
+   "_label": "“SERVICE CHARGES”",
+   "translate": "0px 0px",
+   "background-color": "rgba(0,0,0,0.1)"
+  },
+  "section.phero div.phero__actions": {
+   "_label": "“DLD TRANSACTIONS PROJECTS STATUS SERVICE CHARGES” (moved)",
+   "translate": "0px 65px"
+  },
+  "section.phero p.phero__lede": {
+   "_origHtml": "Every project we track, with its DLD registration, construction progress, prices by unit size and service charges. <br>From developers’ live price lists and the Dubai Land Department project register.",
+   "_html": "Every project we track, with its DLD registration, construction progress, prices by unit size and <br>service charges. From developers’ live price lists and the Dubai Land Department project register.",
+   "_origText": "Every project we track, with its DLD registration, construction progress, prices by unit size and service charges. From developers’ live price lists and the Dubai Land Department project register.",
+   "_newText": "Every project we track, with its DLD registration, construction progress, prices by unit size and service charges. From developers’ live price lists and the Dubai Land Department project register.",
+   "_label": "“Every project we track, with its DLD registration, con…” (moved)",
+   "translate": "0px 43px"
+  },
+  "section.phero span.italic": {
+   "_label": "“Data”",
+   "translate": "0px 317px",
+   "border-radius": "26px"
+  },
+  "section.phero h1.phero__title": {
+   "letter-spacing": "0.145em",
+   "_label": "“Market Data.” (moved)",
+   "text-shadow": "0 4px 23px rgba(0,0,0,0.85), 0 0 8px rgba(0,0,0,0.51)",
+   "line-height": "1.72",
+   "translate": "0px 70px"
+  },
+  "section.phero span.eyebrow.phero__eyebrow": {
+   "_origHtml": "Dubai property, by the numbers",
+   "_html": "Dubai property, <br>by the numbers",
+   "_origText": "Dubai property, by the numbers",
+   "_newText": "Dubai property, by the numbers",
+   "_label": "“DUBAI PROPERTY, BY THE NUMBERS”",
+   "line-height": "1.5"
+  },
+  "section.phero span.pstat__usd": {
+   "_label": "“$8.76B USD”",
+   "_origHtml": "USD 8.76B",
+   "_html": "$8.76B USD",
+   "_origText": "USD 8.76B",
+   "_newText": "$8.76B USD",
+   "letter-spacing": "0.035em",
+   "text-align": "center",
+   "text-align-last": "center",
+   "justify-self": "center",
+   "font-size": "25px"
+  },
+  "section.phero div.pstat.pstat--sales > span.pstat__text": {
+   "_origHtml": "Dubai gross sales, last 30 days",
+   "_html": "Dubai gross sales, last<br>",
+   "_origText": "Dubai gross sales, last 30 days",
+   "_newText": "Dubai gross sales, last",
+   "_label": "“Dubai gross sales, last”",
+   "text-align": "center",
+   "text-align-last": "center",
+   "justify-self": "center",
+   "color": "#B39F74"
+  },
+  "_add:mxbtqpyb": {
+   "_after": "section.phero div.pstat.pstat--sales > span.pstat__text",
+   "_html": "<span style=\"font-size: 16px; background-color: rgba(179, 159, 116, 0.12);\">30 days.</span>",
+   "_label": "New text box"
+  },
+  "section.phero p.obx-text.obx-mxbtqpyb": {
+   "_label": "“30 days.”",
+   "border-width": "1px",
+   "border-style": "solid",
+   "font-size": "8px",
+   "border-color": "rgba(45,48,47,0)"
+  },
+  "section.phero p.obx-text.obx-mxbtqpyb > span": {
+   "_label": "“30 DAYS.” (moved)",
+   "font-size": "19px",
+   "text-transform": "uppercase",
+   "font-weight": "400",
+   "text-align": "center",
+   "text-align-last": "center",
+   "display": "block",
+   "width": "100%",
+   "translate": "0px -10px"
+  },
+  "section.phero div.pstat.pstat--sales > span.pstat__src": {
+   "_origHtml": "DLD · November 2026 · 10,641 sales",
+   "_html": "DLD · Novembe2026<br>",
+   "_origText": "DLD · November 2026 · 10,641 sales",
+   "_newText": "DLD · Novembe2026",
+   "_label": "“DLD · Novembe2026” (moved)",
+   "text-align": "center",
+   "text-align-last": "center",
+   "justify-self": "center",
+   "translate": "0px -18px"
+  },
+  "section.phero div.pstat.pstat--sales > span.pstat__big": {
+   "_origHtml": "<small class=\"pstat__cur\">AED</small>32.18B",
+   "_html": "<small class=\"pstat__cur\">AED</small>32.2B",
+   "_origText": "AED32.18B",
+   "_newText": "AED32.2B",
+   "_label": "“AED32.2B”",
+   "text-align": "center",
+   "text-align-last": "center",
+   "justify-self": "center"
+  },
+  "section.phero div.pstat:nth-of-type(2) > span.pstat__big": {
+   "text-align": "center",
+   "text-align-last": "center",
+   "justify-self": "center",
+   "_label": "“2,116”"
+  },
+  "section.phero div.pstat:nth-of-type(3) > span.pstat__big": {
+   "text-align": "center",
+   "text-align-last": "center",
+   "justify-self": "center",
+   "_label": "“1,242”"
+  },
+  "section.phero div.pstat:nth-of-type(5) > span.pstat__big": {
+   "text-align": "center",
+   "text-align-last": "center",
+   "justify-self": "center",
+   "_label": "“16”"
+  },
+  "section.phero div.pstat:nth-of-type(2) > span.pstat__text": {
+   "_origHtml": "Projects tracked in the UAE",
+   "_html": "Projects tracked in the<br>",
+   "_origText": "Projects tracked in the UAE",
+   "_newText": "Projects tracked in the",
+   "_label": "“Projects tracked in the UAE”"
+  },
+  "_add:mxbtvthg": {
+   "_after": "section.phero div.pstat:nth-of-type(2) > span.pstat__text",
+   "_html": "<span style=\"font-size: 16px; background-color: rgba(179, 159, 116, 0.12);\">&nbsp;UAE</span>",
+   "_label": "New text box"
+  },
+  "section.phero p.obx-text.obx-mxbtvthg": {
+   "text-align": "center",
+   "text-align-last": "center",
+   "justify-self": "center",
+   "_label": "“UAE”",
+   "font-weight": "700",
+   "color": "#D7D0C7"
+  },
+  "section.phero p.obx-text.obx-mxbtvthg > span": {
+   "_label": "“UAE”",
+   "font-size": "23px"
+  },
+  "section.phero div.pstat:nth-of-type(2) > span.pstat__src": {
+   "text-align": "center",
+   "text-align-last": "center",
+   "justify-self": "center",
+   "_label": "“Developers & Reelly”",
+   "_origHtml": "Developers &amp; Reelly",
+   "_html": "by Dubai Land Department.",
+   "_origText": "Developers & Reelly",
+   "_newText": "by Dubai Land Department."
+  }
+ }
+}

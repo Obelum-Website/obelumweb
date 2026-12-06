@@ -1259,6 +1259,36 @@ window.ObelumMenus = (() => {
     fit();
   }
 
+  /* --- DLD transactions box (Market Data, Sell, Projects) ---------------- */
+  // The 50 latest DLD sales from our stored copy (data/dld-latest.json), so a visit never queries
+  // DLD. 15 rows show; the box scrolls for the rest. Also fills the Market Data sales stat.
+  const dldBoxes = $$('[data-dld]');
+  const salesStat = document.querySelector('[data-stat="sales"]');
+  if (dldBoxes.length || salesStat) {
+    fetch('data/dld-latest.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
+      const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const num = (n) => Math.round(n).toLocaleString('en-US');
+      const big = (n) => (n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : (n / 1e6).toFixed(1) + 'M');
+      const when = (t) => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      const sqft = (m) => m * 10.7639;
+      if (salesStat && d.sales30) {
+        salesStat.innerHTML = '<small class="pstat__cur">AED</small>' + big(d.sales30.aed);
+        const usd = document.querySelector('[data-stat="sales-usd"]');
+        if (usd) usd.textContent = 'USD ' + big(d.sales30.aed / 3.6725);   // the dirham's fixed peg
+        const lab = document.querySelector('[data-stat="sales-label"]');
+        const src = document.querySelector('[data-stat="sales-src"]');
+        if (src) src.textContent = `DLD \u00b7 ${d.sales30.period} \u00b7 ${num(d.sales30.count)} sales`;
+      }
+      if (!d.rows) return;
+      $$('[data-dld-note]').forEach((n) => {
+        if (d.updated) n.textContent = `The 50 latest sales registered with the Dubai Land Department. Updated ${new Date(d.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}.`;
+      });
+      const html = '<div class="mtx__row mtx__row--head"><span>Date</span><span>Project / area</span><span>Type</span><span>Size</span><span>Price</span><span>AED / sq ft</span><span>Status</span></div>' +
+        d.rows.map((x) => `<div class="mtx__row"><span class="mtx__d">${esc(when(x.d))}</span><span class="mtx__p"><b>${esc(x.p || x.a)}</b>${x.p ? `<small>${esc(x.a)}</small>` : ''}</span><span>${esc([x.b, x.t].filter(Boolean).join(' \u00b7 '))}</span><span>${num(sqft(x.m))} sq ft</span><span class="mtx__v">AED ${num(x.v)}</span><span>${num(x.v / sqft(x.m))}</span><span><i class="mtx__tag${x.o ? ' is-op' : ''}">${x.o ? 'Off-plan' : 'Ready'}</i></span></div>`).join('');
+      dldBoxes.forEach((b) => { b.innerHTML = html; b.tabIndex = 0; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Latest DLD transactions, scrollable'); });
+    }).catch(() => {});
+  }
+
   /* --- "Your 3 best options" form (process page) ------------------------- */
   // Three choice cards plus the brief fields. Posted as a `brief` form, with
   // the card picked as "Looking to", so the send endpoints need no change.

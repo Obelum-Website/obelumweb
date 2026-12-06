@@ -321,9 +321,8 @@
       [].concat(get(p) || []).forEach((v) => { if (v) c.set(v, (c.get(v) || 0) + 1); });
     });
     F[key].forEach((v) => { if (!c.has(v)) c.set(v, 0); });
-    // Districts with no projects under the other filters are left out (28 Nov 2026), unless ticked.
-    // Developers all stay listed (6 Dec 2026), like on Projects.
-    if (key === 'area') [...c].forEach(([v, n]) => { if (!n && !F[key].has(v)) c.delete(v); });
+    // Districts and developers with no projects under the other filters are left out (28 Nov 2026), unless ticked.
+    if (key === 'area' || key === 'dev') [...c].forEach(([v, n]) => { if (!n && !F[key].has(v)) c.delete(v); });
     return [...c].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(b[0])).map(([v, n]) => ({ v, l: v, n }));
   }
   function countWith(key, val) {

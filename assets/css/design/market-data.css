@@ -26,3 +26,10 @@ section.phero p.obx-text.obx-mxbtvthg:not(#_o):not(#_o) { font-weight: 700 !impo
 @media (min-width: 60rem) { section.phero div.pstat:nth-of-type(2) > span.pstat__src:not(#_o):not(#_o) { text-align: center !important; text-align-last: center !important; justify-self: center !important; } }
 @media (min-width: 60rem) { section.phero div.pstat:nth-of-type(3) > span.pstat__src:not(#_o):not(#_o) { translate: 0px -7px !important; } }
 @media (min-width: 60rem) { section.phero div.pstat:nth-of-type(5) > span.pstat__src:not(#_o):not(#_o) { translate: 0px -13px !important; } }
+@media (min-width: 60rem) { #mkt div.mtx__row.mtx__row--head > span:nth-of-type(1):not(#_o):not(#_o) { font-size: 13px !important; } }
+@media (min-width: 60rem) { #mkt div.mtx__row.mtx__row--head > span:nth-of-type(2):not(#_o):not(#_o) { font-size: 13px !important; } }
+@media (min-width: 60rem) { #mkt div.mtx__row.mtx__row--head > span:nth-of-type(3):not(#_o):not(#_o) { font-size: 13px !important; } }
+@media (min-width: 60rem) { #mkt div.mtx__row.mtx__row--head > span:nth-of-type(4):not(#_o):not(#_o) { font-size: 13px !important; } }
+@media (min-width: 60rem) { #mkt div.mtx__row.mtx__row--head > span:nth-of-type(5):not(#_o):not(#_o) { font-size: 13px !important; } }
+@media (min-width: 60rem) { #mkt div.mtx__row.mtx__row--head > span:nth-of-type(6):not(#_o):not(#_o) { font-size: 13px !important; } }
+@media (min-width: 60rem) { #mkt div.mtx__row.mtx__row--head > span:nth-of-type(7):not(#_o):not(#_o) { font-size: 13px !important; } }

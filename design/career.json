@@ -1,6 +1,6 @@
 {
  "page": "career",
- "updated": "2026-12-07T15:04:35.160Z",
+ "updated": "2026-12-07T15:09:07.607Z",
  "changes": {
   "section.phero div.ag-hero__copy": {
    "_label": "“CLOUD BROKERAGE Top performer Agents, Your own brokera…” (group)",
@@ -13,17 +13,18 @@
   "section.ag-ltv span.eyebrow": {
    "_label": "“BEYOND THE SALE”",
    "color": "#F7F5F1",
-   "font-size": "14px",
-   "font-weight": "700",
+   "font-size": "15px",
+   "font-weight": "400",
    "margin-bottom": "56px",
    "margin-top": "1px"
   },
   "section.ag-ltv span.ag-soon": {
    "font-weight": "700",
-   "_label": "“COMING SOON”",
+   "_label": "“COMING SOON” (moved)",
    "font-size": "13px",
    "margin-top": "34px",
-   "margin-bottom": "21px"
+   "margin-bottom": "21px",
+   "translate": "0px -107px"
   },
   "section.ag-vault": {
    "_label": "Section section.ag-vault",
@@ -34,18 +35,20 @@
    "_html": "Know a broker who would do better keeping <strong>90%</strong>?<br>Introduce them to Obelum. <br>Once they join and start closing, you earn 10% of OBELUM’s margin on every deal <br>they close, with no cap on how many brokers you refer or how much you earn.",
    "_origText": "Know a broker who would do better keeping 90%? Introduce them to Obelum. Once they join and start closing, you earn 10% of OBELUM’s margin on every deal they close, with no cap on how many brokers you refer or how much you earn.",
    "_newText": "Know a broker who would do better keeping 90%? Introduce them to Obelum. Once they join and start closing, you earn 10% of OBELUM’s margin on every deal they close, with no cap on how many brokers you refer or how much you earn.",
-   "_label": "“Know a broker who would do better keeping 90%? Introdu…”",
+   "_label": "“Know a broker who would do better keeping 90%? Introdu…” (moved)",
    "max-width": "600px",
    "margin-top": "12px",
    "text-align": "left",
-   "text-align-last": "left"
+   "text-align-last": "left",
+   "translate": "0px -6px"
   },
   "#refer h3.ag-refer__h:nth-of-type(1)": {
-   "_label": "“ABOUT THIS SERVICE”",
+   "_label": "“ABOUT THIS SERVICE” (moved)",
    "text-transform": "uppercase",
    "font-weight": "400",
    "font-size": "19px",
-   "margin-top": "20px"
+   "margin-top": "20px",
+   "translate": "0px -18px"
   },
   "#refer div.ag-refer__info > p:nth-of-type(2)": {
    "_origHtml": "You don’t need to close anything yourself. We onboard your broker, support their deals, and pay your share as each deal completes.",
@@ -90,8 +93,9 @@
    "_label": "“10% of OBELUM’s margin on every deal your Agent closes…”"
   },
   "#refer div.ag-refer__info": {
-   "_label": "“REFER A BROKER Refer a broker. Earn on every deal they…”",
-   "margin-top": "25px"
+   "_label": "“ABOUT THIS SERVICE Know a broker who would do better k…” (moved)",
+   "margin-top": "25px",
+   "translate": "0px 65px"
   },
   "#refer": {
    "_label": "Section #refer",
@@ -99,9 +103,13 @@
   },
   "#refer span.eyebrow": {
    "_label": "“REFER A BROKER”",
-   "font-weight": "700",
    "margin-bottom": "21px",
-   "font-size": "14px"
+   "font-size": "15px",
+   "font-weight": "700",
+   "_origHtml": "Refer a broker",
+   "_html": "Refer an agent",
+   "_origText": "Refer a broker",
+   "_newText": "Refer an agent"
   },
   "section.ag-referfaq": {
    "_label": "Section section.ag-referfaq",
@@ -157,14 +165,16 @@
    "_html": "<br>Earn on every deal they close, for 12 months.<br>",
    "_origText": "Earn on every deal they close, for two years.",
    "_newText": "Earn on every deal they close, for 12 months.",
-   "_label": "“Earn on every deal they close, for two years.”"
+   "_label": "“Earn on every deal they close, for 12 months.” (moved)",
+   "translate": "0px -2px"
   },
   "#refer h2.h2": {
    "_origHtml": "Refer a broker. <span class=\"italic\" style=\"\" data-ob-orig=\"Earn on every deal they close, for two years.\"><br>Earn on every deal they close, for 12 months.<br></span>",
    "_html": "Refer an Agent. <span class=\"italic\" style=\"\" data-ob-orig=\"Earn on every deal they close, for two years.\"><br>Earn on every deal they close, for 12 months.<br></span>",
    "_origText": "Refer a broker. Earn on every deal they close, for 12 months.",
    "_newText": "Refer an Agent. Earn on every deal they close, for 12 months.",
-   "_label": "“Refer a broker. Earn on every deal they close, for 12 ”"
+   "_label": "“Refer an Agent. Earn on every deal they close, for 12 …” (moved)",
+   "translate": "0px 38px"
   },
   "#refer ol.ag-partner__flow.ag-partner__flow--row > li:nth-of-type(1)": {
    "_label": "“10% of OBELUM’s margin on every deal your Agent closes…”",
@@ -309,6 +319,69 @@
   "section.ag-vault h2.h2": {
    "_label": "“Learn each project from the source.” (moved)",
    "translate": "0px 31px"
+  },
+  "#refer div.ag-refer__grid": {
+   "_label": "“ABOUT THIS SERVICE Know a broker who would do better k…” (moved)",
+   "translate": "0px 26px"
+  },
+  "#refer ol.ag-partner__flow.ag-partner__flow--row": {
+   "_label": "“1 You refer an Agent. Share your agent's details with …” (moved)",
+   "translate": "0px 18px"
+  },
+  "#refer li:nth-of-type(1) > strong": {
+   "text-align": "left",
+   "text-align-last": "left",
+   "justify-self": "start",
+   "_label": "“You refer an Agent.”"
+  },
+  "#refer li:nth-of-type(1) > p": {
+   "text-align": "left",
+   "text-align-last": "left",
+   "justify-self": "start",
+   "_label": "“Share your agent's details with us.”"
+  },
+  "section.ag-ltv ul.ag-ltv__grid": {
+   "_label": "“Mortgage Golden Visa Snagging Interiors Holiday homes …” (moved)",
+   "translate": "0px 36px"
+  },
+  "section.ag-ltv h2.h2": {
+   "_label": "“One client. Many ways to earn.” (moved)",
+   "translate": "0px 44px"
+  },
+  "section.ag-ltv p.ag-lede": {
+   "_origHtml": "After the purchase, your client needs more. Refer them to our partners and earn up to 10% on each service.",
+   "_html": "After the purchase, your client needs more. <br>Refer them to our partners and earn up to 10% on each service.",
+   "_origText": "After the purchase, your client needs more. Refer them to our partners and earn up to 10% on each service.",
+   "_newText": "After the purchase, your client needs more. Refer them to our partners and earn up to 10% on each service.",
+   "_label": "“After the purchase, your client needs more. Refer them…” (moved)",
+   "translate": "0px 3px"
+  },
+  "section.ag-ltv": {
+   "background-color": "rgba(74,53,34,0.6)",
+   "_label": "“BEYOND THE SALE One client. Many ways to earn. COMING …”",
+   "backdrop-filter": "none",
+   "-webkit-backdrop-filter": "none"
+  },
+  "section.ag-am span.eyebrow": {
+   "font-weight": "400",
+   "_label": "“SUPPORT”",
+   "font-size": "14px"
+  },
+  "section.ag-am a.btn.btn--ghost": {
+   "_label": "“MEET YOUR ADVISOR” (moved)",
+   "translate": "0px 29px"
+  },
+  "section.ag-am dl": {
+   "_label": "“LANGUAGES English, Spanish FOCUS Off-Plan & secondary.” (moved)",
+   "translate": "0px 16px"
+  },
+  "section.ag-am p.ag-am__role": {
+   "_label": "“Account Manager, Obelum Properties” (moved)",
+   "translate": "0px 12px"
+  },
+  "section.ag-am h3": {
+   "_label": "“Nick Zapata” (moved)",
+   "translate": "0px 11px"
   }
  }
 }

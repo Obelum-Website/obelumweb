@@ -1,22 +1,22 @@
 /* Written by the Obelum design panel (?edit) for career.html. Do not edit by hand: change it in the panel and Save. */
 @media (min-width: 60rem) { section.phero div.ag-hero__copy:not(#_o):not(#_o) { row-gap: 120px !important; } }
 section.ag-calc div.ag-calc__bg:not(#_o):not(#_o) { color: rgb(215, 208, 199) !important; }
-section.ag-ltv span.eyebrow:not(#_o):not(#_o) { color: rgb(247, 245, 241) !important; font-weight: 700 !important; }
-@media (min-width: 60rem) { section.ag-ltv span.eyebrow:not(#_o):not(#_o) { font-size: 14px !important; margin-bottom: 56px !important; margin-top: 1px !important; } }
+section.ag-ltv span.eyebrow:not(#_o):not(#_o) { color: rgb(247, 245, 241) !important; font-weight: 400 !important; }
+@media (min-width: 60rem) { section.ag-ltv span.eyebrow:not(#_o):not(#_o) { font-size: 15px !important; margin-bottom: 56px !important; margin-top: 1px !important; } }
 section.ag-ltv span.ag-soon:not(#_o):not(#_o) { font-weight: 700 !important; }
-@media (min-width: 60rem) { section.ag-ltv span.ag-soon:not(#_o):not(#_o) { font-size: 13px !important; margin-top: 34px !important; margin-bottom: 21px !important; } }
+@media (min-width: 60rem) { section.ag-ltv span.ag-soon:not(#_o):not(#_o) { font-size: 13px !important; margin-top: 34px !important; margin-bottom: 21px !important; translate: 0px -107px !important; } }
 @media (min-width: 60rem) { section.ag-vault:not(#_o):not(#_o) { padding-block: 70px !important; } }
-@media (min-width: 60rem) { #refer div.ag-refer__info > p:nth-of-type(1):not(#_o):not(#_o) { max-width: 600px !important; margin-top: 12px !important; text-align: left !important; text-align-last: left !important; } }
+@media (min-width: 60rem) { #refer div.ag-refer__info > p:nth-of-type(1):not(#_o):not(#_o) { max-width: 600px !important; margin-top: 12px !important; text-align: left !important; text-align-last: left !important; translate: 0px -6px !important; } }
 #refer h3.ag-refer__h:nth-of-type(1):not(#_o):not(#_o) { text-transform: uppercase !important; font-weight: 400 !important; }
-@media (min-width: 60rem) { #refer h3.ag-refer__h:nth-of-type(1):not(#_o):not(#_o) { font-size: 19px !important; margin-top: 20px !important; } }
+@media (min-width: 60rem) { #refer h3.ag-refer__h:nth-of-type(1):not(#_o):not(#_o) { font-size: 19px !important; margin-top: 20px !important; translate: 0px -18px !important; } }
 @media (min-width: 60rem) { #refer div.ag-refer__info > p:nth-of-type(2):not(#_o):not(#_o) { max-width: 600px !important; text-align: left !important; text-align-last: left !important; margin-top: 15px !important; } }
 #refer h3.ag-refer__h:nth-of-type(2):not(#_o):not(#_o) { text-transform: uppercase !important; }
 @media (min-width: 60rem) { #refer h3.ag-refer__h:nth-of-type(2):not(#_o):not(#_o) { font-size: 19px !important; margin-top: 20px !important; } }
 @media (min-width: 60rem) { #refer ul.ag-list:not(#_o):not(#_o) { margin-top: 12px !important; } }
-@media (min-width: 60rem) { #refer div.ag-refer__info:not(#_o):not(#_o) { margin-top: 25px !important; } }
+@media (min-width: 60rem) { #refer div.ag-refer__info:not(#_o):not(#_o) { margin-top: 25px !important; translate: 0px 65px !important; } }
 @media (min-width: 60rem) { #refer:not(#_o):not(#_o) { padding-block: 80px !important; } }
+@media (min-width: 60rem) { #refer span.eyebrow:not(#_o):not(#_o) { margin-bottom: 21px !important; font-size: 15px !important; } }
 #refer span.eyebrow:not(#_o):not(#_o) { font-weight: 700 !important; }
-@media (min-width: 60rem) { #refer span.eyebrow:not(#_o):not(#_o) { margin-bottom: 21px !important; font-size: 14px !important; } }
 @media (min-width: 60rem) { section.ag-referfaq:not(#_o):not(#_o) { padding-block: 62px !important; } }
 @media (min-width: 60rem) { section.ag-calc:not(#_o):not(#_o) { padding-block: 240px !important; } }
 @media (min-width: 60rem) { section.ag-calc div.ag-calc__devs.ag-calc__devs--top:not(#_o):not(#_o) { margin-top: -9px !important; padding: 0px !important; } }
@@ -27,9 +27,11 @@ section.ag-ltv span.ag-soon:not(#_o):not(#_o) { font-weight: 700 !important; }
 @media (min-width: 60rem) { section.ag-calc span.eyebrow:not(#_o):not(#_o) { font-size: 14px !important; } }
 section.ag-calc span.eyebrow:not(#_o):not(#_o) { color: rgb(215, 208, 199) !important; }
 @media (min-width: 60rem) { section.ag-calc p.ag-lede:not(#_o):not(#_o) { margin-top: 97px !important; } }
-@media (min-width: 60rem) { #refer ol.ag-partner__flow.ag-partner__flow--row:not(#_o):not(#_o) { margin-top: 43px !important; } }
-@media (min-width: 60rem) { #refer div.ag-refer__grid:not(#_o):not(#_o) { margin-top: 43px !important; } }
+@media (min-width: 60rem) { #refer ol.ag-partner__flow.ag-partner__flow--row:not(#_o):not(#_o) { margin-top: 43px !important; translate: 0px 18px !important; } }
+@media (min-width: 60rem) { #refer div.ag-refer__grid:not(#_o):not(#_o) { margin-top: 43px !important; translate: 0px 26px !important; } }
 @media (min-width: 60rem) { section.ag-steps:not(#_o):not(#_o) { padding-block: 178px !important; } }
+@media (min-width: 60rem) { #refer span.italic:not(#_o):not(#_o) { translate: 0px -2px !important; } }
+@media (min-width: 60rem) { #refer h2.h2:not(#_o):not(#_o) { translate: 0px 38px !important; } }
 @media (min-width: 60rem) { #refer ol.ag-partner__flow.ag-partner__flow--row > li:nth-of-type(1):not(#_o):not(#_o) { text-align: justify !important; text-align-last: justify !important; justify-items: stretch !important; justify-self: stretch !important; } }
 @media (min-width: 60rem) { #refer textarea:not(#_o):not(#_o) { margin-bottom: 9px !important; } }
 @media (min-width: 60rem) { #refer p.ag-refer__small:not(#_o):not(#_o) { margin-bottom: -9px !important; } }
@@ -64,3 +66,15 @@ section.ag-steps span.eyebrow:not(#_o):not(#_o) { font-weight: 400 !important; }
 @media (min-width: 60rem) { section.ag-vault header.ag-head.ag-head--left:not(#_o):not(#_o) { translate: 0px 25px !important; } }
 @media (min-width: 60rem) { section.ag-vault p.ag-lede:not(#_o):not(#_o) { translate: 0px 20px !important; } }
 @media (min-width: 60rem) { section.ag-vault h2.h2:not(#_o):not(#_o) { translate: 0px 31px !important; } }
+@media (min-width: 60rem) { #refer li:nth-of-type(1) > strong:not(#_o):not(#_o) { text-align: left !important; text-align-last: left !important; justify-self: start !important; } }
+@media (min-width: 60rem) { #refer li:nth-of-type(1) > p:not(#_o):not(#_o) { text-align: left !important; text-align-last: left !important; justify-self: start !important; } }
+@media (min-width: 60rem) { section.ag-ltv ul.ag-ltv__grid:not(#_o):not(#_o) { translate: 0px 36px !important; } }
+@media (min-width: 60rem) { section.ag-ltv h2.h2:not(#_o):not(#_o) { translate: 0px 44px !important; } }
+@media (min-width: 60rem) { section.ag-ltv p.ag-lede:not(#_o):not(#_o) { translate: 0px 3px !important; } }
+section.ag-ltv:not(#_o):not(#_o) { background-color: rgba(74, 53, 34, 0.6) !important; backdrop-filter: none !important; }
+section.ag-am span.eyebrow:not(#_o):not(#_o) { font-weight: 400 !important; }
+@media (min-width: 60rem) { section.ag-am span.eyebrow:not(#_o):not(#_o) { font-size: 14px !important; } }
+@media (min-width: 60rem) { section.ag-am a.btn.btn--ghost:not(#_o):not(#_o) { translate: 0px 29px !important; } }
+@media (min-width: 60rem) { section.ag-am dl:not(#_o):not(#_o) { translate: 0px 16px !important; } }
+@media (min-width: 60rem) { section.ag-am p.ag-am__role:not(#_o):not(#_o) { translate: 0px 12px !important; } }
+@media (min-width: 60rem) { section.ag-am h3:not(#_o):not(#_o) { translate: 0px 11px !important; } }

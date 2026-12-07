@@ -1,6 +1,6 @@
 {
  "page": "career",
- "updated": "2026-12-07T15:17:12.173Z",
+ "updated": "2026-12-07T15:18:03.143Z",
  "changes": {
   "section.phero div.ag-hero__copy": {
    "_label": "“CLOUD BROKERAGE Top performer Agents, Your own brokera…” (group)",
@@ -243,7 +243,7 @@
   "section.phero p.phero__lede": {
    "_label": "“- Keep 90% of every deal from day one. - Exclusive inv…” (moved)",
    "line-height": "1.88",
-   "translate": "0px 221px",
+   "translate": "0px 374px",
    "_origHtml": "Keep 90% of every deal from day one.<br> Exclusive inventory, your clients, your schedule,<br> backed by a licensed Dubai brokerage.",
    "_html": "- Keep 90% of every deal from day one.<br>- Exclusive inventory, your clients, your schedule,<br>&nbsp; backed by a licensed Dubai brokerage.",
    "_origText": "Keep 90% of every deal from day one. Exclusive inventory, your clients, your schedule, backed by a licensed Dubai brokerage.",
@@ -403,8 +403,8 @@
    "text-align-last": "left",
    "display": "block",
    "width": "100%",
-   "_label": "“Brokerage Infrastructure in the UAE” (moved)",
-   "font-family": "Lora, Georgia, serif",
+   "_label": "“Brokerage Infrastructure in the UAE”",
+   "font-family": "Raleway, system-ui, sans-serif",
    "_origHtml": "RE Infrastructure Brokerage in UAE",
    "_html": "<span style=\"font-size: 54.9794px;\" data-ob-orig=\"&amp;nbsp;Brokerage\"></span>Brokerage Infrastructure in the UAE",
    "_origText": "RE Infrastructure Brokerage in UAE",

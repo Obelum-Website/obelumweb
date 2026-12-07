@@ -734,3 +734,9 @@
 }
 /* Projects (phones, 29 Nov): rows in Home's tile style, two per screen */
 @media (max-width: 59.99rem) { [data-row-style-phone="tiles"] .psearch-latest__row { gap: .7rem; } }
+
+/* DLD permit QR in the project window (7 Dec 2026) */
+.pqr__link { display: inline-flex; align-items: center; gap: 1rem; padding: .6rem 1rem .6rem .6rem; border: 1px solid var(--rule); border-radius: 12px; background: #fff; color: #2D302F; text-decoration: none; }
+.pqr__img { display: block; width: 116px; height: 116px; }
+.pqr__text { max-width: 15rem; font-size: .82rem; line-height: 1.45; color: #8E8B85; }
+.pqr__link:hover .pqr__text { color: #7A5938; }

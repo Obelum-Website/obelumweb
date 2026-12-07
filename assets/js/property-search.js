@@ -864,6 +864,14 @@
       </section>` : '';
     const amen = d && d.amenities && d.amenities.length ? `
       <section class="pmodal__sec"><h3>Amenities</h3><ul class="pamen">${d.amenities.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></section>` : '';
+    // DLD advertising permit QR (7 Dec 2026): opens the permit check on DLD's Trakheesi site.
+    // Same permit on every project (Nico), left off sold-out projects.
+    const qr = p.ss === 'Out of Stock' ? '' : `
+      <section class="pmodal__sec pqr"><h3>DLD permit</h3>
+        <a class="pqr__link" href="https://trakheesi.dubailand.gov.ae/rev/madmoun/listing/validation?khevJujtDig=OXGQ6TURINSL1T2V6TEMMMTY97S3TQP26B8WHQLMACPODSRAD" target="_blank" rel="noopener">
+          <img class="pqr__img" src="assets/img/qr-permit.png" width="116" height="116" alt="QR code: check the DLD advertising permit" loading="lazy">
+          <span class="pqr__text">Scan or tap to verify the advertising permit with the Dubai Land Department.</span>
+        </a></section>`;
     const near = d && d.nearby && d.nearby.length ? `
       <section class="pmodal__sec"><h3>Nearby</h3><ul class="pnear">${d.nearby.map((n) => `<li><span>${esc(n.name)}</span><b>${n.km != null ? esc(n.km) + ' km' : ''}</b></li>`).join('')}</ul></section>` : '';
     const desc = d && d.desc ? `<section class="pmodal__sec pdesc"><h3>About the project</h3>${descHTML(d.desc)}</section>` : '';
@@ -885,7 +893,7 @@
         <p class="pmodal__dev">${esc(p.dv ? 'by ' + p.dv : '')}</p>
       </header>
       <dl class="pfacts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-      ${units}${plans}${desc}${amen}${near}
+      ${units}${plans}${desc}${amen}${qr}${near}
       ${p.la && p.lo ? `<section class="pmodal__sec"><h3>Location</h3><div class="pmodal__map" data-pmap aria-label="Map of ${esc(p.n)}"></div><p class="pmodal__mapcap">${esc([p.a, p.r].filter(Boolean).join(', '))} &middot; <a href="https://www.google.com/maps/search/?api=1&amp;query=${p.la}%2C${p.lo}" target="_blank" rel="noopener">Open in Google Maps</a></p></section>` : ''}
       ${d ? '' : '<p class="pmodal__loading">Loading project details…</p>'}
       <div class="pmodal__cta">

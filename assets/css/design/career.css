@@ -93,5 +93,5 @@ section.ag-calc p.obx-text.obx-mxdgh7wc:not(#_o):not(#_o) { text-transform: none
 @media (min-width: 60rem) { section.ag-calc p.obx-text.obx-mxdf46iv > span:not(#_o):not(#_o) { translate: 0px -187px !important; } }
 section.ag-calc p.obx-text.obx-mxdf46iv > span:not(#_o):not(#_o) { display: none !important; }
 section.ag-calc p.obx-text.obx-mxdgkun0 > span:not(#_o):not(#_o) { display: block !important; }
-@media (min-width: 60rem) { section.ag-calc p.obx-text.obx-mxdgkun0 > span:not(#_o):not(#_o) { width: 100% !important; text-align: center !important; text-align-last: center !important; translate: 0px 27px !important; } }
+@media (min-width: 60rem) { section.ag-calc p.obx-text.obx-mxdgkun0 > span:not(#_o):not(#_o) { width: 100% !important; text-align: left !important; text-align-last: left !important; translate: 0px 39px !important; letter-spacing: 0.23em !important; } }
 @media (min-width: 60rem) { section.ag-calc h2.h2:not(#_o):not(#_o) { letter-spacing: 0.005em !important; line-height: 1.36 !important; translate: 0px 4px !important; } }

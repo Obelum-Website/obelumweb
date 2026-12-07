@@ -1,6 +1,6 @@
 {
  "page": "career",
- "updated": "2026-12-07T16:03:15.809Z",
+ "updated": "2026-12-07T16:12:49.626Z",
  "changes": {
   "section.phero div.ag-hero__copy": {
    "_label": "“CLOUD BROKERAGE Top performer Agents, Your own brokera…” (group)",
@@ -490,10 +490,11 @@
   "section.ag-calc p.obx-text.obx-mxdgkun0 > span": {
    "display": "block",
    "width": "100%",
-   "_label": "“Brokerage Infrastructure in the UAE.” (moved)",
-   "text-align": "center",
-   "text-align-last": "center",
-   "translate": "0px 27px"
+   "_label": "“Brokerage Infrastructure in the UAE.”",
+   "text-align": "left",
+   "text-align-last": "left",
+   "translate": "0px 39px",
+   "letter-spacing": "0.23em"
   },
   "section.ag-calc h2.h2": {
    "_label": "“Partner with a Brokerage that understands your needs. …” (moved)",

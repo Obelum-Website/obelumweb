@@ -1,6 +1,6 @@
 {
  "page": "career",
- "updated": "2026-11-28T22:37:34.986Z",
+ "updated": "2026-12-07T15:04:35.160Z",
  "changes": {
   "section.phero div.ag-hero__copy": {
    "_label": "“CLOUD BROKERAGE Top performer Agents, Your own brokera…” (group)",
@@ -215,7 +215,8 @@
    "_label": "Section section.phero",
    "_veil": "0.51",
    "_bgOpacity": "0.5",
-   "_bgPosY": "59%"
+   "_bgPosY": "31%",
+   "padding-block": "0px"
   },
   "section.phero h1.phero__title.ag-hero__title": {
    "_label": "“Your Closing Brokerage Your own brokerage. Without ope…” (width)",
@@ -231,8 +232,8 @@
   },
   "section.phero p.phero__lede": {
    "_label": "“Keep 90% of every deal from day one. Exclusive invento…” (lines)",
-   "margin-top": "-115px",
-   "line-height": "1.88"
+   "line-height": "1.88",
+   "translate": "0px -118px"
   },
   "section.phero span.ag-l.ag-l2": {
    "font-size": "68px",
@@ -246,7 +247,7 @@
   },
   "section.phero div.ag-hero__side": {
    "_label": "“JOIN US! SEE HOW THE SPLIT WORKS OBELUM Properties LLC…” (moved)",
-   "translate": "0px 0px"
+   "translate": "0px 63px"
   },
   "section.phero span.ag-l.ag-l1": {
    "_origHtml": "Top performer Agents,",
@@ -264,6 +265,50 @@
    "_html": "without opening one.",
    "_origText": "Without opening one.",
    "_newText": "without opening one."
+  },
+  "section.ag-why": {
+   "_label": "Section section.ag-why",
+   "padding-block": "0px"
+  },
+  "section.ag-faq span.eyebrow": {
+   "font-weight": "400",
+   "_label": "“QUESTIONS”",
+   "font-size": "15px"
+  },
+  "section.ag-steps span.eyebrow": {
+   "font-size": "15px",
+   "_label": "“HOW IT WORKS” (moved)",
+   "font-weight": "400",
+   "translate": "0px -69px"
+  },
+  "section.ag-steps h2.h2": {
+   "_label": "“From joining to your first commission.” (moved)",
+   "translate": "0px -48px"
+  },
+  "section.ag-vault span.eyebrow": {
+   "font-size": "15px",
+   "_label": "“DEVELOPER BRIEFINGS” (moved)",
+   "translate": "0px -16px"
+  },
+  "section.ag-vault a.btn.btn--ghost": {
+   "_label": "“WATCH ALL BRIEFINGS” (moved)",
+   "translate": "0px 60px"
+  },
+  "section.ag-vault div.ag-vault__grid": {
+   "_label": "“NEW Waterfront launch walkthrough Developer · 24 min N…” (moved)",
+   "translate": "0px 56px"
+  },
+  "section.ag-vault header.ag-head.ag-head--left": {
+   "_label": "“DEVELOPER BRIEFINGS Learn each project from the source…” (moved)",
+   "translate": "0px 25px"
+  },
+  "section.ag-vault p.ag-lede": {
+   "_label": "“Recorded presentations from developer sales teams, add…” (moved)",
+   "translate": "0px 20px"
+  },
+  "section.ag-vault h2.h2": {
+   "_label": "“Learn each project from the source.” (moved)",
+   "translate": "0px 31px"
   }
  }
 }

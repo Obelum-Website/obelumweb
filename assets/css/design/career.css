@@ -25,8 +25,8 @@ section.ag-ltv span.ag-soon:not(#_o):not(#_o) { font-weight: 700 !important; }
 @media (min-width: 60rem) { #split:not(#_o):not(#_o) { padding-block: 178px !important; margin-bottom: -19px !important; } }
 @media (min-width: 60rem) { #split div.shell:not(#_o):not(#_o) { margin-bottom: 0px !important; margin-top: 0px !important; } }
 @media (min-width: 60rem) { #split div.ag-table:not(#_o):not(#_o) { margin-top: 80px !important; } }
-@media (min-width: 60rem) { section.ag-calc span.eyebrow:not(#_o):not(#_o) { font-size: 14px !important; } }
-section.ag-calc span.eyebrow:not(#_o):not(#_o) { color: rgb(215, 208, 199) !important; }
+@media (min-width: 60rem) { section.ag-calc span.eyebrow:not(#_o):not(#_o) { font-size: 15px !important; translate: 0px -79px !important; } }
+section.ag-calc span.eyebrow:not(#_o):not(#_o) { color: rgb(215, 208, 199) !important; font-weight: 400 !important; }
 @media (min-width: 60rem) { section.ag-calc p.ag-lede:not(#_o):not(#_o) { margin-top: 97px !important; } }
 @media (min-width: 60rem) { #refer ol.ag-partner__flow.ag-partner__flow--row:not(#_o):not(#_o) { margin-top: 43px !important; translate: 0px 18px !important; } }
 @media (min-width: 60rem) { #refer div.ag-refer__grid:not(#_o):not(#_o) { margin-top: 43px !important; translate: 0px 26px !important; } }
@@ -90,3 +90,8 @@ section.ag-calc p.obx-text.obx-mxdgh7wc:not(#_o):not(#_o) { text-transform: none
 @media (min-width: 60rem) { section.ag-calc p.obx-text.obx-mxdgh7wc:not(#_o):not(#_o) { font-size: 13px !important; translate: 0px 20px !important; } }
 @media (min-width: 60rem) { section.ag-calc div.ag-calc__out:not(#_o):not(#_o) { translate: 0px -27px !important; } }
 @media (min-width: 60rem) { section.ag-calc input:not(#_o):not(#_o) { translate: 0px 5px !important; } }
+@media (min-width: 60rem) { section.ag-calc p.obx-text.obx-mxdf46iv > span:not(#_o):not(#_o) { translate: 0px -187px !important; } }
+section.ag-calc p.obx-text.obx-mxdf46iv > span:not(#_o):not(#_o) { display: none !important; }
+section.ag-calc p.obx-text.obx-mxdgkun0 > span:not(#_o):not(#_o) { display: block !important; }
+@media (min-width: 60rem) { section.ag-calc p.obx-text.obx-mxdgkun0 > span:not(#_o):not(#_o) { width: 100% !important; text-align: center !important; text-align-last: center !important; translate: 0px 27px !important; } }
+@media (min-width: 60rem) { section.ag-calc h2.h2:not(#_o):not(#_o) { letter-spacing: 0.005em !important; line-height: 1.36 !important; translate: 0px 4px !important; } }

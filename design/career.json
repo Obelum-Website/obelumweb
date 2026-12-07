@@ -1,6 +1,6 @@
 {
  "page": "career",
- "updated": "2026-12-07T16:01:28.209Z",
+ "updated": "2026-12-07T16:03:15.809Z",
  "changes": {
   "section.phero div.ag-hero__copy": {
    "_label": "“CLOUD BROKERAGE Top performer Agents, Your own brokera…” (group)",
@@ -144,9 +144,11 @@
    "_label": "“Over 2,100 Projects you can sell, from day one.”"
   },
   "section.ag-calc span.eyebrow": {
-   "font-size": "14px",
-   "_label": "“YOUR TAKE”",
-   "color": "#D7D0C7"
+   "font-size": "15px",
+   "_label": "“YOUR TAKE” (moved)",
+   "color": "#D7D0C7",
+   "font-weight": "400",
+   "translate": "0px -79px"
   },
   "section.ag-calc p.ag-lede": {
    "_label": "“Move the slider to your commission on a deal and see w…”",
@@ -470,6 +472,34 @@
   "section.ag-calc input": {
    "_label": "<input> (moved)",
    "translate": "0px 5px"
+  },
+  "section.ag-calc p.obx-text.obx-mxdf46iv > span": {
+   "_label": "Deleted: “Brokerage Infrastructure in the UAE.”",
+   "translate": "0px -187px",
+   "_origHtml": "Brokerage Infrastructure in the UAE.",
+   "_html": "",
+   "_origText": "Brokerage Infrastructure in the UAE.",
+   "_newText": "",
+   "display": "none"
+  },
+  "_add:mxdgkun0": {
+   "_after": "section.ag-calc span.italic",
+   "_html": "<span style=\"color: rgb(255, 255, 255); font-family: Raleway, system-ui, sans-serif; font-size: 22px; letter-spacing: 3.3px; text-align: center; white-space: nowrap;\">Brokerage Infrastructure in the UAE.</span>",
+   "_label": "New text box"
+  },
+  "section.ag-calc p.obx-text.obx-mxdgkun0 > span": {
+   "display": "block",
+   "width": "100%",
+   "_label": "“Brokerage Infrastructure in the UAE.” (moved)",
+   "text-align": "center",
+   "text-align-last": "center",
+   "translate": "0px 27px"
+  },
+  "section.ag-calc h2.h2": {
+   "_label": "“Partner with a Brokerage that understands your needs. …” (moved)",
+   "letter-spacing": "0.005em",
+   "line-height": "1.36",
+   "translate": "0px 4px"
   }
  }
 }

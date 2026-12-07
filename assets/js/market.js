@@ -24,7 +24,8 @@
   // ---- projects list
   function list() {
     const q = F.q.toLowerCase();
-    let v = rows.filter((p) => (!F.r || p.r === F.r) && (!F.ss || SALE.has(p.ss)) && (!q || `${p.n} ${p.a || ''} ${p.dv || ''} ${p.r}`.toLowerCase().includes(q)));
+    // A typed search looks through every project, sold out too (7 Dec 2026).
+    let v = rows.filter((p) => (!F.r || p.r === F.r) && (!F.ss || q || SALE.has(p.ss)) && (!q || `${p.n} ${p.a || ''} ${p.dv || ''} ${p.r}`.toLowerCase().includes(q)));
     const key = { new: (p) => -p.id, p1: (p) => p.p1 || 9e15, psf: (p) => p.psf || 9e15, pct: (p) => -(p.d ? p.d.pct : -1), sc: (p) => p.sc || 999 }[F.sort];
     v.sort((a, b) => key(a) - key(b));
     $('[data-count]', root).textContent = `${num(v.length)} ${v.length === 1 ? 'project' : 'projects'}`;

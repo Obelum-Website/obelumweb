@@ -1286,6 +1286,14 @@ window.ObelumMenus = (() => {
       const html = '<div class="mtx__row mtx__row--head"><span>Date</span><span>Project / area</span><span>Type</span><span>Size</span><span>Price</span><span>AED / sq ft</span><span>Status</span></div>' +
         d.rows.map((x) => `<div class="mtx__row"><span class="mtx__d">${esc(when(x.d))}</span><span class="mtx__p"><b>${esc(x.p || x.a)}</b>${x.p ? `<small>${esc(x.a)}</small>` : ''}</span><span>${esc([x.b, x.t].filter(Boolean).join(' \u00b7 '))}</span><span>${num(sqft(x.m))} sq ft</span><span class="mtx__v">AED ${num(x.v)}</span><span>${num(x.v / sqft(x.m))}</span><span><i class="mtx__tag${x.o ? ' is-op' : ''}">${x.o ? 'Off-plan' : 'Ready'}</i></span></div>`).join('');
       dldBoxes.forEach((b) => { b.innerHTML = html; b.tabIndex = 0; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Latest DLD transactions, scrollable'); });
+      // Exactly N rows show (data-rows, 15 by default); the rest scroll. Measured, since rows wrap on narrow screens.
+      const fit = () => dldBoxes.forEach((b) => {
+        const n = +b.dataset.rows || 15, rows = b.children; if (!rows.length || !b.offsetParent) return;
+        const last = rows[Math.min(n, rows.length - 1)];
+        b.style.maxHeight = Math.ceil(last.offsetTop + last.offsetHeight - b.firstElementChild.offsetTop + 2) + 'px';
+      });
+      fit(); window.addEventListener('resize', fit);
+      $$('[data-tab]').forEach((t) => t.addEventListener('click', () => setTimeout(fit, 0)));
     }).catch(() => {});
   }
 

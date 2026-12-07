@@ -11,8 +11,20 @@ P = J("data/projects.json")["projects"]
 cards = J("data/cards.json")
 dld = J("data/dld.json") if os.path.exists(os.path.join(ROOT, "data/dld.json")) else {}
 UAE = {"Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras al-Khaimah", "Umm al-Quwain", "Fujairah"}
+def emirate(p):
+    """Projects Reelly lists without an emirate (7 Dec 2026): placed by their map position."""
+    la, lo = p.get("la"), p.get("lo")
+    if not la or not lo or not (22.5 <= la <= 26.5 and 51.5 <= lo <= 56.5): return None
+    if lo >= 56.15: return "Fujairah"
+    if lo < 54.9: return "Abu Dhabi"
+    if la < 25.27 or lo < 55.37: return "Dubai"
+    if la < 25.40: return "Sharjah"
+    if la < 25.47: return "Ajman"
+    if la < 25.65: return "Umm al-Quwain"
+    return "Ras al-Khaimah"
 rows = []
 for p in P:
+    if not p.get("r"): p = {**p, "r": emirate(p)}
     if p.get("r") not in UAE: continue
     f = os.path.join(ROOT, "data/p", f"{p['id']}.json")
     det = json.load(open(f)) if os.path.exists(f) else {}

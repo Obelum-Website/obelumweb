@@ -4003,3 +4003,5 @@ header.site-header button.burger span:not(#_o):not(#_o):not(#_o) { background-co
 .tlimit__btn:hover { background: #F7F5F1; }
 .tlimit__x { position: absolute; top: .4rem; right: .5rem; width: 2rem; height: 2rem; border: 0; background: none; color: #D7D0C7; font-size: 1.4rem; line-height: 1; cursor: pointer; }
 .tlimit--note { padding-right: 1.5rem; }
+.psearch-latest__head.dld-home { display: block; }
+.dld-home .mtx { width: 100%; }

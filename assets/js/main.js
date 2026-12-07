@@ -1283,8 +1283,8 @@ window.ObelumMenus = (() => {
       $$('[data-dld-note]').forEach((n) => {
         if (d.updated) n.textContent = `The 50 latest sales registered with the Dubai Land Department. Updated ${new Date(d.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}.`;
       });
-      const html = '<div class="mtx__row mtx__row--head"><span>Date</span><span>Project / area</span><span>Type</span><span>Size</span><span>Price</span><span>AED / sq ft</span><span>Status</span></div>' +
-        d.rows.map((x) => `<div class="mtx__row"><span class="mtx__d">${esc(when(x.d))}</span><span class="mtx__p"><b>${esc(x.p || x.a)}</b>${x.p ? `<small>${esc(x.a)}</small>` : ''}</span><span>${esc([x.b, x.t].filter(Boolean).join(' \u00b7 '))}</span><span>${num(sqft(x.m))} sq ft</span><span class="mtx__v">AED ${num(x.v)}</span><span>${num(x.v / sqft(x.m))}</span><span><i class="mtx__tag${x.o ? ' is-op' : ''}">${x.o ? 'Off-plan' : 'Ready'}</i></span></div>`).join('');
+      const html = '<div class="mtx__row mtx__row--head"><span>Date</span><span>Project / area</span><span>Developer</span><span>Type</span><span>Size</span><span>Price</span><span>AED / sq ft</span><span>Status</span></div>' +
+        d.rows.map((x) => `<div class="mtx__row"><span class="mtx__d">${esc(when(x.d))}</span><span class="mtx__p"><b>${esc(x.p || x.a)}</b>${x.p ? `<small>${esc(x.a)}</small>` : ''}</span><span class="mtx__dv">${esc(x.dv || '—')}</span><span>${esc([x.b, x.t].filter(Boolean).join(' \u00b7 '))}</span><span>${num(sqft(x.m))} sq ft</span><span class="mtx__v">AED ${num(x.v)}</span><span>${num(x.v / sqft(x.m))}</span><span><i class="mtx__tag${x.o ? ' is-op' : ''}">${x.o ? 'Off-plan' : 'Ready'}</i></span></div>`).join('');
       dldBoxes.forEach((b) => { b.innerHTML = html; b.tabIndex = 0; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Latest DLD transactions, scrollable'); });
       // Exactly N rows show (data-rows, 15 by default); the rest scroll. Measured, since rows wrap on narrow screens.
       const fit = () => dldBoxes.forEach((b) => {

@@ -1360,8 +1360,9 @@
       L.tileLayer(TILE_URLS[0], { maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics', keepBuffer: 6, updateWhenZooming: false }),
       L.tileLayer(TILE_URLS[1], { maxZoom: 19, keepBuffer: 6, updateWhenZooming: false }),
     ]);
-    // Map (street map) as the other choice in Layers (3 Dec 2026): CARTO Voyager, clean streets and names
-    const street = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', keepBuffer: 6, attribution: '&copy; OpenStreetMap &copy; CARTO' });
+    // Map (street map) as the other choice in Layers (3 Dec 2026). CARTO began asking for an API key (7 Dec 2026),
+    // so it is Esri's World Street Map now: same free, keyless service as the satellite view.
+    const street = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, keepBuffer: 6, updateWhenZooming: false, attribution: 'Map &copy; Esri, HERE, Garmin, OpenStreetMap contributors' });
     setBase = () => {
       const want = F.base === 'map' ? street : sat, other = want === street ? sat : street;
       if (map.hasLayer(other)) map.removeLayer(other); if (!map.hasLayer(want)) want.addTo(map);

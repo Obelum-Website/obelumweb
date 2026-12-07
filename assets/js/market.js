@@ -13,7 +13,7 @@
   const month = (d) => new Date(d).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
   const SALE = new Set(['On Sale', 'Start of Sales', 'Presale (EOI)', 'Announced']);
   let rows = [], shown = 60;
-  const F = { q: '', r: '', ss: 'sale', sort: 'new' };
+  const F = { q: '', r: '', ss: 'sale', sort: 'pct' };   // construction progress first (7 Dec 2026)
 
   // ---- tabs
   const tabs = $$('.mkt__tab[data-tab]', root);
@@ -27,7 +27,7 @@
     // A typed search looks through every project, sold out too (7 Dec 2026).
     let v = rows.filter((p) => (!F.r || p.r === F.r) && (!F.ss || q || SALE.has(p.ss)) && (!q || `${p.n} ${p.a || ''} ${p.dv || ''} ${p.r}`.toLowerCase().includes(q)));
     const key = { new: (p) => -p.id, p1: (p) => p.p1 || 9e15, psf: (p) => p.psf || 9e15, pct: (p) => -(p.d ? p.d.pct : -1), sc: (p) => p.sc || 999 }[F.sort];
-    v.sort((a, b) => key(a) - key(b));
+    v.sort((a, b) => key(a) - key(b) || b.id - a.id);
     $('[data-count]', root).textContent = `${num(v.length)} ${v.length === 1 ? 'project' : 'projects'}`;
     const head = `<div class="mrow mrow--head" role="row"><span>Project</span><span>Status</span><span>Handover</span><span>Construction</span><span>Price from</span><span>AED / sq ft</span><span>Service charge</span></div>`;
     $('[data-list]', root).innerHTML = head + v.slice(0, shown).map((p) => `
@@ -89,13 +89,13 @@
     const q = ($('[data-cq]', root).value || '').trim().toLowerCase(), r = $('[data-cf="r"]', root).value;
     const groups = new Map();
     rows.filter((p) => p.sc && (!r || p.r === r)).forEach((p) => { const k = `${p.a || `${p.r} — district not given`}|${p.r}`; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p); });
-    let g = [...groups.entries()].map(([k, ps]) => ({ k, a: k.split('|')[0], r: k.split('|')[1], ps: ps.sort((x, y) => x.sc - y.sc), m: med(ps.map((p) => p.sc)) }));
+    let g = [...groups.entries()].map(([k, ps]) => ({ k, a: k.split('|')[0], r: k.split('|')[1], ps: ps.sort((x, y) => x.sc - y.sc), m: ps.reduce((t, p) => t + p.sc, 0) / ps.length }));   // average (7 Dec 2026)
     if (q) g = g.map((x) => (x.a.toLowerCase().includes(q) ? x : { ...x, ps: x.ps.filter((p) => p.n.toLowerCase().includes(q)) })).filter((x) => x.ps.length);
     g.sort((a, b) => b.ps.length - a.ps.length || a.a.localeCompare(b.a));
     $('[data-comms]', root).innerHTML = g.length ? g.map((x) => `
       <details class="mcomm"${q ? ' open' : ''}>
-        <summary><b>${esc(x.a)}</b><small>${esc(x.r)} · ${x.ps.length} ${x.ps.length === 1 ? 'building' : 'buildings'}</small><span class="mcomm__m">${x.m.toFixed(1).replace(/\.0$/, '')}<small> AED/sq ft</small></span></summary>
-        <ul>${x.ps.map((p) => `<li><span>${esc(p.n)}<small>${esc(p.dv || '')}${p.ss === 'Out of Stock' ? ' · sold out' : ''}</small></span><b>${p.sc}</b></li>`).join('')}</ul>
+        <summary><b>${esc(x.a)}</b><small>${esc(x.r)} · ${x.ps.length} ${x.ps.length === 1 ? 'building' : 'buildings'}</small><span class="mcomm__m"><small>Avg </small>${x.m.toFixed(1).replace(/\.0$/, '')}<small> AED/sq ft</small></span></summary>
+        <ul>${x.ps.map((p) => `<li><span>${esc(p.n)}<small>${esc(p.dv || '')}${p.ss === 'Out of Stock' ? ' · sold out' : ''}</small></span><b>${p.sc}<small> AED/sq ft</small></b></li>`).join('')}</ul>
       </details>`).join('') : '<p class="mdet__empty">No building matches.</p>';
   }
   $('[data-cq]', root).addEventListener('input', charges); $('[data-cf="r"]', root).addEventListener('change', charges);

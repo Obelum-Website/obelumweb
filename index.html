@@ -32,7 +32,7 @@
      everything else. No italics, no script. -->
 <link rel="preload" href="assets/fonts/gilda-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=224">
+<link rel="stylesheet" href="assets/css/styles.css?v=225">
   <link rel="stylesheet" href="assets/css/band.css?v=25">
   <link rel="stylesheet" href="assets/css/map.css?v=98">
 <link rel="stylesheet" href="assets/css/design/index.css?v=mx0ty4ok">
@@ -316,19 +316,21 @@
         </div>
         <div class="psearch-latest__row" data-psearch-latest="developers" aria-label="Top developers"></div>
       </div>
+      <!-- DLD transactions (7 Dec 2026): the 50 latest DLD sales, 10 showing; scroll the box for the rest.
+           A <section>, not a <div>: the design panel styles these rows by their place among the <div>s
+           ("2nd row" etc.), so this one must not change that count. Same width and look as on Market Data. -->
+      <section class="dld-row" aria-labelledby="dld-row-h">
+        <div class="shell">
+          <p class="psearch-page__eyebrow dld-row__eyebrow" id="dld-row-h">DLD TRANSACTIONS</p>
+          <div class="mtx" data-dld data-rows="10"></div>
+        </div>
+      </section>
       <div class="psearch-latest">
         <div class="shell psearch-latest__head">
           <p class="psearch-page__eyebrow">LATEST LAUNCHES</p>
           <div class="psearch-latest__nav"><button type="button" data-latest-prev aria-label="Scroll left">&larr;</button><button type="button" data-latest-next aria-label="Scroll right">&rarr;</button></div>
         </div>
         <div class="psearch-latest__row" data-psearch-latest="latest" aria-label="Latest launches, most recent first"></div>
-      </div>
-      <!-- DLD transactions (7 Dec 2026): the 50 latest DLD sales, 10 showing; scroll the box for the rest. -->
-      <div class="psearch-latest">
-        <div class="shell psearch-latest__head">
-          <p class="psearch-page__eyebrow">DLD TRANSACTIONS</p>
-        </div>
-        <div class="shell psearch-latest__head dld-home"><div class="mtx" data-dld data-rows="10"></div></div>
       </div>
       <div class="psearch-latest">
         <div class="shell psearch-latest__head">

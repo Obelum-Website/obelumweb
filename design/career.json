@@ -1,6 +1,6 @@
 {
  "page": "career",
- "updated": "2026-12-07T15:59:02.304Z",
+ "updated": "2026-12-07T16:01:28.209Z",
  "changes": {
   "section.phero div.ag-hero__copy": {
    "_label": "“CLOUD BROKERAGE Top performer Agents, Your own brokera…” (group)",
@@ -150,7 +150,11 @@
   },
   "section.ag-calc p.ag-lede": {
    "_label": "“Move the slider to your commission on a deal and see w…”",
-   "margin-top": "97px"
+   "margin-top": "97px",
+   "_origHtml": "Move the slider to your commission on a deal and see what you keep.",
+   "_html": "",
+   "_origText": "Move the slider to your commission on a deal and see what you keep.",
+   "_newText": ""
   },
   "#refer div.shell": {
    "_label": "“10% of OBELUM’s margin on every deal your Agent closes…” (group)",
@@ -446,7 +450,26 @@
   },
   "section.ag-calc p.ag-calc__note": {
    "_label": "“Figures exclude VAT.” (moved)",
-   "translate": "0px 35px"
+   "translate": "0px -26px"
+  },
+  "_add:mxdgh7wc": {
+   "_after": "section.ag-calc output.ag-calc__deal",
+   "_html": "Move the slider to your commission on a deal and see what you keep.",
+   "_label": "New text box"
+  },
+  "section.ag-calc p.obx-text.obx-mxdgh7wc": {
+   "_label": "“Move the slider to your commission on a deal and see w…” (moved)",
+   "text-transform": "none",
+   "font-size": "13px",
+   "translate": "0px 20px"
+  },
+  "section.ag-calc div.ag-calc__out": {
+   "_label": "“You keep AED 45,000 OBELUM AED 5,000” (moved)",
+   "translate": "0px -27px"
+  },
+  "section.ag-calc input": {
+   "_label": "<input> (moved)",
+   "translate": "0px 5px"
   }
  }
 }

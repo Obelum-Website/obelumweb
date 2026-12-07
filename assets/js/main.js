@@ -1265,7 +1265,12 @@ window.ObelumMenus = (() => {
   const dldBoxes = $$('[data-dld]');
   const salesStat = document.querySelector('[data-stat="sales"]');
   if (dldBoxes.length || salesStat) {
-    fetch('data/dld-latest.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
+    // Our server keeps the list fresh (api/dld-latest.php refreshes it at most hourly, on a visit);
+    // the copy shipped with the site is the fallback (preview before publishing, or the server down).
+    const DLD_URL = location.hostname.endsWith('github.io') ? 'https://obelum.ae/api/dld-latest' : 'api/dld-latest';
+    fetch(DLD_URL, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw r.status; return r.json(); })
+      .catch(() => fetch('data/dld-latest.json', { cache: 'no-cache' }).then((r) => r.json()))
+      .then((d) => {
       const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
       const num = (n) => Math.round(n).toLocaleString('en-US');
       const big = (n) => (n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : (n / 1e6).toFixed(1) + 'M');
@@ -1281,7 +1286,7 @@ window.ObelumMenus = (() => {
       }
       if (!d.rows) return;
       $$('[data-dld-note]').forEach((n) => {
-        if (d.updated) n.textContent = `The 50 latest sales registered with the Dubai Land Department. Updated ${new Date(d.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}.`;
+        if (d.updated) n.textContent = `The 50 latest sales registered with the Dubai Land Department. Updated ${new Date(d.updated).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Dubai' })} (Dubai time).`;
       });
       const html = '<div class="mtx__row mtx__row--head"><span>Date</span><span>Project / area</span><span>Developer</span><span>Type</span><span>Size</span><span>Price</span><span>AED / sq ft</span><span>Status</span></div>' +
         d.rows.map((x) => `<div class="mtx__row"><span class="mtx__d">${esc(when(x.d))}</span><span class="mtx__p"><b>${esc(x.p || x.a)}</b>${x.p ? `<small>${esc(x.a)}</small>` : ''}</span><span class="mtx__dv">${esc(x.dv || '—')}</span><span>${esc([x.b, x.t].filter(Boolean).join(' \u00b7 '))}</span><span>${num(sqft(x.m))} sq ft</span><span class="mtx__v">AED ${num(x.v)}</span><span>${num(x.v / sqft(x.m))}</span><span><i class="mtx__tag${x.o ? ' is-op' : ''}">${x.o ? 'Off-plan' : 'Ready'}</i></span></div>`).join('');

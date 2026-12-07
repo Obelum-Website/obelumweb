@@ -29,10 +29,10 @@ RewriteEngine On
   RewriteRule (^|/)(wp-admin|wp-login\.php|wp-content|wp-includes|xmlrpc\.php|wp-config\.php|phpmyadmin|pma|adminer(\.php)?|cgi-bin|vendor/phpunit|server-status|\.env|\.aws|\.ssh|\.svn|\.hg|config\.(php|json|ya?ml)|composer\.(json|lock)|package(-lock)?\.json|web\.config|id_rsa)(/|$) - [F,NC,L]
   RewriteRule \.(zip|tar|gz|tgz|rar|7z|bak|old|orig|save|swp|sql|db|sqlite|env|ini|conf|cfg|yml|yaml|toml|log|sh|py|md|phar|phtml|php[0-9])$ - [F,NC,L]
 
-  # 5. PHP runs only for our three scripts. Any other .php file (for example one slipped in
+  # 5. PHP runs only for our four scripts. Any other .php file (for example one slipped in
   #    by an attacker) is refused instead of executed.
   RewriteCond %{REQUEST_URI} \.php$ [NC]
-  RewriteCond %{REQUEST_URI} !^/api/(send|ai-search|tokens)\.php$ [NC]
+  RewriteCond %{REQUEST_URI} !^/api/(send|ai-search|tokens|dld-latest)\.php$ [NC]
   RewriteRule ^ - [F,L]
 
   # 6. The two scripts accept posts only from a browser (scripts without a browser name are refused).
@@ -49,6 +49,7 @@ RewriteEngine On
 RewriteRule ^api/send/?$ api/send.php [L]
 RewriteRule ^api/ai-search/?$ api/ai-search.php [L]
 RewriteRule ^api/tokens/?$ api/tokens.php [L]
+RewriteRule ^api/dld-latest/?$ api/dld-latest.php [L]
 
 # Renamed pages (28 Nov 2026): old addresses move permanently to the new ones (query and #section kept).
 RewriteRule ^buy(\.html)?/?$ /projects [R=301,L,NC]

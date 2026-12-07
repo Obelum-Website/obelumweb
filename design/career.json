@@ -1,6 +1,6 @@
 {
  "page": "career",
- "updated": "2026-12-07T15:57:49.980Z",
+ "updated": "2026-12-07T15:59:02.304Z",
  "changes": {
   "section.phero div.ag-hero__copy": {
    "_label": "“CLOUD BROKERAGE Top performer Agents, Your own brokera…” (group)",
@@ -238,12 +238,12 @@
    "justify-items": "stretch",
    "align-self": "stretch",
    "max-width": "650px",
-   "translate": "0px 316px"
+   "translate": "0px 240px"
   },
   "section.phero p.phero__lede": {
    "_label": "“- Keep 90% of every deal from day one. - Exclusive inv…” (moved)",
    "line-height": "1.88",
-   "translate": "0px 303px",
+   "translate": "0px 215px",
    "_origHtml": "Keep 90% of every deal from day one.<br> Exclusive inventory, your clients, your schedule,<br> backed by a licensed Dubai brokerage.",
    "_html": "- Keep 90% of every deal from day one.<br>- Exclusive inventory, your clients, your schedule,<br>&nbsp; backed by a licensed Dubai brokerage.",
    "_origText": "Keep 90% of every deal from day one. Exclusive inventory, your clients, your schedule, backed by a licensed Dubai brokerage.",
@@ -262,7 +262,7 @@
   },
   "section.phero div.ag-hero__side": {
    "_label": "“JOIN US! SEE HOW THE SPLIT WORKS OBELUM Properties LLC…” (moved)",
-   "translate": "0px 10px"
+   "translate": "0px -55px"
   },
   "section.phero span.ag-l.ag-l1": {
    "_origHtml": "Top performer Agents,",

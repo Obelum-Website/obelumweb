@@ -1,6 +1,6 @@
 {
  "page": "career",
- "updated": "2026-12-07T16:12:49.626Z",
+ "updated": "2026-12-07T16:13:34.810Z",
  "changes": {
   "section.phero div.ag-hero__copy": {
    "_label": "“CLOUD BROKERAGE Top performer Agents, Your own brokera…” (group)",
@@ -102,10 +102,10 @@
    "padding-block": "80px"
   },
   "#refer span.eyebrow": {
-   "_label": "“REFER A BROKER”",
+   "_label": "“REFER AN AGENT”",
    "margin-bottom": "21px",
    "font-size": "15px",
-   "font-weight": "700",
+   "font-weight": "400",
    "_origHtml": "Refer a broker",
    "_html": "Refer an agent",
    "_origText": "Refer a broker",
@@ -501,6 +501,18 @@
    "letter-spacing": "0.005em",
    "line-height": "1.36",
    "translate": "0px 4px"
+  },
+  "#split span.eyebrow": {
+   "font-weight": "400",
+   "_label": "“THE DIFFERENCE”"
+  },
+  "#apply span.eyebrow": {
+   "font-weight": "400",
+   "_label": "“CLOUD BROKERAGE”"
+  },
+  "section.ag-projects span.eyebrow": {
+   "font-weight": "400",
+   "_label": "“INVENTORY”"
   }
  }
 }

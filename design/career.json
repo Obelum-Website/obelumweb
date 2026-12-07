@@ -1,6 +1,6 @@
 {
  "page": "career",
- "updated": "2026-12-07T15:09:07.607Z",
+ "updated": "2026-12-07T15:17:12.173Z",
  "changes": {
   "section.phero div.ag-hero__copy": {
    "_label": "“CLOUD BROKERAGE Top performer Agents, Your own brokera…” (group)",
@@ -229,44 +229,50 @@
    "padding-block": "0px"
   },
   "section.phero h1.phero__title.ag-hero__title": {
-   "_label": "“Your Closing Brokerage Your own brokerage. Without ope…” (width)",
+   "_label": "“Your own brokerage, without opening one.” (moved)",
    "row-gap": "16px",
    "column-gap": "16px",
-   "translate": "0px -18px",
+   "translate": "0px 265px",
    "font-size": "67px",
    "text-align": "justify",
    "text-align-last": "justify",
    "justify-items": "stretch",
    "align-self": "stretch",
-   "max-width": "1270px"
+   "max-width": "650px"
   },
   "section.phero p.phero__lede": {
-   "_label": "“Keep 90% of every deal from day one. Exclusive invento…” (lines)",
+   "_label": "“- Keep 90% of every deal from day one. - Exclusive inv…” (moved)",
    "line-height": "1.88",
-   "translate": "0px -118px"
+   "translate": "0px 221px",
+   "_origHtml": "Keep 90% of every deal from day one.<br> Exclusive inventory, your clients, your schedule,<br> backed by a licensed Dubai brokerage.",
+   "_html": "- Keep 90% of every deal from day one.<br>- Exclusive inventory, your clients, your schedule,<br>&nbsp; backed by a licensed Dubai brokerage.",
+   "_origText": "Keep 90% of every deal from day one. Exclusive inventory, your clients, your schedule, backed by a licensed Dubai brokerage.",
+   "_newText": "- Keep 90% of every deal from day one.- Exclusive inventory, your clients, your schedule, backed by a licensed Dubai brokerage."
   },
   "section.phero span.ag-l.ag-l2": {
-   "font-size": "68px",
-   "_label": "“Your own brokerage,”",
+   "font-size": "69px",
+   "_label": "“Your own brokerage,” (moved)",
    "max-width": "620px",
    "_origHtml": "Your own brokerage.",
    "_html": "Your own brokerage,",
    "_origText": "Your own brokerage.",
    "_newText": "Your own brokerage,",
-   "color": "#D7D0C7"
+   "color": "#D7D0C7",
+   "translate": "0px -1px"
   },
   "section.phero div.ag-hero__side": {
    "_label": "“JOIN US! SEE HOW THE SPLIT WORKS OBELUM Properties LLC…” (moved)",
-   "translate": "0px 63px"
+   "translate": "0px 10px"
   },
   "section.phero span.ag-l.ag-l1": {
    "_origHtml": "Top performer Agents,",
-   "_html": "Your Closing Brokerage.",
+   "_html": "",
    "_origText": "Top performer Agents,",
-   "_newText": "Your Closing Brokerage.",
-   "_label": "“Your Closing Brokerage.”",
+   "_newText": "",
+   "_label": "Deleted: <span>",
    "max-width": "680px",
-   "color": "#FFFFFF"
+   "color": "#FFFFFF",
+   "display": "none"
   },
   "section.phero span.ag-l.ag-l3.italic": {
    "_label": "“Without opening one.”",
@@ -382,6 +388,36 @@
   "section.ag-am h3": {
    "_label": "“Nick Zapata” (moved)",
    "translate": "0px 11px"
+  },
+  "_add:mxdevpb9": {
+   "_after": "section.phero p.phero__lede",
+   "_html": "<span style=\"color: rgb(255, 255, 255); font-family: &quot;Gilda Display&quot;, Georgia, serif; font-size: 54.9794px; text-align: justify; white-space: nowrap;\">RE Infrastructure Brokerage in UAE</span>",
+   "_label": "New text box"
+  },
+  "section.phero p.obx-text.obx-mxdevpb9": {
+   "_label": "“New text” (moved)",
+   "translate": "0px -454px"
+  },
+  "section.phero p.obx-text.obx-mxdevpb9 > span": {
+   "text-align": "left",
+   "text-align-last": "left",
+   "display": "block",
+   "width": "100%",
+   "_label": "“Brokerage Infrastructure in the UAE” (moved)",
+   "font-family": "Lora, Georgia, serif",
+   "_origHtml": "RE Infrastructure Brokerage in UAE",
+   "_html": "<span style=\"font-size: 54.9794px;\" data-ob-orig=\"&amp;nbsp;Brokerage\"></span>Brokerage Infrastructure in the UAE",
+   "_origText": "RE Infrastructure Brokerage in UAE",
+   "_newText": "Brokerage Infrastructure in the UAE",
+   "font-size": "38px",
+   "translate": "0px 28px"
+  },
+  "section.phero span > span": {
+   "_origHtml": "&nbsp;Brokerage",
+   "_html": "",
+   "_origText": "Brokerage",
+   "_newText": "",
+   "_label": "“Brokerage”"
   }
  }
 }

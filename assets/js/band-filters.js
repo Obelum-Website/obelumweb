@@ -22,6 +22,7 @@
   const UAE_R = ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Ras al-Khaimah', 'Umm al-Quwain', 'Fujairah'];
   const TWO = !!$('[data-view-switch]'); // Projects page: two bands (search + buttons on top, menus below) and an Emirate menu (30 Nov 2026)
   const LIST_KEYS = ['reg', 'area', 'dev', 'pay', 'ho', 'type', 'beds', 'st'];
+  const EMIRATE_MENU = ['Dubai', 'Abu Dhabi', 'Ras al-Khaimah'];   // the Emirate menu (7 Dec 2026)
 
   const F = { sort: '', pmin: 0, pmax: 0, reg: new Set(), area: new Set(), dev: new Set(), pay: new Set(), ho: new Set(), type: new Set(), beds: new Set(), st: new Set(DEFAULT_ST), all: false };
   let data = [], pay = {};
@@ -129,7 +130,7 @@
     return box;
   }
   const MENUS = {
-    ...(TWO ? { reg: { label: 'Emirate', panel: () => checklist('reg', UAE_R.map((v) => ({ v, l: v.replace('Ras al-Khaimah', 'Ras Al Khaimah').replace('Umm al-Quwain', 'Umm Al Quwain'), n: countWith('reg', v) }))) } /* all seven emirates always listed (30 Nov 2026) */ } : {}),
+    ...(TWO ? { reg: { label: 'Emirate', panel: () => checklist('reg', EMIRATE_MENU.map((v) => ({ v, l: v.replace('Ras al-Khaimah', 'Ras Al Khaimah').replace('Umm al-Quwain', 'Umm Al Quwain'), n: countWith('reg', v) }))) } /* only Dubai, Abu Dhabi and Ras Al Khaimah listed (7 Dec 2026) */ } : {}),
     area: { label: 'Districts', panel: () => checklist('area', topThenAlpha(options((p) => p.a || p.r, 'area', true).filter((o) => !UAE_R.includes(o.v) || F.area.has(o.v)), 8), true) },
     dev: { label: 'Developers', panel: () => checklist('dev', topDevsThenAlpha(options((p) => p.dv, 'dev', true)), true) },
     price: { label: 'Price', panel: pricePanel },

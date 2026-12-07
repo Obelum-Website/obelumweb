@@ -13,7 +13,7 @@
   const month = (d) => new Date(d).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
   const SALE = new Set(['On Sale', 'Start of Sales', 'Presale (EOI)', 'Announced']);
   let rows = [], shown = 60;
-  const F = { q: '', r: '', ss: 'sale', sort: 'pct' };   // construction progress first (7 Dec 2026)
+  const F = { q: '', r: '', ss: 'sale', sort: 'mix' };   // projects with construction progress first, in a random mix (7 Dec 2026)
 
   // ---- tabs
   const tabs = $$('.mkt__tab[data-tab]', root);
@@ -26,7 +26,7 @@
     const q = F.q.toLowerCase();
     // A typed search looks through every project, sold out too (7 Dec 2026).
     let v = rows.filter((p) => (!F.r || p.r === F.r) && (!F.ss || q || SALE.has(p.ss)) && (!q || `${p.n} ${p.a || ''} ${p.dv || ''} ${p.r}`.toLowerCase().includes(q)));
-    const key = { new: (p) => -p.id, p1: (p) => p.p1 || 9e15, psf: (p) => p.psf || 9e15, pct: (p) => -(p.d ? p.d.pct : -1), sc: (p) => p.sc || 999 }[F.sort];
+    const key = { new: (p) => -p.id, p1: (p) => p.p1 || 9e15, psf: (p) => p.psf || 9e15, pct: (p) => -(p.d ? p.d.pct : -1), mix: (p) => (p.d ? p._r : 1e9), sc: (p) => p.sc || 999 }[F.sort];
     v.sort((a, b) => key(a) - key(b) || b.id - a.id);
     $('[data-count]', root).textContent = `${num(v.length)} ${v.length === 1 ? 'project' : 'projects'}`;
     const head = `<div class="mrow mrow--head" role="row"><span>Project</span><span>Status</span><span>Handover</span><span>Construction</span><span>Price from</span><span>AED / sq ft</span><span>Service charge</span></div>`;
@@ -54,12 +54,12 @@
       <div class="mdet__grid">
         <section class="mdet__card">
           <h3>Construction progress</h3>
-          ${g ? `<div class="mdet__pct"><b>${g.pct}%</b><span>as of ${month(g.asof)}</span></div><i class="mbar mbar--big"><i style="width:${Math.min(100, g.pct)}%"></i></i>
+          ${g ? `<div class="mdet__pct"><b>${g.pct}%</b><span>${g.asof ? `as of ${month(g.asof)}` : `${esc(g.by || 'DLD')} registry`}</span></div><i class="mbar mbar--big"><i style="width:${Math.min(100, g.pct)}%"></i></i>
           <dl class="mdet__dl">
-            <div><dt>DLD project no.</dt><dd>${esc(g.no)}</dd></div><div><dt>Total units</dt><dd>${g.units ? num(g.units) : '—'}</dd></div>
+            <div><dt>${esc(g.by || 'DLD')} project no.</dt><dd>${esc(g.no)}</dd></div><div><dt>Total units</dt><dd>${g.units ? num(g.units) : '—'}</dd></div>
             <div><dt>Registered</dt><dd>${g.reg ? month(g.reg) : '—'}</dd></div><div><dt>Expected completion</dt><dd>${g.exp ? month(g.exp) : '—'}</dd></div>
             <div><dt>Escrow bank</dt><dd>${esc(g.escrow || '—')}</dd></div><div><dt>Developer (legal)</dt><dd>${esc(g.dev || p.dv || '—')}</dd></div>
-          </dl>` : `<p class="mdet__empty">${p.st === 'ready' ? 'Completed project.' : 'DLD construction progress for this project is being added.'}</p>
+          </dl>` : `<p class="mdet__empty">${p.st === 'ready' ? 'Completed project.' : 'Registry construction progress for this project is being added.'}</p>
           <dl class="mdet__dl"><div><dt>Developer</dt><dd>${esc(p.dv || '—')}</dd></div><div><dt>Handover</dt><dd>${esc(p.ho || p.y || '—')}</dd></div></dl>`}
           ${p.plan ? `<p class="mdet__plan"><span>Payment plan</span>${esc(p.plan)}</p>` : ''}
         </section>
@@ -103,7 +103,11 @@
   // ---- data
   fetch('data/market.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
     rows = d.projects;
-    const ems = [...new Set(rows.map((p) => p.r))].sort((a, b) => (a === 'Dubai' ? -1 : b === 'Dubai' ? 1 : a.localeCompare(b)));
+    // Random mix across the emirates (7 Dec 2026): each emirate's projects with progress are shuffled, then
+    // dealt in turn (Dubai, Abu Dhabi, Dubai, ...), so every emirate shows near the top, new order each visit.
+    { const by = {}; rows.filter((p) => p.d).forEach((p) => (by[p.r] = by[p.r] || []).push(p));
+      Object.values(by).forEach((list) => { list.sort(() => Math.random() - 0.5); list.forEach((p, i) => { p._r = i * 2 + Math.random(); }); }); }
+    const ems = ['Dubai', 'Abu Dhabi', 'Ras al-Khaimah'];   // the emirate menus list only these three (7 Dec 2026)
     $$('[data-f="r"], [data-cf="r"]', root).forEach((s) => ems.forEach((e) => s.add(new Option(e.replace('Ras al-Khaimah', 'Ras Al Khaimah').replace('Umm al-Quwain', 'Umm Al Quwain'), e))));
     const dub = rows.filter((p) => p.r === 'Dubai');
     const set = (k, v) => { const e = $(`[data-stat="${k}"]`); if (e) e.textContent = v; };

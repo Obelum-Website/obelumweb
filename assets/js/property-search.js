@@ -460,9 +460,9 @@
      tap with every area A to Z, narrows as you type; arrow keys, Enter and Esc work. */
   let placeNames = null;
   const getPlaces = () => placeNames || loadData().then((d) => {
-    // UAE only: the emirate in the data, or (when it is missing) coordinates inside the UAE.
-    const UAE = ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Ras al-Khaimah', 'Umm al-Quwain', 'Fujairah'];
-    const inUAE = (p) => (p.r ? UAE.includes(p.r) : (p.la > 22.5 && p.la < 26.3 && p.lo > 51.5 && p.lo < 56.5));
+    // Dubai, Abu Dhabi and Ras Al Khaimah only (7 Dec 2026): their emirates and districts.
+    const UAE = ['Dubai', 'Abu Dhabi', 'Ras al-Khaimah'];
+    const inUAE = (p) => !!p.r && UAE.includes(p.r);
     const set = new Set(); d.projects.filter(inUAE).forEach((p) => [p.a, p.r].forEach((x) => { if (x) set.add(x.replace(/\s+/g, ' ').trim()); }));
     placeNames = [...set].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' })); return placeNames;
   });

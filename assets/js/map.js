@@ -36,6 +36,7 @@
 
   /* ------------------------------------------------------------ URL <-> filters */
   const LIST_KEYS = ['reg', 'area', 'dev', 'pay', 'ho', 'type', 'beds', 'st'];
+  const EMIRATE_MENU = ['Dubai', 'Abu Dhabi', 'Ras al-Khaimah'];   // the Emirate menu (7 Dec 2026)
   function readURL() {
     const p = new URLSearchParams(location.search);
     F.q = p.get('q') || '';
@@ -264,7 +265,7 @@
     // Map layers (29 Nov 2026): the coloured communities and the project pins, in their own menu left of Districts.
     layers: { label: 'Layers', panel: layersPanel },
     // Emirate (29 Nov 2026, desktop): Dubai, Abu Dhabi, Sharjah... The Districts menu then lists that emirate's districts.
-    reg: { label: 'Emirate', panel: () => checklist('reg', UAE_R.map((v) => ({ v, l: v.replace('Ras al-Khaimah', 'Ras Al Khaimah').replace('Umm al-Quwain', 'Umm Al Quwain'), n: countWith('reg', v) }))) } /* all seven emirates always listed (30 Nov 2026) */,
+    reg: { label: 'Emirate', panel: () => checklist('reg', EMIRATE_MENU.map((v) => ({ v, l: v.replace('Ras al-Khaimah', 'Ras Al Khaimah').replace('Umm al-Quwain', 'Umm Al Quwain'), n: countWith('reg', v) }))) } /* only Dubai, Abu Dhabi and Ras Al Khaimah listed (7 Dec 2026) */,
     area: { label: 'Districts', panel: () => checklist('area', options((p) => p.a || p.r, 'area', true).filter((o) => !UAE_R.includes(o.v) || F.area.has(o.v)).sort((a, b) => a.l.localeCompare(b.l)), true) },
     dev: { label: 'Developers', panel: () => checklist('dev', topDevsThenAlpha(options((p) => p.dv, 'dev', true)), true, true) },
     price: { label: 'Price', panel: pricePanel },

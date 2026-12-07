@@ -231,7 +231,7 @@
   },
   "section.phero p.phero__lede": {
    "_label": "“Keep 90% of every deal from day one. Exclusive invento…” (lines)",
-   "translate": "0px -118px",
+   "margin-top": "-115px",
    "line-height": "1.88"
   },
   "section.phero span.ag-l.ag-l2": {
@@ -246,7 +246,7 @@
   },
   "section.phero div.ag-hero__side": {
    "_label": "“JOIN US! SEE HOW THE SPLIT WORKS OBELUM Properties LLC…” (moved)",
-   "translate": "0px 63px"
+   "translate": "0px 0px"
   },
   "section.phero span.ag-l.ag-l1": {
    "_origHtml": "Top performer Agents,",

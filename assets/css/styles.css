@@ -2865,8 +2865,9 @@ button[disabled] { opacity: 0.6; cursor: progress; }
 .ag-calc__box { background: rgba(45,48,47,.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(247,245,241,.15); }
 .ag-row[hidden] { display: none; }
 @media (min-width: 60rem) {
-  /* + 4rem for the bar over the top of the photo */
-  .ag-hero { height: max(39rem, calc(4rem + 100vw * 660 / 1672)); }
+  /* Full screen, top to bottom (7 Dec 2026). A minimum, not a fixed height, so the
+     intro text never gets cut and the design panel can still make it taller. */
+  .ag-hero { height: auto; min-height: 100svh; }
   .ag-hero .phero__bg img { object-position: 50% 17%; }
 }
 .ag-statement strong { font-weight: 700; color: inherit; }

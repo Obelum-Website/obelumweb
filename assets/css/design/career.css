@@ -83,3 +83,6 @@ section.ag-am span.eyebrow:not(#_o):not(#_o) { font-weight: 400 !important; }
 @media (min-width: 60rem) { section.phero p.obx-text.obx-mxdevpb9 > span:not(#_o):not(#_o) { text-align: left !important; text-align-last: left !important; width: 100% !important; font-size: 38px !important; translate: 0px 28px !important; } }
 section.phero p.obx-text.obx-mxdevpb9 > span:not(#_o):not(#_o) { display: none !important; font-family: Raleway, system-ui, sans-serif !important; }
 @media (min-width: 60rem) { section.phero span.eyebrow.phero__eyebrow:not(#_o):not(#_o) { translate: 0px 124px !important; margin-top: 28px !important; } }
+@media (min-width: 60rem) { section.phero p.obx-text.obx-mxdf1reb > span:not(#_o):not(#_o) { width: 100% !important; text-align: center !important; text-align-last: center !important; font-size: 22px !important; letter-spacing: 0.15em !important; translate: 0px -1px !important; } }
+section.phero p.obx-text.obx-mxdf1reb > span:not(#_o):not(#_o) { display: none !important; }
+@media (min-width: 60rem) { section.ag-calc p.ag-calc__note:not(#_o):not(#_o) { translate: 0px 35px !important; } }

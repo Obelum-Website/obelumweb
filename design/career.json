@@ -1,6 +1,6 @@
 {
  "page": "career",
- "updated": "2026-12-07T15:19:09.855Z",
+ "updated": "2026-12-07T15:57:49.980Z",
  "changes": {
   "section.phero div.ag-hero__copy": {
    "_label": "“CLOUD BROKERAGE Top performer Agents, Your own brokera…” (group)",
@@ -423,6 +423,30 @@
    "_label": "“CLOUD BROKERAGE”",
    "translate": "0px 124px",
    "margin-top": "28px"
+  },
+  "_add:mxdf1reb": {
+   "_after": "section.phero span.ag-l.ag-l3.italic",
+   "_html": "<span style=\"color: rgb(255, 255, 255); font-family: Raleway, system-ui, sans-serif; font-size: 38px; text-align: left; white-space: nowrap;\">Brokerage Infrastructure in the UAE.</span>",
+   "_label": "New text box"
+  },
+  "section.phero p.obx-text.obx-mxdf1reb > span": {
+   "_label": "Deleted: “Brokerage Infrastructure in the UAE.”",
+   "width": "100%",
+   "text-align": "center",
+   "text-align-last": "center",
+   "font-size": "22px",
+   "letter-spacing": "0.15em",
+   "translate": "0px -1px",
+   "display": "none"
+  },
+  "_add:mxdf46iv": {
+   "_after": "section.ag-calc p.ag-lede",
+   "_html": "<span style=\"color: rgb(255, 255, 255); font-family: Raleway, system-ui, sans-serif; font-size: 22px; letter-spacing: 3.3px; text-align: center; white-space: nowrap;\">Brokerage Infrastructure in the UAE.</span>",
+   "_label": "New text box"
+  },
+  "section.ag-calc p.ag-calc__note": {
+   "_label": "“Figures exclude VAT.” (moved)",
+   "translate": "0px 35px"
   }
  }
 }

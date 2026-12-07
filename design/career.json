@@ -1,6 +1,6 @@
 {
  "page": "career",
- "updated": "2026-12-07T15:18:03.143Z",
+ "updated": "2026-12-07T15:19:09.855Z",
  "changes": {
   "section.phero div.ag-hero__copy": {
    "_label": "“CLOUD BROKERAGE Top performer Agents, Your own brokera…” (group)",
@@ -232,18 +232,18 @@
    "_label": "“Your own brokerage, without opening one.” (moved)",
    "row-gap": "16px",
    "column-gap": "16px",
-   "translate": "0px 265px",
    "font-size": "67px",
    "text-align": "justify",
    "text-align-last": "justify",
    "justify-items": "stretch",
    "align-self": "stretch",
-   "max-width": "650px"
+   "max-width": "650px",
+   "translate": "0px 316px"
   },
   "section.phero p.phero__lede": {
    "_label": "“- Keep 90% of every deal from day one. - Exclusive inv…” (moved)",
    "line-height": "1.88",
-   "translate": "0px 374px",
+   "translate": "0px 303px",
    "_origHtml": "Keep 90% of every deal from day one.<br> Exclusive inventory, your clients, your schedule,<br> backed by a licensed Dubai brokerage.",
    "_html": "- Keep 90% of every deal from day one.<br>- Exclusive inventory, your clients, your schedule,<br>&nbsp; backed by a licensed Dubai brokerage.",
    "_origText": "Keep 90% of every deal from day one. Exclusive inventory, your clients, your schedule, backed by a licensed Dubai brokerage.",
@@ -401,14 +401,14 @@
   "section.phero p.obx-text.obx-mxdevpb9 > span": {
    "text-align": "left",
    "text-align-last": "left",
-   "display": "block",
+   "display": "none",
    "width": "100%",
-   "_label": "“Brokerage Infrastructure in the UAE”",
+   "_label": "Deleted: <span>",
    "font-family": "Raleway, system-ui, sans-serif",
    "_origHtml": "RE Infrastructure Brokerage in UAE",
-   "_html": "<span style=\"font-size: 54.9794px;\" data-ob-orig=\"&amp;nbsp;Brokerage\"></span>Brokerage Infrastructure in the UAE",
+   "_html": "<span style=\"font-size: 54.9794px;\" data-ob-orig=\"&amp;nbsp;Brokerage\"></span><br>",
    "_origText": "RE Infrastructure Brokerage in UAE",
-   "_newText": "Brokerage Infrastructure in the UAE",
+   "_newText": "",
    "font-size": "38px",
    "translate": "0px 28px"
   },
@@ -418,6 +418,11 @@
    "_origText": "Brokerage",
    "_newText": "",
    "_label": "“Brokerage”"
+  },
+  "section.phero span.eyebrow.phero__eyebrow": {
+   "_label": "“CLOUD BROKERAGE”",
+   "translate": "0px 124px",
+   "margin-top": "28px"
   }
  }
 }

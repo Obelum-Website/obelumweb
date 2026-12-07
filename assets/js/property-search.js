@@ -921,7 +921,71 @@
     el._map = m; setTimeout(() => m.invalidateSize(), 150);
   }
 
+  /* ---- Daily limit on project windows (7 Dec 2026) --------------------------------------
+     500 tokens a day = 5 project windows; a project already opened is free to open again.
+     Counted on our server (api/tokens.php), so clearing the browser doesn't reset it. If the
+     server can't be reached, the same rule is counted in this browser instead. Extra tokens come
+     from a one-time link Nico sends on WhatsApp: obelum.ae/?t=CODE. */
+  const TOKENS_URL = location.hostname.endsWith('github.io') ? 'https://obelum.ae/api/tokens' : 'api/tokens';
+  const Gate = (() => {
+    const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+    let dev = ls.get('obelum-dev');
+    if (!/^[a-f0-9]{32}$/.test(dev || '')) {
+      const a = new Uint8Array(16); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => { a[i] = Math.random() * 256; });
+      dev = [...a].map((x) => x.toString(16).padStart(2, '0')).join(''); ls.set('obelum-dev', dev);
+    }
+    const call = async (body) => {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 5000);
+      try {
+        const r = await fetch(TOKENS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dev, ...body }), signal: ctl.signal });
+        const j = await r.json(); if (!r.ok && !('ok' in j)) throw new Error(j.error || r.status); return j;
+      } finally { clearTimeout(t); }
+    };
+    // Same rule in this browser, used only when the server can't be reached.
+    const local = (pid) => {
+      const day = new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10);   // Dubai day
+      let st; try { st = JSON.parse(ls.get('obelum-open') || 'null'); } catch (e) { st = null; }
+      if (!st || st.day !== day) st = { day, ids: [] };
+      if (st.ids.includes(pid)) return true;
+      if (st.ids.length >= 5) return false;
+      st.ids.push(pid); ls.set('obelum-open', JSON.stringify(st)); return true;
+    };
+    const allow = async (pid) => {
+      pid = +pid;
+      try { const j = await call({ a: 'open', pid }); if (typeof j.ok === 'boolean') return j.ok; } catch (e) {}
+      return local(pid);
+    };
+    let band;
+    const showBand = () => {
+      if (!band) {
+        band = document.createElement('div');
+        band.className = 'tlimit'; band.setAttribute('role', 'alert');
+        const wa = 'https://wa.me/971586033881?text=' + encodeURIComponent("Hi Obelum, I've reached today's limit on the website. I'd like free access to the projects.");
+        band.innerHTML = `<p class="tlimit__text">You have reached today's limit. If you would like free access to over 2,100 projects,</p>
+          <a class="tlimit__btn" href="${wa}" target="_blank" rel="noopener">Contact Us</a>
+          <button class="tlimit__x" type="button" aria-label="Close">&times;</button>`;
+        band.querySelector('.tlimit__x').addEventListener('click', () => band.classList.remove('is-on'));
+        document.body.appendChild(band);
+      }
+      requestAnimationFrame(() => band.classList.add('is-on'));
+    };
+    const note = (txt) => {
+      const n = document.createElement('div'); n.className = 'tlimit tlimit--note is-on'; n.setAttribute('role', 'status');
+      n.innerHTML = `<p class="tlimit__text"></p>`; n.firstChild.textContent = txt; document.body.appendChild(n);
+      setTimeout(() => { n.classList.remove('is-on'); setTimeout(() => n.remove(), 600); }, 6000);
+    };
+    // A grant link: ?t=CODE adds its tokens once, then the code leaves the address bar.
+    const code = new URLSearchParams(location.search).get('t');
+    if (code && /^[A-Fa-f0-9]{12}$/.test(code)) {
+      const u = new URL(location.href); u.searchParams.delete('t'); history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+      call({ a: 'redeem', code }).then((j) => note(j.ok ? `${j.added.toLocaleString('en-US')} tokens added. You can open ${Math.floor(j.tokens / 100)} more projects, plus 5 free ones every day.` : (j.error || 'This link is not valid.')))
+        .catch(() => note('We could not add your tokens right now. Please try the link again in a minute.'));
+    }
+    return { allow, showBand };
+  })();
+
   async function openModal(p) {
+    if (!(await Gate.allow(p.id))) { Gate.showBand(); return; }
     ensureModal();
     lastFocus = document.activeElement;
     const body = modal.querySelector('[data-pmodal-body]');

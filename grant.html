@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Grant tokens · Obelum</title>
+<!-- Private page for Nico: makes a one-time link that adds project tokens to a client's browser.
+     Needs the admin key defined in obelum-secrets.php on the server (OBELUM_TOKENS_ADMIN_KEY).
+     The key is kept only in this browser. -->
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #2D302F; color: #F7F5F1; font: 15px/1.5 -apple-system, "Segoe UI", sans-serif; }
+  main { width: min(28rem, calc(100% - 2rem)); padding: 2rem; border: 1px solid rgba(179,159,116,.4); }
+  h1 { margin: 0 0 .3rem; font: 400 1.6rem/1.2 Georgia, serif; color: #B39F74; }
+  p { margin: 0 0 1.2rem; color: #D7D0C7; font-size: .9rem; }
+  label { display: block; margin: .9rem 0 .3rem; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #8E8B85; }
+  input { width: 100%; box-sizing: border-box; padding: .7rem .8rem; background: #F7F5F1; color: #2D302F; border: 0; font: inherit; }
+  button, .btn { display: inline-block; margin-top: 1.2rem; padding: .8rem 1.2rem; border: 0; background: #B39F74; color: #2D302F; font: 600 .72rem/1 sans-serif; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; text-decoration: none; }
+  .out { margin-top: 1.4rem; padding: 1rem; background: rgba(247,245,241,.06); word-break: break-all; }
+  .out[hidden] { display: none; }
+  .err { color: #E3A08A; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Grant tokens</h1>
+  <p>Makes a one-time link. When your client opens it, the tokens are added to their browser (100 tokens = 1 project window).</p>
+  <form data-f>
+    <label for="k">Admin key</label><input id="k" type="password" autocomplete="off" required>
+    <label for="n">Tokens</label><input id="n" type="number" min="100" max="20000" step="100" value="1000" required>
+    <label for="c">Client (for your notes)</label><input id="c" type="text" maxlength="80" placeholder="e.g. Ahmed, Marina buyer">
+    <button type="submit">Make link</button>
+  </form>
+  <div class="out" data-out hidden></div>
+</main>
+<script>
+(() => {
+  const API = location.hostname.endsWith('github.io') ? 'https://obelum.ae/api/tokens' : 'api/tokens';
+  const k = document.getElementById('k'), n = document.getElementById('n'), c = document.getElementById('c'), out = document.querySelector('[data-out]');
+  try { k.value = localStorage.getItem('obelum-grant-key') || ''; } catch (e) {}
+  const esc = (t) => String(t).replace(/[&<>"]/g, (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]));
+  document.querySelector('[data-f]').addEventListener('submit', async (e) => {
+    e.preventDefault(); out.hidden = false; out.textContent = 'Making the link…';
+    try {
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a: 'mint', key: k.value, tokens: +n.value, note: c.value }) });
+      const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status);
+      try { localStorage.setItem('obelum-grant-key', k.value); } catch (x) {}
+      const msg = `Hi${c.value ? ' ' + c.value.split(/[ ,]/)[0] : ''}, here is your free access to all our projects on Obelum (${j.tokens.toLocaleString('en-US')} tokens). Just open this link: ${j.link}`;
+      out.innerHTML = `<b>${j.tokens.toLocaleString('en-US')} tokens</b><br>${esc(j.link)}<br>
+        <a class="btn" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <button type="button" data-copy>Copy link</button>`;
+      out.querySelector('[data-copy]').addEventListener('click', (ev) => { navigator.clipboard && navigator.clipboard.writeText(j.link); ev.target.textContent = 'Copied'; });
+    } catch (x) { out.innerHTML = `<span class="err">${esc(x.message)}</span>`; }
+  });
+})();
+</script>
+</body>
+</html>

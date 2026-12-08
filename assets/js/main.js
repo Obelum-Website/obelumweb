@@ -212,7 +212,7 @@ window.ObelumMenus = (() => {
     login.method = 'post';
     login.addEventListener('submit', (e) => {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { e.preventDefault(); say('Please enter a valid email.', true); email.focus(); return; }
-      say('Sending your sign-in code…');
+      say('Signing you in…');
     });
   }
 

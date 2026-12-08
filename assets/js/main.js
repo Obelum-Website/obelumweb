@@ -200,20 +200,20 @@ window.ObelumMenus = (() => {
   }
 
   /* --- Log in page ---------------------------------------------------------- */
-  // No account system yet: check the email, then say the portal opens soon.
-  // Nothing is stored or sent.
+  // Signs in to the Brkeroo CRM: the email is posted to the CRM (auth/start.php), which emails a
+  // 6-digit code and opens its own code page. obelum.ae → crm.obelum.ae; preview → preview-crm.
   const login = $('[data-login]');
   if (login) {
     const note = $('[data-login-note]', login);
     const email = login.elements.email;
     const say = (msg, bad) => { note.hidden = false; note.textContent = msg; note.classList.toggle('is-error', !!bad); };
-    const soon = 'Your email is not registered in our portal. If you are still not part of Obelum, contact us!';
+    const live = /(^|\.)obelum\.ae$/.test(location.hostname);
+    login.action = 'https://' + (live ? 'crm' : 'preview-crm') + '.obelum.ae/auth/start.php';
+    login.method = 'post';
     login.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { say('Please enter a valid email.', true); email.focus(); return; }
-      say(soon);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { e.preventDefault(); say('Please enter a valid email.', true); email.focus(); return; }
+      say('Sending your sign-in code…');
     });
-    const alt = $('[data-login-alt]', login); if (alt) alt.addEventListener('click', () => say(soon));
   }
 
   /* --- Cloud Brokerage: take-home calculator ------------------------------- */

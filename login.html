@@ -87,8 +87,7 @@
   </div>
 </nav>
 
-<!-- Log in: client portal entrance. There is no account system yet, so the
-     form only explains that the portal is opening soon; nothing is sent. -->
+<!-- Log in: signs in to the Brkeroo CRM (email → 6-digit code on the CRM's own page). -->
 <main id="main" class="login">
 
   <section class="login__side" aria-labelledby="login-h">
@@ -99,7 +98,7 @@
       <img class="login__logo" src="assets/img/obelum-logo.webp" alt="Obelum Properties" width="1748" height="498">
       <h1 class="login__title" id="login-h">Log in with Email</h1>
 
-      <form class="login__form" data-login novalidate>
+      <form class="login__form" data-login method="post" action="https://crm.obelum.ae/auth/start.php" novalidate>
         <label class="login__label" for="login-email">Email</label>
         <input class="login__input" id="login-email" name="email" type="email" autocomplete="email"
                placeholder="Enter your email address" required>
@@ -201,6 +200,6 @@
 </a>
 
 <script src="assets/js/phone-codes.js?v=1" defer></script>
-<script src="assets/js/main.js?v=114" defer></script>
+<script src="assets/js/main.js?v=115" defer></script>
 </body>
 </html>

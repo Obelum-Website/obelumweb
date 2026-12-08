@@ -964,7 +964,7 @@
     return hit;
   }
   function loadComms() {
-    if (!commLoad) commLoad = fetch('data/communities.json?v=4').then((r) => (r.ok ? r.json() : null)).then((d) => {
+    if (!commLoad) commLoad = fetch('data/communities.json?v=5').then((r) => (r.ok ? r.json() : null)).then((d) => {
       if (d) {
         d._by = {};
         d.features.forEach((f, i) => {

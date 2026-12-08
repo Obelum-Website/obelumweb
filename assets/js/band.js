@@ -53,9 +53,28 @@
     if (!ON_BUY) bar.classList.add('btbar--home');
     // Pinned (the photo has scrolled away): the AI search bar slides in on the left of the band.
     const ai = $('.btbar__ai', bar);
+    // Projects (8 Dec 2026): the band pins as soon as the header's Location · Type · Beds … Search row starts
+    // going under the site menu, not once the whole photo has passed. Until its own place reaches the menu it is held
+    // there (fixed) over the rest of the photo, with a spacer keeping its room so nothing below moves.
+    const frow = ON_BUY && soon ? soon.querySelector('.psearch__filters') : null;
+    let early = null; // { sp: spacer, d: band top minus spacer top }
+    const unEarly = () => { if (!early) return; early.sp.remove(); early = null; bar.classList.remove('is-early'); bar.style.position = bar.style.left = bar.style.right = bar.style.width = bar.style.marginTop = ''; };
+    const holdEarly = (top) => {
+      const nat = early ? early.sp.getBoundingClientRect().top + early.d : bar.getBoundingClientRect().top;
+      const want = !!frow && bar.getClientRects().length > 0 && frow.getBoundingClientRect().top <= top + 1 && nat > top + 1;
+      if (want === !!early) return;
+      if (!want) return unEarly();
+      const nx = bar.nextElementSibling, b0 = bar.getBoundingClientRect().top, n0 = nx ? nx.getBoundingClientRect().top : 0;
+      const sp = document.createElement('div'); sp.className = 'btbar-hold'; sp.setAttribute('aria-hidden', 'true'); bar.before(sp);
+      bar.classList.add('is-early'); Object.assign(bar.style, { position: 'fixed', left: '0', right: '0', width: 'auto', marginTop: '0' });
+      if (nx) { const diff = n0 - nx.getBoundingClientRect().top; sp.style.height = Math.max(0, diff) + 'px'; sp.style.marginBottom = Math.min(0, diff) + 'px'; }
+      early = { sp, d: b0 - sp.getBoundingClientRect().top };
+    };
     const pinned = () => {
-      const r = bar.getBoundingClientRect(), top = hd ? hd.offsetHeight : 64;
-      const on = !!soon && r.top <= top + 1 && (ON_BUY || soon.getBoundingClientRect().bottom < r.bottom - 1); // Projects: as soon as it touches the menu
+      const top = hd ? hd.offsetHeight : 64;
+      if (frow) holdEarly(top);
+      const r = bar.getBoundingClientRect();
+      const on = !!soon && (!!early || r.top <= top + 1) && (ON_BUY || soon.getBoundingClientRect().bottom < r.bottom - 1); // Projects: as soon as it touches the menu
       if (on === bar.classList.contains('is-pinned')) return;
       bar.classList.toggle('is-pinned', on);
       ai.querySelectorAll('input, button').forEach((x) => { x.tabIndex = on ? 0 : -1; });
@@ -74,7 +93,7 @@
       ai.elements.q.blur();
     });
     if (S().voice) S().voice(ai);
-    const place = () => { if (hd) bar.style.top = hd.offsetHeight + 'px'; pinned(); };
+    const place = () => { unEarly(); if (hd) bar.style.top = hd.offsetHeight + 'px'; pinned(); };
     place(); addEventListener('resize', place); addEventListener('scroll', pinned, { passive: true });
     if (hd && window.ResizeObserver) new ResizeObserver(place).observe(hd);
 

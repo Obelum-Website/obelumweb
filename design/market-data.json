@@ -1,6 +1,6 @@
 {
  "page": "market-data",
- "updated": "2026-12-09T13:13:40.912Z",
+ "updated": "2026-12-09T13:18:23.922Z",
  "changes": {
   "section.phero a.pbtn.pbtn--line:nth-of-type(3)": {
    "_label": "“SERVICE CHARGES”",
@@ -47,7 +47,7 @@
    "translate": "0px -15px"
   },
   "section.phero span.pstat__usd": {
-   "_label": "“$8.76B USD”",
+   "_label": "“$8.76B USD” (moved)",
    "_origHtml": "USD 8.76B",
    "_html": "$8.76B USD",
    "_origText": "USD 8.76B",
@@ -56,13 +56,14 @@
    "text-align": "center",
    "text-align-last": "center",
    "justify-self": "center",
-   "font-size": "25px"
+   "font-size": "25px",
+   "translate": "0px -10px"
   },
   "section.phero div.pstat.pstat--sales > span.pstat__text": {
    "_origHtml": "Dubai gross sales, last 30 days",
-   "_html": "Dubai gross sales, last<br>",
+   "_html": "Dubai gross sales, <br>last month.<br>",
    "_origText": "Dubai gross sales, last 30 days",
-   "_newText": "Dubai gross sales, last",
+   "_newText": "Dubai gross sales, last month.",
    "_label": "“Dubai gross sales, last” (moved)",
    "text-align": "center",
    "text-align-last": "center",
@@ -70,20 +71,8 @@
    "color": "#B39F74",
    "translate": "0px -18px"
   },
-  "_add:mxbtqpyb": {
-   "_after": "section.phero div.pstat.pstat--sales > span.pstat__text",
-   "_html": "<span style=\"font-size: 16px; background-color: rgba(179, 159, 116, 0.12);\">30 days.</span>",
-   "_label": "New text box"
-  },
-  "section.phero p.obx-text.obx-mxbtqpyb": {
-   "_label": "“30 days.”",
-   "border-width": "1px",
-   "border-style": "solid",
-   "font-size": "8px",
-   "border-color": "rgba(45,48,47,0)"
-  },
   "section.phero p.obx-text.obx-mxbtqpyb > span": {
-   "_label": "“30 DAYS.” (moved)",
+   "_label": "“30 DAYS.”",
    "font-size": "19px",
    "text-transform": "uppercase",
    "font-weight": "400",
@@ -91,18 +80,22 @@
    "text-align-last": "center",
    "display": "block",
    "width": "100%",
-   "translate": "0px -29px"
+   "translate": "0px -29px",
+   "background-color": "rgba(179,159,116,0)"
   },
   "section.phero div.pstat.pstat--sales > span.pstat__src": {
    "_origHtml": "DLD · November 2026 · 10,641 sales",
-   "_html": "DLD · Novembe2026<br>",
+   "_html": "November 2026<br>",
    "_origText": "DLD · November 2026 · 10,641 sales",
-   "_newText": "DLD · Novembe2026",
-   "_label": "“DLD · Novembe2026” (moved)",
+   "_newText": "November 2026",
+   "_label": "Deleted: “November 2026”",
    "text-align": "center",
    "text-align-last": "center",
    "justify-self": "center",
-   "translate": "0px -35px"
+   "translate": "0px -26px",
+   "background-color": "rgba(215,208,199,0)",
+   "color": "#D7D0C7",
+   "display": "none"
   },
   "section.phero div.pstat.pstat--sales > span.pstat__big": {
    "_origHtml": "<small class=\"pstat__cur\">AED</small>32.18B",
@@ -137,7 +130,11 @@
    "_html": "Projects tracked in the<br>",
    "_origText": "Projects tracked in the UAE",
    "_newText": "Projects tracked in the",
-   "_label": "“Projects tracked in the UAE”"
+   "_label": "“Projects tracked in the”",
+   "text-align": "center",
+   "text-align-last": "center",
+   "justify-self": "center",
+   "color": "#F7F5F1"
   },
   "_add:mxbtvthg": {
    "_after": "section.phero div.pstat:nth-of-type(2) > span.pstat__text",
@@ -153,18 +150,22 @@
    "color": "#D7D0C7"
   },
   "section.phero p.obx-text.obx-mxbtvthg > span": {
-   "_label": "“UAE”",
-   "font-size": "23px"
+   "_label": "Deleted: “UAE”",
+   "font-size": "23px",
+   "background-color": "rgba(179,159,116,0)",
+   "display": "none"
   },
   "section.phero div.pstat:nth-of-type(2) > span.pstat__src": {
    "text-align": "center",
    "text-align-last": "center",
    "justify-self": "center",
-   "_label": "“Developers & Reelly”",
+   "_label": "“by Dubai Land Department.”",
    "_origHtml": "Developers &amp; Reelly",
    "_html": "by Dubai Land Department.",
    "_origText": "Developers & Reelly",
-   "_newText": "by Dubai Land Department."
+   "_newText": "by Dubai Land Department.",
+   "translate": "0px -44px",
+   "color": "#F7F5F1"
   },
   "section.phero div.pstat:nth-of-type(5) > span.pstat__text": {
    "_origHtml": "Median service charge, Dubai, AED per sq ft",
@@ -174,8 +175,9 @@
    "_label": "“Median service charge, Dubai, AED per sq ft”"
   },
   "section.phero div.pstat:nth-of-type(3) > span.pstat__src": {
-   "_label": "“Live inventory” (moved)",
-   "translate": "0px -7px"
+   "_label": "“Live inventory”",
+   "translate": "0px -7px",
+   "color": "#D7D0C7"
   },
   "section.phero div.pstat:nth-of-type(5) > span.pstat__src": {
    "_label": "“A year, as published by developers” (moved)",
@@ -226,6 +228,29 @@
   "section.phero a.pbtn.pbtn--solid": {
    "_label": "“DLD TRANSACTIONS”",
    "background-color": "rgba(179,159,116,0.4)"
+  },
+  "_add:mxg5inzv": {
+   "_after": "section.phero div.pstat:nth-of-type(2) > span.pstat__text",
+   "_html": "UAE",
+   "_label": "New text box"
+  },
+  "section.phero p.obx-text.obx-mxg5inzv": {
+   "text-align": "center",
+   "text-align-last": "center",
+   "justify-self": "center",
+   "_label": "“UAE”",
+   "font-weight": "700",
+   "font-size": "22px",
+   "translate": "0px -16px",
+   "color": "#F7F5F1"
+  },
+  "p.obx-text.obx-mxg5inzv": {
+   "color": "#D7D0C7",
+   "_label": "“UAE”"
+  },
+  "section.phero div.pstat:nth-of-type(4) > span.pstat__src": {
+   "color": "#D7D0C7",
+   "_label": "“Cheapest unit available”"
   }
  }
 }

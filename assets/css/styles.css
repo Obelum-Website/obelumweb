@@ -4019,6 +4019,11 @@ header.site-header button.burger span:not(#_o):not(#_o):not(#_o) { background-co
 .dld-row .mtx { border-color: rgba(192, 192, 192, 0.3); }
 .dld-row .mtx__row { border-bottom-color: rgba(192, 192, 192, 0.3); }
 #listings .dld-row .dld-row__eyebrow { margin: 0 0 1rem; font: 400 15px/1.3 Montserrat, system-ui, sans-serif; letter-spacing: .375em; text-transform: uppercase; color: #4A3522; background: none; }
+/* Home: "Explore Market Data" on the right of the RECENT DLD TRANSACTIONS title (9 Dec 2026) */
+.dld-row__head { display: flex; align-items: center; justify-content: space-between; gap: .8rem 1.5rem; flex-wrap: wrap; margin: 0 0 1rem; }
+#listings .dld-row .dld-row__head .dld-row__eyebrow { margin: 0; }
+.dld-row .dld-row__cta { flex: none; color: #4A3522; border-color: #B39F74; background: transparent; }
+.dld-row .dld-row__cta:hover, .dld-row .dld-row__cta:focus-visible { color: #2D302F; background: #B39F74; border-color: #B39F74; }
 /* One look for the shared brief form on Home, Projects and Rent (7 Dec 2026): Home's form is the master.
    Sell and Contact have their own forms and keep their own look. Five :not(#_o) so this outranks the
    design panel's per-page rules; change the form here, not in the panel, to keep the three pages alike. */

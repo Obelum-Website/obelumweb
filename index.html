@@ -34,7 +34,7 @@
      everything else. No italics, no script. -->
 <link rel="preload" href="assets/fonts/gilda-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=230">
+<link rel="stylesheet" href="assets/css/styles.css?v=231">
   <link rel="stylesheet" href="assets/css/band.css?v=25">
   <link rel="stylesheet" href="assets/css/map.css?v=98">
 <link rel="stylesheet" href="assets/css/design/index.css?v=mxg641py">
@@ -381,7 +381,10 @@
            ("2nd row" etc.), so this one must not change that count. Same width and look as on Market Data. -->
       <section class="dld-row" aria-labelledby="dld-row-h">
         <div class="shell">
-          <p class="psearch-page__eyebrow dld-row__eyebrow" id="dld-row-h">RECENT DLD TRANSACTIONS</p>
+          <header class="dld-row__head">
+            <p class="psearch-page__eyebrow dld-row__eyebrow" id="dld-row-h">RECENT DLD TRANSACTIONS</p>
+            <a class="pbtn pbtn--line dld-row__cta" href="market-data">Explore Market Data</a>
+          </header>
           <div class="mtx" data-dld data-rows="10"></div>
         </div>
       </section>

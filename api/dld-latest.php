@@ -38,7 +38,8 @@ if (isset($_GET['status'])) {
   echo json_encode(['secrets_file' => is_file($secrets), 'token_set' => (bool)$tok,
     'token_looks_right' => (bool)$tok && strpos((string)$tok, 'apify_api_') === 0 && strlen((string)$tok) > 30,
     'cache_age_min' => $mins($cache), 'last_try_min_ago' => $mins("$dir/dld-latest.tried"),
-    'last_result' => json_decode((string)@file_get_contents("$dir/dld-latest.status"), true)]);
+    'last_result' => json_decode((string)@file_get_contents("$dir/dld-latest.status"), true),
+    'state' => json_decode((string)@file_get_contents("$dir/dld-latest.state"), true)]);
   exit;
 }
 $body = @file_get_contents($cache);
@@ -47,36 +48,59 @@ $age = is_file($cache) ? time() - filemtime($cache) : PHP_INT_MAX;
 echo $body;
 
 // ---- the answer is out; refresh behind it if due -----------------------------------------
+// 9 Dec 2026: the server stops a PHP script after ~30 s once the answer has gone, which cut off the
+// old "run and wait" call (an Apify run takes 20-40 s). Now every visit makes only quick calls:
+//   1. if the stored copy is over an hour old, look at the latest Apify run of the actor;
+//   2. still running -> leave it; finished and not merged yet -> fetch its sales and merge them;
+//   3. otherwise start a new run (returns at once); a later visit picks its sales up.
+// So nothing runs on a timer: with no visitors, no Apify runs.
 $token = defined('OBELUM_APIFY_TOKEN') ? OBELUM_APIFY_TOKEN : getenv('OBELUM_APIFY_TOKEN');
 if (!$token || $age < MAX_AGE) exit;
-$tried = "$dir/dld-latest.tried";
-if (is_file($tried) && time() - filemtime($tried) < RETRY_AFTER) exit;
 $lock = fopen("$dir/dld-latest.lock", 'c');
-if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) exit;   // another visitor is already refreshing
-@touch($tried);
+if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) exit;   // another visitor is already on it
 if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
 elseif (function_exists('litespeed_finish_request')) litespeed_finish_request();
 ignore_user_abort(true);
-set_time_limit(150);
+@set_time_limit(60);
 
-// Refreshes only when someone visits (no timer). If nobody came for days, look back far enough to
-// cover the gap: cache age in days + 1, between 2 and 14 (9 Dec 2026).
-$days = $age === PHP_INT_MAX ? 14 : max(2, min(14, (int)ceil($age / 86400) + 1));
-$input = [
-  'daysBack' => $days, 'transactionGroup' => 'sales', 'sort' => 'TRANSACTION_NUMBER_DESC',
-  'maxItems' => 300, 'onlyNew' => true, 'stateName' => 'obelum-website',
-];
-$url = 'https://api.apify.com/v2/acts/data_daemon~dubai-property-transactions/run-sync-get-dataset-items'
-     . '?timeout=120&maxTotalChargeUsd=1&clean=true&token=' . rawurlencode($token);
-$ch = curl_init($url);
-curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 140,
-  CURLOPT_HTTPHEADER => ['Content-Type: application/json'], CURLOPT_POSTFIELDS => json_encode($input)]);
-$res = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
-$items = ($code >= 200 && $code < 300) ? json_decode((string)$res, true) : null;
-$note = function ($ok, $extra = []) use ($dir, $code) { @file_put_contents("$dir/dld-latest.status", json_encode(['at' => gmdate('c'), 'ok' => $ok, 'http' => $code] + $extra)); };
-if (!is_array($items)) {   // keep the stored copy; try again after RETRY_AFTER
-  $e = json_decode((string)$res, true);
-  $note(false, ['error' => substr((string)($e['error']['type'] ?? '') . ' ' . ($e['error']['message'] ?? ($res === false ? 'no answer from Apify' : '')), 0, 200)]);
+const ACTOR = 'data_daemon~dubai-property-transactions';
+$api = function ($method, $path, $body = null) use ($token) {
+  $ch = curl_init('https://api.apify.com/v2/' . $path . (strpos($path, '?') === false ? '?' : '&') . 'token=' . rawurlencode($token));
+  curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_CONNECTTIMEOUT => 8]);
+  if ($method === 'POST') curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_HTTPHEADER => ['Content-Type: application/json'], CURLOPT_POSTFIELDS => json_encode($body)]);
+  $res = curl_exec($ch); $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+  return [$code, json_decode((string)$res, true), $res];
+};
+$stateFile = "$dir/dld-latest.state";
+$state = json_decode((string)@file_get_contents($stateFile), true) ?: [];
+$saveState = function () use (&$state, $stateFile) { @file_put_contents($stateFile, json_encode($state)); };
+$code = 0;
+$note = function ($ok, $extra = []) use ($dir, &$code) { @file_put_contents("$dir/dld-latest.status", json_encode(['at' => gmdate('c'), 'ok' => $ok, 'http' => $code] + $extra)); };
+$err = fn($j, $raw) => substr((string)($j['error']['type'] ?? '') . ' ' . ($j['error']['message'] ?? ($raw === false ? 'no answer from Apify' : '')), 0, 200);
+
+[$code, $j, $raw] = $api('GET', 'acts/' . ACTOR . '/runs/last');
+$run = $code === 200 ? ($j['data'] ?? null) : null;
+if ($code !== 200 && $code !== 404) { $note(false, ['step' => 'check last run', 'error' => $err($j, $raw)]); exit; }
+$st = $run['status'] ?? '';
+if (in_array($st, ['READY', 'RUNNING'], true) && time() - strtotime($run['startedAt'] ?? 'now') < 900) exit;   // a run is on its way
+
+$items = null;
+if ($st === 'SUCCEEDED' && ($state['merged'] ?? '') !== $run['id']) {
+  [$code, $items, $raw] = $api('GET', 'datasets/' . $run['defaultDatasetId'] . '/items?clean=true&format=json&limit=300');
+  if ($code !== 200 || !is_array($items)) { $note(false, ['step' => 'read sales', 'error' => $err(is_array($items) ? $items : null, $raw)]); exit; }
+  $state['merged'] = $run['id']; $state['merged_at'] = gmdate('c'); $saveState();
+} else {
+  // Nothing new waiting: start a run. Refreshes only when someone visits (no timer). If nobody came for
+  // days, look back far enough to cover the gap: cache age in days + 1, between 2 and 14.
+  $tried = "$dir/dld-latest.tried";
+  if (is_file($tried) && time() - filemtime($tried) < RETRY_AFTER) exit;
+  @touch($tried);
+  $days = $age === PHP_INT_MAX ? 14 : max(2, min(14, (int)ceil($age / 86400) + 1));
+  $input = ['daysBack' => $days, 'transactionGroup' => 'sales', 'sort' => 'TRANSACTION_NUMBER_DESC',
+            'maxItems' => 100, 'onlyNew' => true, 'stateName' => 'obelum-website'];
+  [$code, $j, $raw] = $api('POST', 'acts/' . ACTOR . '/runs?maxTotalChargeUsd=0.5', $input);
+  if ($code >= 200 && $code < 300) { $state['started'] = $j['data']['id'] ?? ''; $state['started_at'] = gmdate('c'); $saveState(); $note(true, ['step' => 'run started']); }
+  else $note(false, ['step' => 'start run', 'error' => $err($j, $raw)]);
   exit;
 }
 
@@ -118,4 +142,4 @@ $cur['source'] = 'Dubai Land Department open data (sales)';
 $tmp = "$cache.tmp";
 if (@file_put_contents($tmp, json_encode($cur, JSON_UNESCAPED_UNICODE)) !== false) @rename($tmp, $cache);
 @touch($cache);   // fresh for the next hour even when DLD had nothing new
-$note(true, ['new' => count($new)]);
+$note(true, ['step' => 'merged', 'new' => count($new)]);

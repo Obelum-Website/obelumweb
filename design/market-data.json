@@ -1,6 +1,6 @@
 {
  "page": "market-data",
- "updated": "2026-12-09T15:54:10.853Z",
+ "updated": "2026-12-09T15:59:40.569Z",
  "changes": {
   "section.phero a.pbtn.pbtn--line:nth-of-type(3)": {
    "_label": "“SERVICE CHARGES”",
@@ -276,6 +276,32 @@
   "section.phero div.pstats": {
    "_label": "“AED32.2B $8.76B USD Dubai gross sales, last month. 2,2…” (moved)",
    "translate": "0px -21px"
+  },
+  "_add:mxgb6pzw": {
+   "_after": "#mkt div.mtx__row:nth-of-type(31)",
+   "_html": "New text",
+   "_label": "New text box"
+  },
+  "_add:mxgb6y8y": {
+   "_into": "#mkt div.shell",
+   "_html": "To get more Market Data contact us.&nbsp;",
+   "_label": "New text box"
+  },
+  "#mkt p.obx-text.obx-mxgb6y8y": {
+   "_label": "“To get more Market Data contact us.”",
+   "max-width": "350px"
+  },
+  "_add:mxgbbf4b": {
+   "_after": "#mkt p.obx-text.obx-mxgb6y8y",
+   "_html": "(ROI, Yields, Sales prices, Rent prices, Mortgages, Service Charges).",
+   "_label": "New text box"
+  },
+  "#mkt p.obx-text.obx-mxgbbf4b": {
+   "_label": "“(Yields, Sales prices, Rent prices, Mortgages, Service…”",
+   "max-width": "560px",
+   "font-size": "15px",
+   "translate": "319px -27px",
+   "color": "#7A5938"
   }
  }
 }

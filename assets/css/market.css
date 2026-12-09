@@ -12,7 +12,9 @@
 .mkt__search:focus-within, .mkt__bar select:focus { border-color: #B39F74; outline: none; }
 .mkt__count, .mkt__note { margin: .4rem 0 1rem; font: 400 .82rem/1.5 var(--sans); color: #8E8B85; }
 .mkt__more { margin: 1.4rem auto 0; display: flex; }
-.mkt__table { border-top: 1px solid #D7D0C7; }
+/* Projects Status and Service charges sit in a box with lightly rounded corners, like DLD transactions (9 Dec 2026) */
+.mkt__table, .mkt__comms { border: 1px solid #D7D0C7; border-radius: 10px; overflow: hidden; background: #F7F5F1; }
+.mkt__table > :last-child, .mkt__comms > :last-child { border-bottom: 0; }
 .mrow { display: grid; grid-template-columns: minmax(14rem, 2.2fr) 1.1fr .9fr 1.2fr 1.1fr .8fr 1fr; gap: .8rem; align-items: center; padding: .85rem .4rem; border-bottom: 1px solid #E6E0D8; font: 400 .84rem/1.35 var(--sans); }
 .mrow--head { padding: .7rem .4rem; font: 600 .6rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #8E8B85; }
 .mrow:not(.mrow--head):hover { background: #fff; }
@@ -44,16 +46,23 @@
 .mrange__bar { position: relative; height: 10px; background: #E6E0D8; border-radius: 5px; }
 .mrange__bar i { position: absolute; top: 0; bottom: 0; background: #B39F74; border-radius: 5px; }
 .mcomm { border-bottom: 1px solid #E6E0D8; }
-.mcomm summary { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; padding: 1rem .4rem; cursor: pointer; list-style: none; }
+.mcomm summary { display: grid; grid-template-columns: auto 1fr auto; gap: .2rem 1rem; padding: 1rem .4rem; cursor: pointer; list-style: none; }
 .mcomm summary::-webkit-details-marker { display: none; }
+/* "+" left of the community name; turns into "−" when open (9 Dec 2026) */
+.mcomm__plus { grid-column: 1; grid-row: 1 / span 2; align-self: center; position: relative; width: 1.5rem; height: 1.5rem; border: 1px solid #B39F74; border-radius: 50%; }
+.mcomm__plus::before, .mcomm__plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: .6rem; height: 1.5px; background: #7A5938; transform: translate(-50%, -50%); }
+.mcomm__plus::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .2s; }
+.mcomm[open] .mcomm__plus::after { transform: translate(-50%, -50%) rotate(0deg); }
 .mcomm summary b { font: 400 1.1rem/1.2 var(--serif); }
-.mcomm summary small { grid-column: 1; font: 400 .76rem var(--sans); color: #8E8B85; }
-.mcomm__m { grid-column: 2; grid-row: 1 / span 2; align-self: center; font: 600 1.05rem var(--sans); color: #2D302F; }
+.mcomm summary small { grid-column: 2; font: 400 .76rem var(--sans); color: #8E8B85; }
+.mcomm__m { grid-column: 3; grid-row: 1 / span 2; align-self: center; font: 600 1.05rem var(--sans); color: #2D302F; }
 .mcomm__m small { font-size: .7rem; color: #8E8B85; }
 .mcomm[open] summary { background: #fff; }
 .mcomm ul { list-style: none; margin: 0; padding: 0 .4rem 1rem; background: #fff; }
 .mcomm li { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem .6rem; border-top: 1px solid #EFEBE5; font: 400 .86rem var(--sans); }
 .mcomm li small { display: block; font-size: .72rem; color: #8E8B85; }
+/* Projects Status column titles: same size as the DLD transactions titles on this page (13px, desktop) (9 Dec 2026) */
+@media (min-width: 60rem) { #mkt .mrow--head > span { font-size: 13px; } }
 @media (max-width: 60rem) {
   .mrow--head { display: none; }
   .mrow { grid-template-columns: 1fr 1fr; gap: .45rem 1rem; padding: 1rem .2rem; }

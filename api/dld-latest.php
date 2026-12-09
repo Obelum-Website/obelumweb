@@ -48,8 +48,11 @@ elseif (function_exists('litespeed_finish_request')) litespeed_finish_request();
 ignore_user_abort(true);
 set_time_limit(150);
 
+// Refreshes only when someone visits (no timer). If nobody came for days, look back far enough to
+// cover the gap: cache age in days + 1, between 2 and 14 (9 Dec 2026).
+$days = $age === PHP_INT_MAX ? 14 : max(2, min(14, (int)ceil($age / 86400) + 1));
 $input = [
-  'daysBack' => 2, 'transactionGroup' => 'sales', 'sort' => 'TRANSACTION_NUMBER_DESC',
+  'daysBack' => $days, 'transactionGroup' => 'sales', 'sort' => 'TRANSACTION_NUMBER_DESC',
   'maxItems' => 300, 'onlyNew' => true, 'stateName' => 'obelum-website',
 ];
 $url = 'https://api.apify.com/v2/acts/data_daemon~dubai-property-transactions/run-sync-get-dataset-items'

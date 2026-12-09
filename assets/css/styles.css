@@ -3967,7 +3967,7 @@ header.site-header button.burger span:not(#_o):not(#_o):not(#_o) { background-co
 .building-list__item[aria-selected="true"] .building-list__name { color: var(--gold); }
 
 /* DLD transactions box (6 Dec 2026): Market Data, Sell, Projects. 15 rows show, the rest scroll. */
-.mtx { border: 1px solid #D7D0C7; max-height: calc(2.6rem + 15 * 3.45rem); overflow-y: auto; overscroll-behavior: contain; background: #F7F5F1; scrollbar-width: thin; scrollbar-color: #B39F74 #E6E0D8; }
+.mtx { border: 1px solid #D7D0C7; border-radius: 10px; max-height: calc(2.6rem + 15 * 3.45rem); overflow-y: auto; overscroll-behavior: contain; background: #F7F5F1; scrollbar-width: thin; scrollbar-color: #B39F74 #E6E0D8; }
 .mtx::-webkit-scrollbar { width: 8px; }
 .mtx::-webkit-scrollbar-track { background: #E6E0D8; }
 .mtx::-webkit-scrollbar-thumb { background: #B39F74; }

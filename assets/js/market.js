@@ -94,7 +94,7 @@
     g.sort((a, b) => b.ps.length - a.ps.length || a.a.localeCompare(b.a));
     $('[data-comms]', root).innerHTML = g.length ? g.map((x) => `
       <details class="mcomm"${q ? ' open' : ''}>
-        <summary><b>${esc(x.a)}</b><small>${esc(x.r)} · ${x.ps.length} ${x.ps.length === 1 ? 'building' : 'buildings'}</small><span class="mcomm__m"><small>Avg </small>${x.m.toFixed(1).replace(/\.0$/, '')}<small> AED/sq ft</small></span></summary>
+        <summary><i class="mcomm__plus" aria-hidden="true"></i><b>${esc(x.a)}</b><small>${esc(x.r)} · ${x.ps.length} ${x.ps.length === 1 ? 'building' : 'buildings'}</small><span class="mcomm__m"><small>Avg </small>${x.m.toFixed(1).replace(/\.0$/, '')}<small> AED/sq ft</small></span></summary>
         <ul>${x.ps.map((p) => `<li><span>${esc(p.n)}<small>${esc(p.dv || '')}${p.ss === 'Out of Stock' ? ' · sold out' : ''}</small></span><b>${p.sc}<small> AED/sq ft</small></b></li>`).join('')}</ul>
       </details>`).join('') : '<p class="mdet__empty">No building matches.</p>';
   }

@@ -1,8 +1,8 @@
 <?php
 // GET /api/dld-latest on Hostinger: the 50 latest DLD sales for the DLD transactions lists (7 Dec 2026).
 //
-// Answers at once from our stored copy. When that copy is more than an hour old, the first visitor
-// after that (any page) also starts a refresh, which runs AFTER the answer has gone, so no visitor
+// Answers at once from our stored copy. When that copy is more than 8 hours old, the first visitor
+// after that (Home, Projects, Market Data or Sell) also starts a refresh, which runs AFTER the answer has gone, so no visitor
 // waits. A refresh asks DLD's open data, through the Apify actor data_daemon/dubai-property-transactions,
 // for sales registered since the last refresh only ("only new" mode), so each sale is paid for once
 // (US$0.002 a sale on Apify's free plan; about 300-400 sales a working day). New sales are merged in
@@ -19,7 +19,7 @@ $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 if (in_array($origin, $ALLOWED_ORIGINS, true)) { header('Access-Control-Allow-Origin: ' . $origin); header('Vary: Origin'); }
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') { http_response_code(405); echo '{"error":"Use GET."}'; exit; }
 
-const MAX_AGE = 3600;          // refresh at most once an hour
+const MAX_AGE = 28800;         // refresh at most every 8 hours, and only when someone visits (Nico, 9 Dec 2026)
 const RETRY_AFTER = 900;       // after a failed refresh, wait 15 minutes before trying again
 const KEEP = 50;
 

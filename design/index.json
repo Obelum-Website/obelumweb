@@ -1,9 +1,9 @@
 {
  "page": "index",
- "updated": "2026-11-28T19:55:28.450Z",
+ "updated": "2026-12-09T13:32:32.584Z",
  "changes": {
   "section.hero h1.hero__title": {
-   "_label": "“Decision making is easy when value is clear.”",
+   "_label": "“Decision making is easy when value is clear.” (moved)",
    "margin-bottom": "21px",
    "text-align": "left",
    "text-align-last": "left",
@@ -13,13 +13,15 @@
    "font-size": "56px",
    "letter-spacing": "0.02em",
    "line-height": "1.26",
-   "font-family": "\"Gilda Display\", Georgia, serif"
+   "font-family": "\"Gilda Display\", Georgia, serif",
+   "translate": "0px -37px"
   },
   "section.hero p.hero__eyebrow": {
-   "_label": "“A CURATED SELECTION”",
+   "_label": "“A CURATED SELECTION” (moved)",
    "margin-bottom": "0px",
    "font-weight": "400",
-   "font-size": "12px"
+   "font-size": "12px",
+   "translate": "0px -50px"
   },
   "section.hero": {
    "_label": "Section section.hero",
@@ -454,10 +456,11 @@
    "font-size": "18px",
    "margin-bottom": "0px",
    "border-color": "rgba(142,139,133,0.1)",
-   "_label": "“AI search Describe what you are looking for”",
+   "_label": "“AI search Describe what you are looking for” (moved)",
    "backdrop-filter": "blur(3px)",
    "-webkit-backdrop-filter": "blur(3px)",
-   "background-color": "rgba(142,139,133,0.05)"
+   "background-color": "rgba(142,139,133,0.05)",
+   "translate": "0px -47px"
   },
   "section.hero button.psearch__go": {
    "_label": "<button>",
@@ -566,6 +569,10 @@
   "#listings h2.statement__title > span": {
    "display": "none",
    "_label": "Deleted: “Real Estate.”"
+  },
+  "section.hero div.psearch__filters": {
+   "_label": "“LOCATION TYPE Any Apartment Villa Townhouse Penthouse …” (moved)",
+   "translate": "0px -40px"
   }
  }
 }

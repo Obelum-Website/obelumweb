@@ -1,8 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&display=swap");
 /* Written by the Obelum design panel (?edit) for index.html. Do not edit by hand: change it in the panel and Save. */
-@media (min-width: 60rem) { section.hero h1.hero__title:not(#_o):not(#_o) { margin-bottom: 21px !important; text-align: left !important; text-align-last: left !important; justify-self: start !important; max-width: 730px !important; margin-top: 7px !important; font-size: 56px !important; letter-spacing: 0.02em !important; line-height: 1.26 !important; } }
+@media (min-width: 60rem) { section.hero h1.hero__title:not(#_o):not(#_o) { margin-bottom: 21px !important; text-align: left !important; text-align-last: left !important; justify-self: start !important; max-width: 730px !important; margin-top: 7px !important; font-size: 56px !important; letter-spacing: 0.02em !important; line-height: 1.26 !important; translate: 0px -37px !important; } }
 section.hero h1.hero__title:not(#_o):not(#_o) { font-family: "Gilda Display", Georgia, serif !important; }
-@media (min-width: 60rem) { section.hero p.hero__eyebrow:not(#_o):not(#_o) { margin-bottom: 0px !important; font-size: 12px !important; } }
+@media (min-width: 60rem) { section.hero p.hero__eyebrow:not(#_o):not(#_o) { margin-bottom: 0px !important; font-size: 12px !important; translate: 0px -50px !important; } }
 section.hero p.hero__eyebrow:not(#_o):not(#_o) { font-weight: 400 !important; }
 section.hero img.hero__slide:not(#_o):not(#_o) { opacity: 1 !important; }
 @media (min-width: 60rem) { section.hero:not(#_o):not(#_o) { padding-block: 114px !important; } }
@@ -88,6 +88,7 @@ section.signup input.signup__input:not(#_o):not(#_o) { background-color: rgba(0,
 header.site-header img.wordmark__img:not(#_o):not(#_o) { opacity: 0.75 !important; }
 @media (min-width: 60rem) { #listings span.statement__rule:not(#_o):not(#_o) { margin-bottom: -61px !important; margin-top: 57px !important; } }
 @media (min-width: 60rem) { #listings div.psearch-latest:nth-of-type(1) > div.shell.psearch-latest__head > div.psearch-latest__nav:not(#_o):not(#_o) { margin-top: 0px !important; } }
+@media (min-width: 60rem) { section.dld-row div.mtx:not(#_o):not(#_o) { margin-top: 0px !important; } }
 @media (min-width: 60rem) { #listings div.psearch-latest:nth-of-type(2) > div.shell.psearch-latest__head > div.psearch-latest__nav:not(#_o):not(#_o) { margin-top: 0px !important; } }
 @media (min-width: 60rem) { #listings div.psearch-latest:nth-of-type(3) > div.shell.psearch-latest__head > div.psearch-latest__nav:not(#_o):not(#_o) { margin-top: 0px !important; } }
 @media (min-width: 60rem) { #listings div.psearch-latest:nth-of-type(4) > div.shell.psearch-latest__head > div.psearch-latest__nav:not(#_o):not(#_o) { margin-top: 0px !important; } }
@@ -110,7 +111,7 @@ section.hero label.psearch__field:nth-of-type(2):not(#_o):not(#_o) { background-
 section.hero label.psearch__field:nth-of-type(3):not(#_o):not(#_o) { background-color: rgba(45, 48, 47, 0.6) !important; border-color: rgba(179, 159, 116, 0.25) !important; }
 section.hero label.psearch__field:nth-of-type(4):not(#_o):not(#_o) { background-color: rgba(45, 48, 47, 0.6) !important; border-color: rgba(179, 159, 116, 0.25) !important; }
 section.hero label.psearch__field:nth-of-type(5):not(#_o):not(#_o) { background-color: rgba(45, 48, 47, 0.6) !important; border-color: rgba(179, 159, 116, 0.25) !important; }
-@media (min-width: 60rem) { section.hero label.psearch__ai:not(#_o):not(#_o) { font-size: 18px !important; margin-bottom: 0px !important; } }
+@media (min-width: 60rem) { section.hero label.psearch__ai:not(#_o):not(#_o) { font-size: 18px !important; margin-bottom: 0px !important; translate: 0px -47px !important; } }
 section.hero label.psearch__ai:not(#_o):not(#_o) { border-color: rgba(142, 139, 133, 0.1) !important; backdrop-filter: blur(3px) !important; background-color: rgba(142, 139, 133, 0.05) !important; }
 section.hero button.psearch__go:not(#_o):not(#_o) { color: rgb(45, 48, 47) !important; opacity: 0.6 !important; }
 section.hero button.psearch__go > svg:not(#_o):not(#_o) { opacity: 0.9 !important; color: rgb(45, 48, 47) !important; }
@@ -136,3 +137,4 @@ section.hero button.psearch__mic:not(#_o):not(#_o) { border-color: rgba(255, 255
 @media (min-width: 60rem) { #listings div.psearch-latest:nth-of-type(1):not(#_o):not(#_o) { translate: 0px 23px !important; } }
 @media (min-width: 60rem) { #valuation legend.intents__legend:not(#_o):not(#_o) { font-size: 14px !important; } }
 #listings h2.statement__title > span:not(#_o):not(#_o) { display: none !important; }
+@media (min-width: 60rem) { section.hero div.psearch__filters:not(#_o):not(#_o) { translate: 0px -40px !important; } }

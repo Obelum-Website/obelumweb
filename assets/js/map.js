@@ -1161,7 +1161,8 @@
     if (!map || !cluster) return;
     const ct = map.getContainer();
     const far = !!commLayer && map.getZoom() < PIN_ZOOM && !F.reg.size && !F.area.size; // a chosen emirate or district shows its pins at any zoom
-    const show = F.pins && !far;
+    // 9 Dec 2026: pins (grouped with their counts) show at every zoom, so the map never looks empty from far away.
+    const show = F.pins;
     if (show && !map.hasLayer(cluster)) map.addLayer(cluster);
     if (!show && map.hasLayer(cluster)) map.removeLayer(cluster);
     ct.classList.toggle('mcomm-far', far);
@@ -1180,7 +1181,7 @@
       });
       ct.appendChild(hint);
     }
-    hint.hidden = hintDone || !(F.pins && far);
+    hint.hidden = true; // no longer needed: the pins show at every zoom (9 Dec 2026)
     placeMid(hint, ct);
   }
   // The middle of the part of the map you can see: on desktop the side list covers the map's right side (30 Nov 2026).

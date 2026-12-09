@@ -1,6 +1,6 @@
 {
  "page": "market-data",
- "updated": "2026-12-09T13:18:44.993Z",
+ "updated": "2026-12-09T13:19:32.938Z",
  "changes": {
   "section.phero a.pbtn.pbtn--line:nth-of-type(3)": {
    "_label": "“SERVICE CHARGES”",
@@ -17,11 +17,13 @@
    "_html": "Every project we track, with its DLD registration, construction progress, prices by unit size and <br>service charges. From developers’ live price lists and the Dubai Land Department project register.",
    "_origText": "Every project we track, with its DLD registration, construction progress, prices by unit size and service charges. From developers’ live price lists and the Dubai Land Department project register.",
    "_newText": "Every project we track, with its DLD registration, construction progress, prices by unit size and service charges. From developers’ live price lists and the Dubai Land Department project register.",
-   "_label": "“Every project we track, with its DLD registration, con…” (moved)",
-   "translate": "0px 9px",
+   "_label": "“Every project we track, with its DLD registration, con…”",
+   "translate": "0px 15px",
    "text-align": "justify",
    "text-align-last": "justify",
-   "max-width": "950px"
+   "max-width": "950px",
+   "line-height": "1.58",
+   "letter-spacing": "0.005em"
   },
   "section.phero span.italic": {
    "_label": "“Data”",

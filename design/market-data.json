@@ -1,6 +1,6 @@
 {
  "page": "market-data",
- "updated": "2026-12-09T16:00:01.513Z",
+ "updated": "2026-12-09T16:09:43.401Z",
  "changes": {
   "section.phero a.pbtn.pbtn--line:nth-of-type(3)": {
    "_label": "“SERVICE CHARGES”",
@@ -219,9 +219,10 @@
    "_label": "“STATUS”"
   },
   "section.phero": {
-   "_label": "“DUBAI PROPERTY, BY THE NUMBERS Market Data. Every proj…” (group)",
+   "_label": "“DUBAI PROPERTY, BY THE NUMBERS Market Data. We track e…” (moved)",
    "padding-block": "100px",
-   "_itemGap": "0px"
+   "_itemGap": "0px",
+   "translate": "0px 12px"
   },
   "section.phero div.shell.phero__inner": {
    "_label": "“DUBAI PROPERTY, BY THE NUMBERS Market Data. Every proj…” (width)",

@@ -35,7 +35,7 @@ section.phero div.pstat:nth-of-type(3) > span.pstat__src:not(#_o):not(#_o) { col
 @media (min-width: 60rem) { #mkt div.mtx__row.mtx__row--head > span:nth-of-type(5):not(#_o):not(#_o) { font-size: 13px !important; } }
 @media (min-width: 60rem) { #mkt div.mtx__row.mtx__row--head > span:nth-of-type(6):not(#_o):not(#_o) { font-size: 13px !important; } }
 @media (min-width: 60rem) { #mkt div.mtx__row.mtx__row--head > span:nth-of-type(7):not(#_o):not(#_o) { font-size: 13px !important; } }
-@media (min-width: 60rem) { section.phero:not(#_o):not(#_o) { padding-block: 100px !important; } }
+@media (min-width: 60rem) { section.phero:not(#_o):not(#_o) { padding-block: 100px !important; translate: 0px 12px !important; } }
 @media (min-width: 60rem) { section.phero div.shell.phero__inner:not(#_o):not(#_o) { margin-top: 0px !important; translate: 0px 32px !important; max-width: 1440px !important; } }
 section.phero a.pbtn.pbtn--solid:not(#_o):not(#_o) { background-color: rgba(179, 159, 116, 0.4) !important; }
 @media (min-width: 60rem) { section.phero p.obx-text.obx-mxg5inzv:not(#_o):not(#_o) { text-align: center !important; text-align-last: center !important; justify-self: center !important; font-size: 22px !important; translate: 0px -16px !important; } }

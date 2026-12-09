@@ -15,8 +15,8 @@ section.phero div.pstat.pstat--sales > span.pstat__text:not(#_o):not(#_o) { colo
 section.phero div.pstat.pstat--sales > span.pstat__src:not(#_o):not(#_o) { background-color: rgba(215, 208, 199, 0) !important; color: rgb(215, 208, 199) !important; display: none !important; }
 @media (min-width: 60rem) { section.phero div.pstat.pstat--sales > span.pstat__big:not(#_o):not(#_o) { text-align: center !important; text-align-last: center !important; justify-self: center !important; } }
 @media (min-width: 60rem) { section.phero div.pstat:nth-of-type(2) > span.pstat__big:not(#_o):not(#_o) { text-align: center !important; text-align-last: center !important; justify-self: center !important; } }
-@media (min-width: 60rem) { section.phero div.pstat:nth-of-type(3) > span.pstat__big:not(#_o):not(#_o) { text-align: center !important; text-align-last: center !important; justify-self: center !important; } }
-@media (min-width: 60rem) { section.phero div.pstat:nth-of-type(5) > span.pstat__big:not(#_o):not(#_o) { text-align: center !important; text-align-last: center !important; justify-self: center !important; } }
+@media (min-width: 60rem) { section.phero div.pstat:nth-of-type(3) > span.pstat__big:not(#_o):not(#_o) { text-align: left !important; text-align-last: left !important; justify-self: start !important; } }
+@media (min-width: 60rem) { section.phero div.pstat:nth-of-type(5) > span.pstat__big:not(#_o):not(#_o) { text-align: left !important; text-align-last: left !important; justify-self: start !important; } }
 @media (min-width: 60rem) { section.phero div.pstat:nth-of-type(2) > span.pstat__text:not(#_o):not(#_o) { text-align: center !important; text-align-last: center !important; justify-self: center !important; } }
 section.phero div.pstat:nth-of-type(2) > span.pstat__text:not(#_o):not(#_o) { color: rgb(247, 245, 241) !important; }
 @media (min-width: 60rem) { section.phero p.obx-text.obx-mxbtvthg:not(#_o):not(#_o) { text-align: center !important; text-align-last: center !important; justify-self: center !important; } }

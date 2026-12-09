@@ -30,6 +30,17 @@ if (!is_dir($dir)) @mkdir($dir, 0700, true);
 $cache = "$dir/dld-latest.json";
 $seed = dirname(__DIR__) . '/data/dld-latest.json';   // the copy shipped with the website
 
+// GET /api/dld-latest?status=1: is the refresh set up, and how did the last try go (9 Dec 2026).
+// Says only whether a token is present, never the token itself.
+if (isset($_GET['status'])) {
+  $tok = defined('OBELUM_APIFY_TOKEN') ? OBELUM_APIFY_TOKEN : getenv('OBELUM_APIFY_TOKEN');
+  $mins = fn($f) => is_file($f) ? (int)round((time() - filemtime($f)) / 60) : null;
+  echo json_encode(['secrets_file' => is_file($secrets), 'token_set' => (bool)$tok,
+    'token_looks_right' => (bool)$tok && strpos((string)$tok, 'apify_api_') === 0 && strlen((string)$tok) > 30,
+    'cache_age_min' => $mins($cache), 'last_try_min_ago' => $mins("$dir/dld-latest.tried"),
+    'last_result' => json_decode((string)@file_get_contents("$dir/dld-latest.status"), true)]);
+  exit;
+}
 $body = @file_get_contents($cache);
 if (!$body || !json_decode($body)) $body = (string)@file_get_contents($seed);
 $age = is_file($cache) ? time() - filemtime($cache) : PHP_INT_MAX;
@@ -62,7 +73,12 @@ curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CU
   CURLOPT_HTTPHEADER => ['Content-Type: application/json'], CURLOPT_POSTFIELDS => json_encode($input)]);
 $res = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
 $items = ($code >= 200 && $code < 300) ? json_decode((string)$res, true) : null;
-if (!is_array($items)) exit;   // keep the stored copy; try again after RETRY_AFTER
+$note = function ($ok, $extra = []) use ($dir, $code) { @file_put_contents("$dir/dld-latest.status", json_encode(['at' => gmdate('c'), 'ok' => $ok, 'http' => $code] + $extra)); };
+if (!is_array($items)) {   // keep the stored copy; try again after RETRY_AFTER
+  $e = json_decode((string)$res, true);
+  $note(false, ['error' => substr((string)($e['error']['type'] ?? '') . ' ' . ($e['error']['message'] ?? ($res === false ? 'no answer from Apify' : '')), 0, 200)]);
+  exit;
+}
 
 // Developer names: matched by project name against our own project list.
 $norm = fn($s) => preg_replace('/[^a-z0-9]/', '', strtolower((string)$s));
@@ -102,3 +118,4 @@ $cur['source'] = 'Dubai Land Department open data (sales)';
 $tmp = "$cache.tmp";
 if (@file_put_contents($tmp, json_encode($cur, JSON_UNESCAPED_UNICODE)) !== false) @rename($tmp, $cache);
 @touch($cache);   // fresh for the next hour even when DLD had nothing new
+$note(true, ['new' => count($new)]);

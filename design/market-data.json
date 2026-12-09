@@ -1,6 +1,6 @@
 {
  "page": "market-data",
- "updated": "2026-12-09T13:20:35.472Z",
+ "updated": "2026-12-09T15:41:59.713Z",
  "changes": {
   "section.phero a.pbtn.pbtn--line:nth-of-type(3)": {
    "_label": "“SERVICE CHARGES”",
@@ -14,16 +14,17 @@
   },
   "section.phero p.phero__lede": {
    "_origHtml": "Every project we track, with its DLD registration, construction progress, prices by unit size and service charges. <br>From developers’ live price lists and the Dubai Land Department project register.",
-   "_html": "Every project we track, with its DLD registration, construction progress, prices by unit size and <br>service charges. From developers’ live price lists and the Dubai Land Department project register.",
+   "_html": "We track every project through the DLD registration, construction progress, prices by unit size and service charges. From developers’ live price lists and the Dubai Land Department project register.&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;",
    "_origText": "Every project we track, with its DLD registration, construction progress, prices by unit size and service charges. From developers’ live price lists and the Dubai Land Department project register.",
-   "_newText": "Every project we track, with its DLD registration, construction progress, prices by unit size and service charges. From developers’ live price lists and the Dubai Land Department project register.",
-   "_label": "“Every project we track, with its DLD registration, con…”",
-   "translate": "0px 15px",
+   "_newText": "We track every project through the DLD registration, construction progress, prices by unit size and service charges. From developers’ live price lists and the Dubai Land Department project register.",
+   "_label": "“We track every project through the DLD registration, c…”",
+   "translate": "17px 15px",
    "text-align": "justify",
    "text-align-last": "justify",
-   "max-width": "950px",
+   "max-width": "500px",
    "line-height": "1.58",
-   "letter-spacing": "0.005em"
+   "letter-spacing": "-0.005em",
+   "padding": "0px"
   },
   "section.phero span.italic": {
    "_label": "“Data”",

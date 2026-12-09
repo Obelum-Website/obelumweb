@@ -1,6 +1,6 @@
 {
  "page": "market-data",
- "updated": "2026-12-09T15:43:54.062Z",
+ "updated": "2026-12-09T15:54:10.853Z",
  "changes": {
   "section.phero a.pbtn.pbtn--line:nth-of-type(3)": {
    "_label": "“SERVICE CHARGES”",
@@ -10,7 +10,7 @@
   },
   "section.phero div.phero__actions": {
    "_label": "“DLD TRANSACTIONS PROJECTS STATUS SERVICE CHARGES” (moved)",
-   "translate": "0px 38px"
+   "translate": "0px 30px"
   },
   "section.phero p.phero__lede": {
    "_origHtml": "Every project we track, with its DLD registration, construction progress, prices by unit size and service charges. <br>From developers’ live price lists and the Dubai Land Department project register.",
@@ -272,6 +272,10 @@
   "section.signup div.signup__control": {
    "_label": "<div> (moved)",
    "translate": "0px 13px"
+  },
+  "section.phero div.pstats": {
+   "_label": "“AED32.2B $8.76B USD Dubai gross sales, last month. 2,2…” (moved)",
+   "translate": "0px -21px"
   }
  }
 }

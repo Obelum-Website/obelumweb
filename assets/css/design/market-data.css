@@ -1,7 +1,7 @@
 /* Written by the Obelum design panel (?edit) for market-data.html. Do not edit by hand: change it in the panel and Save. */
 @media (min-width: 60rem) { section.phero a.pbtn.pbtn--line:nth-of-type(3):not(#_o):not(#_o) { translate: 0px !important; } }
 section.phero a.pbtn.pbtn--line:nth-of-type(3):not(#_o):not(#_o) { background-color: rgba(215, 208, 199, 0.2) !important; color: rgb(255, 255, 255) !important; }
-@media (min-width: 60rem) { section.phero div.phero__actions:not(#_o):not(#_o) { translate: 0px 38px !important; } }
+@media (min-width: 60rem) { section.phero div.phero__actions:not(#_o):not(#_o) { translate: 0px 30px !important; } }
 @media (min-width: 60rem) { section.phero p.phero__lede:not(#_o):not(#_o) { translate: 17px 15px !important; text-align: justify !important; text-align-last: justify !important; max-width: 500px !important; line-height: 1.58 !important; letter-spacing: -0.005em !important; padding: 0px !important; } }
 @media (min-width: 60rem) { section.phero span.italic:not(#_o):not(#_o) { translate: 0px 317px !important; } }
 section.phero span.italic:not(#_o):not(#_o) { border-radius: 26px !important; }
@@ -47,3 +47,4 @@ section.phero div.pstat:nth-of-type(4) > span.pstat__src:not(#_o):not(#_o) { col
 #mkt a.mkt__tab.mkt__tab--link:not(#_o):not(#_o) { border-color: rgba(122, 89, 56, 0.85) !important; }
 @media (min-width: 60rem) { #mkt a.mkt__tab.mkt__tab--link > svg:not(#_o):not(#_o) { font-size: 18px !important; } }
 @media (min-width: 60rem) { section.signup div.signup__control:not(#_o):not(#_o) { translate: 0px 13px !important; } }
+@media (min-width: 60rem) { section.phero div.pstats:not(#_o):not(#_o) { translate: 0px -21px !important; } }

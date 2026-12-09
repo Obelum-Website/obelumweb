@@ -431,6 +431,17 @@ window.ObelumMenus = (() => {
     zoomImgs.forEach((img) => { img.classList.add('kb'); io.observe(img); });
   }
 
+  /* --- Developer name tickers (Projects, Career): run only while on screen (9 Dec 2026).
+     They sit under a mask-image, so a running ticker kept the browser repainting even off screen
+     (about a fifth of a phone's CPU on Projects, per the speed test). */
+  const tickers = $$('.ag-marquee__track');
+  if (tickers.length && 'IntersectionObserver' in window) {
+    const tio = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { en.target.style.animationPlayState = en.isIntersecting ? 'running' : 'paused'; });
+    }, { rootMargin: '100px' });
+    tickers.forEach((t) => { t.style.animationPlayState = 'paused'; tio.observe(t); });
+  }
+
   const hero = $('.hero');
   if (hero) {
     const slides = $$('.hero__slide', hero);

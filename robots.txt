@@ -1,0 +1,27 @@
+# Obelum Properties — https://obelum.ae
+# Search engines and AI assistants are welcome to read and cite the public pages.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /grant
+Disallow: /login
+Disallow: /landing-central
+
+# AI crawlers and AI search (listed so nothing blocks them by default)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /grant
+Disallow: /login
+
+Sitemap: https://obelum.ae/sitemap.xml

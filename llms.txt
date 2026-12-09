@@ -1,0 +1,24 @@
+# Obelum Properties
+
+> Obelum Properties is a Dubai real estate brokerage (RERA ORN 65292, trade licence 1656005) at City Tower, Sheikh Zayed Road, Dubai. It helps buyers and investors with off-plan projects, secondary-market sales and rentals in Dubai, and also covers off-plan projects in Abu Dhabi and Ras Al Khaimah. The website combines developers' live price lists with Dubai Land Department (DLD) data so buyers can check projects themselves.
+
+Contact: hello@obelum.ae · +971 58 603 3881 (phone and WhatsApp) · Instagram @obelum.ae
+Languages: English and Spanish.
+
+## Main pages
+
+- [Home](https://obelum.ae/): overview, latest project launches, top developers and the most recent DLD-registered sales.
+- [Projects](https://obelum.ae/projects): search 1,200+ off-plan projects on sale in Dubai and the UAE by district, developer, price, payment plan, handover date, unit type and bedrooms; each project shows prices by unit size, payment plans, amenities, location and its DLD permit.
+- [Map (DIMeX, Dubai Investor Map & Estates eXplorer)](https://obelum.ae/map): every off-plan and ready project on a satellite map with the same filters.
+- [Market Data](https://obelum.ae/market-data): the latest DLD sale transactions, project status (DLD registration and construction progress), prices per sq ft and service charges by building and community.
+- [Guide](https://obelum.ae/guide): how buying off-plan in Dubai protects your money — DLD, RERA, escrow accounts, Oqood and title deeds — and how to check a project's status yourself.
+- [Sell](https://obelum.ae/sell): request a valuation of a Dubai property by building and unit number.
+- [Rent](https://obelum.ae/rent): rental brief for homes in Dubai.
+- [Contact](https://obelum.ae/contact) and [Career](https://obelum.ae/career).
+
+## Data and sources
+
+- Project details, prices and payment plans: developers' current price lists, updated regularly.
+- Sales transactions, project registration and construction progress: Dubai Land Department open data and registry; Abu Dhabi progress from ADREC/ADGM.
+- Service charges: as published by each developer, in AED per sq ft per year.
+- Prices are in AED unless stated. Figures are informational and not an offer; availability changes daily.

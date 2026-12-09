@@ -7,13 +7,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Obelum Properties — Dubai Real Estate, Measured</title>
 <meta name="description" content="Find somewhere that feels like yours. Thoughtfully connecting you with homes to rent, buy and invest in across Dubai.">
+<link rel="canonical" href="https://obelum.ae/">
 <meta name="theme-color" content="#2D302F">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Obelum Properties">
 <meta property="og:title" content="OBELUM Properties.">
+<meta property="og:url" content="https://obelum.ae/">
 <meta property="og:description" content="Discover Dubai Real Estate communities and properties.">
-<meta property="og:image" content="assets/img/hero.webp">
+<meta property="og:image" content="https://obelum.ae/assets/img/hero.webp">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="assets/img/favicon-circle.svg?v=4" type="image/svg+xml">
@@ -41,19 +43,77 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "RealEstateAgent",
-  "name": "Obelum Properties",
-  "url": "https://obelum.ae/",
-  "email": "hello@obelum.ae",
-  "telephone": "+971586033881",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "City Tower, Sheikh Zayed Road",
-    "addressLocality": "Dubai",
-    "addressCountry": "AE"
-  },
-  "areaServed": "Dubai, United Arab Emirates",
-  "slogan": "The land and the analysis."
+  "@graph": [
+    {
+      "@type": "RealEstateAgent",
+      "@id": "https://obelum.ae/#org",
+      "name": "Obelum Properties",
+      "alternateName": "OBELUM Properties",
+      "url": "https://obelum.ae/",
+      "logo": "https://obelum.ae/assets/img/obelum-logo.png",
+      "image": "https://obelum.ae/assets/img/hero.webp",
+      "description": "Dubai real estate brokerage for off-plan projects, secondary sales and rentals, with live developer price lists and Dubai Land Department data.",
+      "email": "hello@obelum.ae",
+      "telephone": "+971586033881",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "City Tower, Sheikh Zayed Road",
+        "addressLocality": "Dubai",
+        "addressCountry": "AE"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Dubai"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Abu Dhabi"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Ras Al Khaimah"
+        }
+      ],
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "name": "RERA ORN",
+          "value": "65292"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Trade licence",
+          "value": "1656005"
+        }
+      ],
+      "knowsLanguage": [
+        "en",
+        "es"
+      ],
+      "knowsAbout": [
+        "Dubai off-plan property",
+        "Dubai property investment",
+        "Dubai Land Department transactions",
+        "Service charges in Dubai",
+        "Property valuation"
+      ],
+      "sameAs": [
+        "https://www.instagram.com/obelum.ae/"
+      ],
+      "slogan": "The land and the analysis."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://obelum.ae/#website",
+      "url": "https://obelum.ae/",
+      "name": "Obelum Properties",
+      "publisher": {
+        "@id": "https://obelum.ae/#org"
+      },
+      "inLanguage": "en"
+    }
+  ]
 }
 </script>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="auVqCmQj8tZX1C1GXdbG4Q" async></script>
@@ -812,7 +872,7 @@
 </a>
 
 <script src="assets/js/phone-codes.js?v=1" defer></script>
-<script src="assets/js/main.js?v=116" defer></script>
+<script src="assets/js/main.js?v=117" defer></script>
 <script src="assets/js/property-search.js?v=88" defer></script>
 <script src="assets/js/band.js?v=7" defer></script>
 <script src="assets/js/band-filters.js?v=35" defer></script>

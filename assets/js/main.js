@@ -1288,9 +1288,10 @@ window.ObelumMenus = (() => {
       const when = (t) => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
       const sqft = (m) => m * 10.7639;
       if (salesStat && d.sales30) {
-        salesStat.innerHTML = '<small class="pstat__cur">AED</small>' + big(d.sales30.aed);
+        // Formats as set in the design panel (9 Dec 2026): "AED 32.2B" and "$8.76B USD"
+        salesStat.innerHTML = '<small class="pstat__cur">AED</small>' + (d.sales30.aed >= 1e9 ? (d.sales30.aed / 1e9).toFixed(1) + 'B' : big(d.sales30.aed));
         const usd = document.querySelector('[data-stat="sales-usd"]');
-        if (usd) usd.textContent = 'USD ' + big(d.sales30.aed / 3.6725);   // the dirham's fixed peg
+        if (usd) usd.textContent = '$' + big(d.sales30.aed / 3.6725) + ' USD';   // the dirham's fixed peg
         const lab = document.querySelector('[data-stat="sales-label"]');
         const src = document.querySelector('[data-stat="sales-src"]');
         if (src) src.textContent = `DLD \u00b7 ${d.sales30.period} \u00b7 ${num(d.sales30.count)} sales`;

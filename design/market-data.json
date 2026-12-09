@@ -1,6 +1,6 @@
 {
  "page": "market-data",
- "updated": "2026-12-09T15:41:59.713Z",
+ "updated": "2026-12-09T15:42:52.047Z",
  "changes": {
   "section.phero a.pbtn.pbtn--line:nth-of-type(3)": {
    "_label": "“SERVICE CHARGES”",
@@ -259,6 +259,11 @@
    "_label": "“The 50 latest sales registered with the Dubai Land Dep…”",
    "font-size": "15px",
    "color": "#8E8B85"
+  },
+  "#mkt a.mkt__tab.mkt__tab--link": {
+   "_label": "“MAP”",
+   "font-size": "14px",
+   "border-color": "rgba(122,89,56,0.85)"
   }
  }
 }

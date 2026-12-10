@@ -132,7 +132,8 @@
   const INBOX = 'obelumgroup@gmail.com';
   const ENDPOINT = /(^|\.)obelum\.ae$|^localhost$/.test(location.hostname)
     ? '/api/send' : 'https://obelum.ae/api/send';
-  const PAGE = 'Central (landing page)';
+  // Each landing page names itself on <body data-lp-page>; Central is the default.
+  const PAGE = document.body.dataset.lpPage || 'Central (landing page)';
 
   const rules = {
     first: (v) => v.trim().length >= 1,

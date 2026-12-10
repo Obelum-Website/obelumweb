@@ -907,3 +907,55 @@ body.lp-noscroll { overflow: hidden; }
 @media (max-width: 47.99rem) {
   .lp-topband__text { font-size: calc(0.75rem * 1.15); }
 }
+
+/* ==========================================================================
+   Dubai South landing (landing-dubaisouth.html) — the few pieces Central
+   does not have. Everything else is shared.
+   ========================================================================== */
+/* Intro title above the lede */
+.lp-intro__title {
+  font: 400 clamp(1.7rem, 1.2rem + 1.8vw, 2.6rem)/1.15 var(--serif);
+  color: var(--ink);
+  margin-bottom: clamp(0.9rem, 1.8vw, 1.3rem);
+}
+/* Gallery followed by a line of prose */
+.lp-gallery .lp-prose { margin-top: clamp(1.75rem, 3vw, 2.5rem); }
+/* Card right after the enquiry section */
+.lp-block--after-cta { padding-top: clamp(3rem, 6vw, 5rem); }
+
+/* Four photos: four across, 2 × 2 on phones */
+@media (min-width: 40rem) { .lp-pics--4 { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 39.99rem) {
+  .lp-pics--4 img:first-child { grid-column: auto; aspect-ratio: 4 / 3; }
+}
+
+/* Size table with a "Starting from" price column */
+.lp-spec--price { max-width: 60rem; }
+.lp-spec--price div,
+.lp-spec--price .lp-spec__head {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.3fr);
+}
+.lp-spec--price .lp-spec__head span:nth-child(3),
+.lp-spec--price .lp-spec__head span:last-child { padding-left: 1.25rem; }
+.lp-spec--price .lp-spec__head span:nth-child(3) { padding-left: 1.25rem; }
+.lp-spec__price {
+  margin: 0; padding-left: 1.25rem;
+  border-left: 1px solid var(--timberwolf);
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.75rem;
+}
+.lp-spec__price .lp-amt { font-size: clamp(1rem, 0.9rem + 0.35vw, 1.2rem); white-space: nowrap; }
+@media (max-width: 39.99rem) {
+  .lp-spec--price div, .lp-spec--price .lp-spec__head { grid-template-columns: 1fr 1fr; }
+  .lp-spec--price .lp-spec__head span:last-child { display: none; }
+  .lp-spec__price { grid-column: 1 / -1; border-left: 0; padding-left: 0; }
+  .lp-spec__price:empty { display: none; }
+}
+
+/* "Interested in more details? Contact us" */
+.lp-more {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  text-align: center;
+  font: 400 clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem)/1.4 var(--serif);
+  color: var(--ink);
+}
+.lp-more .link { margin-left: 0.6rem; font-family: var(--sans); }

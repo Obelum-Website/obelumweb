@@ -210,6 +210,12 @@ window.ObelumMenus = (() => {
     const live = /(^|\.)obelum\.ae$/.test(location.hostname);
     login.action = 'https://' + (live ? 'crm' : 'preview-crm') + '.obelum.ae/auth/start.php';
     login.method = 'post';
+    // the CRM sends unregistered emails back here with ?s=notreg (the CEO and Admins are told about the request)
+    if (new URLSearchParams(location.search).get('s') === 'notreg') {
+      note.hidden = false; note.classList.add('is-error');
+      note.innerHTML = 'Your email is not registered yet. <a href="contact" style="color:inherit;text-decoration:underline">Contact us.</a>';
+      history.replaceState(null, '', location.pathname);
+    }
     login.addEventListener('submit', (e) => {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { e.preventDefault(); say('Please enter a valid email.', true); email.focus(); return; }
       say('Signing you in…');

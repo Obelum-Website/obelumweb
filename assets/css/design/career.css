@@ -19,7 +19,7 @@ section.ag-ltv span.ag-soon:not(#_o):not(#_o) { font-weight: 700 !important; }
 @media (min-width: 60rem) { #refer span.eyebrow:not(#_o):not(#_o) { margin-bottom: 21px !important; font-size: 15px !important; } }
 #refer span.eyebrow:not(#_o):not(#_o) { font-weight: 400 !important; }
 @media (min-width: 60rem) { section.ag-referfaq:not(#_o):not(#_o) { padding-block: 62px !important; } }
-@media (min-width: 60rem) { section.ag-calc:not(#_o):not(#_o) { padding-block: 255px !important; } }
+@media (min-width: 60rem) { section.ag-calc:not(#_o):not(#_o) { padding-block: 275px !important; } }
 @media (min-width: 60rem) { section.ag-calc div.ag-calc__devs.ag-calc__devs--top:not(#_o):not(#_o) { margin-top: -9px !important; padding: 0px !important; } }
 @media (min-width: 60rem) { section.ag-calc div.shell.ag-calc__grid:not(#_o):not(#_o) { margin-top: 0px !important; } }
 @media (min-width: 60rem) { #split:not(#_o):not(#_o) { padding-block: 178px !important; margin-bottom: -19px !important; } }

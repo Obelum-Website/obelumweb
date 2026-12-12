@@ -1,6 +1,6 @@
 {
  "page": "career",
- "updated": "2026-12-07T16:13:34.810Z",
+ "updated": "2026-12-12T14:51:44.017Z",
  "changes": {
   "section.phero div.ag-hero__copy": {
    "_label": "“CLOUD BROKERAGE Top performer Agents, Your own brokera…” (group)",
@@ -117,7 +117,7 @@
   },
   "section.ag-calc": {
    "_label": "Section section.ag-calc",
-   "padding-block": "240px",
+   "padding-block": "255px",
    "_itemGap": "0px"
   },
   "section.ag-calc div.ag-calc__devs.ag-calc__devs--top": {

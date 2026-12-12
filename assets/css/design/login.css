@@ -38,3 +38,9 @@ section.login__side div.login__fade:not(#_o):not(#_o) { backdrop-filter: none !i
 section.login__side p.login__pre-text > span.italic:not(#_o):not(#_o) { color: rgb(179, 159, 116) !important; }
 @media (min-width: 60rem) { section.login__side p.login__headline:not(#_o):not(#_o) { max-width: 620px !important; font-size: 39px !important; text-align: right !important; text-align-last: right !important; justify-self: end !important; line-height: 1.28 !important; translate: 0px 26px !important; } }
 @media (min-width: 60rem) { section.login__side div.login__stack:not(#_o):not(#_o) { translate: 0px -27px !important; } }
+
+/* Agents | Clients switch (12 Dec 2026) */
+.login__mode { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(0,0,0,.06); margin: 6px auto 4px; }
+.login__mode button { border: 0; background: transparent; padding: 7px 18px; border-radius: 999px; font: inherit; font-size: 13px; cursor: pointer; color: inherit; opacity: .7; }
+.login__mode button.is-on { background: var(--gold, #b39f74); color: #fff; opacity: 1; }
+.login__code { letter-spacing: 10px; font-size: 22px; text-align: center; }

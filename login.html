@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Same safety rules as the server sends, so the GitHub Pages preview (which cannot send headers) is protected too. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.ahrefs.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://obelum.ae https://analytics.ahrefs.com https://open.er-api.com https://api.github.com https://wsrv.nl; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://crm.obelum.ae https://preview-crm.obelum.ae; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.ahrefs.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://obelum.ae https://crm.obelum.ae https://preview-crm.obelum.ae https://analytics.ahrefs.com https://open.er-api.com https://api.github.com https://wsrv.nl; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://crm.obelum.ae https://preview-crm.obelum.ae; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Log in — Obelum Properties</title>
 <meta name="description" content="Properties for sale in Dubai, curated by Obelum. Submit your brief and an advisor will send a shortlist matched to your criteria.">
@@ -96,7 +96,21 @@
     <p class="login__headline">Your property journey, <br><span class="italic">all in one place.</span></p>
     <div class="login__card">
       <img class="login__logo" src="assets/img/obelum-logo.webp" alt="Obelum Properties" width="1748" height="498">
+      <div class="login__mode" role="tablist" aria-label="Who is signing in">
+        <button type="button" class="is-on" data-mode="agent" role="tab" aria-selected="true">Agents</button>
+        <button type="button" data-mode="client" role="tab" aria-selected="false">Clients</button>
+      </div>
       <h1 class="login__title" id="login-h">Log in with Email</h1>
+
+      <!-- Clients: the property selection their Obelum advisor sent them (email + 4-digit code) -->
+      <form class="login__form" data-client-login hidden novalidate>
+        <label class="login__label" for="client-email">Email</label>
+        <input class="login__input" id="client-email" name="email" type="email" autocomplete="email" placeholder="The email your advisor used" required>
+        <label class="login__label" for="client-code">Access code</label>
+        <input class="login__input login__code" id="client-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{4}" maxlength="4" placeholder="4 digits" required>
+        <button class="btn login__btn" type="submit">See my properties</button>
+        <p class="login__note" role="status" aria-live="polite" hidden data-client-note></p>
+      </form>
 
       <form class="login__form" data-login method="post" action="https://crm.obelum.ae/auth/start.php" novalidate>
         <label class="login__label" for="login-email">Email</label>
@@ -201,5 +215,6 @@
 
 <script src="assets/js/phone-codes.js?v=1" defer></script>
 <script src="assets/js/main.js?v=119" defer></script>
+<script src="assets/js/proposal.js?v=1" defer></script>
 </body>
 </html>

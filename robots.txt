@@ -5,6 +5,7 @@ Allow: /
 Disallow: /api/
 Disallow: /grant
 Disallow: /login
+Disallow: /proposal
 Disallow: /landing-central
 
 # AI crawlers and AI search (listed so nothing blocks them by default)
@@ -23,5 +24,6 @@ Allow: /
 Disallow: /api/
 Disallow: /grant
 Disallow: /login
+Disallow: /proposal
 
 Sitemap: https://obelum.ae/sitemap.xml

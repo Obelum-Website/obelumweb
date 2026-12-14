@@ -160,9 +160,26 @@
     return p.toString();
   }
 
+  /* Project names (14 Dec 2026). How well a typed name fits a project's name: 3 = the whole name,
+     2 = the typed words as one phrase inside it, 1 = every typed word somewhere in it, 0 = no.
+     Numbers must match a whole number ("Golf Gate 2" is not "Golf Gate 12"); words match the
+     start of a word in the name, or anywhere inside it from 4 letters on. */
+  const toks = (s) => norm(s).replace(/[^a-z0-9]+/g, ' ').trim();
+  const nameCache = new WeakMap();
+  function nameScore(p, q) {
+    let nn = nameCache.get(p); if (nn === undefined) { nn = toks(p.n); nameCache.set(p, nn); }
+    const qq = toks(q); if (!qq || !nn) return 0;
+    if (nn === qq) return 3;
+    if ((' ' + nn + ' ').includes(' ' + qq + ' ')) return 2;
+    const words = nn.split(' ');
+    const ok = qq.split(' ').every((w) => (/^\d+$/.test(w) ? words.includes(w) : words.some((x) => x.startsWith(w)) || (w.length >= 4 && nn.includes(w))));
+    return ok ? 1 : 0;
+  }
+
   function matches(p, f) {
     if (f.ids) return f.ids.has(String(p.id)); // a selection handed over from the map (Buy)
-    if (!f.sold && p.ss === 'Out of Stock') return false;
+    // A project asked for by name shows even when sold out (the card says "Sold out").
+    if (!f.sold && !f.name && p.ss === 'Out of Stock') return false;
     if (f.status && p.st !== f.status) return false;
     if (f.type && !p.t.includes(f.type)) return false;
     if (f.beds !== undefined) {
@@ -174,7 +191,7 @@
     if (f.pmin && !((p.p2 || p.p1) && (p.p2 || p.p1) >= Number(f.pmin))) return false;
     if (f.year && !(p.y && p.y <= Number(f.year))) return false;
     if (f.dev && !norm(p.dv).includes(norm(f.dev))) return false;
-    if (f.name) { const nn = norm(p.n); if (!norm(f.name).split(' ').every((w) => nn.includes(w))) return false; } // project name ("Peninsula")
+    if (f.name && !nameScore(p, f.name)) return false; // project name ("Peninsula", "Golf Gate 2")
     if (f.loc) {
       const hay = norm(`${p.a} ${p.r} ${p.n}`);
       if (!norm(f.loc).split(/\s*,\s*/).some((l) => l && hay.includes(l))) return false;
@@ -264,7 +281,29 @@
   const SPELL_RE = new RegExp(`\\b(${Object.keys(SPELLINGS).sort((a, b) => b.length - a.length).join('|')})\\b`, 'g');
   const fixSpelling = (t) => t.replace(SPELL_RE, (m) => SPELLINGS[m]);
 
+  /* Name first: when the words typed are a project's name, search that name and nothing else, so
+     "Royal Park" is not read as developer "Park", or "Marina Gate" as the area Dubai Marina.
+     Not when the words are exactly an area, alias or developer ("Damac Hills", "JVC", "Sobha"). */
+  const CONNECT = new Set('a an the of and at on in by de du la le al el one two three four five six'.split(' '));
+  function nameFirst(text, data) {
+    const q = toks(fixSpelling(norm(text))); if (!q) return null;
+    // Short names ("X11", "Me Do Re") only when typed in full.
+    if (!/[a-z]{3}/.test(q)) return data.projects.some((p) => nameScore(p, q) === 3) ? { name: q } : null;
+    if (ALIASES[q]) return null;
+    for (const p of data.projects) {
+      if ((p.a && toks(p.a) === q) || (p.r && toks(p.r) === q)) return null;
+      if (p.dv && (toks(p.dv) === q || toks(p.dv).replace(DEV_SUFFIX, '').trim() === q)) return null;
+    }
+    let best = 0;
+    for (const p of data.projects) { const s = nameScore(p, q); if (s > best) best = s; if (best === 3) break; }
+    if (best >= 2) return { name: q }; // the whole phrase sits in a project's name
+    // Every word in some name: only when none of them is a search word ("villa", "under", "ready").
+    if (best === 1 && q.split(' ').every((w) => CONNECT.has(w) || !KNOWN.has(w))) return { name: q };
+    return null;
+  }
+
   function localParse(text, data) {
+    if (data) { const nf = nameFirst(text, data); if (nf) return nf; }
     const t = ' ' + fixSpelling(norm(text).replace(/[^\w.,\s-]/g, ' ').replace(/\s+/g, ' ')) + ' ';
     const f = {};
 
@@ -1042,7 +1081,10 @@
         'handover': (a, b) => (a.y || 9999) - (b.y || 9999),
         'new': (a, b) => (b.u > a.u ? 1 : -1),
       }[s];
-      return by ? arr.slice().sort(by) : arr;
+      if (by) return arr.slice().sort(by);
+      // Searched by name: the closest name first ("Golf Gate 2" before "Golf Gate"), then what is still on sale.
+      if (state.f.name) return arr.slice().sort((a, b) => (nameScore(b, state.f.name) - nameScore(a, state.f.name)) || ((a.ss === 'Out of Stock') - (b.ss === 'Out of Stock')));
+      return arr;
     }
 
     function render() {

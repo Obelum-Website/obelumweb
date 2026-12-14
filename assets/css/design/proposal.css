@@ -35,3 +35,11 @@
 @media print { .site-header, .site-footer, .pp-tools, .pp-act, .pp-agent .btn { display: none !important; } .pp { padding-top: 10px; background: #fff; }
   .pp-card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; } .pp-ph { overflow: hidden; } .pp-ph img:not(:first-child) { display: none; } .pp-desc { display: none; } }
 .pp-tools .btn, .pp-agent .btn { font-size: 12px; padding: 8px 14px; }
+/* 14 Dec 2026: bulk deals list their units */
+.pp-units summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+.pp-ut { overflow-x: auto; max-height: 340px; overflow-y: auto; margin-top: 8px; border-radius: 12px; border: 1px solid var(--line, rgba(0,0,0,.1)); }
+.pp-ut table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.pp-ut th, .pp-ut td { padding: 7px 10px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line, rgba(0,0,0,.07)); }
+.pp-ut th { position: sticky; top: 0; background: var(--page, #f6f3ee); font-weight: 600; font-size: 12px; }
+.pp-ut td:last-child { font-weight: 600; }
+@media print { .pp-units { display: block; } .pp-ut { max-height: none; overflow: visible; } }

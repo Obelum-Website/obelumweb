@@ -56,6 +56,14 @@ RewriteRule ^buy(\.html)?/?$ /projects [R=301,L,NC]
 RewriteRule ^agents(\.html)?/?$ /career [R=301,L,NC]
 RewriteRule ^process(\.html)?/?$ /guide [R=301,L,NC]
 
+# Client proposals by name (14 Dec 2026): obelum.ae/proposal/jorgeperez shows proposal.html, which reads the name
+# from the address. The page's own files (CSS, JS, images) asked as /proposal/assets/… come from /assets/…, and a
+# site page asked under /proposal/ (e.g. /proposal/projects from a menu link) is sent to the real page.
+RewriteRule ^proposal/(assets/.+|favicon\.ico|manifest\.webmanifest|sw\.js)$ /$1 [L,NC]
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^proposal/([a-z0-9-]+)/?$ /$1 [R=302,L,NC]
+RewriteRule ^proposal/([a-z0-9]{2,40})/?$ /proposal.html [L,NC]
+
 # Clean URLs: /projects serves projects.html, and /projects.html redirects to /projects.
 RewriteCond %{THE_REQUEST} \s/([^.?\s]+)\.html[\s?] [NC]
 RewriteRule ^ /%1 [R=301,L]

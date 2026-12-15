@@ -1349,7 +1349,7 @@
         const lay = $('[data-map-layers]', tools); tools.insertBefore(b3, lay ? lay.nextSibling : null);
         const ctx3 = { lmap: map, list: () => shownList, base: () => F.base, pinsOn: () => F.pins, pinHTML, tipHTML, open };
         const need3d = () => window.ObelumMap3D ? Promise.resolve() : new Promise((res, rej) => {
-          const s = document.createElement('script'); s.src = SELF.replace(/map\.js(\?.*)?$/, 'map3d.js?v=9') || 'assets/js/map3d.js?v=1';
+          const s = document.createElement('script'); s.src = SELF.replace(/map\.js(\?.*)?$/, 'map3d.js?v=10') || 'assets/js/map3d.js?v=1';
           s.onload = res; s.onerror = rej; document.head.appendChild(s);
         });
         const set3d = (on) => { b3.setAttribute('aria-pressed', on ? 'true' : 'false'); $('.mapapp').classList.toggle('is-3d', on); };

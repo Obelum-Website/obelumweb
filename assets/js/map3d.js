@@ -215,8 +215,10 @@
     // The area drawn: the map window, up to ~3 km around the middle (far-off shadows are too small to matter).
     const c = gl.getCenter(), b = gl.getBounds(), R = Math.min(6000, 1600 * Math.pow(2, 16 - gl.getZoom()));
     const kx = 111320 * Math.cos(c.lat * Math.PI / 180), ky = 110540;
-    const w = Math.max(b.getWest(), c.lng - R / kx), e = Math.min(b.getEast(), c.lng + R / kx);
-    const so = Math.max(b.getSouth(), c.lat - R / ky), n = Math.min(b.getNorth(), c.lat + R / ky);
+    // A margin past the window's edges, so no straight shadow edge shows on screen.
+    const px = (b.getEast() - b.getWest()) * 0.35, py = (b.getNorth() - b.getSouth()) * 0.35;
+    const w = Math.max(b.getWest() - px, c.lng - R / kx), e = Math.min(b.getEast() + px, c.lng + R / kx);
+    const so = Math.max(b.getSouth() - py, c.lat - R / ky), n = Math.min(b.getNorth() + py, c.lat + R / ky);
     if (!(e > w && n > so)) return;
     // About 1.5 m a pixel, at most 2048 pixels a side (quicker while the sun slider moves).
     const W = Math.max(256, Math.min(2048, Math.round((e - w) * kx / 1.5))), H = Math.max(256, Math.min(2048, Math.round((n - so) * ky / 1.5)));

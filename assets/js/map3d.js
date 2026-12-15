@@ -190,11 +190,12 @@
   }
   // The shadow picture is put in as a new layer each time: MapLibre 5 does not redraw an image source
   // after updateImage when its size changes (tested 15 Dec 2026).
-  function setShadow(url, coords) {
+  // A canvas source (no picture file to encode, so the sun slider stays quick).
+  function setShadow(cv, coords) {
     if (gl.getLayer('shadow3')) gl.removeLayer('shadow3');
     if (gl.getSource('s3')) gl.removeSource('s3');
-    if (!url) return;
-    gl.addSource('s3', { type: 'image', url, coordinates: coords });
+    if (!cv) return;
+    gl.addSource('s3', { type: 'canvas', canvas: cv, coordinates: coords, animate: false });
     gl.addLayer({ id: 'shadow3', type: 'raster', source: 's3', paint: { 'raster-opacity': 0.36, 'raster-fade-duration': 0, 'raster-resampling': 'linear' } }, bLayer() || undefined);
   }
   const mercY = (lat) => Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
@@ -220,7 +221,7 @@
     // About 1.5 m a pixel, at most 2048 pixels a side (quicker while the sun slider moves).
     const W = Math.max(256, Math.min(2048, Math.round((e - w) * kx / 1.5))), H = Math.max(256, Math.min(2048, Math.round((n - so) * ky / 1.5)));
     const yN = mercY(n), yS = mercY(so);
-    shCanvas = shCanvas || document.createElement('canvas'); shCanvas.width = W; shCanvas.height = H;
+    shCanvas = document.createElement('canvas'); shCanvas.width = W; shCanvas.height = H; // a new one each time (the old one stays with the layer being replaced)
     const g = shCanvas.getContext('2d'); g.clearRect(0, 0, W, H); g.fillStyle = '#141311';
     const X = (lng) => (lng - w) / (e - w) * W, Y = (lat) => (yN - mercY(lat)) / (yN - yS) * H;
     const tanA = Math.tan(s.alt), dir = s.toward * Math.PI / 180 + Math.PI; // shadows point away from the sun
@@ -241,7 +242,7 @@
       }
     }
     g.fill('nonzero'); // overlapping shadows stay one even shade
-    setShadow(shCanvas.toDataURL('image/png'), [[w, n], [e, n], [e, so], [w, so]]);
+    setShadow(shCanvas, [[w, n], [e, n], [e, so], [w, so]]);
   }
 
   /* ---------------------------------------------------- nearby places (15 Dec 2026) */

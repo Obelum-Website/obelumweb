@@ -166,6 +166,7 @@
     });
     gl.addControl(new maplibregl.NavigationControl({ visualizePitch: true, showZoom: true }), 'bottom-right');
     gl.on('style.load', () => { tuneStyle(); addPins(); });
+    gl.on('error', (e) => { if (window.console) console.warn('3D map:', e && e.error ? e.error.message : e); });
     gl.on('sourcedata', (e) => { if (e.sourceId === 'p3' && e.isSourceLoaded) drawPins(); });
     gl.on('moveend', () => { drawPins(); syncBack(); });
     gl.on('zoomend', drawPins);
@@ -208,8 +209,8 @@
   function setBase(b) {
     if (!gl || b === base) return;
     base = b; clearPins();
-    gl.setStyle(styleFor(b)); // style.load adds the pins again
+    gl.setStyle(styleFor(b), { diff: false }); // a full reload, so style.load fires and adds the pins again
   }
 
-  window.ObelumMap3D = { enter, exit, update, setBase, isOn: () => active, refresh: () => drawPins() };
+  window.ObelumMap3D = { enter, exit, update, setBase, isOn: () => active, refresh: () => drawPins(), gl: () => gl };
 })();

@@ -207,7 +207,7 @@
     for (let i = pts.length - 1; i >= 0; i--) { const p = pts[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
     return lo.slice(0, -1).concat(up.slice(0, -1));
   }
-  let shCanvas = null;
+  let shCanvas = null, hullCache = null;
   function drawShadows() {
     const bs = gl && bSrc(); if (!bs || !window.SunCalc) return;
     const s = sunAt(), vis = s.alt > 0.035 && gl.getZoom() >= 13; // no shadows at night or from far away
@@ -226,21 +226,30 @@
     const X = (lng) => (lng - w) / (e - w) * W, Y = (lat) => (yN - mercY(lat)) / (yN - yS) * H;
     const tanA = Math.tan(s.alt), dir = s.toward * Math.PI / 180 + Math.PI; // shadows point away from the sun
     const ux = Math.sin(dir) / kx, uy = Math.cos(dir) / ky;
-    const feats = gl.querySourceFeatures(bs, { sourceLayer: 'building' });
-    g.beginPath();
-    for (const f of feats) {
-      const pr = f.properties || {}; if (pr.hide_3d) continue;
-      const h = +(pr.render_height || pr.height || 0); if (!(h > 2)) continue;
-      const L = Math.min(h / tanA, 1500), ox = ux * L, oy = uy * L;
-      const gm = f.geometry; // read once: MapLibre rebuilds the geometry on every read
-      const polys = gm.type === 'Polygon' ? [gm.coordinates] : gm.type === 'MultiPolygon' ? gm.coordinates : [];
-      for (const poly of polys) {
-        const ring = poly[0]; if (!ring || ring.length < 3) continue;
-        const r0 = ring[0]; if (r0[0] < w - 0.02 || r0[0] > e + 0.02 || r0[1] < so - 0.02 || r0[1] > n + 0.02) continue;
-        const pts = []; for (const p of ring) { pts.push([p[0], p[1]]); pts.push([p[0] + ox, p[1] + oy]); }
-        const hl = hull(pts); if (hl.length < 3) continue;
-        g.moveTo(X(hl[0][0]), Y(hl[0][1])); for (let i = 1; i < hl.length; i++) g.lineTo(X(hl[i][0]), Y(hl[i][1])); g.closePath();
+    // Each building's outline (its convex hull) is worked out once per map view and kept; moving the
+    // sun slider then only re-casts the kept outlines (the hull of outline + outline moved = the shadow).
+    const key = bs + '|' + [w, e, so, n].map((v) => v.toFixed(4)).join(',');
+    if (!hullCache || hullCache.key !== key) {
+      const list = [];
+      for (const f of gl.querySourceFeatures(bs, { sourceLayer: 'building' })) {
+        const pr = f.properties || {}; if (pr.hide_3d) continue;
+        const h = +(pr.render_height || pr.height || 0); if (!(h > 2)) continue;
+        const gm = f.geometry; // read once: MapLibre rebuilds the geometry on every read
+        const polys = gm.type === 'Polygon' ? [gm.coordinates] : gm.type === 'MultiPolygon' ? gm.coordinates : [];
+        for (const poly of polys) {
+          const ring = poly[0]; if (!ring || ring.length < 3) continue;
+          const r0 = ring[0]; if (r0[0] < w - 0.02 || r0[0] > e + 0.02 || r0[1] < so - 0.02 || r0[1] > n + 0.02) continue;
+          const hl = hull(ring.map((p) => [p[0], p[1]])); if (hl.length >= 3) list.push([h, hl]);
+        }
       }
+      hullCache = { key, list };
+    }
+    g.beginPath();
+    for (const [h, hl] of hullCache.list) {
+      const L = Math.min(h / tanA, 1500), ox = ux * L, oy = uy * L;
+      const pts = []; for (const p of hl) { pts.push([p[0], p[1]]); pts.push([p[0] + ox, p[1] + oy]); }
+      const sh = hull(pts); if (sh.length < 3) continue;
+      g.moveTo(X(sh[0][0]), Y(sh[0][1])); for (let i = 1; i < sh.length; i++) g.lineTo(X(sh[i][0]), Y(sh[i][1])); g.closePath();
     }
     g.fill('nonzero'); // overlapping shadows stay one even shade
     setShadow(shCanvas, [[w, n], [e, n], [e, so], [w, so]]);
@@ -361,7 +370,7 @@
     gl.addControl(new maplibregl.NavigationControl({ visualizePitch: true, showZoom: true }), 'bottom-right');
     gl.on('style.load', () => { tuneStyle(); addSun(); addPlaces(); addPins(); });
     gl.on('styleimagemissing', (e) => { const im = icons[String(e.id).replace(/^pl-/, '')]; if (im && im.complete && !gl.hasImage(e.id)) gl.addImage(e.id, im, { pixelRatio: 2 }); });
-    gl.on('sourcedata', (e) => { if (e.tile && e.sourceId === bSrc()) shadowDirty = true; });
+    gl.on('sourcedata', (e) => { if (e.tile && e.sourceId === bSrc()) { shadowDirty = true; hullCache = null; } });
     gl.on('idle', () => { if (shadowDirty) { shadowDirty = false; drawShadows(); } });
     buildSunUI(); buildPlacesUI();
     gl.on('error', (e) => { const m = e && e.error ? e.error.message : String(e); if (window.console && !/Failed to fetch|AJAXError/.test(m)) console.warn('3D map:', m); }); // a missing tile is not worth a warning

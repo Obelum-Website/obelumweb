@@ -918,3 +918,24 @@
 .mbase input:focus-visible + span { outline: 2px solid #B39F74; outline-offset: 1px; }
 /* street map: district names dark on light streets */
 .mapapp.is-street .leaflet-tooltip.mcomm-lbl { color: #2D302F; text-shadow: 0 0 3px #fff, 0 0 6px #fff; }
+
+/* 3D view (15 Dec 2026): assets/js/map3d.js draws a tilted MapLibre map over the flat one. */
+.mmap3d { position: absolute !important; z-index: 2; background: #2D302F; }
+.mmap3d[hidden] { display: none; }
+.mtools .mtool--3d { width: 2.3rem; height: 2.3rem; padding: 0; display: grid; place-items: center; border-radius: 50%; background: rgba(247, 245, 241, .7) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #2D302F; }
+.mtools .mtool--3d[aria-pressed="true"] { background: #2D302F !important; color: #F7F5F1; }
+.mtools .mtool--3d.is-busy svg { animation: m3spin 1s linear infinite; }
+@keyframes m3spin { to { transform: rotate(360deg); } }
+.is-3d .mtools .mtools__north, .is-3d .mtools .mtool--rot { display: none !important; }
+.m3pin { cursor: pointer; }
+.m3pin .mpin { width: 44px; height: 44px; }
+.m3tip .maplibregl-popup-content { font: 400 .8rem/1.4 var(--sans, "Montserrat", sans-serif); color: #2D302F; border-radius: 8px; padding: .55rem .75rem; box-shadow: 0 6px 20px rgba(0, 0, 0, .3); }
+.m3tip .maplibregl-popup-content strong { font-weight: 600; }
+.mmap3d .maplibregl-ctrl-bottom-right { margin: 0 .3rem .6rem 0; }
+.mmap3d .maplibregl-ctrl-group { border-radius: 12px; box-shadow: 0 3px 12px rgba(0, 0, 0, .25); }
+.mmap3d .maplibregl-ctrl-attrib { font-size: .62rem; }
+@media (min-width: 52.01rem) { .is-list .mmap3d .maplibregl-ctrl-bottom-right { right: min(24rem, 38vw); } }
+@media (max-width: 52rem) {
+  .mapapp .mtools .mtool--3d { width: 1.9rem !important; height: 1.9rem !important; min-width: 0; }
+  .is-list .mmap3d .maplibregl-ctrl-bottom-right { bottom: 55%; }
+}

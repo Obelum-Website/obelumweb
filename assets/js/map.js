@@ -33,6 +33,8 @@
   const DEFAULT_ST = ['On Sale', 'Presale (EOI)', 'Start of Sales', 'Announced'];
 
   let data = [], pay = {}, cards = {}, logos = {}, map, cluster, markers = new Map(), listOpen = false;
+  let shownList = []; // the projects that pass the filters (also drawn by the 3D view)
+  const SELF = (document.currentScript && document.currentScript.src) || '';
 
   /* ------------------------------------------------------------ URL <-> filters */
   const LIST_KEYS = ['reg', 'area', 'dev', 'pay', 'ho', 'type', 'beds', 'st'];
@@ -238,6 +240,7 @@
     soldShown = data.reduce((n, p) => n + (p.ss === 'Out of Stock' && test(p, 'st') && !test(p) ? 1 : 0), 0); // in the total but hidden by Status
     cluster.clearLayers();
     cluster.addLayers(list.map((p) => markers.get(p.id)).filter(Boolean));
+    shownList = list; if (window.ObelumMap3D) window.ObelumMap3D.update(list);
     $('[data-map-count]').textContent = `${totalShown.toLocaleString()} ${totalShown === 1 ? 'project' : 'projects'}`;
     $('[data-map-empty]').hidden = list.length > 0 || F.saved || F.ids.size > 0;
     renderChips();
@@ -1165,6 +1168,7 @@
     const show = F.pins;
     if (show && !map.hasLayer(cluster)) map.addLayer(cluster);
     if (!show && map.hasLayer(cluster)) map.removeLayer(cluster);
+    if (window.ObelumMap3D) window.ObelumMap3D.refresh();
     ct.classList.toggle('mcomm-far', far);
     let hint = ct.querySelector('.mzoom-hint');
     if (!hint) {
@@ -1335,6 +1339,30 @@
         lb.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5 21 8.5l-9 5-9-5z"/><path d="M5.6 11.1 3 12.5l9 5 9-5-2.6-1.4"/><path d="M5.6 15.1 3 16.5l9 5 9-5-2.6-1.4"/></svg>';
         const loc = $('[data-map-locate]', tools); tools.insertBefore(lb, loc ? loc.nextSibling : tools.firstChild); // Locate, Layers, compass
       } }
+    // 3D (15 Dec 2026): the cube button after Layers tilts the map and stands the buildings up, like Reelly.
+    // The 3D view (assets/js/map3d.js + MapLibre) loads only on the first tap. Tap again for the flat map.
+    { const tools = $('.mtools');
+      if (tools && !$('[data-map3d]', tools)) {
+        const b3 = document.createElement('button'); b3.type = 'button'; b3.className = 'mtool mtool--3d'; b3.dataset.map3d = '';
+        b3.setAttribute('aria-label', '3D view'); b3.setAttribute('aria-pressed', 'false'); b3.title = '3D view';
+        b3.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z"/><path d="M4 7.3l8 4.5 8-4.5M12 11.8v9.4"/></svg>';
+        const lay = $('[data-map-layers]', tools); tools.insertBefore(b3, lay ? lay.nextSibling : null);
+        const ctx3 = { lmap: map, list: () => shownList, base: () => F.base, pinsOn: () => F.pins, pinHTML, tipHTML, open };
+        const need3d = () => window.ObelumMap3D ? Promise.resolve() : new Promise((res, rej) => {
+          const s = document.createElement('script'); s.src = SELF.replace(/map\.js(\?.*)?$/, 'map3d.js?v=1') || 'assets/js/map3d.js?v=1';
+          s.onload = res; s.onerror = rej; document.head.appendChild(s);
+        });
+        const set3d = (on) => { b3.setAttribute('aria-pressed', on ? 'true' : 'false'); $('.mapapp').classList.toggle('is-3d', on); };
+        b3.addEventListener('click', () => {
+          if (openKey) hidePanel();
+          if (b3.getAttribute('aria-pressed') === 'true') { window.ObelumMap3D.exit(); set3d(false); return; }
+          b3.classList.add('is-busy'); set3d(true);
+          need3d().then(() => window.ObelumMap3D.enter(ctx3))
+            .catch(() => { set3d(false); const h = $('[data-map-count]'); if (h) { const t = h.textContent; h.textContent = '3D view could not load on this device'; setTimeout(() => { h.textContent = t; }, 3500); } })
+            .finally(() => b3.classList.remove('is-busy'));
+        });
+        L.DomEvent.disableClickPropagation(b3);
+      } }
     // Desktop (30 Nov 2026): a round button in two halves after the compass. Left half turns the map clockwise,
     // right half counter-clockwise, 15 degrees a click (held down: keeps turning).
     { const tools = $('.mtools');
@@ -1369,6 +1397,7 @@
       const want = F.base === 'map' ? street : sat, other = want === street ? sat : street;
       if (map.hasLayer(other)) map.removeLayer(other); if (!map.hasLayer(want)) want.addTo(map);
       $('.mapapp').classList.toggle('is-street', F.base === 'map');
+      if (window.ObelumMap3D) window.ObelumMap3D.setBase(F.base);
     };
     setBase();
 

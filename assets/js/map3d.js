@@ -9,7 +9,7 @@
  * "Satellite" in Layers shows the Esri photo under the buildings; "Map" shows a light street map.
  * The pins are the same project pins, grouped with their counts; the filters and the list keep working.
  *
- * Tilt: right-drag (or Ctrl + drag) on a computer, two fingers up / down on a phone. Turn: the compass
+ * Tilt: right-drag up / down (or Ctrl + drag) on a computer; right-drag left / right turns it, the map following the mouse, two fingers up / down on a phone. Turn: the compass
  * buttons bottom right, or Shift + drag / two fingers twisting.
  *
  * Called by assets/js/map.js: window.ObelumMap3D.enter(ctx), .exit(), .update(list), .setBase(base).
@@ -24,7 +24,7 @@
   const DOWNTOWN = [55.2744, 25.1972]; // Burj Khalifa: where the 3D view opens from the whole-city view
 
   let ctx = null, gl = null, box = null, base = '', active = false, list = [], loading = null;
-  let pinEls = new Map(), tip = null, tipId = 0, ro = null, syncing = false;
+  let pinEls = new Map(), tip = null, tipId = 0, ro = null, syncing = false, turning = false;
 
   function load() {
     if (window.maplibregl) return Promise.resolve();
@@ -162,13 +162,31 @@
     gl = new maplibregl.Map({
       container: box, style: styleFor(base), center: [c.lng, c.lat], zoom: ctx.lmap.getZoom() - 1,
       bearing: ctx.lmap.getBearing ? -ctx.lmap.getBearing() : 0, pitch: 0, maxPitch: 75,
-      attributionControl: { compact: true }, dragRotate: true, pitchWithRotate: true,
+      attributionControl: { compact: true }, dragRotate: false, // our own right-drag below
     });
     gl.addControl(new maplibregl.NavigationControl({ visualizePitch: true, showZoom: true }), 'bottom-right');
     gl.on('style.load', () => { tuneStyle(); addPins(); });
     gl.on('error', (e) => { if (window.console) console.warn('3D map:', e && e.error ? e.error.message : e); });
     gl.on('sourcedata', (e) => { if (e.sourceId === 'p3' && e.isSourceLoaded) drawPins(); });
-    gl.on('moveend', () => { drawPins(); syncBack(); });
+    gl.on('moveend', () => { if (turning) return; drawPins(); syncBack(); });
+    // Right-drag (or Ctrl + drag) turns and tilts. Turned the other way from MapLibre's default, as Nico
+    // asked (15 Dec 2026): the map follows the mouse, like pushing it round. Up / down tilts as before.
+    const cc = gl.getCanvasContainer();
+    cc.addEventListener('contextmenu', (e) => e.preventDefault());
+    cc.addEventListener('mousedown', (e) => {
+      if (!(e.button === 2 || (e.button === 0 && e.ctrlKey))) return;
+      e.preventDefault(); e.stopPropagation();
+      let lx = e.clientX, ly = e.clientY; turning = true; cc.style.cursor = 'grabbing';
+      const move = (ev) => {
+        const dx = ev.clientX - lx, dy = ev.clientY - ly; lx = ev.clientX; ly = ev.clientY;
+        gl.jumpTo({ bearing: gl.getBearing() - dx * 0.8, pitch: Math.max(0, Math.min(gl.getMaxPitch(), gl.getPitch() + dy * 0.5)) });
+      };
+      const up = () => {
+        removeEventListener('mousemove', move); removeEventListener('mouseup', up);
+        turning = false; cc.style.cursor = ''; drawPins(); syncBack();
+      };
+      addEventListener('mousemove', move); addEventListener('mouseup', up);
+    }, true);
     gl.on('zoomend', drawPins);
     if (window.ResizeObserver) { ro = new ResizeObserver(place); ro.observe(ctx.lmap.getContainer()); }
     addEventListener('resize', place);

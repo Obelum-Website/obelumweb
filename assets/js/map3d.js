@@ -378,17 +378,20 @@
     gl.on('error', (e) => { const m = e && e.error ? e.error.message : String(e); if (window.console && !/Failed to fetch|AJAXError/.test(m)) console.warn('3D map:', m); }); // a missing tile is not worth a warning
     gl.on('sourcedata', (e) => { if (e.sourceId === 'p3' && e.isSourceLoaded) drawPins(); });
     gl.on('moveend', () => { shadowDirty = true; if (turning) return; drawPins(); syncBack(); });
-    // Right-drag (or Ctrl + drag) turns and tilts. Turned the other way from MapLibre's default, as Nico
-    // asked (15 Dec 2026): the map follows the mouse, like pushing it round. Up / down tilts as before.
+    // Right-drag (or Ctrl + drag) turns and tilts. The map follows the mouse, like pushing a turntable
+    // round (Nico, 15 Dec 2026): grabbed above the middle, dragging right turns it clockwise; grabbed below
+    // the middle, dragging right turns it anticlockwise, so the ground under the pointer always goes the way
+    // the mouse goes. (A single direction for the whole screen felt reversed in the lower half.) Up / down tilts.
     const cc = gl.getCanvasContainer();
     cc.addEventListener('contextmenu', (e) => e.preventDefault());
     cc.addEventListener('mousedown', (e) => {
       if (!(e.button === 2 || (e.button === 0 && e.ctrlKey))) return;
       e.preventDefault(); e.stopPropagation();
       let lx = e.clientX, ly = e.clientY; turning = true; cc.style.cursor = 'grabbing';
+      const r = cc.getBoundingClientRect(), dir = (e.clientY - r.top) < r.height / 2 ? -1 : 1;
       const move = (ev) => {
         const dx = ev.clientX - lx, dy = ev.clientY - ly; lx = ev.clientX; ly = ev.clientY;
-        gl.jumpTo({ bearing: gl.getBearing() - dx * 0.8, pitch: Math.max(0, Math.min(gl.getMaxPitch(), gl.getPitch() + dy * 0.5)) });
+        gl.jumpTo({ bearing: gl.getBearing() + dir * dx * 0.8, pitch: Math.max(0, Math.min(gl.getMaxPitch(), gl.getPitch() + dy * 0.5)) });
       };
       const up = () => {
         removeEventListener('mousemove', move); removeEventListener('mouseup', up);

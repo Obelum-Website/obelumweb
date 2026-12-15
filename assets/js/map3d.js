@@ -179,11 +179,6 @@
   const bLayer = () => (gl.getLayer('b3d') ? 'b3d' : gl.getLayer('building-3d') ? 'building-3d' : gl.getLayer('building_3d') ? 'building_3d' : null);
   const bSrc = () => { const l = gl && bLayer(); return l ? gl.getLayer(l).source : null; };
   function addSun() {
-    if (!gl.getSource('s3')) {
-      const c = gl.getCenter(), d = 0.001;
-      gl.addSource('s3', { type: 'image', url: BLANK, coordinates: [[c.lng - d, c.lat + d], [c.lng + d, c.lat + d], [c.lng + d, c.lat - d], [c.lng - d, c.lat - d]] });
-      gl.addLayer({ id: 'shadow3', type: 'raster', source: 's3', paint: { 'raster-opacity': 0.34, 'raster-fade-duration': 0, 'raster-resampling': 'linear' } }, bLayer() || undefined);
-    }
     applySun(); shadowDirty = true;
   }
   function applySun() {
@@ -193,7 +188,15 @@
     const low = Math.max(0, Math.min(1, (25 - altDeg) / 25));
     try { gl.setLight({ anchor: 'map', position: [1.4, s.toward, Math.max(10, Math.min(85, 90 - altDeg))], intensity: 0.55, color: low > 0.5 ? '#FFE2BF' : '#FFFFFF' }); } catch (e) { /* old style */ }
   }
-  const BLANK = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+  // The shadow picture is put in as a new layer each time: MapLibre 5 does not redraw an image source
+  // after updateImage when its size changes (tested 15 Dec 2026).
+  function setShadow(url, coords) {
+    if (gl.getLayer('shadow3')) gl.removeLayer('shadow3');
+    if (gl.getSource('s3')) gl.removeSource('s3');
+    if (!url) return;
+    gl.addSource('s3', { type: 'image', url, coordinates: coords });
+    gl.addLayer({ id: 'shadow3', type: 'raster', source: 's3', paint: { 'raster-opacity': 0.36, 'raster-fade-duration': 0, 'raster-resampling': 'linear' } }, bLayer() || undefined);
+  }
   const mercY = (lat) => Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
   function hull(pts) { // convex hull (monotone chain)
     pts.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
@@ -205,17 +208,18 @@
   }
   let shCanvas = null;
   function drawShadows() {
-    const src = gl && gl.getSource('s3'), bs = bSrc(); if (!src || !bs || !window.SunCalc) return;
+    const bs = gl && bSrc(); if (!bs || !window.SunCalc) return;
     const s = sunAt(), vis = s.alt > 0.035 && gl.getZoom() >= 13; // no shadows at night or from far away
-    gl.setLayoutProperty('shadow3', 'visibility', vis ? 'visible' : 'none');
-    if (!vis) return;
+    if (!vis) return setShadow(null);
     // The area drawn: the map window, up to ~3 km around the middle (far-off shadows are too small to matter).
     const c = gl.getCenter(), b = gl.getBounds(), R = Math.min(6000, 1600 * Math.pow(2, 16 - gl.getZoom()));
     const kx = 111320 * Math.cos(c.lat * Math.PI / 180), ky = 110540;
     const w = Math.max(b.getWest(), c.lng - R / kx), e = Math.min(b.getEast(), c.lng + R / kx);
     const so = Math.max(b.getSouth(), c.lat - R / ky), n = Math.min(b.getNorth(), c.lat + R / ky);
     if (!(e > w && n > so)) return;
-    const W = 2048, H = 2048, yN = mercY(n), yS = mercY(so);
+    // About 1.5 m a pixel, at most 2048 pixels a side (quicker while the sun slider moves).
+    const W = Math.max(256, Math.min(2048, Math.round((e - w) * kx / 1.5))), H = Math.max(256, Math.min(2048, Math.round((n - so) * ky / 1.5)));
+    const yN = mercY(n), yS = mercY(so);
     shCanvas = shCanvas || document.createElement('canvas'); shCanvas.width = W; shCanvas.height = H;
     const g = shCanvas.getContext('2d'); g.clearRect(0, 0, W, H); g.fillStyle = '#141311';
     const X = (lng) => (lng - w) / (e - w) * W, Y = (lat) => (yN - mercY(lat)) / (yN - yS) * H;
@@ -237,7 +241,7 @@
       }
     }
     g.fill('nonzero'); // overlapping shadows stay one even shade
-    src.updateImage({ url: shCanvas.toDataURL('image/png'), coordinates: [[w, n], [e, n], [e, so], [w, so]] });
+    setShadow(shCanvas.toDataURL('image/png'), [[w, n], [e, n], [e, so], [w, so]]);
   }
 
   /* ---------------------------------------------------- nearby places (15 Dec 2026) */
@@ -423,5 +427,5 @@
     gl.setStyle(styleFor(b), { diff: false }); // a full reload, so style.load fires and adds the pins again
   }
 
-  window.ObelumMap3D = { enter, exit, update, setBase, isOn: () => active, refresh: () => drawPins(), gl: () => gl };
+  window.ObelumMap3D = { enter, exit, update, setBase, isOn: () => active, refresh: () => drawPins(), gl: () => gl, shadows: () => drawShadows() };
 })();

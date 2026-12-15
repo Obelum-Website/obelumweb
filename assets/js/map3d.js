@@ -232,7 +232,8 @@
       const pr = f.properties || {}; if (pr.hide_3d) continue;
       const h = +(pr.render_height || pr.height || 0); if (!(h > 2)) continue;
       const L = Math.min(h / tanA, 1500), ox = ux * L, oy = uy * L;
-      const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [];
+      const gm = f.geometry; // read once: MapLibre rebuilds the geometry on every read
+      const polys = gm.type === 'Polygon' ? [gm.coordinates] : gm.type === 'MultiPolygon' ? gm.coordinates : [];
       for (const poly of polys) {
         const ring = poly[0]; if (!ring || ring.length < 3) continue;
         const r0 = ring[0]; if (r0[0] < w - 0.02 || r0[0] > e + 0.02 || r0[1] < so - 0.02 || r0[1] > n + 0.02) continue;

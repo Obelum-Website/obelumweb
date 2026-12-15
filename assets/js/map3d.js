@@ -244,14 +244,14 @@
       }
       hullCache = { key, list };
     }
-    g.beginPath();
+    // Each shadow filled on its own (one big path is ~35x slower in Chrome); the colour is solid, so where
+    // shadows overlap they stay one even shade, and the layer's opacity makes them see-through.
     for (const [h, hl] of hullCache.list) {
       const L = Math.min(h / tanA, 1500), ox = ux * L, oy = uy * L;
       const pts = []; for (const p of hl) { pts.push([p[0], p[1]]); pts.push([p[0] + ox, p[1] + oy]); }
       const sh = hull(pts); if (sh.length < 3) continue;
-      g.moveTo(X(sh[0][0]), Y(sh[0][1])); for (let i = 1; i < sh.length; i++) g.lineTo(X(sh[i][0]), Y(sh[i][1])); g.closePath();
+      g.beginPath(); g.moveTo(X(sh[0][0]), Y(sh[0][1])); for (let i = 1; i < sh.length; i++) g.lineTo(X(sh[i][0]), Y(sh[i][1])); g.closePath(); g.fill();
     }
-    g.fill('nonzero'); // overlapping shadows stay one even shade
     setShadow(shCanvas, [[w, n], [e, n], [e, so], [w, so]]);
   }
 

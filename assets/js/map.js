@@ -1327,6 +1327,15 @@
       canRotate ? { rotate: true, touchRotate: true, shiftKeyRotate: true, bearing: 0,
         rotateControl: { closeOnZeroBearing: true, position: 'bottomright' } } : {})).setView([25.13, 55.25], 11);
     L.control.zoom({ position: 'bottomright' }).addTo(map);
+    // The flat (2D) map stays flat: it can be turned and moved, never tilted (Nico, 15 Dec 2026). Every tilt
+    // path in leaflet-rotate (right / Ctrl + drag, two-finger tilt, animations) goes through _setPitchAndBearing,
+    // so pitch is held at 0 there; turning keeps working. Tilt lives only in the 3D view.
+    if (canRotate && map._setPitchAndBearing) {
+      const setPB = map._setPitchAndBearing;
+      map._setPitchAndBearing = function (pitch, bearing) { return setPB.call(this, 0, bearing); };
+      if (map.touchPitch) map.touchPitch.disable();
+      map.setPitch(0);
+    }
     // With districts chosen, a tap or click on the map outside them clears the districts and every district shows again.
     map.on('click', () => { if (openKey) return hidePanel(); /* a click on the map first closes an open menu */ if (F.area.size) { F.area.clear(); picked = null; apply(false); refreshPanel(); } }); // desktop too (30 Nov 2026)
     // The compass (point north again) sits top left, right after the locate button (28 Nov 2026).

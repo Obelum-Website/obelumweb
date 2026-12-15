@@ -3988,6 +3988,9 @@ header.site-header button.burger span:not(#_o):not(#_o):not(#_o) { background-co
   .mtx__row { grid-template-columns: 1fr auto; gap: .25rem .8rem; }
   .mtx__p { grid-column: 1 / -1; order: -1; }
   .mtx__row > span:nth-child(3), .mtx__row > span:nth-child(4), .mtx__row > span:nth-child(7) { color: #8E8B85; font-size: .78rem; }
+  /* Mobile (15 Dec 2026): 3 sales tall, and when the box reaches its top or end the page keeps scrolling
+     (no scroll trap). main.js sets the exact height; this is the fallback until it runs. */
+  .mtx { max-height: 17rem; overscroll-behavior: auto; }
 }
 .dldsec { padding: clamp(3rem, 6vw, 5rem) 0; background: #F7F5F1; color: #2D302F; }
 .dldsec__eyebrow { color: #7A5938; }

@@ -1309,13 +1309,16 @@ window.ObelumMenus = (() => {
       const html = '<div class="mtx__row mtx__row--head"><span>Date</span><span>Project / area</span><span>Developer</span><span>Type</span><span>Size</span><span>Price</span><span>AED / sq ft</span><span>Status</span></div>' +
         d.rows.map((x) => `<div class="mtx__row"><span class="mtx__d">${esc(when(x.d))}</span><span class="mtx__p"><b>${esc(x.p || x.a)}</b>${x.p ? `<small>${esc(x.a)}</small>` : ''}</span><span class="mtx__dv">${esc(x.dv || '—')}</span><span>${esc([x.b, x.t].filter(Boolean).join(' \u00b7 '))}</span><span>${num(sqft(x.m))} sq ft</span><span class="mtx__v">AED ${num(x.v)}</span><span>${num(x.v / sqft(x.m))}</span><span><i class="mtx__tag${x.o ? ' is-op' : ''}">${x.o ? 'Off-plan' : 'Ready'}</i></span></div>`).join('');
       dldBoxes.forEach((b) => { b.innerHTML = html; b.tabIndex = 0; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Latest DLD transactions, scrollable'); });
-      // Exactly N rows show (data-rows, 15 by default); the rest scroll. Measured, since rows wrap on narrow screens.
+      // Exactly N rows show (data-rows, 15 by default; 3 on phones, 15 Dec 2026); the rest scroll.
+      // Measured on screen, since rows wrap on narrow screens and the title row is hidden there.
+      const phone = window.matchMedia('(max-width: 52rem)');
       const fit = () => dldBoxes.forEach((b) => {
-        const n = +b.dataset.rows || 15, rows = b.children; if (!rows.length || !b.offsetParent) return;
-        const last = rows[Math.min(n, rows.length - 1)];
-        b.style.maxHeight = Math.ceil(last.offsetTop + last.offsetHeight - b.firstElementChild.offsetTop + 2) + 'px';
+        const n = phone.matches ? 3 : (+b.dataset.rows || 15), rows = b.children; if (!rows.length || !b.offsetParent) return;
+        const last = rows[Math.min(n, rows.length - 1)];   // rows[0] is the title row, so rows[n] is the n-th sale
+        const top = b.getBoundingClientRect().top + b.clientTop;
+        b.style.maxHeight = Math.ceil(last.getBoundingClientRect().bottom - top + b.scrollTop + 2) + 'px';
       });
-      fit(); window.addEventListener('resize', fit);
+      fit(); window.addEventListener('resize', fit); phone.addEventListener?.('change', fit);
       $$('[data-tab]').forEach((t) => t.addEventListener('click', () => setTimeout(fit, 0)));
     }).catch(() => {});
   }

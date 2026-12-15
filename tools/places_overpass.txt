@@ -1,0 +1,22 @@
+# Nearby places for the 3D map (data/places.json), 15 Dec 2026.
+# Run at https://overpass-api.de (or overpass-turbo.eu), then keep per kind: [lng, lat, name]
+# (name:en if there is one, else name), centre point for areas.
+# Kinds: metro, tram, mall, school, uni, hospital, beach, park, landmark, ferry. The 15 Dec 2026 file was
+# tidied by hand (clinics, shops and unnamed or non-matching entries left out; a few famous landmarks added).
+[out:json][timeout:180];
+area["ISO3166-1"="AE"][admin_level=2]->.a;
+(
+ nwr["railway"="station"]["station"="subway"](area.a);
+ nwr["public_transport"="station"]["subway"="yes"](area.a);
+ nwr["railway"="tram_stop"](area.a);
+ nwr["railway"="station"]["station"~"light_rail|tram"](area.a);
+ nwr["shop"="mall"]["name"](area.a);
+ nwr["amenity"="school"]["name"](area.a);
+ nwr["amenity"~"^(university|college)$"]["name"](area.a);
+ nwr["amenity"="hospital"]["name"](area.a);
+ nwr["natural"="beach"]["name"](area.a);
+ nwr["leisure"="park"]["name"](area.a);
+ nwr["tourism"="attraction"]["name"]["wikidata"](area.a);
+ nwr["amenity"="ferry_terminal"](area.a);
+);
+out center tags;

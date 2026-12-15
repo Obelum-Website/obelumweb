@@ -934,8 +934,45 @@
 .mmap3d .maplibregl-ctrl-bottom-right { margin: 0 .3rem .6rem 0; }
 .mmap3d .maplibregl-ctrl-group { border-radius: 12px; box-shadow: 0 3px 12px rgba(0, 0, 0, .25); }
 .mmap3d .maplibregl-ctrl-attrib { font-size: .62rem; }
-@media (min-width: 52.01rem) { .is-list .mmap3d .maplibregl-ctrl-bottom-right { right: min(24rem, 38vw); } }
+/* --m3r: how much of the 3D map the project list covers on the right (set by map3d.js) */
+.mmap3d .maplibregl-ctrl-bottom-right { right: var(--m3r, 0px); }
 @media (max-width: 52rem) {
   .mapapp .mtools .mtool--3d { width: 1.9rem !important; height: 1.9rem !important; min-width: 0; }
   .is-list .mmap3d .maplibregl-ctrl-bottom-right { bottom: 55%; }
+}
+
+/* 3D view: sun slider (bottom middle) and Places (top right), 15 Dec 2026 */
+.m3sun { position: absolute; left: 50%; bottom: 1.4rem; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: .7rem;
+  padding: .5rem .95rem; border-radius: 999px; background: rgba(45, 48, 47, .92); color: #B39F74; box-shadow: 0 4px 16px rgba(0, 0, 0, .3);
+  font: 500 .78rem/1 var(--sans, "Montserrat", sans-serif); }
+.m3sun output { color: #F7F5F1; min-width: 4.6rem; text-align: right; font-variant-numeric: tabular-nums; }
+.m3sun input { -webkit-appearance: none; appearance: none; width: clamp(8rem, 22vw, 15rem); height: 6px; border-radius: 6px; margin: 0;
+  background: linear-gradient(to right, #B39F74 0 var(--p, 50%), #5A5D5B var(--p, 50%) 100%); cursor: pointer; }
+.m3sun input::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #B39F74; border: 2px solid #F7F5F1; box-shadow: 0 1px 4px rgba(0, 0, 0, .4); }
+.m3sun input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #B39F74; border: 2px solid #F7F5F1; }
+.m3places { position: absolute; right: .8rem; top: .8rem; z-index: 4; font: 500 .82rem/1.2 var(--sans, "Montserrat", sans-serif); color: #2D302F; }
+.m3places__btn { position: relative; display: inline-flex; align-items: center; gap: .45rem; height: 2.3rem; padding: 0 1rem; border: 0; border-radius: 999px;
+  background: #F7F5F1; color: #2D302F; font: inherit; cursor: pointer; box-shadow: 0 3px 12px rgba(0, 0, 0, .25); }
+.m3places__btn[aria-expanded="true"] { background: #2D302F; color: #F7F5F1; }
+.m3places__n { position: absolute; top: -.45rem; right: -.35rem; min-width: 1.25rem; height: 1.25rem; padding: 0 .3rem; border-radius: 999px; background: #B39F74; color: #2D302F;
+  font: 600 .66rem/1.25rem var(--sans, "Montserrat", sans-serif); text-align: center; }
+.m3places__n:empty { display: none; }
+.m3places__panel { position: absolute; right: 0; top: 2.8rem; width: 17.5rem; max-height: calc(100vh - 20rem); overflow: auto; padding: .9rem 1rem .6rem;
+  background: #F7F5F1; border-radius: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, .3); }
+.m3places__panel[hidden] { display: none; }
+.m3places__title { margin: 0 0 .5rem; font: 400 1.15rem/1.2 var(--serif, Georgia, serif); color: #2D302F; }
+.m3places__all { display: flex; justify-content: space-between; margin: 0 0 .5rem; }
+.m3places__all button { border: 0; background: none; padding: .2rem 0; color: #7A5938; font: 500 .76rem/1 var(--sans, "Montserrat", sans-serif); cursor: pointer; }
+.m3places__row { display: flex; align-items: center; gap: .7rem; padding: .42rem 0; cursor: pointer; }
+.m3places__row input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: #B39F74; }
+.m3places__ic { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; flex: none; }
+.m3places__lb { flex: 1; }
+.m3places__ct { color: #8E8B85; font-size: .74rem; font-variant-numeric: tabular-nums; }
+.m3places { right: calc(var(--m3r, 0px) + .8rem); }
+.m3sun { left: calc((100% - var(--m3r, 0px)) / 2); }
+@media (max-width: 52rem) {
+  .m3places { top: .6rem; right: calc(var(--m3r, 0px) + .6rem); }
+  .m3places__btn { height: 1.9rem; padding: 0 .8rem; font-size: .74rem; }
+  .m3sun { bottom: 2.9rem; gap: .5rem; padding: .45rem .75rem; }
+  .is-list .m3sun { bottom: calc(55% + .8rem); }
 }

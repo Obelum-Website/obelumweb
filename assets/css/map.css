@@ -976,3 +976,92 @@
   .m3sun { bottom: 2.9rem; gap: .5rem; padding: .45rem .75rem; }
   .is-list .m3sun { bottom: calc(55% + .8rem); }
 }
+
+/* ======================================================= Areas mode (16 Dec 2026, assets/js/map-areas.js)
+   Projects | Areas switch, Metrics menu, legend, hover card and area panel. Brand palette only. */
+.mmode { flex: none; display: inline-flex; padding: 3px; gap: 2px; height: 2.6rem; border-radius: 11px; background: #E9E4DC; border: 1px solid #D7D0C7; }
+.mmode button { display: inline-flex; align-items: center; gap: .4rem; padding: 0 .85rem; border: 0; border-radius: 8px; background: transparent; color: #7A5938;
+  font: 600 .8rem/1 var(--sans, "Montserrat", sans-serif); letter-spacing: .01em; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
+.mmode button:hover { color: #2D302F; }
+.mmode button[aria-selected="true"] { background: #2D302F; color: #F7F5F1; box-shadow: 0 2px 8px rgba(45, 48, 47, .25); }
+.mchip--metric { display: none; background: #2D302F; border-color: #2D302F; color: #F7F5F1; }
+.mchip--metric:hover { border-color: #B39F74; }
+.mchip--metric svg { color: #B39F74; }
+.mapapp.is-areas .mchip--metric { display: inline-flex; }
+/* in Areas mode the project filters step aside; Layers stays */
+.mapapp.is-areas .mbar__chips .mchip:not(.mchip--metric):not([data-menu="layers"]), .mapapp.is-areas .mbar__search, .mapapp.is-areas .mbar__hint,
+.mapapp.is-areas .mlist, .mapapp.is-areas .mlist-tab, .mapapp.is-areas .mlist-ctl, .mapapp.is-areas [data-map-count] { display: none !important; }
+.mapapp.is-areas-loading .mmode [data-area-mode="areas"] { opacity: .6; cursor: progress; }
+
+.mpanel--areas { width: min(20rem, calc(100vw - 1rem)); }
+.marea-menu { padding: .2rem 1rem 0; display: flex; flex-direction: column; gap: .7rem; }
+.mseg { display: flex; padding: 3px; gap: 2px; border-radius: 10px; background: #E9E4DC; }
+.mseg button { flex: 1; height: 2.1rem; border: 0; border-radius: 8px; background: transparent; color: #7A5938; font: 600 .78rem/1 var(--sans, "Montserrat", sans-serif); cursor: pointer; }
+.mseg button[aria-checked="true"], .mseg button[aria-pressed="true"] { background: #fff; color: #2D302F; box-shadow: 0 1px 4px rgba(45, 48, 47, .15); }
+.mmetric { list-style: none; margin: 0; padding: 0; border-top: 1px solid #D7D0C7; }
+.mmetric button { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: .72rem .2rem; border: 0; border-bottom: 1px solid #E9E4DC; background: none;
+  font: 500 .88rem/1.2 var(--sans, "Montserrat", sans-serif); color: #2D302F; cursor: pointer; text-align: left; }
+.mmetric button:hover { color: #7A5938; }
+.mmetric i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #D7D0C7; }
+.mmetric button[aria-checked="true"] { font-weight: 700; }
+.mmetric button[aria-checked="true"] i { border: 5px solid #B39F74; }
+
+.marea-legend { position: absolute; left: 1rem; bottom: 1.2rem; z-index: 450; width: 15.5rem; padding: .8rem .95rem .75rem; border-radius: 14px;
+  background: rgba(247, 245, 241, .96); border: 1px solid #D7D0C7; box-shadow: 0 10px 30px rgba(45, 48, 47, .22); color: #2D302F; }
+.marea-legend[hidden] { display: none; }
+.marea-legend strong { display: block; font: 400 1rem/1.2 var(--serif, "Gilda Display", serif); margin-bottom: .5rem; }
+.marea-legend strong em { font: 600 .66rem/1 var(--sans, "Montserrat", sans-serif); color: #8E8B85; font-style: normal; letter-spacing: .06em; margin-left: .2rem; }
+.marea-legend i { display: block; height: 10px; border-radius: 5px; }
+.marea-legend span { display: flex; justify-content: space-between; margin: .35rem 0 .45rem; font: 600 .74rem/1 var(--sans, "Montserrat", sans-serif); }
+.marea-legend small { display: block; font: 400 .7rem/1.45 var(--sans, "Montserrat", sans-serif); color: #8E8B85; }
+
+.marea-tip { position: fixed; z-index: 2000; pointer-events: none; min-width: 10rem; max-width: 15rem; padding: .6rem .75rem; border-radius: 10px;
+  background: #2D302F; color: #F7F5F1; box-shadow: 0 10px 28px rgba(0, 0, 0, .35); font-family: var(--sans, "Montserrat", sans-serif); }
+.marea-tip[hidden] { display: none; }
+.marea-tip strong { display: block; font: 400 .95rem/1.2 var(--serif, "Gilda Display", serif); margin-bottom: .25rem; }
+.marea-tip b { display: block; font-size: 1.05rem; color: #B39F74; }
+.marea-tip small { display: block; font-size: .7rem; opacity: .75; margin-top: .1rem; }
+.marea-tip span { display: block; font-size: .68rem; margin-top: .4rem; color: #D7D0C7; opacity: .8; }
+
+.marea { position: absolute; top: .8rem; right: .8rem; bottom: .8rem; z-index: 460; width: min(23rem, calc(100% - 1.6rem)); overflow-y: auto; padding: 1.1rem 1.15rem 1rem;
+  background: #F7F5F1; border: 1px solid #D7D0C7; border-radius: 16px; box-shadow: 0 18px 50px rgba(45, 48, 47, .3); color: #2D302F;
+  transform: translateX(calc(100% + 1.5rem)); transition: transform .35s cubic-bezier(.2, .8, .2, 1); font-family: var(--sans, "Montserrat", sans-serif); }
+.marea.is-open { transform: none; }
+.marea header { display: flex; align-items: flex-start; justify-content: space-between; gap: .6rem; margin-bottom: .8rem; }
+.marea header small { font: 600 .66rem/1 var(--sans, "Montserrat", sans-serif); letter-spacing: .12em; text-transform: uppercase; color: #B39F74; }
+.marea h3 { margin: .3rem 0 0; font: 400 1.45rem/1.15 var(--serif, "Gilda Display", serif); }
+.marea__x { flex: none; width: 2rem; height: 2rem; border: 1px solid #D7D0C7; border-radius: 50%; background: #fff; font-size: 1.2rem; line-height: 1; cursor: pointer; color: #7A5938; }
+.marea__win { margin: .55rem 0 .7rem; font-size: .74rem; color: #8E8B85; }
+.marea__kpis { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.marea__kpi { padding: .7rem .75rem; border-radius: 12px; background: #fff; border: 1px solid #E9E4DC; }
+.marea__kpi small { display: block; font-size: .68rem; color: #8E8B85; letter-spacing: .02em; }
+.marea__kpi b { display: block; margin-top: .25rem; font-size: 1.08rem; font-weight: 700; }
+.marea__kpi em { display: block; margin-top: .15rem; font-size: .66rem; font-style: normal; color: #8E8B85; }
+.marea__kpi.is-up b { color: #6B7F3A; } .marea__kpi.is-down b { color: #A04F3C; }
+.marea__mix { height: 6px; margin-top: .9rem; border-radius: 3px; background: #D7D0C7; overflow: hidden; }
+.marea__mix span { display: block; height: 100%; background: #7A5938; }
+.marea__mixl { margin: .35rem 0 0; font-size: .72rem; color: #8E8B85; } .marea__mixl b { color: #2D302F; }
+.marea__chart { margin: 1rem 0 0; padding: .75rem .8rem .55rem; border-radius: 12px; background: #fff; border: 1px solid #E9E4DC; }
+.marea__chart figcaption { font-size: .72rem; color: #8E8B85; margin-bottom: .3rem; }
+.marea__chart svg { display: block; width: 100%; height: auto; }
+.marea__chart .l { fill: none; stroke: #7A5938; stroke-width: 2; stroke-linejoin: round; }
+.marea__chart .a { fill: rgba(179, 159, 116, .18); }
+.marea__chart circle { fill: #B39F74; stroke: #fff; stroke-width: 2; }
+.marea__axis { display: flex; justify-content: space-between; font-size: .64rem; color: #8E8B85; }
+.marea h4 { margin: 1.1rem 0 .4rem; font: 400 1rem/1.2 var(--serif, "Gilda Display", serif); }
+.marea__sales { list-style: none; margin: 0; padding: 0; }
+.marea__sales li { display: flex; justify-content: space-between; gap: .6rem; padding: .5rem 0; border-bottom: 1px solid #E9E4DC; font-size: .78rem; }
+.marea__sales li > div:last-child { text-align: right; flex: none; }
+.marea__sales b { font-weight: 600; } .marea__sales small { display: block; margin-top: .12rem; font-size: .68rem; color: #8E8B85; }
+.marea__cta { width: 100%; margin-top: 1rem; height: 2.8rem; border: 0; border-radius: 10px; background: #2D302F; color: #F7F5F1; font: 600 .82rem/1 var(--sans, "Montserrat", sans-serif); cursor: pointer; }
+.marea__cta:hover { background: #4A3522; }
+.marea__src { margin: .7rem 0 0; font-size: .64rem; line-height: 1.45; color: #8E8B85; }
+.marea__empty, .marea__thin { font-size: .8rem; color: #7A5938; background: #F1EBDD; border-radius: 10px; padding: .6rem .75rem; }
+@media (max-width: 760px) {
+  .mmode button span { display: none; } .mmode button { padding: 0 .7rem; }
+  .marea { top: auto; left: 0; right: 0; bottom: 0; width: 100%; max-height: 72vh; border-radius: 18px 18px 0 0; transform: translateY(105%); }
+  .marea-legend { left: .5rem; bottom: .6rem; width: 12.5rem; padding: .6rem .7rem; }
+  .marea-tip { display: none; }
+}
+.mapapp.is-areas .mbar__chips .mchip { flex: none !important; }
+.mpanel--areas .marea-menu { overflow-y: auto; }

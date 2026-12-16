@@ -57,6 +57,7 @@
   function writeURL() {
     const p = new URLSearchParams();
     const view = new URLSearchParams(location.search).get('view'); if (view) p.set('view', view); // Buy page (map view)
+    const mode = new URLSearchParams(location.search).get('mode'); if (mode) p.set('mode', mode); // Areas mode (map-areas.js)
     if (F.q) p.set('q', F.q);
     if (F.ai) { const a = new URLSearchParams(F.ai); if (F.aiLabel) a.set('label', F.aiLabel); p.set('ai', a.toString()); }
     if (F.c !== 'United Arab Emirates') p.set('c', F.c);
@@ -990,9 +991,10 @@
   }
   function drawAreas() {
     if (!map) return;
-    if (!F.outl) { if (commLayer) { map.removeLayer(commLayer); commLayer = null; } updatePins(); return; } // Layers > Show Districts off: no district shapes or names, even for a chosen emirate or district (30 Nov 2026)
+    const areasOn = (window.ObelumAreas && window.ObelumAreas.on);
+    if (!F.outl && !areasOn) { if (commLayer) { map.removeLayer(commLayer); commLayer = null; } updatePins(); return; } // Layers > Show Districts off: no district shapes or names, even for a chosen emirate or district (30 Nov 2026)
     loadComms().then((d) => {
-      if (!d || !F.outl) return;
+      if (!d || (!F.outl && !areasOn)) return;
       const all2 = F.outl;
       const regs = new Set([...F.area].filter((a) => EMIRATES.includes(a))); // e.g. "Dubai" or "Abu Dhabi" ticked: all of it
       if (!F.area.size) F.reg.forEach((r) => regs.add(r)); // Emirate menu: all that emirate's districts
@@ -1001,11 +1003,12 @@
       if (commLayer) { map.removeLayer(commLayer); commLayer = null; }
       // A district chosen: only that district is drawn (29 Nov 2026); none chosen: all of them (Show Districts).
       const chosen = sel.size || regs.size;
-      const feats = d.features.filter((f) => (chosen ? regs.has(f.properties.r) || sel.has(f.properties.id) : all2));
+      const feats = areasOn ? d.features.filter((f) => f.properties.r === 'Dubai') : d.features.filter((f) => (chosen ? regs.has(f.properties.r) || sel.has(f.properties.id) : all2));
       if (!feats.length) { updatePins(); return; }
       if (!map.getPane('mcomm')) { const pn = map.createPane('mcomm', map.getPane('norotatePane') || undefined); pn.style.zIndex = 550; pn.style.pointerEvents = 'none'; }
       commLayer = L.geoJSON({ type: 'FeatureCollection', features: feats }, {
         style: (f) => {
+          const xs = areasOn && window.ObelumAreas.style(f); if (xs) return xs;
           const on = sel.has(f.properties.id);
           const col = PASTEL[f.properties.i % PASTEL.length];
           // The World and Dubai Islands (29 Nov 2026): the outline files have only one shape around all the islands, so it is drawn as a
@@ -1016,7 +1019,9 @@
         onEachFeature: (f, l) => {
           l.bindTooltip(esc(f.properties.n), { permanent: true, direction: 'center', className: 'mcomm-lbl' + (sel.has(f.properties.id) ? ' is-on' : ''), pane: 'mcomm' });
           l._lines = splitName(f.properties.n);
-          l.on('click', (e) => { if (e.originalEvent) L.DomEvent.stopPropagation(e); pickComm(f.properties.id, l); });
+          l.on('click', (e) => { if (e.originalEvent) L.DomEvent.stopPropagation(e); if (window.ObelumAreas && window.ObelumAreas.click(f, l)) return; pickComm(f.properties.id, l); });
+          l.on('mousemove', (e) => { if (window.ObelumAreas) window.ObelumAreas.hover(f, e); });
+          l.on('mouseout', (e) => { if (window.ObelumAreas) window.ObelumAreas.hover(f, e, true); });
         },
       }).addTo(map);
       const ct = map.getContainer();
@@ -1165,7 +1170,7 @@
     const ct = map.getContainer();
     const far = !!commLayer && map.getZoom() < PIN_ZOOM && !F.reg.size && !F.area.size; // a chosen emirate or district shows its pins at any zoom
     // 9 Dec 2026: pins (grouped with their counts) show at every zoom, so the map never looks empty from far away.
-    const show = F.pins;
+    const show = F.pins && !(window.ObelumAreas && window.ObelumAreas.on); // Areas mode (map-areas.js, 16 Dec 2026): coloured areas only
     if (show && !map.hasLayer(cluster)) map.addLayer(cluster);
     if (!show && map.hasLayer(cluster)) map.removeLayer(cluster);
     if (window.ObelumMap3D) window.ObelumMap3D.refresh();
@@ -1582,5 +1587,15 @@
       })
       .catch(() => { $('[data-map-count]').textContent = 'Projects could not be loaded. Please refresh.'; });
   }
+  // For Areas mode (assets/js/map-areas.js, 16 Dec 2026)
+  window.ObelumMap = {
+    comms: () => comms,
+    ready: () => loadComms(),
+    map: () => map,
+    layerOf: (name) => { let lay = null; if (commLayer) commLayer.eachLayer((l) => { if (l.feature && l.feature.properties.n === name) lay = l; }); return lay; },
+    redraw: () => { loadComms().then(() => { drawAreas(); updatePins(); }); },
+    restyle: () => { if (commLayer) commLayer.eachLayer((l) => { if (l.feature) l.setStyle(commLayer.options.style(l.feature)); }); },
+    showDistrict: (name) => { const id = comms && comms.features.find((f) => f.properties.n === name); let lay = null; if (commLayer && id) commLayer.eachLayer((l) => { if (l.feature && l.feature.properties.id === id.properties.id) lay = l; }); if (id) pickComm(id.properties.id, lay); },
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

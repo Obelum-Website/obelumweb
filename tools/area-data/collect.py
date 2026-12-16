@@ -118,6 +118,119 @@ def load(kind, since):
     return out
 
 
+# ---------- placing sales on the map's community shapes ----------
+# The map (obelum.ae/map, Areas mode) colours data/communities.json. DLD's area names differ from them, so each sale is
+# placed by its project: matched by name to a Reelly project in data/projects.json, whose map position falls inside one
+# community shape. Sales without a matched project (older ready buildings, villas) follow where the matched sales of
+# their DLD area landed, then a name table, then a plain name match.
+SITE = os.environ.get("SITE", "https://raw.githubusercontent.com/Obelum-Website/obelumweb/" + os.environ.get("BRANCH", "preview") + "/")
+ALIAS = {
+    "MARSA DUBAI": "Dubai Marina", "PALM DEIRA": "Dubai Islands", "BURJ KHALIFA": "Downtown Dubai", "SILICON OASIS": "Dubai Silicon Oasis",
+    "JUMEIRAH LAKES TOWERS": "Jumeirah Lake Towers", "DUBAI HILLS": "Dubai Hills Estate", "SOBHA HEARTLAND": "Sobha Hartland",
+    "INTERNATIONAL CITY PH 1": "International City", "INTERNATIONAL CITY PH 2 & 3": "International City", "MOTOR CITY": "Uptown Motorcity",
+    "BUSINESS PARK": "Business Park Motor City", "DUBAI INVESTMENT PARK FIRST": "Dubai Investment Park", "DUBAI INVESTMENT PARK SECOND": "Dubai Investment Park",
+    "SAMA AL JADAF": "Al Jaddaf", "AL JADAF": "Al Jaddaf", "JADDAF WATERFRONT": "Al Jaddaf", "DUBAI HEALTHCARE CITY - PHASE 1": "Dubai Healthcare City",
+    "DUBAI HEALTHCARE CITY - PHASE 2": "Dubai Healthcare City", "TECOM SITE A": "Barsha Heights", "ZAABEEL FIRST": "Zabeel", "ZAABEEL SECOND": "Zabeel",
+    "MBR DISTRICT 1": "District One", "ARABIAN RANCHES I": "Arabian Ranches", "ARABIAN RANCHES II": "Arabian Ranches 2", "ARABIAN RANCHES III": "Arabian Ranches 3",
+    "NAD AL SHEBA GARDENS": "Nad Al Sheba", "NAD AL SHIBA FIRST": "Nad Al Sheba", "UM SUQAIM THIRD": "Umm Suqeim", "JUMEIRAH FIRST": "Jumeirah",
+    "JUMEIRAH SECOND": "Jumeirah", "BLUEWATERS": "Bluewaters Island", "JUMEIRA BAY": "Jumeirah Bay Island", "PEARL JUMEIRA": "Pearl Jumeirah",
+    "THE WORLD": "World Islands", "MINA RASHID": "Al Mina", "PALM JABAL ALI": "Palm Jebel Ali", "JUMEIRAH GOLF": "Jumeirah Golf Estates",
+    "SUSTAINABLE CITY": "The Sustainable City", "MUHAISANAH FIRST": "Muhaisnah", "AL BARSHA FIRST": "Al Barsha", "ME'AISEM FIRST": "Al Meaisem",
+    "WARSAN FIRST": "Al Warsan", "AL WARSAN THIRD": "Al Warsan", "WARSAN FOURTH": "Al Warsan", "AL MAMZER": "Al Mamzar", "REGA AL BUTEEN": "Rigga Al Buteen",
+    "AL BADA": "Al Badaa", "TRADE CENTER FIRST": "Trade Center", "TRADE CENTER SECOND": "Trade Center", "DUBAI SOUTH": "Dubai South Residential District",
+    "MADINAT AL MATAAR": "Madinat Al Mataar (DWC Airport)", "AL YELAYISS 2": "Al Yalayis 2", "LIWAN 2": "Liwan", "SAIH SHUAIB 2": "Saih Shuaib 1",
+    "DUBAI LAND RESIDENCE COMPLEX": "Dubailand Residence Complex", "DUBAI PRODUCTION CITY": "Dubai Production City (IMPZ)", "DUBAI SCIENCE PARK": "Dubai Science Park (Dubiotech)",
+    "AL KHEERAN": "Ras Al Khor", "RAS AL KHOR INDUSTRIAL FIRST": "Ras Al Khor Industrial", "AL QUSAIS INDUSTRIAL FOURTH": "Al Qusais Industrial",
+    "MEYDAN AVENUE": "Meydan City", "AL WARQA FIRST": "Al Warqa", "AL NAHDA SECOND": "Al Nahda", "AL THANYAH FIFTH": "Jumeirah Lake Towers",
+    "UM SUQAIM FIRST": "Umm Suqeim", "UM SUQAIM SECOND": "Umm Suqeim",
+}
+ROMAN = {"ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6", "i": "1"}
+
+
+def nkey(s):
+    s = (s or "").lower().replace("&", " and ")
+    s = "".join(c if c.isalnum() else " " for c in s)
+    w = [ROMAN.get(t, t) for t in s.split()]
+    w = [t[:-1] if len(t) > 4 and t.endswith("s") else t for t in w if t not in ("the", "a", "at", "of", "in")]
+    return " ".join(w)
+
+
+def fetch_json(rel):
+    return json.loads(urllib.request.urlopen(SITE + rel, timeout=120).read())
+
+
+def geo():
+    comms = [f for f in fetch_json("data/communities.json")["features"] if (f["properties"].get("r") or "Dubai") == "Dubai"]
+    shapes = []
+    for f in comms:
+        g = f["geometry"]
+        polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+        for pp in polys:
+            r = pp[0]
+            xs, ys = [p[0] for p in r], [p[1] for p in r]
+            shapes.append((f["properties"]["n"], r, min(xs), max(xs), min(ys), max(ys)))
+    names = {f["properties"]["n"] for f in comms}
+    def where(lo, la):
+        for n, r, x0, x1, y0, y1 in shapes:
+            if x0 <= lo <= x1 and y0 <= la <= y1:
+                c, j = False, len(r) - 1
+                for i in range(len(r)):
+                    xi, yi, xj, yj = r[i][0], r[i][1], r[j][0], r[j][1]
+                    if (yi > la) != (yj > la) and lo < (xj - xi) * (la - yi) / (yj - yi) + xi:
+                        c = not c
+                    j = i
+                if c:
+                    return n
+        return None
+    proj = {}
+    for p in fetch_json("data/projects.json")["projects"]:
+        if p.get("la") and p.get("lo") and (p.get("r") or "Dubai") == "Dubai":
+            n = where(p["lo"], p["la"])
+            if n:
+                for k in {nkey(p["n"]), nkey(p["n"].split(" by ")[0])}:
+                    proj.setdefault(k, n)
+    byname = {nkey(n): n for n in names}
+    for n in list(names):
+        bare = n.split(" (")[0]
+        byname.setdefault(nkey(bare), n)
+    return proj, byname, names
+
+
+def place(sales):
+    """Adds r["_poly"] (community shape name) to every sale it can place. Returns stats."""
+    try:
+        proj, byname, names = geo()
+    except Exception as e:
+        log("geo data unavailable:", repr(e)[:200]); return {}
+    votes = {}
+    hit = 0
+    for r in sales:
+        n = proj.get(nkey(r.get("PROJECT_EN"))) or proj.get(nkey(r.get("MASTER_PROJECT_EN")))
+        if n:
+            r["_poly"] = n; hit += 1
+            v = votes.setdefault(area_key(r) or "", {}); v[n] = v.get(n, 0) + 1
+    area_to = {}
+    for a, v in votes.items():
+        tot = sum(v.values())
+        n, c = max(v.items(), key=lambda kv: kv[1])
+        if c >= 5 and c / tot >= 0.4:
+            area_to[a] = n
+    unplaced = {}
+    for r in sales:
+        if "_poly" in r:
+            continue
+        a = area_key(r) or ""
+        n = area_to.get(a) or (ALIAS.get(a) if ALIAS.get(a) in names else None) or byname.get(nkey(a))
+        if n:
+            r["_poly"] = n
+        else:
+            unplaced[a] = unplaced.get(a, 0) + 1
+    placed = sum(1 for r in sales if "_poly" in r)
+    log(f"placed {placed}/{len(sales)} sales on the map ({hit} by project position); unplaced areas:",
+        json.dumps(sorted(unplaced.items(), key=lambda kv: -kv[1])[:25]))
+    return {"placed": placed, "by_project": hit, "total": len(sales), "area_to": area_to}
+
+
 # ---------- metrics ----------
 def ptype(r):
     """apt | villa | None (land, buildings, commercial are left out of the area metrics)."""
@@ -145,6 +258,17 @@ def build(today):
     since = today - dt.timedelta(days=730)
     sales = load("transactions", since)
     rents = load("rents", today - dt.timedelta(days=365))
+    stats = place(sales)
+    area_to = stats.get("area_to", {})
+    try:
+        _, byname, names = geo()
+    except Exception:
+        byname, names = {}, set()
+    for r in rents:                                # rents have no reliable project: by area, as the sales of that area landed
+        a = area_key(r) or ""
+        n = area_to.get(a) or (ALIAS.get(a) if ALIAS.get(a) in names else None) or byname.get(nkey(a))
+        if n:
+            r["_poly"] = n
     log("building from", len(sales), "sales and", len(rents), "rent contracts")
     W = {"3m": 91, "6m": 182, "1y": 365}
     areas = {}
@@ -154,7 +278,7 @@ def build(today):
         return areas.setdefault(a, {}).setdefault(t, {"s": [], "r": []})
 
     for r in sales:
-        a, t = area_key(r), ptype(r)
+        a, t = r.get("_poly"), ptype(r)
         if not a or not t:
             continue
         sqm = r.get("PROCEDURE_AREA") or r.get("ACTUAL_AREA")
@@ -167,10 +291,10 @@ def build(today):
         age = (today - dt.date.fromisoformat(r["_day"])).days
         row = (age, psf, val, 1 if r.get("IS_OFFPLAN") else 0)
         slot(a, t)["s"].append(row); slot(a, "all")["s"].append(row)
-        names.setdefault(a, {}).setdefault(r.get("MASTER_PROJECT_EN") or "", 0)
-        names[a][r.get("MASTER_PROJECT_EN") or ""] += 1
+        names.setdefault(a, {}).setdefault(area_key(r) or "", 0)
+        names[a][area_key(r) or ""] += 1
     for r in rents:
-        a, t = area_key(r), ptype(r)
+        a, t = r.get("_poly"), ptype(r)
         amt, sqm = r.get("ANNUAL_AMOUNT") or r.get("CONTRACT_AMOUNT"), r.get("ACTUAL_AREA")
         if not a or not t or not amt or not sqm or sqm < 15:
             continue
@@ -216,7 +340,7 @@ def build(today):
     # latest 12 sales per area for the panel
     recent = {}
     for r in sorted(sales, key=lambda r: r.get("INSTANCE_DATE") or "", reverse=True):
-        a = area_key(r)
+        a = r.get("_poly")
         if not a or a not in out or len(recent.setdefault(a, [])) >= 12 or not ptype(r):
             continue
         sqm = r.get("PROCEDURE_AREA") or r.get("ACTUAL_AREA") or 0
@@ -230,7 +354,8 @@ def build(today):
     first = min((r["_day"] for r in sales), default=None)
     doc = {"source": "Dubai Land Department open data (sales and Ejari rents), compiled by Obelum",
            "updated": dt.datetime.now(dt.timezone(dt.timedelta(hours=4))).isoformat(timespec="minutes"),
-           "from": first, "to": today.isoformat(), "windows": list(W), "areas": out}
+           "from": first, "to": today.isoformat(), "windows": list(W), "keyed_by": "community shape name (data/communities.json)",
+           "placed": {k: v for k, v in stats.items() if k != "area_to"}, "areas": out}
     os.makedirs(OUT, exist_ok=True)
     tmp = os.path.join(OUT, "area-metrics.json.tmp")
     with open(tmp, "w") as f:
@@ -243,7 +368,7 @@ def build(today):
     if os.environ.get("LOG_NAMES", "1") == "1":       # area names, for matching them to the map's community shapes
         rows = sorted(((a, sum(len(d["s"]) for t, d in v.items() if t == "all")) for a, v in areas.items()), key=lambda x: -x[1])
         for i in range(0, len(rows), 40):
-            log("NAMES", json.dumps([[a, n, out[a]["mp"][:3]] for a, n in rows[i:i + 40]], ensure_ascii=False))
+            log("SHAPES", json.dumps([[a, n, out[a]["mp"][:3]] for a, n in rows[i:i + 40]], ensure_ascii=False))
 
 
 def run_once():

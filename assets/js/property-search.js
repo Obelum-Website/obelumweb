@@ -144,7 +144,7 @@
 
   /* --------------------------------------------------------- filters */
   // A filter object: { loc, type, beds, pmin, pmax, status, dev, year, sold }
-  const KEYS = ['loc', 'type', 'beds', 'pmin', 'pmax', 'status', 'dev', 'year', 'sold', 'name'];
+  const KEYS = ['loc', 'type', 'beds', 'pmin', 'pmax', 'status', 'dev', 'year', 'sold', 'name', 'kw', 'kwany'];
 
   function readParams() {
     const p = new URLSearchParams(location.search);
@@ -179,7 +179,7 @@
   function matches(p, f) {
     if (f.ids) return f.ids.has(String(p.id)); // a selection handed over from the map (Buy)
     // A project asked for by name shows even when sold out (the card says "Sold out").
-    if (!f.sold && !f.name && p.ss === 'Out of Stock') return false;
+    if (!f.sold && !f.name && !f.kw && p.ss === 'Out of Stock') return false;
     if (f.status && p.st !== f.status) return false;
     if (f.type && !p.t.includes(f.type)) return false;
     if (f.beds !== undefined) {
@@ -192,6 +192,7 @@
     if (f.year && !(p.y && p.y <= Number(f.year))) return false;
     if (f.dev && !norm(p.dv).includes(norm(f.dev))) return false;
     if (f.name && !nameScore(p, f.name)) return false; // project name ("Peninsula", "Golf Gate 2")
+    if (f.kw) { const k = kwScore(p, f.kw); if (!(f.kwany ? k.any : k.all)) return false; } // typed words, typos forgiven
     if (f.loc) {
       const hay = norm(`${p.a} ${p.r} ${p.n}`);
       if (!norm(f.loc).split(/\s*,\s*/).some((l) => l && hay.includes(l))) return false;
@@ -300,6 +301,107 @@
     // Every word in some name: only when none of them is a search word ("villa", "under", "ready").
     if (best === 1 && q.split(' ').every((w) => CONNECT.has(w) || !KNOWN.has(w))) return { name: q };
     return null;
+  }
+
+  /* ------------------------------------------- keyword search: the safety net (16 Dec 2026)
+     Under everything above. When the filters read from the words find nothing, or the words could not
+     be read at all, every project is scored against the typed words across its name, developer, area
+     and emirate, forgiving typos, missing or extra letters, sounds, half-typed words and digits written
+     as letters ("object" -> developer Object 1, "rain" -> RA1N, "emar beach" -> Emaar Beachfront,
+     "marinagate" -> Marina Gate). A search typed in words never ends at zero results.
+     No more one-name-at-a-time fixes: any project, developer or area in the data is found this way. */
+  const KW_FIELDS = [['n', 3], ['dv', 2], ['a', 1.5], ['r', 1]];
+  const deLeet = (w) => (/[a-z]/.test(w) && /\d/.test(w) ? w.replace(/1/g, 'i').replace(/0/g, 'o').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's') : w);
+  const kwHayCache = new WeakMap();
+  function kwHay(p) {
+    let h = kwHayCache.get(p); if (h) return h;
+    h = KW_FIELDS.map(([k, wt]) => {
+      const raw = k === 'dv' ? norm(p.dv).replace(DEV_SUFFIX, ' ') : norm(p[k]);
+      const words = toks(raw).split(' ').filter(Boolean);
+      const all = [...new Set(words.concat(words.map(deLeet)))];
+      return { wt, words: all, sk: all.map(skel), joined: words.join(''), joinedL: words.map(deLeet).join('') };
+    });
+    kwHayCache.set(p, h); return h;
+  }
+  // How well one typed word fits one field: 1 exact, .9 start of a word, .8 inside, .75 same sound, .6 typo, 0 no.
+  function kwHit(w, fd) {
+    if (fd.words.includes(w)) return 1;
+    if (w.length >= 3 && fd.words.some((x) => x.startsWith(w))) return 0.9;
+    if (w.length >= 4 && (fd.joined.includes(w) || fd.joinedL.includes(w))) return 0.8;
+    const sw = skel(w);
+    if (sw.length >= 3 && fd.sk.includes(sw)) return 0.75;
+    const lim = w.length >= 8 ? 2 : w.length >= 4 ? 1 : 0;
+    if (!lim) return 0;
+    for (const x of fd.words) {
+      if (editDist(w, x, lim) <= lim) return 0.6;
+      if (x.length > w.length + 1 && w.length >= 5 && editDist(w, x.slice(0, w.length), 1) <= 1) return 0.5; // half-typed with a typo
+    }
+    if (Math.abs(fd.joined.length - w.length) <= lim && editDist(w, fd.joined, lim) <= lim) return 0.6; // typed without spaces
+    return 0;
+  }
+  // The words worth matching: not search words ("villa", "under"), not prices or bed counts.
+  function kwWords(q) {
+    return toks(fixSpelling(norm(q))).split(' ').filter((w) => w && !KNOWN.has(w) && !COMMON.has(w) && !CONNECT.has(w)
+      && !/^[\d.,]+(m|mn|k)$/.test(w) && !/^\d+(bed|beds|br|bhk|bd)$/.test(w) && !/^20\d\d$/.test(w) && !/^q\d$/.test(w));
+  }
+  const kwMemo = new Map();
+  function kwScore(p, kw) {
+    let m = kwMemo.get(kw); if (!m) { if (kwMemo.size > 20) kwMemo.clear(); m = new WeakMap(); kwMemo.set(kw, m); }
+    let r = m.get(p); if (r) return r;
+    const ws = kw.split(' ').filter(Boolean);
+    const text = ws.filter((w) => !/^\d+$/.test(w)), nums = ws.filter((w) => /^\d+$/.test(w));
+    const hay = kwHay(p);
+    let s = 0, hits = 0, sharp = 0;
+    (text.length ? text : nums).forEach((w) => {
+      let best = 0, q = 0; hay.forEach((fd) => { const h = kwHit(w, fd); if (h * fd.wt > best) best = h * fd.wt; if (h > q) q = h; });
+      if (best > 0) hits++; if (q >= 0.9) sharp++; s += best;
+    });
+    if (text.length) nums.forEach((w) => { if (hay.some((fd) => fd.words.includes(w))) s += 0.5; }); // "Golf Gate 2": the number helps the ranking
+    const all = text.length ? text : nums;
+    if (all.length > 1 && hits === all.length && (' ' + toks(p.n) + ' ').includes(' ' + all.join(' ') + ' ')) s += 2; // the whole phrase in the name
+    r = { s, all: all.length > 0 && hits === all.length, any: hits > 0, exact: all.length > 0 && sharp === all.length };
+    m.set(p, r); return r;
+  }
+
+  /* After the words were read: never leave the visitor at zero. In order, the first that finds something:
+     1. what was read, plus any words it ignored ("2 bed object jvc": "object" still counts)
+     2. what was read
+     3. the words matched loosely, keeping beds / type / price / status   4. the words alone
+     5. what was read, with price, beds, type, handover and status let go one by one.
+     A notice says when the results are the closest rather than exact. */
+  function widen(f, q, data) {
+    const has = (ff) => data.projects.some((p) => matches(p, ff));
+    const real = (ff) => Object.keys(ff).some((k) => k !== 'sold');
+    const words = kwWords(q);
+    if (real(f) && words.length && !f.name && !f.kw) {
+      const claimed = new Set(toks(fixSpelling(norm([f.loc, f.dev, f.name].filter(Boolean).join(' ')))).split(' ').concat(f._fw || []).map((w) => norm(w)));
+      const t = fixSpelling(norm(q));
+      Object.keys(ALIASES).forEach((k) => { if (new RegExp(`\\b${k}\\b`).test(t)) k.split(' ').forEach((w) => claimed.add(w)); });
+      const left = words.filter((w) => !/^\d+$/.test(w) && !claimed.has(w) && !(f.dev && kwHit(w, { words: toks(f.dev).split(' '), sk: toks(f.dev).split(' ').map(skel), joined: toks(f.dev).replace(/ /g, ''), joinedL: '' }))
+        && !(f.loc && kwHit(w, { words: toks(f.loc).split(' '), sk: toks(f.loc).split(' ').map(skel), joined: toks(f.loc).replace(/ /g, ''), joinedL: '' })));
+      if (left.length) { const t1 = { ...f, kw: left.join(' ') }; if (has(t1)) return { f: t1, note: '' }; }
+    }
+    if (real(f) && has(f)) return { f, note: '' };
+    const close = `No exact match for “${q}”. These are the closest.`;
+    if (words.length) {
+      const kw = words.join(' ');
+      const base = { ...f }; ['name', 'dev', 'loc', 'kw', 'kwany'].forEach((k) => delete base[k]);
+      const tries = [{ ...base, kw }, { ...base, kw, kwany: '1' }, { kw }, { kw, kwany: '1' }];
+      for (let i = 0; i < tries.length; i++) {
+        const t = tries[i]; if (!has(t)) continue;
+        // The words found as typed ("object" = developer Object 1), nothing let go: no notice needed.
+        const sure = i === 0 && data.projects.some((p) => matches(p, t) && kwScore(p, kw).exact);
+        return { f: t, note: sure ? '' : close };
+      }
+    }
+    if (real(f)) {
+      const t = { ...f };
+      for (const k of ['year', 'pmin', 'pmax', 'beds', 'type', 'status', 'name', 'dev']) {
+        if (t[k] === undefined) continue; delete t[k];
+        if (real(t) && has(t)) return { f: t, note: close };
+      }
+    }
+    return { f, note: '', miss: true }; // truly nothing: the page says so instead of keeping old results
   }
 
   function localParse(text, data) {
@@ -634,13 +736,13 @@
     const L = {
       loc: (v) => v, type: (v) => TYPE_LABEL[v] || v, beds: (v) => v === '0' ? 'Studio' : v === '5' ? '5+ beds' : v === '1' ? '1 bed' : `${v} beds`,
       pmin: (v) => `From ${moneyAED(+v)}`, pmax: (v) => `Up to ${moneyAED(+v)}`, status: (v) => v === 'ready' ? 'Ready' : 'Off-plan',
-      dev: (v) => `Developer: ${v}`, name: (v) => `Project: ${v}`, year: (v) => `Handover by ${v}`, sold: () => 'Incl. sold out',
+      dev: (v) => `Developer: ${v}`, name: (v) => `Project: ${v}`, kw: (v) => `Matching: ${v}`, kwany: () => 'Closest matches', year: (v) => `Handover by ${v}`, sold: () => 'Incl. sold out',
     };
     const chips = KEYS.filter((k) => f[k] !== undefined).map((k) =>
       `<button type="button" class="pchip" data-drop="${k}" aria-label="Remove ${esc(L[k](f[k]))}">${esc(L[k](f[k]))}<span aria-hidden="true">×</span></button>`);
     if (f.ids) { const t = `${f.idsVia === 'filters' ? 'Filters' : 'From the map'}${f.idsLabel ? ': ' + f.idsLabel : ''}`; chips.unshift(`<button type="button" class="pchip" data-drop="ids" aria-label="Remove ${esc(t)}">${esc(t)}<span aria-hidden="true">×</span></button>`); }
     if (!chips.length) return '';
-    return `<span class="pchips__lead">${via === 'ai' ? 'AI understood' : 'Searching for'}</span>${chips.join('')}`;
+    return `<span class="pchips__lead">${via === 'ai' ? 'AI understood' : via === 'kw' ? 'Closest to' : 'Searching for'}</span>${chips.join('')}`;
   }
 
   let leafletPromise;
@@ -1057,11 +1159,14 @@
     const emptyEl = $('[data-psearch-empty]', root);
     const startEl = $('[data-psearch-start]', root);
     const bodyEl = $('[data-psearch-body]', root);
-    let state = { f: {}, via: '' }, list = [], shown = 0, data;
+    let state = { f: {}, via: '', note: '' }, list = [], shown = 0, data;
+    // "No exact match" notice above the results (added by the keyword safety net).
+    let noteEl = $('[data-psearch-note]', root);
+    if (!noteEl && listEl) { noteEl = document.createElement('p'); noteEl.className = 'psearch-note'; noteEl.setAttribute('data-psearch-note', ''); noteEl.setAttribute('role', 'status'); noteEl.hidden = true; listEl.parentNode.insertBefore(noteEl, listEl); }
 
     // Filters only the AI can set (min price, developer, handover, sold) survive
     // edits to the quick filters; a new sentence starts a fresh search.
-    const EXTRA = ['pmin', 'dev', 'year', 'sold', 'name'];
+    const EXTRA = ['pmin', 'dev', 'year', 'sold', 'name', 'kw', 'kwany'];
     const inline = root.hasAttribute('data-psearch-inline');
     const bar = mountBar($('[data-psearch]', root) || $('[data-psearch]'), {
       onSubmit: (s) => {
@@ -1083,20 +1188,22 @@
       }[s];
       if (by) return arr.slice().sort(by);
       // Searched by name: the closest name first ("Golf Gate 2" before "Golf Gate"), then what is still on sale.
+      if (state.f.kw) return arr.slice().sort((a, b) => (kwScore(b, state.f.kw).s - kwScore(a, state.f.kw).s) || ((a.ss === 'Out of Stock') - (b.ss === 'Out of Stock')));
       if (state.f.name) return arr.slice().sort((a, b) => (nameScore(b, state.f.name) - nameScore(a, state.f.name)) || ((a.ss === 'Out of Stock') - (b.ss === 'Out of Stock')));
       return arr;
     }
 
     function render() {
-      const any = Object.keys(state.f).filter((k) => k !== 'sold' && k !== 'idsLabel' && k !== 'idsVia').length > 0;
+      const any = state.miss || Object.keys(state.f).filter((k) => k !== 'sold' && k !== 'idsLabel' && k !== 'idsVia').length > 0;
       startEl.hidden = any; bodyEl.hidden = !any;
       root.classList.toggle('is-start', !any);
       chipsEl.innerHTML = chipsHTML(state.f, state.via);
       document.dispatchEvent(new CustomEvent('obelum:results', { detail: state.f })); // the band's filter menus follow (band-filters.js)
       if (!any) return;
-      list = sorted(data.projects.filter((p) => matches(p, state.f)));
+      list = state.miss ? [] : sorted(data.projects.filter((p) => matches(p, state.f)));
       countEl.textContent = `${list.length.toLocaleString()} ${list.length === 1 ? 'project' : 'projects'}`;
       emptyEl.hidden = list.length > 0;
+      if (noteEl) { const t = state.miss ? `We could not find “${state.miss}” among ${data.projects.length.toLocaleString()} projects. Try another spelling, or ask us below.` : (list.length ? state.note || '' : ''); noteEl.textContent = t; noteEl.hidden = !t; }
       root.classList.toggle('is-empty', list.length === 0);
       listEl.innerHTML = ''; shown = 0; more();
       drawMap(list);
@@ -1111,18 +1218,19 @@
 
     async function run({ f, q }, push) {
       data = data || await loadData();
-      let via = '';
+      let via = '', note = '', miss = false;
       if (q) {
         root.classList.add('is-thinking'); bar.classList.add('is-thinking');
         const u = await understand(q, data);
         root.classList.remove('is-thinking'); bar.classList.remove('is-thinking');
         // Quick filters the visitor set by hand win over what was read from the text.
         f = { ...u.f, ...f }; via = u.via;
+        const w = widen(f, q, data); f = w.f; note = w.note; miss = !!w.miss; if (note) via = 'kw';
       }
       // A new sentence keeps "Include sold out"; unticking the box itself must be able to turn it off.
       if (q && state.f.sold && f.sold === undefined) f.sold = state.f.sold;
       if (NO_BEDS.includes(f.type)) delete f.beds;
-      state = { f, via };
+      state = { f, via, note, miss: miss ? q : '' };
       // Keep the URL shareable: the words are replaced by the filters they produced.
       if (push) history.pushState(null, '', location.pathname + '?' + toQuery(f, '') + (inline ? '#property-search' : ''));
       syncBar(f, q);

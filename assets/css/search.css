@@ -740,3 +740,5 @@
 .pqr__img { display: block; width: 116px; height: 116px; }
 .pqr__text { max-width: 15rem; font-size: .82rem; line-height: 1.45; color: #8E8B85; }
 
+/* "No exact match" notice above the closest results (keyword safety net, 16 Dec 2026). */
+.psearch-note { margin: 0 0 1rem; padding: .7rem 1rem; border-radius: 12px; background: color-mix(in srgb, var(--raw-umber) 8%, transparent); color: var(--ink, inherit); font-size: .95rem; }

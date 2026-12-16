@@ -93,6 +93,7 @@ You turn a property search sentence (any language) into filters for a UAE off-pl
 - "status": "offplan" or "ready"
 - "dev": developer name (e.g. "Emaar", "Sobha", "Binghatti", "DAMAC", "Ellington")
 - "year": latest acceptable handover year as a string (implies offplan)
+- "name": a project or building name, if one is mentioned, written as typed (e.g. "Golf Gate 2", "Peninsula"). Never put a project name in "loc" or "dev".
 - "note": a short phrase (max 12 words) for anything you could not express as a filter
 People often misspell names: always write developers and areas in their official spelling (e.g. "soba", "shoba", "sohba" = "Sobha"; "emar", "emmar" = "Emaar"; "damak" = "DAMAC"; "binghati" = "Binghatti"; "elington" = "Ellington"; "busines bay", "bisnes bei", "bisnes bey", "buisness bay" = "Business Bay"; "jumeira" = "Jumeirah"; "bingati", "vingati", "binjati", "pingati" = "Binghatti"; "najil", "nagil", "napil", "nacil" = "Nakheel"; "dubai jils" = "Dubai Hills"; "jbc", "jpc", "jtc" = "JVC").
 Leave out anything not asked for. Do not invent constraints.
@@ -137,6 +138,7 @@ if (isset($raw['beds']) && preg_match('/^[0-5]$/', (string)$raw['beds'])) $f['be
 foreach (['pmin', 'pmax'] as $k) if (!empty($raw[$k]) && is_numeric($raw[$k]) && $raw[$k] > 0) $f[$k] = (int)$raw[$k];
 if (!empty($raw['status']) && in_array($raw['status'], ['offplan', 'ready'], true)) $f['status'] = $raw['status'];
 if (!empty($raw['dev']))  $f['dev'] = mb_substr((string)$raw['dev'], 0, 60);
+if (!empty($raw['name'])) $f['name'] = mb_substr((string)$raw['name'], 0, 80);
 if (!empty($raw['year']) && preg_match('/^20\d\d$/', (string)$raw['year'])) { $f['year'] = (string)$raw['year']; }
 
 $answer = ['filters' => $f, 'note' => mb_substr((string)($raw['note'] ?? ''), 0, 120)];

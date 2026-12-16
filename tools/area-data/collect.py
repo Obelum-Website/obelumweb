@@ -240,15 +240,20 @@ def build(today):
     with open(os.path.join(OUT, "area-names.json"), "w") as f:
         json.dump(sorted(([a, sum(len(d["s"]) for t, d in v.items() if t == "all"), out[a]["mp"]] for a, v in areas.items()), key=lambda x: -x[1]), f, ensure_ascii=False)
     log("wrote area-metrics.json:", len(out), "areas")
+    if os.environ.get("LOG_NAMES", "1") == "1":       # area names, for matching them to the map's community shapes
+        rows = sorted(((a, sum(len(d["s"]) for t, d in v.items() if t == "all")) for a, v in areas.items()), key=lambda x: -x[1])
+        for i in range(0, len(rows), 40):
+            log("NAMES", json.dumps([[a, n, out[a]["mp"][:3]] for a, n in rows[i:i + 40]], ensure_ascii=False))
 
 
 def run_once():
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=4))).date()
     start = dt.date(today.year, 1, 1)
     collect("transactions", start, today)
+    build(today)                                   # sales figures go live first; rents take hours on the first run
     if os.environ.get("RENTS", "1") == "1":
         collect("rents", start, today)
-    build(today)
+        build(today)
 
 
 if __name__ == "__main__":

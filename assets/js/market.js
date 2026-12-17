@@ -19,15 +19,25 @@
   const tabs = $$('.mkt__tab[data-tab]', root);
   const go = (t) => {
     tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === t))); $$('[data-panel]', root).forEach((p) => { p.hidden = p.dataset.panel !== t; });
-    if (t === 'areamap' && window.ObelumMarketMap) window.ObelumMarketMap.show();   // market-map.js loads the map on first show (17 Dec 2026)
-    try { const u = new URL(location.href); if (t === 'areamap') u.searchParams.set('tab', 'market-map'); else u.searchParams.delete('tab'); history.replaceState(history.state, '', u); } catch (e) { /* */ }
   };
-  tabs.forEach((b) => b.addEventListener('click', () => go(b.dataset.tab)));
-  $$('[data-mkt-go]').forEach((a) => a.addEventListener('click', () => go(a.dataset.mktGo)));
-  if (new URLSearchParams(location.search).get('tab') === 'market-map' || location.hash === '#market-map') {
-    const open = () => { go('areamap'); root.scrollIntoView({ block: 'start' }); };
-    if (window.ObelumMarketMap) open(); else window.addEventListener('load', open, { once: true });
+  tabs.forEach((b) => b.addEventListener('click', () => { go(b.dataset.tab); drawer(true); }));
+  $$('[data-mkt-go]').forEach((a) => a.addEventListener('click', () => { go(a.dataset.mktGo); drawer(true); }));
+
+  // ---- side menu over the market map (17 Dec 2026): open shows the data with a quarter of the map beside it;
+  // hidden, the whole map is free to use. market-data?tab=market-map (old links to the map tab) opens it hidden.
+  const app = root.closest('.mdapp');
+  function drawer(open) {
+    if (!app) return;
+    app.classList.toggle('is-data', open);
+    const sc = $('.mdrawer__scroll', root); if (sc) sc.inert = !open;
+    $$('.mdrawer__tab', root).forEach((b) => { b.setAttribute('aria-expanded', String(open)); b.setAttribute('aria-label', open ? 'Hide the market data' : 'Show the market data'); });
+    $$('[data-mdrawer-label]', root).forEach((l) => { l.textContent = open ? 'Hide data' : 'Market data'; });
+    try { const u = new URL(location.href); if (open) u.searchParams.delete('tab'); else u.searchParams.set('tab', 'market-map'); history.replaceState(history.state, '', u); } catch (e) { /* */ }
   }
+  $$('[data-mdrawer-toggle]', root).forEach((b) => b.addEventListener('click', () => drawer(!app.classList.contains('is-data'))));
+  if (new URLSearchParams(location.search).get('tab') === 'market-map' || location.hash === '#market-map') drawer(false);
+  // Sticky title row of the DLD table sits right under the sticky tabs
+  { const t = $('.mkt__tabs', root); if (t && app) { const set = () => root.style.setProperty('--tabsh', `${t.offsetHeight}px`); set(); addEventListener('resize', set); } }
 
   // ---- projects list
   function list() {

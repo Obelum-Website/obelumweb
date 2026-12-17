@@ -1,4 +1,4 @@
-/* Obelum Market Map: the "Market map" tab of the Market Data page (market-data?tab=market-map, 17 Dec 2026).
+/* Obelum Market Map: the full-window map behind the data menu of the Market Data page (market-data; ?tab=market-map opens it with the menu hidden, 17 Dec 2026).
  *
  * Dubai's communities coloured by a market figure computed from Dubai Land Department open data (sales and Ejari rents)
  * by the obelum-data job on our VPS (tools/area-data/collect.py, served at data.obelum.ae/area-metrics.json):
@@ -242,7 +242,8 @@
       const a = urlP.get('a'); if (a && layers.has(a)) openPanel(a, true);
     });
   }
-  // Loads on the first time its tab is shown (market.js calls show()); after that only tells Leaflet the box is visible again.
+  // Starts at once: on the Market Data page the map fills the window behind the data menu (17 Dec 2026).
+  // show() is kept for callers that reveal it later; after the first start it only tells Leaflet to re-measure.
   let started = false;
   window.ObelumMarketMap = {
     show() {
@@ -251,7 +252,5 @@
       requestAnimationFrame(() => { map.invalidateSize(); labels(); });
     },
   };
-  // Opened straight on the tab (market-data?tab=market-map): market.js may have run first.
-  const panel = document.querySelector('[data-panel="areamap"]');
-  if (panel && !panel.hidden) window.ObelumMarketMap.show();
+  window.ObelumMarketMap.show();
 })();

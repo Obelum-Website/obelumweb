@@ -1,0 +1,100 @@
+/* Market Data as a map app (market-data.html, 17 Dec 2026), laid out like the projects Map page.
+   The market map (market-map.css) fills the window below the header; the side menu with DLD transactions,
+   Projects Status and Service charges slides over it and leaves a quarter of the map in view.
+   Brand palette only: Anthracite #2D302F, Deep Umber #4A3522, Raw Umber #7A5938, Obelum Gold #B39F74,
+   Smoke #8E8B85, Timberwolf #D7D0C7, Chalk White #F7F5F1. */
+
+.page-mdapp { overflow: hidden; }
+.page-mdapp .wa-float, .page-mdapp [data-wa-float] { display: none; }
+
+.mdapp { position: fixed; inset: 4rem 0 0 0; z-index: 1; background: #2D302F; }
+/* The map behind: whole window, its own stacking layer so Leaflet's panes stay under the menu */
+.mdapp .mm { position: absolute; inset: 0; z-index: 1; }
+
+/* ------------------------------------------------------------ side menu */
+.mdrawer {
+  --dw: 75%;
+  position: absolute; z-index: 10; top: 0; bottom: 0; left: 0; width: var(--dw);
+  padding: 0; background: #F7F5F1; color: #2D302F;
+  border-right: 1px solid #D7D0C7; box-shadow: 14px 0 40px rgba(0, 0, 0, .28);
+  transform: translateX(-100%);
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s;
+}
+.mdapp.is-data .mdrawer { transform: none; }
+.mdrawer__scroll { visibility: hidden; transition: visibility 0s linear .35s; }
+.mdapp.is-data .mdrawer__scroll { visibility: visible; transition: visibility 0s; }
+.mdapp:not(.is-data) .mdrawer { box-shadow: none; }
+.mdrawer__scroll {
+  height: 100%; overflow-y: auto; overscroll-behavior: contain;
+  padding: clamp(1.2rem, 2.4vw, 2rem) clamp(1rem, 2.6vw, 2.4rem) 2.5rem;
+  scrollbar-width: thin; scrollbar-color: #B39F74 #E6E0D8;
+}
+
+.mdrawer__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.2rem; margin-bottom: 1.2rem; }
+.mdrawer__eyebrow { font: 600 .66rem/1.2 var(--sans, "Montserrat", sans-serif); letter-spacing: .16em; text-transform: uppercase; color: #B39F74; }
+.mdrawer__title { margin: .35rem 0 .45rem; font: 400 clamp(1.7rem, 2.6vw, 2.4rem)/1.1 var(--serif, "Gilda Display", serif); color: #2D302F; }
+.mdrawer__title .italic { font-style: italic; color: #7A5938; }
+.mdrawer__lede { margin: 0; max-width: 46rem; font: 400 .86rem/1.6 var(--sans, "Montserrat", sans-serif); color: #8E8B85; }
+.mdrawer__hide {
+  flex: none; display: inline-flex; align-items: center; gap: .45rem; height: 2.4rem; padding: 0 1rem;
+  border: 1px solid #D7D0C7; border-radius: 999px; background: #fff; color: #2D302F; cursor: pointer;
+  font: 600 .74rem/1 var(--sans, "Montserrat", sans-serif); letter-spacing: .06em; white-space: nowrap;
+}
+.mdrawer__hide:hover { border-color: #B39F74; color: #7A5938; }
+
+/* Headline figures */
+.mstats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; margin: 0 0 1.4rem; }
+.mstat { display: grid; align-content: start; gap: .2rem; padding: .85rem .9rem; border-radius: 12px; background: #fff; border: 1px solid #E6E0D8; }
+.mstat__big { font: 400 1.45rem/1.1 var(--serif, "Gilda Display", serif); color: #2D302F; }
+.mstat__big .pstat__cur { font: 600 .62rem/1 var(--sans, "Montserrat", sans-serif); letter-spacing: .08em; color: #7A5938; margin-right: .25rem; vertical-align: .35em; }
+.mstat__usd { font: 600 .7rem/1.2 var(--sans, "Montserrat", sans-serif); color: #B39F74; }
+.mstat__text { font: 500 .74rem/1.35 var(--sans, "Montserrat", sans-serif); color: #2D302F; }
+.mstat__src { font: 400 .66rem/1.35 var(--sans, "Montserrat", sans-serif); color: #8E8B85; }
+.mstat--sales { background: #2D302F; border-color: #2D302F; }
+.mstat--sales .mstat__big, .mstat--sales .mstat__text { color: #F7F5F1; }
+.mstat--sales .pstat__cur { color: #B39F74; }
+.mstat--sales .mstat__src { color: #D7D0C7; }
+
+/* Tabs and tables inside the menu: the page section's padding is not wanted here */
+.mdrawer.mkt { padding: 0; }
+.mdrawer .mkt__tabs { position: sticky; top: calc(-1 * clamp(1.2rem, 2.4vw, 2rem)); z-index: 3; background: #F7F5F1; margin-bottom: 1.1rem; }
+.mdrawer .mtx { max-height: none !important; overflow: visible; }
+.mdrawer .mtx__row--head { top: calc(var(--tabsh, 2.95rem) - clamp(1.2rem, 2.4vw, 2rem)); }
+.mdrawer__more { margin: 2rem 0 0; padding-top: 1.2rem; border-top: 1px solid #E6E0D8; font: 400 .84rem/1.6 var(--sans, "Montserrat", sans-serif); color: #2D302F; }
+.mdrawer__more a { color: #7A5938; text-decoration: underline; text-underline-offset: 3px; }
+.mdrawer__more small { color: #8E8B85; }
+
+/* Hide / show tab on the menu's right edge (mirror of the Map page's list tab) */
+.mdrawer__tab {
+  position: absolute; z-index: 11; top: 50%; left: 100%; transform: translateY(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: .55rem;
+  padding: .95rem .45rem; border: 1px solid rgba(179, 159, 116, .6); border-left: 0; border-radius: 0 14px 14px 0;
+  background: rgba(45, 48, 47, .86); color: #F7F5F1; cursor: pointer;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 6px 6px 20px rgba(0, 0, 0, .3);
+  transition: background .2s, color .2s;
+}
+.mdrawer__tab span { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 .62rem/1 var(--sans, "Montserrat", sans-serif); letter-spacing: .2em; text-transform: uppercase; }
+.mdrawer__tab svg { transition: transform .25s; }
+.mdrawer__tab:hover { background: #B39F74; color: #2D302F; }
+.mdapp:not(.is-data) .mdrawer__tab svg { transform: rotate(180deg); }
+
+/* Menu hidden: the tab sits on the window's left edge, below the map's top bar */
+.mdapp:not(.is-data) .mdrawer__tab { background: #2D302F; border-color: #B39F74; }
+.mdapp:not(.is-data) .mdrawer__tab:hover { background: #B39F74; color: #2D302F; }
+
+/* ------------------------------------------------------------ medium screens */
+@media (max-width: 75rem) {
+  .mstats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* ------------------------------------------------------------ phones: the menu leaves a strip of map */
+@media (max-width: 52rem) {
+  .mdrawer { --dw: calc(100% - 3.25rem); }
+  .mdrawer__head { flex-direction: column; gap: .7rem; }
+  .mdrawer__lede { font-size: .8rem; }
+  .mstats { grid-template-columns: 1fr 1fr; }
+  .mstat--sales { grid-column: 1 / -1; }
+  .mdrawer .mkt__tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .mdrawer .mkt__tab { flex: none; padding: .8rem .8rem; letter-spacing: .1em; }
+  .mdrawer__tab { padding: .8rem .35rem; }
+}

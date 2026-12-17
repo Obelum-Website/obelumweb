@@ -215,6 +215,15 @@ def place(sales):
         n, c = max(v.items(), key=lambda kv: kv[1])
         if c >= 5 and c / tot >= 0.4:
             area_to[a] = n
+    # A project name can also exist somewhere else ("Marina Heights", "Elite Residence"...): when a DLD area clearly sits
+    # in one shape (70%+ of its matched sales), a sale whose project points elsewhere follows its area instead.
+    moved = 0
+    for r in sales:
+        a = area_key(r) or ""
+        v = votes.get(a)
+        if "_poly" in r and v and a in area_to and r["_poly"] != area_to[a] and v[area_to[a]] / sum(v.values()) >= 0.7:
+            r["_poly"] = area_to[a]; moved += 1
+    log("moved", moved, "sales whose project name pointed outside their DLD area")
     unplaced = {}
     for r in sales:
         if "_poly" in r:

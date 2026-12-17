@@ -1285,7 +1285,9 @@ window.ObelumMenus = (() => {
     // Our server keeps the list fresh (api/dld-latest.php refreshes it at most hourly, on a visit);
     // the copy shipped with the site is the fallback (preview before publishing, or the server down).
     const DLD_URL = location.hostname.endsWith('github.io') ? 'https://obelum.ae/api/dld-latest' : 'api/dld-latest';
-    fetch(DLD_URL, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw r.status; return r.json(); })
+    // 17 Dec 2026: a unique address per visit, so the Hostinger CDN in front of obelum.ae can't hand back an old
+    // copy (that kept the preview on the 6 Dec list and stopped visits from reaching the script that refreshes it).
+    fetch(DLD_URL + '?t=' + Date.now(), { cache: 'no-store' }).then((r) => { if (!r.ok) throw r.status; return r.json(); })
       .catch(() => fetch('data/dld-latest.json', { cache: 'no-cache' }).then((r) => r.json()))
       .then((d) => {
       const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

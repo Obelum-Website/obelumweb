@@ -16,11 +16,24 @@
   const nk = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
   const METRICS = {
-    psf: { label: 'Avg price / sqft', short: 'Price / sqft', unit: 'AED', fmt: (v) => `AED ${Math.round(v).toLocaleString()}`, legend: (v) => Math.round(v).toLocaleString(), list: (v) => Math.round(v).toLocaleString() },
+    psf: { label: 'Avg price /sqft', short: 'Price / sqft', unit: 'AED', fmt: (v) => `AED ${Math.round(v).toLocaleString()}`, legend: (v) => Math.round(v).toLocaleString(), list: (v) => Math.round(v).toLocaleString() },
     n: { label: 'Sales volume', short: 'Sales', fmt: (v) => `${v.toLocaleString()} sales`, legend: (v) => Math.round(v).toLocaleString(), list: (v) => v.toLocaleString() },
-    chg: { label: 'Price change', short: 'Price change', fmt: (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)}%`, legend: (v) => `${v > 0 ? '+' : ''}${Math.round(v)}%`, list: (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)}%`, diverging: true },
+    chg: { label: 'Capital appreciation', short: 'Capital appreciation', fmt: (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)}%`, legend: (v) => `${v > 0 ? '+' : ''}${Math.round(v)}%`, list: (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)}%`, diverging: true },
     yld: { label: 'Rental yield', short: 'Gross yield', fmt: (v) => `${v.toFixed(1)}%`, legend: (v) => `${v.toFixed(1)}%`, list: (v) => `${v.toFixed(1)}%` },
+    // Supply as of today (17 Dec 2026): projects we track (data/projects.json: developers' lists and the DLD project
+    // register) placed on the area shapes. Market supply = completed projects; upcoming = off-plan / under construction.
+    mk: { label: 'Market supply', short: 'Completed projects', supply: 'mk', fmt: (v) => `${v.toLocaleString()} completed ${v === 1 ? 'project' : 'projects'}`, legend: (v) => Math.round(v).toLocaleString(), list: (v) => v.toLocaleString() },
+    up: { label: 'Upcoming supply', short: 'Off-plan projects', supply: 'up', fmt: (v) => `${v.toLocaleString()} off-plan ${v === 1 ? 'project' : 'projects'}`, legend: (v) => Math.round(v).toLocaleString(), list: (v) => v.toLocaleString() },
   };
+  const INFO = {
+    psf: 'Median price per square foot of the homes sold in each area, from sales registered with the Dubai Land Department in the chosen period.',
+    n: 'How many homes were sold in each area in the chosen period, from sales registered with the Dubai Land Department.',
+    chg: 'Capital appreciation: how much the median price per square foot moved against the period of the same length before it.',
+    yld: 'Gross rental yield: median yearly Ejari rent per square foot divided by the median sale price per square foot.',
+    mk: 'Market supply as of today: completed projects in each area, from the projects we track (developers and the Dubai Land Department project register). Counted in projects, not units.',
+    up: 'Upcoming supply as of today: off-plan projects (launched or under construction) in each area, from the projects we track. Counted in projects, not units.',
+  };
+  const isSup = () => !!METRICS[st.metric].supply;
   const TYPES = [['all', 'All'], ['apt', 'Apartments'], ['villa', 'Villas']];
   const WINDOWS = [['1y', '1Y'], ['6m', '6M'], ['3m', '3M']];
   const WIN_LONG = { '1y': 'last 12 months', '6m': 'last 6 months', '3m': 'last 3 months' };
@@ -29,6 +42,8 @@
   const RAMP = ['#F1EBDD', '#E2D3B4', '#CDB585', '#B39F74', '#9C7A4E', '#7A5938', '#4A3522'];
   const DIVERGE = ['#4F6D8A', '#7F97AD', '#B9C6D1', '#EFE9DD', '#D9C08E', '#B3894F', '#7A5938'];
   const MIN_SALES = 8;
+  const PROJECTS_URL = 'data/projects.json';
+  const PLACES_URL = 'data/places.json?v=1';
 
   const st = { metric: 'psf', type: 'all', win: '1y', q: '', open: null };
   try { Object.assign(st, JSON.parse(localStorage.getItem('obelum-market-map') || '{}'), { q: '', open: null }); } catch (e) { /* private mode */ }
@@ -42,16 +57,21 @@
   };
 
   let map, layer, data, shapes, scale, tip;
+  const supply = new Map();      // area name -> { mk, up, ready: [names], off: [names] }
   const layers = new Map();      // area name -> leaflet layer
 
   /* ---------------------------------------------------------------- figures */
   function figures(name) {
+    if (isSup()) { const x = supply.get(name); return x ? { n: 0, mk: x.mk, up: x.up } : null; }
+    return sales(name);
+  }
+  function sales(name) {
     const a = data && data.areas[name]; if (!a || !a.t || !a.t[st.type]) return null;
     const t = a.t[st.type], m = t.m && t.m[st.win]; if (!m) return null;
     return { n: m.n || 0, psf: m.psf, chg: m.chg, yld: m.yld, off: m.off, vol: m.vol || 0, hist: t.hist, rent: t.rent_psf, recent: a.recent || [] };
   }
   const value = (f) => (f ? (st.metric === 'n' ? f.n : f[st.metric]) : null);
-  const usable = (f) => f && f.n >= MIN_SALES && value(f) != null;
+  const usable = (f) => (isSup() ? !!(f && value(f) > 0) : f && f.n >= MIN_SALES && value(f) != null);
   window.addEventListener('unhandledrejection', (e) => console.error('market-map', e.reason));
 
   function buildScale() {
@@ -105,6 +125,7 @@
         l.on('click', (e) => { L.DomEvent.stopPropagation(e); openPanel(feat.properties.n); });
       },
     }).addTo(map);
+    if (placeLayers && placeLayers.metro && map.hasLayer(placeLayers.metro)) placeLayers.metro.eachLayer((l) => l.bringToFront());
     labels();
   }
   let labelLayer;
@@ -127,8 +148,8 @@
     if (!tip) { tip = document.createElement('div'); tip.className = 'mm-tip'; document.body.appendChild(tip); }
     const f = figures(name), M = METRICS[st.metric];
     tip.innerHTML = `<strong>${esc(name)}</strong>` + (usable(f)
-      ? `<b>${esc(M.fmt(value(f)))}</b><small>${esc(M.short)} · ${esc(TYPES.find((t) => t[0] === st.type)[1].toLowerCase().replace('all', 'all homes'))} · ${esc(WIN_LONG[st.win])}</small><span>Click for details</span>`
-      : '<small>Not enough sales to show this figure</small>');
+      ? `<b>${esc(M.fmt(value(f)))}</b><small>${esc(M.label)} · ${isSup() ? 'as of today' : `${esc(TYPES.find((t) => t[0] === st.type)[1].toLowerCase().replace('all', 'all homes'))} · ${esc(WIN_LONG[st.win])}`}</small><span>Click for details</span>`
+      : `<small>${isSup() ? 'No projects we track here' : 'Not enough sales to show this figure'}</small>`);
     tip.hidden = false;
     const x = e.originalEvent.clientX, y = e.originalEvent.clientY;
     tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, x + 14) + 'px';
@@ -140,6 +161,11 @@
     document.querySelectorAll('[data-mm-metric]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mmMetric === st.metric)));
     document.querySelectorAll('[data-mm-type]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mmType === st.type)));
     document.querySelectorAll('[data-mm-win]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mmWin === st.win)));
+    // Supply is a count as of today: property type and period don't apply to it
+    document.querySelectorAll('[data-mm-segs]').forEach((g) => g.classList.toggle('is-off', isSup()));
+    document.querySelectorAll('[data-mm-segs] button').forEach((b) => { b.disabled = isSup(); });
+    const nm = $('[data-mm-metric-name]'); if (nm) nm.textContent = METRICS[st.metric].label;
+    const info = $('[data-mm-info]'); if (info) info.innerHTML = `<strong>${esc(METRICS[st.metric].label)}</strong><p>${esc(INFO[st.metric])}</p><small>${isSup() ? 'Source: Obelum project data.' : 'Source: Dubai Land Department open data (sales and Ejari rents).'} Figures are indicative and not a valuation.</small>`;
   }
   function refresh() { save(); controls(); buildScale(); restyle(); legend(); list(); if (st.open) renderPanel(); }
 
@@ -153,15 +179,21 @@
     const max = rows.length ? Math.max(...rows.map((r) => Math.abs(r[1]))) : 1;
     box.innerHTML = rows.length ? rows.map(([name, v], i) => `<li><button type="button" data-mm-area="${esc(name)}" aria-current="${st.open === name}">
         <em>${i + 1}</em><span><b>${esc(name)}</b><i style="width:${Math.max(4, Math.round((100 * Math.abs(v)) / max))}%;background:${colour(v)}"></i></span><strong>${esc(M.list(v))}</strong></button></li>`).join('')
-      : `<li class="mm-list__empty">${st.q ? 'No area matches your search.' : st.metric === 'chg' && st.win === '1y' ? '1-year price change needs a year of history before it can be shown. Try 6M or 3M.' : 'No figures for this choice yet.'}</li>`;
+      : `<li class="mm-list__empty">${st.q ? 'No area matches your search.' : isSup() ? 'The project list is loading…' : st.metric === 'chg' && st.win === '1y' ? '1-year price change needs a year of history before it can be shown. Try 6M or 3M.' : 'No figures for this choice yet.'}</li>`;
   }
 
   /* ---------------------------------------------------------------- legend */
   function legend() {
     const lg = $('[data-mm-legend]'), M = METRICS[st.metric], s = scale;
-    if (!s || !s.count) { lg.innerHTML = `<strong>${esc(M.label)}</strong><small>${st.metric === 'chg' && st.win === '1y' ? 'Needs a full year of history: try 6M or 3M.' : 'No figures for this choice yet.'}</small>`; return; }
+    if ((!s || !s.count) && !isSup() && !data) { lg.innerHTML = '<strong>Market figures</strong><small>The figures are being prepared. Please check back shortly.</small>'; return; }
+    if (!s || !s.count) { lg.innerHTML = `<strong>${esc(M.label)}</strong><small>${isSup() ? 'Loading projects…' : st.metric === 'chg' && st.win === '1y' ? 'Needs a full year of history: try 6M or 3M.' : 'No figures for this choice yet.'}</small>`; return; }
     const stops = s.ramp.map((c, i) => `${c} ${Math.round((100 * i) / (s.ramp.length - 1))}%`).join(',');
-    const upd = data.updated ? new Date(data.updated) : null;
+    const upd = data && data.updated ? new Date(data.updated) : null;
+    if (isSup()) {
+      lg.innerHTML = `<strong>${esc(M.label)} <em>PROJECTS</em></strong><i style="background:linear-gradient(90deg,${stops})"></i>
+        <span><b>${esc(M.legend(s.lo))}</b><b>${esc(M.legend(s.hi))}</b></span><small>${esc(M.short)} per area · as of today</small>`;
+      return;
+    }
     lg.innerHTML = `<strong>${esc(M.label)}${M.unit ? ` <em>${M.unit}</em>` : ''}</strong>
       <i style="background:linear-gradient(90deg,${stops})"></i>
       <span><b>${esc(M.legend(s.lo))}</b><b>${esc(M.legend(s.hi))}</b></span>
@@ -187,16 +219,17 @@
       <div class="mm-chart__axis"><span>${lbl(pts[0])}</span><span>AED ${Math.round(lo).toLocaleString()} – ${Math.round(hi).toLocaleString()}</span><span>${lbl(pts[pts.length - 1])}</span></div></figure>`;
   }
   function renderPanel() {
-    const d = $('[data-mm-panel]'), name = st.open, f = figures(name);
+    const d = $('[data-mm-panel]'), name = st.open, f = sales(name), sp = supply.get(name);
     const kpi = (lbl, v, sub, cls) => `<div class="mm-kpi ${cls || ''}"><small>${lbl}</small><b>${v}</b>${sub ? `<em>${sub}</em>` : ''}</div>`;
     let body;
-    if (!f || !f.n) body = `<p class="mm-note">No ${st.type === 'all' ? '' : TYPES.find((t) => t[0] === st.type)[1].toLowerCase() + ' '}sales registered here in the ${WIN_LONG[st.win]}.</p>`;
+    if (!data) body = '<p class="mm-note">Sales figures are being prepared.</p>';
+    else if (!f || !f.n) body = `<p class="mm-note">No ${st.type === 'all' ? '' : TYPES.find((t) => t[0] === st.type)[1].toLowerCase() + ' '}sales registered here in the ${WIN_LONG[st.win]}.</p>`;
     else {
       const recent = (f.recent || []).slice(0, 8);
       body = `${f.n < MIN_SALES ? '<p class="mm-note">Few sales in this period, so these figures can swing.</p>' : ''}
         <div class="mm-kpis">
           ${kpi('Price / sqft', f.psf ? 'AED ' + Math.round(f.psf).toLocaleString() : '–', 'median')}
-          ${kpi('Price change', f.chg != null ? METRICS.chg.fmt(f.chg) : '–', f.chg != null ? 'vs ' + WIN_PREV[st.win] : st.win === '1y' ? 'needs a year of history' : 'not enough sales', f.chg > 0 ? 'is-up' : f.chg < 0 ? 'is-down' : '')}
+          ${kpi('Capital appreciation', f.chg != null ? METRICS.chg.fmt(f.chg) : '–', f.chg != null ? 'vs ' + WIN_PREV[st.win] : st.win === '1y' ? 'needs a year of history' : 'not enough sales', f.chg > 0 ? 'is-up' : f.chg < 0 ? 'is-down' : '')}
           ${kpi('Sales', f.n.toLocaleString(), 'AED ' + aed(f.vol))}
           ${kpi('Gross yield', f.yld != null ? METRICS.yld.fmt(f.yld) : '–', f.yld != null ? 'from Ejari rents' : 'not enough rents')}
         </div>
@@ -204,20 +237,115 @@
         ${spark(f.hist)}
         ${recent.length ? `<h4>Latest sales</h4><ul class="mm-sales">${recent.map((r) => `<li><div><b>${esc(r.p || r.t || 'Unit')}</b><small>${esc([r.b, r.sqft ? r.sqft.toLocaleString() + ' sqft' : '', r.o ? 'Off-plan' : 'Ready'].filter(Boolean).join(' · '))}</small></div><div><b>AED ${aed(r.v)}</b><small>${esc(new Date(r.d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))}</small></div></li>`).join('')}</ul>` : ''}`;
     }
+    const supBlock = sp ? `<h4>Supply as of today</h4><div class="mm-kpis">${kpi('Market supply', sp.mk.toLocaleString(), 'completed projects')}${kpi('Upcoming supply', sp.up.toLocaleString(), 'off-plan projects')}</div>` : '';
     d.innerHTML = `<header><div><small>Dubai area</small><h3>${esc(name)}</h3></div><button type="button" class="mm-x" data-mm-close aria-label="Close">×</button></header>
-      <p class="mm-win">${esc(TYPES.find((t) => t[0] === st.type)[1].replace('All', 'All homes'))} · ${esc(WIN_LONG[st.win])}</p>
-      ${body}
+      <p class="mm-win">${isSup() ? 'Supply as of today' : `${esc(TYPES.find((t) => t[0] === st.type)[1].replace('All', 'All homes'))} · ${esc(WIN_LONG[st.win])}`}</p>
+      ${isSup() ? supBlock + body : body + supBlock}
       <a class="mm-cta" href="map?q=${encodeURIComponent(name)}">See projects in ${esc(name)}</a>
       <a class="mm-cta mm-cta--ghost" href="contact?subject=${encodeURIComponent('Market advice: ' + name)}">Talk to an advisor</a>
       <p class="mm-src">Source: Dubai Land Department open data (sales and Ejari rents). Figures are indicative and not a valuation.</p>`;
     requestAnimationFrame(() => d.classList.add('is-open'));
   }
 
+  /* ---------------------------------------------------------------- supply */
+  // Each tracked Dubai project is placed on the area shape around its map position (point in polygon).
+  function countSupply(projects) {
+    const polys = [];
+    shapes.features.forEach((f) => {
+      const g = f.geometry; (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).forEach((pp) => {
+        const r = pp[0], xs = r.map((p) => p[0]), ys = r.map((p) => p[1]);
+        polys.push([f.properties.n, r, Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]);
+      });
+    });
+    const where = (lo, la) => {
+      for (const [n, r, x0, x1, y0, y1] of polys) {
+        if (lo < x0 || lo > x1 || la < y0 || la > y1) continue;
+        let c = false;
+        for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+          const [xi, yi] = r[i], [xj, yj] = r[j];
+          if ((yi > la) !== (yj > la) && lo < ((xj - xi) * (la - yi)) / (yj - yi) + xi) c = !c;
+        }
+        if (c) return n;
+      }
+      return null;
+    };
+    supply.clear();
+    projects.forEach((p) => {
+      if (!p.la || !p.lo || (p.r && p.r !== 'Dubai')) return;
+      const n = where(p.lo, p.la); if (!n) return;
+      const x = supply.get(n) || { mk: 0, up: 0 }; if (p.st === 'ready') x.mk += 1; else x.up += 1; supply.set(n, x);
+    });
+  }
+
+  /* ---------------------------------------------------------------- places */
+  // Show menu (17 Dec 2026): landmarks, medicals, metros (stations and lines) and schools from data/places.json
+  // (OpenStreetMap, the same file as the 3D map), Dubai only. Loaded the first time one is switched on.
+  const SHOW = {
+    landmark: { kinds: ['landmark'], label: 'Landmark', icon: '<path d="M10 2.8l2.1 4.6 5 .5-3.8 3.4 1.1 4.9L10 13.7l-4.4 2.5 1.1-4.9L2.9 7.9l5-.5z" fill="currentColor"/>' },
+    hospital: { kinds: ['hospital'], label: 'Medical', icon: '<path d="M8.2 3.5h3.6v4.7h4.7v3.6h-4.7v4.7H8.2v-4.7H3.5V8.2h4.7z" fill="currentColor"/>' },
+    metro: { kinds: ['metro'], label: 'Metro', icon: '<rect x="5.2" y="3" width="9.6" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.2 9h9.6M7.3 16.8l-1.3 1.3M12.7 16.8l1.3 1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="7.8" cy="11.6" r=".9" fill="currentColor"/><circle cx="12.2" cy="11.6" r=".9" fill="currentColor"/>' },
+    school: { kinds: ['school'], label: 'School', icon: '<path d="M1.8 8L10 4l8.2 4L10 12z" fill="currentColor"/><path d="M5.2 9.8v3.6c0 1.3 2.2 2.4 4.8 2.4s4.8-1.1 4.8-2.4V9.8M17.4 8.4v4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' },
+  };
+  // Dubai Metro lines by station order (names as in data/places.json). Blue Line is under construction.
+  const LINES = [
+    ['Red Line', 'red', ['Centrepoint', 'Emirates', 'Airport Terminal 3', 'Airport Terminal 1', 'Al Garhoud', 'Deira City Centre', 'Al Rigga', 'Union', 'BurJuman', 'ADCB', 'max', 'World Trade Centre', 'Emirates Towers', 'Financial Centre', 'Burj Khalifa / Dubai Mall', 'Business Bay', 'Garmin', 'Equiti', 'Mall of the Emirates', 'InsuranceMarket', 'Dubai Internet City', 'Al Fardan Exchange', 'Sobha Realty', 'DMCC', 'National Paints', 'Ibn Battuta', 'Energy', 'Danube', 'Life Pharmacy']],
+    ['Red Line (Route 2020)', 'red', ['National Paints', 'The Gardens', 'Discovery Gardens', 'Al Furjan', 'Jumeirah Golf Estates', 'Dubai Investment Park', 'Expo City Dubai']],
+    ['Green Line', 'green', ['e&', 'Al Qusais', 'Dubai Airport Free Zone', 'Al Nahda', 'Stadium', 'Al Qiyadah', 'Abu Hail', 'Abu Baker Al Siddique', 'Salah Al Din', 'Union', 'Baniyas Square', 'Gold Souq', 'Al Ras', 'Al Ghubaiba', 'Sharaf DG', 'BurJuman', 'Oud Metha', 'Dubai Healthcare City', 'Al Jadaf', 'Creek']],
+    ['Blue Line (under construction)', 'blue', ['Creek', 'Dubai Festival City', 'Emaar Properties', 'Auto Market', 'International City 1', 'International City 2', 'Dubai Silicon Oasis', 'Academic City']],
+    ['Blue Line (under construction)', 'blue', ['Centrepoint', 'City Centre Mirdif', "Al Warqa'a", 'Dragon Mart', 'International City 1']],
+  ];
+  const LINE_STYLE = { red: { color: '#B39F74' }, green: { color: '#7A5938' }, blue: { color: '#D7D0C7', dashArray: '6 7' } };
+  const shown = {};
+  try { Object.assign(shown, JSON.parse(localStorage.getItem('obelum-market-map-show') || '{}')); } catch (e) { /* */ }
+  let placeData = null, placeLoading = false;
+  const placeLayers = {};
+  function places() {
+    try { localStorage.setItem('obelum-market-map-show', JSON.stringify(shown)); } catch (e) { /* */ }
+    const on = Object.keys(SHOW).filter((k) => shown[k]);
+    const badge = $('[data-mm-show-count]'); if (badge) { badge.textContent = on.length; badge.hidden = !on.length; }
+    if (!map) return;
+    if (on.length && !placeData) {
+      if (!placeLoading) { placeLoading = true; fetch(PLACES_URL).then((r) => r.json()).then((d) => { placeData = d; places(); }).catch(() => { placeLoading = false; }); }
+      return;
+    }
+    if (!map.getPane('mmPoi')) map.createPane('mmPoi').style.zIndex = 470;
+    const inDubai = (p) => p[0] > 54.85 && p[0] < 55.65 && p[1] > 24.75 && p[1] < 25.45;
+    Object.keys(SHOW).forEach((k) => {
+      if (!shown[k]) { if (placeLayers[k]) { map.removeLayer(placeLayers[k]); } return; }
+      if (!placeLayers[k]) {
+        const g = L.layerGroup(), S = SHOW[k];
+        if (k === 'metro') {
+          const at = {}; (placeData.metro || []).forEach((p) => { at[p[2]] = [p[1], p[0]]; });
+          LINES.forEach(([nm, c, stops]) => {
+            const pts = stops.map((x) => at[x]).filter(Boolean); if (pts.length < 2) return;
+            L.polyline(pts, { color: '#2D302F', weight: 7, opacity: 0.55, interactive: false }).addTo(g);
+            L.polyline(pts, { weight: 4, opacity: 0.95, interactive: false, lineCap: 'round', lineJoin: 'round', ...LINE_STYLE[c] }).addTo(g);
+          });
+        }
+        S.kinds.forEach((kind) => (placeData[kind] || []).filter(inDubai).forEach((p) => {
+          L.marker([p[1], p[0]], { pane: 'mmPoi', keyboard: false, riseOnHover: true,
+            icon: L.divIcon({ className: `mm-poi mm-poi--${k}`, html: `<svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true">${S.icon}</svg>`, iconSize: [24, 24], iconAnchor: [12, 12] }) })
+            .bindTooltip(`<b>${esc(p[2])}</b><small>${S.label}</small>`, { className: 'mm-poitip', direction: 'top', offset: [0, -12] })
+            .on('click', (e) => L.DomEvent.stopPropagation(e))
+            .addTo(g);
+        }));
+        placeLayers[k] = g;
+      }
+      if (!map.hasLayer(placeLayers[k])) placeLayers[k].addTo(map);
+      if (k === 'metro') placeLayers[k].eachLayer((l) => l.bringToFront && l.bringToFront());   // lines above the area colours
+    });
+  }
+
   /* ------------------------------------------------------------------ start */
   function wire() {
+    // Menus (Metrics, i, Show): one open at a time; a click outside or Escape closes them
+    const closeDd = (except) => document.querySelectorAll('[data-mm-dd]').forEach((dd) => { if (dd === except) return; $('[data-mm-pop]', dd).hidden = true; $('[data-mm-dd-btn]', dd).setAttribute('aria-expanded', 'false'); });
     document.addEventListener('click', (e) => {
+      const ddb = e.target.closest('[data-mm-dd-btn]');
+      if (ddb) { const dd = ddb.closest('[data-mm-dd]'), pop = $('[data-mm-pop]', dd), open = pop.hidden; closeDd(dd); pop.hidden = !open; ddb.setAttribute('aria-expanded', String(open)); return; }
+      if (!e.target.closest('[data-mm-pop]')) closeDd();
       const b = e.target.closest('[data-mm-metric],[data-mm-type],[data-mm-win]');
-      if (b) { if (b.dataset.mmMetric) st.metric = b.dataset.mmMetric; if (b.dataset.mmType) st.type = b.dataset.mmType; if (b.dataset.mmWin) st.win = b.dataset.mmWin; refresh(); return; }
+      if (b) { if (b.disabled) return; if (b.dataset.mmMetric) { st.metric = b.dataset.mmMetric; closeDd(); } if (b.dataset.mmType) st.type = b.dataset.mmType; if (b.dataset.mmWin) st.win = b.dataset.mmWin; refresh(); return; }
       const a = e.target.closest('[data-mm-area]'); if (a) { openPanel(a.dataset.mmArea, true); if (innerWidth <= 900) $('[data-mm-root]').classList.remove('is-list'); return; }
       if (e.target.closest('[data-mm-close]')) closePanel();
       if (e.target.closest('[data-mm-list-toggle]')) $('[data-mm-root]').classList.toggle('is-list');
@@ -227,7 +355,9 @@
       if (e.key !== 'Enter') return;
       const first = $('[data-mm-area]'); if (first) openPanel(first.dataset.mmArea, true);
     });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePanel(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeDd(); closePanel(); } });
+    document.querySelectorAll('[data-mm-show]').forEach((c) => { c.checked = !!shown[c.dataset.mmShow]; c.addEventListener('change', () => { shown[c.dataset.mmShow] = c.checked; places(); }); });
+    places();
   }
   function start() {
     initMap(); wire(); controls();
@@ -235,7 +365,8 @@
       shapes = { type: 'FeatureCollection', features: sh.features.filter((f) => (f.properties.r || 'Dubai') === 'Dubai') };
       data = d;
       $('[data-mm-root]').classList.remove('is-loading');
-      if (!data) { $('[data-mm-legend]').innerHTML = '<strong>Market figures</strong><small>The figures are being prepared. Please check back shortly.</small>'; draw(); return; }
+      fetch(PROJECTS_URL).then((r) => r.json()).then((pj) => { countSupply(pj.projects || pj); buildScale(); restyle(); legend(); list(); if (st.open) renderPanel(); }).catch(() => {});
+      if (!data) { draw(); buildScale(); legend(); list(); return; }
       const upd = data.updated ? new Date(data.updated) : null;
       const sub = $('[data-mm-updated]'); if (sub && upd) sub.textContent = `Dubai Land Department sales and Ejari rents · updated ${upd.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`;
       draw(); buildScale(); restyle(); legend(); list();

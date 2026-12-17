@@ -128,3 +128,61 @@
 .mm--embed .mm-top__title { width: 100%; margin-right: 0; }
 .mm--embed .mm-top__title > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .9rem; }
 .mm--embed .mm-metrics { margin-right: auto; }
+
+/* ------------------------------------------------------------ toolbar: Metrics / i / Show (17 Dec 2026) */
+.mm-bar { display: flex; align-items: center; gap: .45rem; padding: .3rem; border-radius: 14px; background: #fff; border: 1px solid #D7D0C7; box-shadow: 0 2px 8px rgba(45, 48, 47, .06); }
+.mm-dd { position: relative; }
+.mm-btn { display: inline-flex; align-items: center; gap: .45rem; height: 2.5rem; padding: 0 .9rem; border-radius: 10px; border: 1px solid #D7D0C7; background: #fff; color: #2D302F; font: 600 .82rem/1 var(--sans, "Montserrat", sans-serif); cursor: pointer; white-space: nowrap; transition: border-color .2s, background .2s; }
+.mm-btn:hover, .mm-btn[aria-expanded="true"] { border-color: #B39F74; background: #F7F5F1; }
+.mm-btn small { font-size: .74rem; font-weight: 500; color: #7A5938; padding-left: .45rem; border-left: 1px solid #D7D0C7; }
+.mm-chev { transition: transform .2s; color: #8E8B85; }
+.mm-btn[aria-expanded="true"] .mm-chev { transform: rotate(180deg); }
+.mm-ibtn { width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 1.5px solid #B39F74; background: #F7F5F1; color: #7A5938; font: 700 .8rem/1 Georgia, serif; cursor: pointer; }
+.mm-ibtn:hover, .mm-ibtn[aria-expanded="true"] { background: #B39F74; color: #fff; }
+.mm-badge { display: inline-grid; place-items: center; min-width: 1.15rem; height: 1.15rem; padding: 0 .3rem; border-radius: 999px; background: #2D302F; color: #F7F5F1; font: 700 .66rem/1 var(--sans, "Montserrat", sans-serif); }
+.mm-badge[hidden] { display: none; }
+
+.mm-pop { position: absolute; top: calc(100% + .55rem); left: 0; z-index: 700; width: 17.5rem; padding: .7rem; border-radius: 14px; background: #fff; border: 1px solid #D7D0C7; box-shadow: 0 18px 44px rgba(45, 48, 47, .22); }
+.mm-pop[hidden] { display: none; }
+.mm-pop--show, .mm-pop--info { left: auto; right: 0; }
+.mm-pop--show { width: 14.5rem; padding: .45rem .7rem; }
+.mm-pop--info { width: 18rem; padding: .9rem 1rem; }
+.mm-pop--info strong { display: block; font: 400 1.02rem/1.2 var(--serif, "Gilda Display", serif); margin-bottom: .35rem; }
+.mm-pop--info p { margin: 0 0 .5rem; font-size: .78rem; line-height: 1.55; color: #2D302F; }
+.mm-pop--info small { display: block; font-size: .68rem; line-height: 1.45; color: #8E8B85; }
+.mm-seg--full { display: flex; margin-bottom: .55rem; }
+.mm-seg--full button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .3rem; padding: 0 .4rem; }
+.mm-seg.is-off { opacity: .45; }
+.mm-seg button:disabled { cursor: not-allowed; }
+.mm-menu { display: grid; padding-top: .3rem; border-top: 1px solid #E9E4DC; }
+.mm-menu button { text-align: left; padding: .62rem .7rem; border: 0; border-radius: 8px; background: none; color: #2D302F; font: 500 .84rem/1.2 var(--sans, "Montserrat", sans-serif); cursor: pointer; }
+.mm-menu button:hover { background: #F7F5F1; }
+.mm-menu button[aria-pressed="true"] { background: #2D302F; color: #F7F5F1; font-weight: 600; }
+.mm-menu__sep { margin: .5rem 0 .2rem; text-align: center; font: 600 .66rem/1 var(--sans, "Montserrat", sans-serif); letter-spacing: .06em; color: #8E8B85; }
+
+.mm-sw { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .62rem .1rem; cursor: pointer; font: 500 .86rem/1 var(--sans, "Montserrat", sans-serif); color: #2D302F; }
+.mm-sw + .mm-sw { border-top: 1px solid #F1EDE6; }
+.mm-sw input { position: absolute; opacity: 0; pointer-events: none; }
+.mm-sw i { position: relative; flex: none; width: 2.5rem; height: 1.4rem; border-radius: 999px; background: #D7D0C7; transition: background .2s; }
+.mm-sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: calc(1.4rem - 6px); height: calc(1.4rem - 6px); border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .2s; }
+.mm-sw input:checked + i { background: #2D302F; }
+.mm-sw input:checked + i::after { transform: translateX(1.1rem); }
+.mm-sw input:focus-visible + i { outline: 2px solid #B39F74; outline-offset: 2px; }
+
+/* Places on the map */
+.mm-poi { display: grid; place-items: center; border-radius: 50%; box-shadow: 0 2px 6px rgba(0, 0, 0, .4); border: 1.5px solid; }
+.mm-poi--metro { background: #2D302F; color: #F7F5F1; border-color: #B39F74; border-radius: 7px; }
+.mm-poi--landmark { background: #B39F74; color: #2D302F; border-color: #F7F5F1; }
+.mm-poi--hospital { background: #F7F5F1; color: #7A5938; border-color: #7A5938; }
+.mm-poi--school { background: #4A3522; color: #F7F5F1; border-color: #D7D0C7; }
+.leaflet-tooltip.mm-poitip { padding: .4rem .6rem; border: 0; border-radius: 8px; background: #2D302F; color: #F7F5F1; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); font-family: var(--sans, "Montserrat", sans-serif); }
+.leaflet-tooltip.mm-poitip::before { border-top-color: #2D302F; }
+.mm-poitip b { display: block; font-size: .78rem; font-weight: 600; }
+.mm-poitip small { display: block; font-size: .64rem; color: #B39F74; letter-spacing: .06em; text-transform: uppercase; margin-top: .1rem; }
+
+@media (max-width: 900px) {
+  .mm-bar { width: 100%; justify-content: space-between; }
+  .mm-btn small { display: none; }
+  .mm-btn { height: 2.25rem; padding: 0 .75rem; }
+  .mm-pop { position: fixed; top: auto; left: .6rem !important; right: .6rem !important; width: auto; margin-top: .5rem; }
+}

@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="assets/css/design/market-data.css?v=mxgbq6l8">
   <link rel="stylesheet" href="assets/css/market.css?v=6">
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="assets/css/market-map.css?v=4">
+  <link rel="stylesheet" href="assets/css/market-map.css?v=5">
   <link rel="stylesheet" href="assets/css/market-app.css?v=1">
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="auVqCmQj8tZX1C1GXdbG4Q" async></script>
 </head>
@@ -106,17 +106,47 @@
       <div class="mm-top__title">
         <div><h1>Dubai <span class="italic">Market Map</span></h1><p data-mm-updated>Dubai Land Department sales and Ejari rents</p></div>
       </div>
-      <div class="mm-metrics" role="group" aria-label="Figure">
-        <button type="button" data-mm-metric="psf" aria-pressed="true">Price / sqft</button>
-        <button type="button" data-mm-metric="n" aria-pressed="false">Sales volume</button>
-        <button type="button" data-mm-metric="chg" aria-pressed="false">Price change</button>
-        <button type="button" data-mm-metric="yld" aria-pressed="false">Rental yield</button>
-      </div>
-      <div class="mm-seg" role="group" aria-label="Property type">
-        <button type="button" data-mm-type="all" aria-pressed="true">All</button><button type="button" data-mm-type="apt" aria-pressed="false">Apartments</button><button type="button" data-mm-type="villa" aria-pressed="false">Villas</button>
-      </div>
-      <div class="mm-seg" role="group" aria-label="Period">
-        <button type="button" data-mm-win="1y" aria-pressed="true">1Y</button><button type="button" data-mm-win="6m" aria-pressed="false">6M</button><button type="button" data-mm-win="3m" aria-pressed="false">3M</button>
+      <!-- Toolbar like investmentmap.ai (17 Dec 2026): Metrics menu (type, period, figure, supply), info, Show menu (places) -->
+      <div class="mm-bar" role="toolbar" aria-label="Map options">
+        <div class="mm-dd" data-mm-dd>
+          <button type="button" class="mm-btn" data-mm-dd-btn aria-expanded="false" aria-haspopup="true">
+            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M3.5 6h13M6 10h8M8.5 14h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span>Metrics</span><small data-mm-metric-name>Avg price /sqft</small><svg class="mm-chev" viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="mm-pop mm-pop--metrics" data-mm-pop hidden>
+            <div class="mm-seg mm-seg--full" role="group" aria-label="Property type" data-mm-segs>
+              <button type="button" data-mm-type="all" aria-pressed="true"><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><g fill="currentColor"><circle cx="6.5" cy="6.5" r="1.8"/><circle cx="13.5" cy="6.5" r="1.8"/><circle cx="6.5" cy="13.5" r="1.8"/><circle cx="13.5" cy="13.5" r="1.8"/></g></svg>All</button>
+              <button type="button" data-mm-type="apt" aria-pressed="false"><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path d="M4 17V4.5h8V17M12 8.5h4V17M2.5 17h15M6.5 7.5h3M6.5 10.5h3M6.5 13.5h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apartment</button>
+              <button type="button" data-mm-type="villa" aria-pressed="false"><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path d="M3 9.5L10 4l7 5.5M5 8v8.5h10V8M8.5 16.5v-4h3v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Villa</button>
+            </div>
+            <div class="mm-seg mm-seg--full" role="group" aria-label="Period" data-mm-segs>
+              <button type="button" data-mm-win="1y" aria-pressed="true">1 Y</button><button type="button" data-mm-win="6m" aria-pressed="false">6 M</button><button type="button" data-mm-win="3m" aria-pressed="false">3 M</button>
+            </div>
+            <div class="mm-menu" role="group" aria-label="Figure">
+              <button type="button" data-mm-metric="psf" aria-pressed="true">Avg price /sqft</button>
+              <button type="button" data-mm-metric="n" aria-pressed="false">Sales volume</button>
+              <button type="button" data-mm-metric="chg" aria-pressed="false">Capital appreciation</button>
+              <button type="button" data-mm-metric="yld" aria-pressed="false">Rental yield</button>
+              <p class="mm-menu__sep">— Supply as of Today —</p>
+              <button type="button" data-mm-metric="mk" aria-pressed="false">Market supply</button>
+              <button type="button" data-mm-metric="up" aria-pressed="false">Upcoming supply</button>
+            </div>
+          </div>
+        </div>
+        <div class="mm-dd" data-mm-dd>
+          <button type="button" class="mm-ibtn" data-mm-dd-btn aria-expanded="false" aria-label="About this figure">i</button>
+          <div class="mm-pop mm-pop--info" data-mm-pop data-mm-info hidden></div>
+        </div>
+        <div class="mm-dd" data-mm-dd>
+          <button type="button" class="mm-btn" data-mm-dd-btn aria-expanded="false" aria-haspopup="true">
+            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="6.3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.3" fill="currentColor"/></svg>
+            <span>Show</span><b class="mm-badge" data-mm-show-count hidden>0</b><svg class="mm-chev" viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="mm-pop mm-pop--show" data-mm-pop hidden>
+            <label class="mm-sw"><span>Landmarks</span><input type="checkbox" data-mm-show="landmark"><i aria-hidden="true"></i></label>
+            <label class="mm-sw"><span>Medicals</span><input type="checkbox" data-mm-show="hospital"><i aria-hidden="true"></i></label>
+            <label class="mm-sw"><span>Metros</span><input type="checkbox" data-mm-show="metro"><i aria-hidden="true"></i></label>
+            <label class="mm-sw"><span>Schools</span><input type="checkbox" data-mm-show="school"><i aria-hidden="true"></i></label>
+          </div>
+        </div>
       </div>
     </div>
     <div class="mm-body">
@@ -201,10 +231,10 @@
 </main>
 
 <script src="assets/js/phone-codes.js?v=1" defer></script>
-<script src="assets/js/main.js?v=120" defer></script>
+<script src="assets/js/main.js?v=121" defer></script>
 <script src="assets/js/property-search.js?v=90" defer></script>
 <script src="assets/js/market.js?v=9" defer></script>
 <script src="assets/vendor/leaflet/leaflet.js" defer></script>
-<script src="assets/js/market-map.js?v=3" defer></script>
+<script src="assets/js/market-map.js?v=4" defer></script>
 </body>
 </html>

@@ -13,10 +13,12 @@
 // Without it nothing is fetched and the stored copy is served as it is.
 
 header('Content-Type: application/json; charset=utf-8');
-header('Cache-Control: no-cache');
+header('Cache-Control: no-store, max-age=0, private');   // never kept by the CDN or a browser (17 Dec 2026)
+header('CDN-Cache-Control: no-store');
+header('Vary: Origin');
 $ALLOWED_ORIGINS = ['https://obelum-website.github.io', 'https://obelum.ae', 'https://www.obelum.ae'];
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if (in_array($origin, $ALLOWED_ORIGINS, true)) { header('Access-Control-Allow-Origin: ' . $origin); header('Vary: Origin'); }
+if (in_array($origin, $ALLOWED_ORIGINS, true)) { header('Access-Control-Allow-Origin: ' . $origin); }
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') { http_response_code(405); echo '{"error":"Use GET."}'; exit; }
 
 const MAX_AGE = 28800;         // refresh at most every 8 hours, and only when someone visits (Nico, 9 Dec 2026)

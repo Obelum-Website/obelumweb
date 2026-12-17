@@ -28,7 +28,9 @@
   const app = root.closest('.mdapp');
   function drawer(open) {
     if (!app) return;
+    const was = app.classList.contains('is-data');
     app.classList.toggle('is-data', open);
+    if (was !== open) document.dispatchEvent(new CustomEvent('obelum:mdrawer', { detail: { open } }));   // the map moves to fit (market-map.js)
     const sc = $('.mdrawer__scroll', root); if (sc) sc.inert = !open;
     $$('.mdrawer__tab', root).forEach((b) => { b.setAttribute('aria-expanded', String(open)); b.setAttribute('aria-label', open ? 'Hide the market data' : 'Show the market data'); });
     $$('[data-mdrawer-label]', root).forEach((l) => { l.textContent = open ? 'Hide data' : 'Market data'; });

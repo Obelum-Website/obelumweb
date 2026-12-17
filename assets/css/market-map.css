@@ -186,3 +186,34 @@
   .mm-btn { height: 2.25rem; padding: 0 .75rem; }
   .mm-pop { position: fixed; top: auto; left: .6rem !important; right: .6rem !important; width: auto; margin-top: .5rem; }
 }
+
+/* ------------------------------------------------------------ map tools, like the Map page (17 Dec 2026):
+   locate, layers, 3D, compass, turn. Round, 70% Chalk White with a soft blur so the map shows through. */
+.mm-map { z-index: 0; }
+.mm-tools { position: absolute; left: .8rem; top: .8rem; z-index: 470; display: flex; align-items: center; gap: .45rem; }
+.mm-tool, .mm-north a { width: 2.3rem; height: 2.3rem; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(247, 245, 241, .7) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #2D302F; cursor: pointer; box-shadow: 0 3px 12px rgba(0, 0, 0, .25); }
+.mm-tool:hover { background: rgba(247, 245, 241, .92) !important; }
+.mm-tool[aria-pressed="true"], .mm-tool[aria-expanded="true"] { background: #2D302F !important; color: #F7F5F1; }
+.mm-tool.is-busy svg { animation: mm-spin 1s linear infinite; }
+.mm-tools .mm-north { position: static; float: none; clear: none; margin: 0 !important; display: block !important; border: 0; border-radius: 50%; }
+.mm-north a { border-radius: 50% !important; }
+.mm-tools .leaflet-control-rotate-arrow { background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='29' height='29' viewBox='0 0 29 29' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10.5 14l4-8 4 8h-8z' fill='%23D93A2B'/%3E%3Cpath d='M10.5 16l4 8 4-8h-8z' fill='%232F6FD6'/%3E%3C/svg%3E") !important; filter: none; }
+.mm-rot { display: flex; width: 3.4rem; height: 2.3rem; border-radius: 999px; overflow: hidden; background: rgba(247, 245, 241, .7); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
+.mm-rot button { flex: 1 1 50%; display: grid; place-items: center; border: 0; background: transparent; color: #2D302F; cursor: pointer; padding: 0; transition: background .15s; }
+.mm-rot button + button { border-left: 1px solid rgba(45, 48, 47, .18); }
+.mm-rot button:hover { background: rgba(179, 159, 116, .28); }
+.mm-rot button:active { background: rgba(179, 159, 116, .5); }
+.mm-pop--layers { width: 15rem; }
+.mm-pop--layers .mm-seg--full button[aria-pressed="true"] { background: #fff; color: #2D302F; box-shadow: 0 1px 4px rgba(45, 48, 47, .15); }
+/* 3D: MapLibre over the flat map; the compass and turn buttons belong to the flat map */
+.mm-stage .mm-3d { position: absolute !important; inset: 0; z-index: 1; background: #2D302F; }   /* maplibre-gl.css makes its box relative */
+.mm.is-3d .mm-north, .mm.is-3d .mm-rot { display: none !important; }
+.mm.is-3d .mm-legend { z-index: 450; }
+.mm-map .leaflet-control-zoom { border: 0; box-shadow: 0 3px 12px rgba(0, 0, 0, .25); border-radius: 12px; overflow: hidden; }
+.mm-map .leaflet-control-zoom a { background: rgba(247, 245, 241, .85); }
+@media (max-width: 900px) {
+  .mm-tools { left: .6rem; top: 3.6rem; gap: .3rem; }
+  .mm-tool, .mm-north a { width: 2rem; height: 2rem; }
+  .mm-rot { display: none; }
+}
+.mm.is-3d .mm-map .leaflet-control-zoom { display: none; }

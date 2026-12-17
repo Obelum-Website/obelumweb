@@ -97,21 +97,182 @@
   function style(feature) {
     const name = feature.properties.n, f = figures(name), sel = st.open === name;
     const hit = st.q && nk(name).includes(nk(st.q));
-    if (!usable(f) || !scale) return { color: sel ? '#F7F5F1' : 'rgba(247,245,241,.45)', weight: sel ? 2.5 : 0.7, fillColor: '#2D302F', fillOpacity: 0.35, dashArray: '2 4' };
+    if (!usable(f) || !scale) return { color: sel ? '#F7F5F1' : 'rgba(247,245,241,.45)', weight: sel ? 2.5 : 0.7, fillColor: '#2D302F', fillOpacity: view.fill ? 0.35 : 0, dashArray: '2 4' };
+    if (!view.fill) return { color: sel ? '#B39F74' : 'rgba(247,245,241,.85)', weight: sel ? 3.2 : 1.1, fillColor: '#2D302F', fillOpacity: 0, dashArray: null };
     return { color: sel ? '#2D302F' : hit ? '#F7F5F1' : 'rgba(247,245,241,.85)', weight: sel ? 3.2 : hit ? 2.6 : 0.9, fillColor: colour(value(f)), fillOpacity: st.q && !hit ? 0.35 : 0.82, dashArray: null };
   }
 
   /* -------------------------------------------------------------------- map */
+  const HOME = [25.12, 55.25];                                   // whole of Dubai, menu hidden
+  const COAST = [[25.075, 55.09], [25.225, 55.25]];             // Palm Jumeirah and Jumeirah: the quarter left beside the menu
+  const view = { base: 'sat', fill: true };
+  try { Object.assign(view, JSON.parse(localStorage.getItem('obelum-market-map-view') || '{}')); } catch (e) { /* */ }
+  const saveView = () => { try { localStorage.setItem('obelum-market-map-view', JSON.stringify(view)); } catch (e) { /* */ } };
+  let baseLayers;
   function initMap() {
-    map = L.map($('[data-mm-map]'), { zoomControl: false, minZoom: 9, maxZoom: 17, zoomSnap: 0.5, maxBounds: [[24.6, 54.7], [25.6, 55.9]] }).setView([25.12, 55.25], 11);
-    L.control.zoom({ position: 'topleft' }).addTo(map);
+    // Turning the map, like the Map page (17 Dec 2026): two fingers or Shift + drag, the compass and the turn buttons.
+    const canRotate = !!L.Map.prototype.setBearing;
+    map = L.map($('[data-mm-map]'), Object.assign({ zoomControl: false, minZoom: 9, maxZoom: 17, zoomSnap: 0.5 },
+      canRotate ? { rotate: true, touchRotate: true, shiftKeyRotate: true, bearing: 0, rotateControl: { closeOnZeroBearing: false, position: 'bottomright' } } : {})).setView(HOME, 11);
+    map.setMaxBounds([[24.3, 54.1], [25.9, 56.3]]);   // after the view (leaflet-rotate needs a centre first); wide enough that the menu can cover the west
+    homeView(false);
+    if (canRotate && map._setPitchAndBearing) {   // the flat map is never tilted; tilt lives in the 3D view
+      const setPB = map._setPitchAndBearing;
+      map._setPitchAndBearing = function (pitch, bearing) { return setPB.call(this, 0, bearing); };
+      if (map.touchPitch) map.touchPitch.disable();
+      map.setPitch(0);
+    }
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
     if (map.attributionControl) map.attributionControl.setPrefix(false);
-    L.layerGroup([
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics', keepBuffer: 4 }),
-    ]).addTo(map);
+    baseLayers = {
+      sat: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics', keepBuffer: 4 }),
+      map: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Map &copy; Esri, HERE, Garmin, OpenStreetMap contributors', keepBuffer: 4 }),
+    };
+    setBase();
     map.createPane('mmLabels'); map.getPane('mmLabels').style.zIndex = 450; map.getPane('mmLabels').style.pointerEvents = 'none';
     map.on('zoomend', labels);
+    map.on('rotate', labels);
     map.on('click', () => closePanel());
+    tools(canRotate);
+    // The data menu opening or closing (market.js): beside the menu show the coast, without it the whole city
+    document.addEventListener('obelum:mdrawer', () => homeView(true));
+  }
+  function setBase() {
+    const want = baseLayers[view.base] || baseLayers.sat;
+    Object.values(baseLayers).forEach((l) => { if (l !== want && map.hasLayer(l)) map.removeLayer(l); });
+    if (!map.hasLayer(want)) want.addTo(map);
+    $('[data-mm-root]').classList.toggle('is-street', view.base === 'map');
+    if (gl) { glReady = false; gl.setStyle(glStyle(), { diff: false }); }
+  }
+  // How much of the map the data menu covers (its final width, also while it slides)
+  function hiddenLeft() {
+    const app = document.querySelector('.mdapp'), dr = document.querySelector('.mdrawer');
+    if (!app || !dr || !app.classList.contains('is-data')) return 0;
+    const box = map.getContainer().getBoundingClientRect();
+    return Math.max(0, app.getBoundingClientRect().left + dr.offsetWidth - box.left);
+  }
+  function homeView(animate) {
+    const box = map.getContainer(), left = hiddenLeft(), visW = box.clientWidth - left;
+    if (left && visW >= 180) {
+      if (gl) { gl.fitBounds([[COAST[0][1], COAST[0][0]], [COAST[1][1], COAST[1][0]]], { padding: { left: left + 16, top: 16, right: 16, bottom: 16 }, duration: animate ? 800 : 0 }); return; }
+      // Worked out by hand (fitBounds' side padding is off on a turned map): zoom that fits the coast in the
+      // uncovered strip, then the map centre moved left by half the covered width, so the coast sits mid-strip.
+      const bb = L.latLngBounds(COAST), z = Math.min(13, map.getBoundsZoom(bb, false, L.point(left + 32, 32)));
+      const th = ((map.getBearing ? map.getBearing() : 0) * Math.PI) / 180, d = left / 2;
+      const centre = map.unproject(map.project(bb.getCenter(), z).subtract(L.point(d * Math.cos(th), -d * Math.sin(th))), z);
+      if (animate) map.flyTo(centre, z, { duration: 0.8 }); else map.setView(centre, z);
+    } else if (gl) gl.flyTo({ center: [HOME[1], HOME[0]], zoom: 10, duration: animate ? 800 : 0 });
+    else if (animate) map.flyTo(HOME, 11, { duration: 0.8 }); else map.setView(HOME, 11);
+  }
+
+  /* ------------------------------------------------------- map tools (like the Map page) */
+  // Top left: locate, layers (satellite / street map, area colours), 3D, compass and the turn buttons.
+  const SVG = (d, w = 17) => `<svg viewBox="0 0 24 24" width="${w}" height="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  function tools(canRotate) {
+    const t = document.createElement('div'); t.className = 'mm-tools';
+    t.innerHTML = `<button type="button" class="mm-tool" data-mm-locate aria-label="Show my location" title="My location">${SVG('<circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="7.5"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3"/>')}</button>
+      <div class="mm-dd" data-mm-dd><button type="button" class="mm-tool" data-mm-dd-btn aria-expanded="false" aria-label="Map layers" title="Layers">${SVG('<path d="M12 3.5 21 8.5l-9 5-9-5z"/><path d="M5.6 11.1 3 12.5l9 5 9-5-2.6-1.4"/><path d="M5.6 15.1 3 16.5l9 5 9-5-2.6-1.4"/>')}</button>
+        <div class="mm-pop mm-pop--layers" data-mm-pop hidden>
+          <div class="mm-seg mm-seg--full" role="radiogroup" aria-label="Map style"><button type="button" data-mm-base="sat">Satellite</button><button type="button" data-mm-base="map">Map</button></div>
+          <label class="mm-sw"><span>Show area colours</span><input type="checkbox" data-mm-fill><i aria-hidden="true"></i></label>
+        </div></div>
+      <button type="button" class="mm-tool" data-mm-3d aria-pressed="false" aria-label="3D view" title="3D view">${SVG('<path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z"/><path d="M4 7.3l8 4.5 8-4.5M12 11.8v9.4"/>')}</button>`;
+    $('.mm-stage').appendChild(t);
+    const sync = () => {
+      t.querySelectorAll('[data-mm-base]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mmBase === view.base)));
+      $('[data-mm-fill]', t).checked = view.fill;
+    };
+    sync();
+    t.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-mm-base]'); if (b) { view.base = b.dataset.mmBase; saveView(); sync(); setBase(); }
+      if (e.target.closest('[data-mm-locate]')) map.locate({ setView: true, maxZoom: 14, enableHighAccuracy: true });
+      if (e.target.closest('[data-mm-3d]')) toggle3d();
+    });
+    $('[data-mm-fill]', t).addEventListener('change', (e) => { view.fill = e.target.checked; saveView(); restyle(); if (gl) paint3d(); });
+    map.on('locationfound', (e) => { if (gl) gl.flyTo({ center: [e.latlng.lng, e.latlng.lat], zoom: 13, pitch: 55 }); });
+    if (!canRotate) return;
+    // Compass (point north again) next to the 3D button, then the two-half turn button, 15 degrees a click
+    if (map.rotateControl && map.rotateControl.getContainer) { const rc = map.rotateControl.getContainer(); rc.classList.add('mm-north'); t.appendChild(rc); }
+    const rot = document.createElement('div'); rot.className = 'mm-rot'; rot.setAttribute('role', 'group'); rot.setAttribute('aria-label', 'Turn the map');
+    rot.innerHTML = `<button type="button" data-rot="15" aria-label="Turn the map clockwise">${SVG('<path d="M13.5 19.6A8 8 0 0 1 9.2 4.6"/><path d="M8.2 2.6 11.6 4.4 9.6 7.6"/>', 19)}</button><button type="button" data-rot="-15" aria-label="Turn the map counter-clockwise">${SVG('<path d="M10.5 19.6A8 8 0 0 0 14.8 4.6"/><path d="M15.8 2.6 12.4 4.4 14.4 7.6"/>', 19)}</button>`;
+    t.appendChild(rot);
+    let hold = null;
+    const turn = (d) => {
+      const to = (((turn.to != null ? turn.to : map.getBearing()) + d) % 360 + 360) % 360; turn.to = to;
+      clearTimeout(turn.t); turn.t = setTimeout(() => { turn.to = null; }, 320);
+      map.setBearing(to, { animate: true, duration: 0.25 });
+    };
+    rot.querySelectorAll('[data-rot]').forEach((b) => {
+      const d = +b.dataset.rot;
+      b.addEventListener('pointerdown', (e) => { e.preventDefault(); turn(d); clearInterval(hold); hold = setTimeout(() => { hold = setInterval(() => turn(d), 260); }, 420); });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => b.addEventListener(ev, () => { clearTimeout(hold); clearInterval(hold); }));
+      b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); turn(d); } });
+    });
+  }
+
+  /* --------------------------------------------------------------- 3D view */
+  // The cube button: the areas stand up, each as tall as its figure and in its colour, on the satellite photo
+  // or the street map (MapLibre, loaded on the first tap). Turn and tilt: right-drag or Ctrl + drag, two fingers.
+  let gl = null, glBox = null, glLoading = null, glReady = false, glWired = false;
+  const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services';
+  function loadGL() {
+    if (window.maplibregl) return Promise.resolve();
+    if (glLoading) return glLoading;
+    glLoading = new Promise((res, rej) => {
+      const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'assets/vendor/maplibre/maplibre-gl.css?v=5.24.2'; document.head.appendChild(l);
+      const sc = document.createElement('script'); sc.src = 'assets/vendor/maplibre/maplibre-gl.js?v=5.24.2'; sc.onload = res; sc.onerror = () => { glLoading = null; rej(new Error('3D could not load')); };
+      document.head.appendChild(sc);
+    });
+    return glLoading;
+  }
+  function glStyle() {
+    const tiles = view.base === 'map' ? ESRI + '/World_Street_Map/MapServer/tile/{z}/{y}/{x}' : ESRI + '/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+    return { version: 8, sources: { base: { type: 'raster', tiles: [tiles], tileSize: 256, maxzoom: 19, attribution: view.base === 'map' ? 'Map &copy; Esri, HERE, Garmin, OpenStreetMap contributors' : 'Imagery &copy; Esri, Maxar, Earthstar Geographics' } },
+      layers: [{ id: 'base', type: 'raster', source: 'base' }] };
+  }
+  function areas3d() {
+    return { type: 'FeatureCollection', features: shapes.features.map((f) => {
+      const n = f.properties.n, fg = figures(n), ok = usable(fg) && scale;
+      const t = ok ? scale.at(value(fg)) : 0;
+      return { type: 'Feature', geometry: f.geometry, properties: { n, c: ok ? colour(value(fg)) : '#2D302F', h: ok ? 60 + t * 1600 : 0, o: ok ? 1 : 0, sel: st.open === n ? 1 : 0 } };
+    }) };
+  }
+  function paint3d() {
+    if (!gl || !glReady) return;   // isStyleLoaded() waits for every photo tile, so a flag set on style.load instead
+    const data3 = areas3d();
+    if (gl.getSource('areas')) gl.getSource('areas').setData(data3);
+    else {
+      gl.addSource('areas', { type: 'geojson', data: data3 });
+      gl.addLayer({ id: 'areas-x', type: 'fill-extrusion', source: 'areas', filter: ['==', ['get', 'o'], 1], paint: { 'fill-extrusion-color': ['get', 'c'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': 0.88 } });
+      gl.addLayer({ id: 'areas-l', type: 'line', source: 'areas', paint: { 'line-color': ['case', ['==', ['get', 'sel'], 1], '#B39F74', 'rgba(247,245,241,0.7)'], 'line-width': ['case', ['==', ['get', 'sel'], 1], 3, 0.8] } });
+    }
+    if (!glWired) {
+      glWired = true;
+      gl.on('click', 'areas-x', (e) => { const f = e.features && e.features[0]; if (f) openPanel(f.properties.n); });
+      gl.on('mousemove', 'areas-x', (e) => { const f = e.features && e.features[0]; gl.getCanvas().style.cursor = 'pointer'; if (f) hover(f.properties.n, e); });
+      gl.on('mouseleave', 'areas-x', () => { gl.getCanvas().style.cursor = ''; if (tip) tip.hidden = true; });
+    }
+    gl.setPaintProperty('areas-x', 'fill-extrusion-opacity', view.fill ? 0.88 : 0);
+  }
+  function toggle3d() {
+    const b = $('[data-mm-3d]'), root = $('[data-mm-root]');
+    if (gl) {   // back to the flat map, at the same place, zoom and turn
+      const c = gl.getCenter(); map.setView([c.lat, c.lng], gl.getZoom() + 1, { animate: false });
+      if (map.setBearing) map.setBearing(-gl.getBearing());
+      gl.remove(); gl = null; glReady = false; glWired = false; glBox.remove(); glBox = null;
+      b.setAttribute('aria-pressed', 'false'); root.classList.remove('is-3d'); return;
+    }
+    if (!shapes) return;
+    b.classList.add('is-busy');
+    loadGL().then(() => {
+      glBox = document.createElement('div'); glBox.className = 'mm-3d'; $('.mm-stage').insertBefore(glBox, $('.mm-map').nextSibling);
+      const c = map.getCenter();
+      gl = new maplibregl.Map({ container: glBox, style: glStyle(), center: [c.lng, c.lat], zoom: map.getZoom() - 1,
+        bearing: map.getBearing ? -map.getBearing() : 0, pitch: 0, maxPitch: 70, attributionControl: { compact: true } });
+      gl.on('style.load', () => { const first = !glReady && !glWired; glReady = true; paint3d(); if (first) gl.easeTo({ pitch: 55, bearing: gl.getBearing() - 20, duration: 900 }); });
+      gl.on('click', (e) => { if (!gl.queryRenderedFeatures(e.point, { layers: ['areas-x'] }).length) closePanel(); });
+      b.setAttribute('aria-pressed', 'true'); root.classList.add('is-3d');
+    }).catch(() => {}).finally(() => b.classList.remove('is-busy'));
   }
   function draw() {
     if (layer) map.removeLayer(layer);
@@ -141,7 +302,7 @@
         icon: L.divIcon({ className: 'mm-lbl', html: `<b>${esc(METRICS[st.metric].list(value(f)))}</b>${z >= 12 ? `<span>${esc(name)}</span>` : ''}`, iconSize: null }) }).addTo(labelLayer);
     });
   }
-  function restyle() { if (layer) layer.setStyle(style); labels(); }
+  function restyle() { if (layer) layer.setStyle(style); labels(); if (gl) paint3d(); }
 
   function hover(name, e) {
     if (matchMedia('(hover: none)').matches) return;

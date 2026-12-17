@@ -1,4 +1,4 @@
-/* Obelum Market Map (obelum.ae/market-map, 17 Dec 2026).
+/* Obelum Market Map: the "Market map" tab of the Market Data page (market-data?tab=market-map, 17 Dec 2026).
  *
  * Dubai's communities coloured by a market figure computed from Dubai Land Department open data (sales and Ejari rents)
  * by the obelum-data job on our VPS (tools/area-data/collect.py, served at data.obelum.ae/area-metrics.json):
@@ -172,7 +172,7 @@
   function openPanel(name, fly) {
     st.open = name; save(); renderPanel(); restyle(); list();
     const l = layers.get(name);
-    if (fly && l) map.flyToBounds(l.getBounds(), { paddingTopLeft: [innerWidth > 900 ? 380 : 20, 40], paddingBottomRight: [innerWidth > 900 ? 420 : 20, innerWidth > 900 ? 40 : innerHeight * 0.55], maxZoom: 14, duration: 0.8 });
+    if (fly && l) { const box = map.getContainer(), wide = box.clientWidth > 700; map.flyToBounds(l.getBounds(), { paddingTopLeft: [30, 30], paddingBottomRight: [wide ? 420 : 30, wide ? 30 : box.clientHeight * 0.6], maxZoom: 14, duration: 0.8 }); }
   }
   function closePanel() { if (!st.open) return; st.open = null; save(); $('[data-mm-panel]').classList.remove('is-open'); restyle(); list(); }
   function spark(hist) {
@@ -218,9 +218,9 @@
     document.addEventListener('click', (e) => {
       const b = e.target.closest('[data-mm-metric],[data-mm-type],[data-mm-win]');
       if (b) { if (b.dataset.mmMetric) st.metric = b.dataset.mmMetric; if (b.dataset.mmType) st.type = b.dataset.mmType; if (b.dataset.mmWin) st.win = b.dataset.mmWin; refresh(); return; }
-      const a = e.target.closest('[data-mm-area]'); if (a) { openPanel(a.dataset.mmArea, true); if (innerWidth <= 900) $('.mm').classList.remove('is-list'); return; }
+      const a = e.target.closest('[data-mm-area]'); if (a) { openPanel(a.dataset.mmArea, true); if (innerWidth <= 900) $('[data-mm-root]').classList.remove('is-list'); return; }
       if (e.target.closest('[data-mm-close]')) closePanel();
-      if (e.target.closest('[data-mm-list-toggle]')) $('.mm').classList.toggle('is-list');
+      if (e.target.closest('[data-mm-list-toggle]')) $('[data-mm-root]').classList.toggle('is-list');
     });
     $('[data-mm-q]').addEventListener('input', (e) => { st.q = e.target.value.trim(); restyle(); list(); });
     $('[data-mm-q]').addEventListener('keydown', (e) => {
@@ -234,7 +234,7 @@
     Promise.all([fetch(SHAPES_URL).then((r) => r.json()), fetch(DATA_URL, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(([sh, d]) => {
       shapes = { type: 'FeatureCollection', features: sh.features.filter((f) => (f.properties.r || 'Dubai') === 'Dubai') };
       data = d;
-      $('.mm').classList.remove('is-loading');
+      $('[data-mm-root]').classList.remove('is-loading');
       if (!data) { $('[data-mm-legend]').innerHTML = '<strong>Market figures</strong><small>The figures are being prepared. Please check back shortly.</small>'; draw(); return; }
       const upd = data.updated ? new Date(data.updated) : null;
       const sub = $('[data-mm-updated]'); if (sub && upd) sub.textContent = `Dubai Land Department sales and Ejari rents · updated ${upd.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`;
@@ -242,5 +242,16 @@
       const a = urlP.get('a'); if (a && layers.has(a)) openPanel(a, true);
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  // Loads on the first time its tab is shown (market.js calls show()); after that only tells Leaflet the box is visible again.
+  let started = false;
+  window.ObelumMarketMap = {
+    show() {
+      if (!$('[data-mm-map]')) return;
+      if (!started) { started = true; start(); return; }
+      requestAnimationFrame(() => { map.invalidateSize(); labels(); });
+    },
+  };
+  // Opened straight on the tab (market-data?tab=market-map): market.js may have run first.
+  const panel = document.querySelector('[data-panel="areamap"]');
+  if (panel && !panel.hidden) window.ObelumMarketMap.show();
 })();

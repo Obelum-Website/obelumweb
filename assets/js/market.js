@@ -17,9 +17,17 @@
 
   // ---- tabs
   const tabs = $$('.mkt__tab[data-tab]', root);
-  const go = (t) => { tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === t))); $$('[data-panel]', root).forEach((p) => { p.hidden = p.dataset.panel !== t; }); };
+  const go = (t) => {
+    tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === t))); $$('[data-panel]', root).forEach((p) => { p.hidden = p.dataset.panel !== t; });
+    if (t === 'areamap' && window.ObelumMarketMap) window.ObelumMarketMap.show();   // market-map.js loads the map on first show (17 Dec 2026)
+    try { const u = new URL(location.href); if (t === 'areamap') u.searchParams.set('tab', 'market-map'); else u.searchParams.delete('tab'); history.replaceState(history.state, '', u); } catch (e) { /* */ }
+  };
   tabs.forEach((b) => b.addEventListener('click', () => go(b.dataset.tab)));
   $$('[data-mkt-go]').forEach((a) => a.addEventListener('click', () => go(a.dataset.mktGo)));
+  if (new URLSearchParams(location.search).get('tab') === 'market-map' || location.hash === '#market-map') {
+    const open = () => { go('areamap'); root.scrollIntoView({ block: 'start' }); };
+    if (window.ObelumMarketMap) open(); else window.addEventListener('load', open, { once: true });
+  }
 
   // ---- projects list
   function list() {

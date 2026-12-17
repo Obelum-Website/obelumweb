@@ -55,6 +55,7 @@ RewriteRule ^api/dld-latest/?$ api/dld-latest.php [L]
 RewriteRule ^buy(\.html)?/?$ /projects [R=301,L,NC]
 RewriteRule ^agents(\.html)?/?$ /career [R=301,L,NC]
 RewriteRule ^process(\.html)?/?$ /guide [R=301,L,NC]
+RewriteRule ^market-map(\.html)?/?$ /market-data?tab=market-map [R=301,L,NC]
 
 # Client proposals by name (14 Dec 2026): obelum.ae/proposal/jorgeperez shows proposal.html, which reads the name
 # from the address. The page's own files (CSS, JS, images) asked as /proposal/assets/… come from /assets/…, and a

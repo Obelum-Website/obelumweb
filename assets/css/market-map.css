@@ -118,3 +118,13 @@
   .mm-tip { display: none; }
 }
 @media (max-width: 900px) { .mm-map .leaflet-control-zoom { display: none; } }
+
+/* Inside the Market Data page (tab "Market map"): a tall box instead of the whole window */
+.mm--embed { position: relative; inset: auto; height: min(82vh, 800px); min-height: 560px; border-radius: 18px; overflow: hidden; border: 1px solid #D7D0C7; box-shadow: 0 14px 40px rgba(45, 48, 47, .14); margin-top: .5rem; }
+.mm--embed .mm-top { border-radius: 18px 18px 0 0; }
+.mm--embed .mm-top h2 { margin: 0; font: 400 clamp(1.2rem, 2vw, 1.5rem)/1.1 var(--serif, "Gilda Display", serif); color: #2D302F; white-space: nowrap; }
+.mm--embed .mm-top h2 .italic { font-style: italic; color: #7A5938; }
+@media (max-width: 900px) { .mm--embed { height: 78vh; min-height: 520px; border-radius: 14px; } }
+.mm--embed .mm-top__title { width: 100%; margin-right: 0; }
+.mm--embed .mm-top__title > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .9rem; }
+.mm--embed .mm-metrics { margin-right: auto; }

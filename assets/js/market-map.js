@@ -441,21 +441,28 @@
         icon: L.divIcon({ className: 'mm-lbl' + (sm ? ' mm-lbl--sm' : '') + (x.fl ? ' mm-lbl--fb' : ''), html: `<div class="mm-lbl__in"><b>${esc(x.txt)}</b></div>`, iconSize: [0, 0], iconAnchor: [0, 0] }) }).addTo(labelLayer);
     });
     if (z < 10) return;
-    shown.forEach((x) => {
-      if (x.extra || x.room < (z >= 12 ? 30 : 20)) return;
-      const nl = nameLines(x.name), w = Math.max(...nl.map((t) => t.length)) * 8.2 + 4, h = nl.length * 13 + 2;
-      const cx = (x.box[0] + x.box[2]) / 2, under = [cx, x.box[3] + h / 2], over = [cx, x.box[1] - h / 2];
-      const inArea = (pt) => { const ll = map.containerPointToLatLng(L.point(pt[0], pt[1])); return ringDist(ll.lng * x.sp.k, ll.lat, x.sp.rings) > 0; };
-      const tries = [under, over, [cx - w / 2, under[1]], [cx + w / 2, under[1]], [cx - w / 2, over[1]], [cx + w / 2, over[1]], [cx, under[1] + h], [cx, over[1] - h]];
-      for (let k = 0; k < tries.length; k++) {
-        const [px, py] = tries[k], b = [px - w / 2, py - h / 2, px + w / 2, py + h / 2];
-        if (hit(b) || (k > 1 && !inArea([px, py]))) continue;
-        placed.push(b);
-        L.marker(map.containerPointToLatLng(L.point(px, py)), { pane: 'mmLabels', interactive: false, keyboard: false,
-          icon: L.divIcon({ className: 'mm-lbl mm-lbl--name', html: `<div class="mm-lbl__in"><span>${nl.map(esc).join('<br>')}</span></div>`, iconSize: [0, 0], iconAnchor: [0, 0] }) }).addTo(labelLayer);
-        return;
-      }
-    });
+    // name pass: areas by their main piece's room; when no spot by the main piece is free, the area's other pieces
+    const byArea = new Map();
+    shown.forEach((x) => { if (!byArea.has(x.name)) byArea.set(x.name, []); byArea.get(x.name).push(x); });
+    [...byArea.values()].filter((g) => g.some((x) => !x.extra && x.room >= (z >= 12 ? 30 : 20)))
+      .sort((a, b) => b[0].room - a[0].room).forEach((g) => {
+        const nl = nameLines(g[0].name), w = Math.max(...nl.map((t) => t.length)) * 8.2 + 4, h = nl.length * 13 + 2;
+        for (const x of g) {
+          const cx = (x.box[0] + x.box[2]) / 2, cy = (x.box[1] + x.box[3]) / 2, fw = (x.box[2] - x.box[0]) / 2;
+          const under = x.box[3] + h / 2, over = x.box[1] - h / 2;
+          const inArea = (pt) => { const ll = map.containerPointToLatLng(L.point(pt[0], pt[1])); return ringDist(ll.lng * x.sp.k, ll.lat, x.sp.rings) > 0; };
+          const tries = [[cx, under], [cx, over], [cx - fw - w / 2 - 2, cy], [cx + fw + w / 2 + 2, cy], [cx - w / 2, under], [cx + w / 2, under],
+            [cx - w / 2, over], [cx + w / 2, over], [cx, under + h], [cx, over - h], [cx - w / 2, under + h], [cx + w / 2, under + h]];
+          for (let k = 0; k < tries.length; k++) {
+            const [px, py] = tries[k], b = [px - w / 2, py - h / 2, px + w / 2, py + h / 2];
+            if (hit(b) || (k > 1 && !inArea([px, py]))) continue;
+            placed.push(b);
+            L.marker(map.containerPointToLatLng(L.point(px, py)), { pane: 'mmLabels', interactive: false, keyboard: false,
+              icon: L.divIcon({ className: 'mm-lbl mm-lbl--name', html: `<div class="mm-lbl__in"><span>${nl.map(esc).join('<br>')}</span></div>`, iconSize: [0, 0], iconAnchor: [0, 0] }) }).addTo(labelLayer);
+            return;
+          }
+        }
+      });
   }
   // Middle of an area: the centroid of its shape (as Leaflet places a polygon's tooltip), else the middle of its box
   function centre(l) { try { const c = l.getCenter(); if (c && isFinite(c.lat)) return c; } catch (e) { /* not on the map yet */ } return l.getBounds().getCenter(); }

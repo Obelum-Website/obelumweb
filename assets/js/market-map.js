@@ -393,7 +393,7 @@
       const parts = polys.map((pp) => {
         const k = Math.cos((pp[0][0][1] * Math.PI) / 180), rings = pp.map((r) => r.map(([lo, la]) => [lo * k, la]));
         const [x, y, d] = polylabel(rings);
-        return { lat: y, lng: x / k, r: d * 111320 };
+        return { lat: y, lng: x / k, r: d * 111320, k, rings };
       }).sort((a, b) => b.r - a.r);
       if (parts.length) spots.set(f.properties.n, parts);
     });
@@ -411,21 +411,31 @@
         const mpp = (156543.03 * Math.cos((sp.lat * Math.PI) / 180)) / Math.pow(2, z);
         const room = (2 * sp.r) / mpp;                                 // width of the piece's widest open space, in pixels
         if (room < (i ? 36 : 10)) return;                              // a sliver: its figure shows from the next zoom in
-        items.push({ name, at, p: map.latLngToContainerPoint(at), room, txt: M.list(value(f)) + (flagged(f) ? '*' : ''), fl: flagged(f) });
+        items.push({ name, at, sp, p: map.latLngToContainerPoint(at), room, extra: i > 0, txt: M.list(value(f)) + (flagged(f) ? '*' : ''), fl: flagged(f) });
       });
     });
     // Every area with a figure shows it (18 Dec 2026). Roomiest areas first: with its name when there is room for it,
     // else the figure alone in small type; only a figure that would sit on another one waits for the next zoom in.
-    items.sort((x, y) => y.room - x.room);
+    // each area's main piece first (it carries the name), its extra pieces after every main one, figure only
+    items.sort((x, y) => (x.extra - y.extra) || (y.room - x.room));
     const placed = [], hit = (b) => placed.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
     items.forEach((x) => {
       // Names shown from the city view (18 Dec 2026, evening): every area roomy enough carries its name like the
       // Map page's area names (white capitals, soft shadow, no tag), wrapping to a second line past 120px.
-      let nm = z >= 10 && x.room >= (z >= 12 ? 30 : 22), sm = x.room < 46;
+      let nm = !x.extra && z >= 10 && x.room >= (z >= 12 ? 30 : 22), sm = x.room < 46;
       const nameW = x.name.length * 7.2 + 4, lines = Math.ceil(nameW / 120);
       const boxFor = (withName, small) => { const w = Math.max(x.txt.length * (small ? 6.4 : 8) + 6, withName ? Math.min(nameW, 120) : 0), h = (small ? 13 : 17) + (withName ? lines * 13 : 0); return [x.p.x - w / 2, x.p.y - h / 2, x.p.x + w / 2, x.p.y + h / 2]; };
       let box = boxFor(nm, sm);
       if (hit(box) && nm && !sm) { sm = true; box = boxFor(true, true); }   // name kept, figure in small type
+      if (hit(box) && nm) {   // name still blocked: slide the label to a free spot that is still inside the area
+        const inArea = (pt) => { const ll = map.containerPointToLatLng(pt); return ringDist(ll.lng * x.sp.k, ll.lat, x.sp.rings) > 0; };
+        const bw = box[2] - box[0], bh = box[3] - box[1], p0 = x.p;
+        const tries = [[0, -bh], [0, bh], [-bw / 2, 0], [bw / 2, 0], [-bw / 2, -bh], [bw / 2, -bh], [-bw / 2, bh], [bw / 2, bh], [0, -2 * bh], [0, 2 * bh]];
+        for (const [dx, dy] of tries) {
+          const q = L.point(p0.x + dx, p0.y + dy), b = [box[0] + dx, box[1] + dy, box[2] + dx, box[3] + dy];
+          if (!hit(b) && inArea(q)) { x.p = q; x.at = map.containerPointToLatLng(q); box = b; break; }
+        }
+      }
       if (hit(box) && nm) { nm = false; sm = x.room < 46; box = boxFor(false, sm); }
       if (hit(box) && !sm) { sm = true; box = boxFor(false, true); }
       if (hit(box)) return;

@@ -1,0 +1,128 @@
+/* Market Data on phones (market-data.html, 18 Dec 2026). Phones only (900px and narrower); wide screens are unchanged.
+   One window at a time: Metrics, Show, Layers, Ranking, Market data and the area details all open as the same bottom
+   sheet, each with a grab line on top (swipe it down to close) and an X. One toolbar on top (metric, Show, Ranking,
+   Market data); map buttons in a slim row at the top left; the colour key as a slim strip at the bottom.
+   Brand palette only: Anthracite #2D302F, Deep Umber #4A3522, Raw Umber #7A5938, Obelum Gold #B39F74,
+   Smoke #8E8B85, Timberwolf #D7D0C7, Chalk White #F7F5F1. Works with assets/js/market-mobile.js. */
+
+.mm-mob-btn, .mm-mob-x, .mm-mob-about { display: none; }
+
+@media (max-width: 900px) {
+  /* ------------------------------------------------------------ toolbar: metric | Show | Ranking | Market data */
+  .mdapp .mm-top { flex-wrap: nowrap; gap: 0; padding: .45rem .5rem; }
+  .mdapp .mm-top__title { display: none; }
+  .mdapp .mm-bar, .mdapp.is-data .mm-bar { width: 100%; margin: 0; gap: .35rem; padding: 0; border-radius: 0; box-shadow: none; justify-content: flex-start; }
+  .mdapp .mm-bar > .mm-dd + .mm-dd { margin-left: 0; }
+  .mdapp .mm-bar > .mm-dd:first-child { flex: 1; min-width: 0; }
+  .mdapp .mm-bar > .mm-dd:nth-child(2) { display: none; }   /* the (i): now in the colour key strip */
+  .mdapp .mm-bar .mm-btn, .mdapp .mm-bar > .mm-dd:first-child .mm-btn, .mdapp .mm-bar > .mm-dd:last-child .mm-btn {
+    height: 2.4rem; padding: 0 .8rem; border: 1px solid #D7D0C7; border-radius: 999px; background: #fff; color: #2D302F; }
+  .mdapp .mm-bar > .mm-dd:first-child .mm-btn { width: 100%; }
+  .mdapp .mm-bar .mm-btn > span { display: none; }   /* the words "Metrics" and "Show": the chosen figure and the icon say it */
+  .mdapp .mm-bar .mm-btn small, .mdapp.is-data .mm-bar [data-mm-metric-name] {
+    display: block; flex: 1; min-width: 0; padding: 0; border: 0; text-align: left;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 .78rem/1 var(--sans, "Montserrat", sans-serif); color: inherit; }
+  .mdapp .mm-mob-btn { display: grid; place-items: center; flex: none; width: 2.4rem; height: 2.4rem; padding: 0; border: 1px solid #D7D0C7; border-radius: 50%; background: #fff; color: #2D302F; cursor: pointer; transition: background .2s, color .2s; }
+  .mdapp .mm-mob-btn[aria-pressed="true"], .mdapp .mm-bar > .mm-dd .mm-btn[aria-expanded="true"] { background: #2D302F; border-color: #2D302F; color: #F7F5F1; }
+  .mdapp .mm-bar .mm-btn[aria-expanded="true"] .mm-chev { color: #B39F74; }
+  .mdapp .mm-bar .mm-btn[aria-expanded="true"] .mm-badge { background: #B39F74; color: #2D302F; }
+  .mdapp .mm-listbtn { display: none !important; }   /* Ranking is in the toolbar */
+  .mdapp .mdrawer__tab { display: none !important; }  /* Market data is in the toolbar */
+
+  /* ------------------------------------------------------------ map buttons: a slim row at the top, narrow margin */
+  .mdapp .mm-stage .mm-tools { top: .45rem; left: .45rem; gap: .35rem; transition: opacity .2s; }
+  .mdapp .mm-stage .mm-tool, .mdapp .mm-stage .mm-north a { width: 2.1rem; height: 2.1rem; }
+  .mdapp.mm-mob-full .mm-stage .mm-tools { opacity: 0; pointer-events: none; }
+
+  /* ------------------------------------------------------------ colour key: one slim strip at the bottom
+     (just above the map credit line). Tap it for the footnote and "What this figure means". */
+  .mdapp .mm-stage .mm-legend {
+    top: auto; left: .5rem; right: .5rem; bottom: 1.35rem; width: auto; z-index: 450;
+    padding: .45rem 2.5rem .5rem .8rem; border-radius: 12px; border: 1px solid rgba(215, 208, 199, .9);
+    background: rgba(247, 245, 241, .9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    box-shadow: 0 6px 18px rgba(45, 48, 47, .22); cursor: pointer; }
+  .mdapp .mm-stage .mm-legend::after {
+    content: "i"; position: absolute; right: .7rem; top: .5rem; width: 1.3rem; height: 1.3rem; display: grid; place-items: center;
+    border: 1.3px solid #B39F74; border-radius: 50%; color: #7A5938; font: 700 .7rem/1 Georgia, serif; }
+  .mdapp .mm-stage .mm-legend strong, .mdapp .mm-stage .mm-legend small { display: none; }
+  .mdapp .mm-stage .mm-legend:not(:has(i)) small { display: block; }   /* still loading: show the message */
+  .mdapp .mm-stage .mm-legend i { height: 6px; border-radius: 3px; }
+  .mdapp .mm-stage .mm-legend span { margin: .3rem 0 0; font-size: .7rem; }
+  .mdapp .mm-stage .mm-legend.is-more strong { display: block; margin-bottom: .4rem; font-size: .92rem; }
+  .mdapp .mm-stage .mm-legend.is-more small { display: block; margin-top: .3rem; }
+  .mdapp .mm-stage .mm-legend.is-more .mm-mob-about { display: inline-flex; }
+  .mdapp .mm-stage .mm-legend.is-more::after { background: #B39F74; color: #fff; }
+  .mm-mob-about { margin-top: .5rem; padding: .45rem .8rem; border: 1px solid #B39F74; border-radius: 999px; background: #fff; color: #7A5938; font: 600 .7rem/1 var(--sans, "Montserrat", sans-serif); cursor: pointer; }
+
+  /* Metro lines key: a slim strip too, just above the colour key */
+  .mdapp .mm-stage .mm-linekey {
+    top: auto; left: .5rem; right: .5rem; bottom: 4.35rem; margin: 0; display: flex; flex-wrap: wrap; gap: .3rem .85rem;
+    padding: .45rem .8rem; border-radius: 12px; font-size: .68rem;
+    background: rgba(247, 245, 241, .9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .mdapp .mm-stage .mm-linekey[hidden] { display: none; }
+  .mdapp .mm-stage .mm-linekey strong { display: none; }
+  .mdapp .mm-stage .mm-linekey span { margin: 0; gap: .3rem; white-space: nowrap; }
+  .mdapp .mm-stage .mm-linekey i { width: .9rem; }
+  .mdapp .mm-stage .mm-linekey em { font-size: .62rem; }
+  .mdapp .mm-stage .mm-legend.is-more ~ .mm-linekey { display: none; }
+
+  /* A window is open: the strips step aside so only one thing shows at a time */
+  .mdapp.mm-mob-open .mm-stage .mm-legend, .mdapp.mm-mob-open .mm-stage .mm-linekey { display: none; }
+
+  /* ------------------------------------------------------------ every window: the same bottom sheet */
+  .mdapp .mm-stage .mm-panel, .mdapp .mm-body .mm-list, .mdapp .mdrawer, .mdapp .mm-pop {
+    border-radius: 18px 18px 0 0; overscroll-behavior: contain; }
+  /* the grab line */
+  .mdapp .mm-stage .mm-panel::before, .mdapp .mm-body .mm-list::before, .mdapp .mdrawer::before, .mdapp .mm-pop::before {
+    content: ""; display: block; flex: none; width: 2.6rem; height: 5px; margin: .55rem auto .25rem; border-radius: 3px; background: #8E8B85; opacity: .8; }
+  /* the X */
+  .mm-mob-x, .mdapp .mm-pop .mm-pop__x, .mdapp .mm-panel .mm-x {
+    width: 2rem; height: 2rem; display: grid; place-items: center; padding: 0; border: 1px solid #D7D0C7; border-radius: 50%;
+    background: #fff; color: #7A5938; font: 400 1.25rem/1 var(--sans, "Montserrat", sans-serif); cursor: pointer; }
+  .mm-mob-x { position: absolute; z-index: 6; top: .85rem; right: .8rem; }
+
+  /* Area details: opens small (name and the four figures); drag the grab line up, or tap it, for the rest */
+  .mdapp .mm-stage .mm-panel {
+    top: auto; left: 0; right: 0; bottom: 0; width: 100%; max-height: 46%; padding: 0 1rem calc(1rem + env(safe-area-inset-bottom));
+    border: 0; border-top: 1px solid rgba(179, 159, 116, .45); box-shadow: 0 -12px 34px rgba(45, 48, 47, .28);
+    transform: translateY(105%); transition: transform .3s cubic-bezier(.2, .8, .2, 1), max-height .3s cubic-bezier(.2, .8, .2, 1); }
+  .mdapp .mm-stage .mm-panel.is-open { transform: none; }
+  .mdapp .mm-stage .mm-panel.is-full { max-height: calc(100% - .4rem); }
+  .mdapp .mm-stage .mm-panel::before { position: sticky; top: 0; z-index: 2; margin-top: 0; padding-top: .55rem; height: 5px; background-clip: content-box; box-sizing: content-box; }
+
+  /* Ranking */
+  .mdapp .mm-body .mm-list {
+    position: absolute; top: auto; left: 0; right: 0; bottom: 0; width: 100%; height: 72%; z-index: 550;
+    border: 0; border-top: 1px solid rgba(179, 159, 116, .45); box-shadow: 0 -12px 34px rgba(45, 48, 47, .28);
+    transform: translateY(105%); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+  .mdapp .mm.is-list .mm-body .mm-list { transform: none; }
+  .mdapp .mm-body .mm-list .mm-search { margin: .35rem 3.4rem .3rem .9rem; }
+  .mdapp .mm-body .mm-list .mm-mob-x { top: .9rem; }
+  .mdapp .mm-list__rows { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+
+  /* Market data */
+  .mdapp .mdrawer {
+    --dw: 100%; top: auto; left: 0; right: 0; bottom: 0; width: 100%; height: 80%;
+    border-left: 0; border-top: 1px solid rgba(179, 159, 116, .45); transform: translateY(100%); box-shadow: none; }
+  .mdapp.is-data .mdrawer { transform: none; box-shadow: 0 -14px 40px rgba(0, 0, 0, .3); }
+  .mdapp .mdrawer::before { position: absolute; left: 50%; top: 0; z-index: 6; transform: translateX(-50%); }
+  .mdapp .mdrawer__scroll { padding-top: 1.5rem; padding-bottom: calc(2.5rem + env(safe-area-inset-bottom)); }
+  .mdapp .mdrawer__head { flex-direction: row; padding-right: 2.6rem; }
+  .mdapp .mdrawer__hide {
+    position: absolute; z-index: 6; top: .85rem; right: .8rem; width: 2rem; height: 2rem; padding: 0; gap: 0; justify-content: center;
+    border: 1px solid #D7D0C7; border-radius: 50%; background: #fff; color: #7A5938; font-size: 0; letter-spacing: 0; }
+  .mdapp .mdrawer__hide svg { display: none; }
+  .mdapp .mdrawer__hide::after { content: "×"; font: 400 1.25rem/1 var(--sans, "Montserrat", sans-serif); }
+
+  /* Metrics, Show, Layers and the figure's meaning */
+  .mdapp .mm-pop {
+    position: fixed; top: auto !important; left: 0 !important; right: 0 !important; bottom: 0; width: auto !important; margin: 0;
+    max-height: 78vh; overflow-y: auto; padding-bottom: env(safe-area-inset-bottom);
+    border-width: 1px 0 0; background: rgba(247, 245, 241, .94); box-shadow: 0 -14px 40px rgba(45, 48, 47, .3);
+    animation: mm-sheet-in .28s cubic-bezier(.2, .8, .2, 1); }
+  .mdapp .mm-pop .mm-pop__head { position: relative; padding-top: .5rem; padding-right: 3.4rem; }
+  .mdapp .mm-pop .mm-pop__x { position: absolute; top: .45rem; right: .8rem; }
+  .mdapp .mm-pop .mm-mob-x { top: 1rem; }
+  .mdapp .mm-pop--info > p, .mdapp .mm-pop--info > small { margin-left: 1.15rem; margin-right: 1.15rem; }
+  @keyframes mm-sheet-in { from { transform: translateY(100%); } to { transform: none; } }
+}

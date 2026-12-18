@@ -163,3 +163,9 @@
 /* Metro lines key in the map's top right corner (beside the ranking on wide screens, under the Ranking button on phones) */
 .mdapp .mm-linekey { top: .8rem; bottom: auto; }
 @media (max-width: 900px) { .mdapp .mm-linekey { top: 3.6rem; right: .8rem; } }
+/* (18 Dec 2026) Metrics key (legend) in the map's top right corner for every figure; Metro lines key, when shown,
+   in the bottom left corner */
+.mdapp .mm-legend { left: auto; right: .8rem; top: .8rem; bottom: auto; }
+.mdapp .mm-linekey { top: auto; bottom: 1.2rem; right: auto; left: 1rem; margin-right: 0; }
+@media (min-width: 900.02px) { .mdapp .mm-legend { right: calc(21rem + .8rem); } }
+@media (max-width: 900px) { .mdapp .mm-legend { top: 3.6rem; right: .6rem; } .mdapp .mm-linekey { top: auto; bottom: .6rem; left: .5rem; right: auto; } }

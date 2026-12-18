@@ -399,6 +399,13 @@
     });
   }
 
+  // A long name on two balanced lines (Dubai South / Residential District), a short one on one line
+  function nameLines(n) {
+    const w = n.split(' '); if (n.length <= 14 || w.length < 2) return [n];
+    let best = [n], worst = Infinity;
+    for (let i = 1; i < w.length; i++) { const a = w.slice(0, i).join(' '), b = w.slice(i).join(' '), m = Math.max(a.length, b.length); if (m < worst) { worst = m; best = [a, b]; } }
+    return best;
+  }
   let labelLayer;
   function labels() {
     if (labelLayer) map.removeLayer(labelLayer);
@@ -414,36 +421,40 @@
         items.push({ name, at, sp, p: map.latLngToContainerPoint(at), room, extra: i > 0, txt: M.list(value(f)) + (flagged(f) ? '*' : ''), fl: flagged(f) });
       });
     });
-    // Every area with a figure shows it (18 Dec 2026). Roomiest areas first: with its name when there is room for it,
-    // else the figure alone in small type; only a figure that would sit on another one waits for the next zoom in.
-    // each area's main piece first (it carries the name), its extra pieces after every main one, figure only
+    // Every area with a figure shows it (18 Dec 2026). Two passes (18 Dec 2026, evening): first every figure, roomiest
+    // areas first, in small type when the normal one would touch a placed figure (only a figure that would sit on
+    // another one waits for the next zoom in); then the names, so a name never costs an area its figure. Each area's
+    // main piece carries its name like the Map page's area names (white capitals, soft shadow, no tag), under its
+    // figure, else above it, else slid to a free spot still inside the area; a long name goes on two lines.
     items.sort((x, y) => (x.extra - y.extra) || (y.room - x.room));
     const placed = [], hit = (b) => placed.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+    const figBox = (x, small) => { const w = x.txt.length * (small ? 6.4 : 8) + 6, h = small ? 13 : 17; return [x.p.x - w / 2, x.p.y - h / 2, x.p.x + w / 2, x.p.y + h / 2]; };
+    const shown = [];
     items.forEach((x) => {
-      // Names shown from the city view (18 Dec 2026, evening): every area roomy enough carries its name like the
-      // Map page's area names (white capitals, soft shadow, no tag), wrapping to a second line past 120px.
-      let nm = !x.extra && z >= 10 && x.room >= (z >= 12 ? 30 : 22), sm = x.room < 46;
-      const nameW = x.name.length * 7.2 + 4, lines = Math.ceil(nameW / 120);
-      const boxFor = (withName, small) => { const w = Math.max(x.txt.length * (small ? 6.4 : 8) + 6, withName ? Math.min(nameW, 120) : 0), h = (small ? 13 : 17) + (withName ? lines * 13 : 0); return [x.p.x - w / 2, x.p.y - h / 2, x.p.x + w / 2, x.p.y + h / 2]; };
-      let box = boxFor(nm, sm);
-      if (hit(box) && nm && !sm) { sm = true; box = boxFor(true, true); }   // name kept, figure in small type
-      if (hit(box) && nm) {   // name still blocked: slide the label to a free spot that is still inside the area
-        const inArea = (pt) => { const ll = map.containerPointToLatLng(pt); return ringDist(ll.lng * x.sp.k, ll.lat, x.sp.rings) > 0; };
-        const bw = box[2] - box[0], bh = box[3] - box[1], p0 = x.p;
-        const tries = [[0, -bh], [0, bh], [-bw / 2, 0], [bw / 2, 0], [-bw / 2, -bh], [bw / 2, -bh], [-bw / 2, bh], [bw / 2, bh], [0, -2 * bh], [0, 2 * bh]];
-        for (const [dx, dy] of tries) {
-          const q = L.point(p0.x + dx, p0.y + dy), b = [box[0] + dx, box[1] + dy, box[2] + dx, box[3] + dy];
-          if (!hit(b) && inArea(q)) { x.p = q; x.at = map.containerPointToLatLng(q); box = b; break; }
-        }
-      }
-      if (hit(box) && nm) { nm = false; sm = x.room < 46; box = boxFor(false, sm); }
-      if (hit(box) && !sm) { sm = true; box = boxFor(false, true); }
+      let sm = x.room < 46, box = figBox(x, sm);
+      if (hit(box) && !sm) { sm = true; box = figBox(x, true); }
       if (hit(box)) return;
-      placed.push(box);
+      placed.push(box); x.sm = sm; x.box = box; shown.push(x);
       // a zero-size icon at the spot, the text box moved back by half its size (Leaflet's own transform would undo a
       // CSS one on the icon itself)
       L.marker(x.at, { pane: 'mmLabels', interactive: false, keyboard: false,
-        icon: L.divIcon({ className: 'mm-lbl' + (sm ? ' mm-lbl--sm' : '') + (x.fl ? ' mm-lbl--fb' : ''), html: `<div class="mm-lbl__in"><b>${esc(x.txt)}</b>${nm ? `<span>${esc(x.name)}</span>` : ''}</div>`, iconSize: [0, 0], iconAnchor: [0, 0] }) }).addTo(labelLayer);
+        icon: L.divIcon({ className: 'mm-lbl' + (sm ? ' mm-lbl--sm' : '') + (x.fl ? ' mm-lbl--fb' : ''), html: `<div class="mm-lbl__in"><b>${esc(x.txt)}</b></div>`, iconSize: [0, 0], iconAnchor: [0, 0] }) }).addTo(labelLayer);
+    });
+    if (z < 10) return;
+    shown.forEach((x) => {
+      if (x.extra || x.room < (z >= 12 ? 30 : 20)) return;
+      const nl = nameLines(x.name), w = Math.max(...nl.map((t) => t.length)) * 8.2 + 4, h = nl.length * 13 + 2;
+      const cx = (x.box[0] + x.box[2]) / 2, under = [cx, x.box[3] + h / 2], over = [cx, x.box[1] - h / 2];
+      const inArea = (pt) => { const ll = map.containerPointToLatLng(L.point(pt[0], pt[1])); return ringDist(ll.lng * x.sp.k, ll.lat, x.sp.rings) > 0; };
+      const tries = [under, over, [cx - w / 2, under[1]], [cx + w / 2, under[1]], [cx - w / 2, over[1]], [cx + w / 2, over[1]], [cx, under[1] + h], [cx, over[1] - h]];
+      for (let k = 0; k < tries.length; k++) {
+        const [px, py] = tries[k], b = [px - w / 2, py - h / 2, px + w / 2, py + h / 2];
+        if (hit(b) || (k > 1 && !inArea([px, py]))) continue;
+        placed.push(b);
+        L.marker(map.containerPointToLatLng(L.point(px, py)), { pane: 'mmLabels', interactive: false, keyboard: false,
+          icon: L.divIcon({ className: 'mm-lbl mm-lbl--name', html: `<div class="mm-lbl__in"><span>${nl.map(esc).join('<br>')}</span></div>`, iconSize: [0, 0], iconAnchor: [0, 0] }) }).addTo(labelLayer);
+        return;
+      }
     });
   }
   // Middle of an area: the centroid of its shape (as Leaflet places a polygon's tooltip), else the middle of its box

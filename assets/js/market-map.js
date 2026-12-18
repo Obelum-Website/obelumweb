@@ -457,7 +457,7 @@
             [cx - fw - w / 2 - 2, cy - h], [cx + fw + w / 2 + 2, cy - h], [cx - fw - w / 2 - 2, cy + h], [cx + fw + w / 2 + 2, cy + h]];
           for (let k = 0; k < tries.length; k++) {
             const [px, py] = tries[k], b = [px - w / 2, py - h / 2, px + w / 2, py + h / 2];
-            if (hit(b) || (k > 1 && !inArea([px, py]))) continue;
+            if (hit([b[0] + 3, b[1] + 1, b[2] - 3, b[3] - 1]) || (k > 1 && !inArea([px, py]))) continue;   // glyphs' side space may touch
             placed.push(b);
             L.marker(map.containerPointToLatLng(L.point(px, py)), { pane: 'mmLabels', interactive: false, keyboard: false,
               icon: L.divIcon({ className: 'mm-lbl mm-lbl--name' + (z >= 12 ? '' : ' mm-lbl--city'), html: `<div class="mm-lbl__in"><span>${nl.map(esc).join('<br>')}</span></div>`, iconSize: [0, 0], iconAnchor: [0, 0] }) }).addTo(labelLayer);
@@ -607,7 +607,7 @@
     d.innerHTML = `<header><div><small>Dubai area</small><h3>${esc(name)}</h3></div><button type="button" class="mm-x" data-mm-close aria-label="Close">×</button></header>
       <p class="mm-win">${isSup() ? 'Supply as of today' : `${esc(TYPES.find((t) => t[0] === st.type)[1].replace('All', 'All homes'))} · ${esc(WIN_LONG[pw])}`}</p>
       ${isSup() ? supBlock + body : body + supBlock}
-      <a class="mm-cta" href="map?q=${encodeURIComponent(name)}">See projects in ${esc(name)}</a>
+      <a class="mm-cta" href="${esc(projectsLink(name, sp))}" target="_blank" rel="noopener">See projects in ${esc(name)}</a>
       <a class="mm-cta mm-cta--ghost" href="contact?subject=${encodeURIComponent('Market advice: ' + name)}">Talk to an advisor</a>
       <p class="mm-src">Source: Dubai Land Department open data (sales and Ejari rents). Figures are indicative and not a valuation.</p>`;
     requestAnimationFrame(() => d.classList.add('is-open'));
@@ -615,6 +615,14 @@
 
   /* ---------------------------------------------------------------- supply */
   // Each tracked Dubai project is placed on the area shape around its map position (point in polygon).
+  // "See projects in <area>" (18 Dec 2026): the projects Map in a new window, filtered to the project areas of the
+  // projects standing inside this shape (an area with at least a tenth of them, so a stray neighbour is left out);
+  // before the projects have loaded, a text search for the area's name.
+  function projectsLink(name, sp) {
+    const a = sp && sp.areas ? Object.entries(sp.areas).sort((x, y) => y[1] - x[1]) : [];
+    const tot = a.reduce((t, [, n]) => t + n, 0), keep = a.filter(([, n]) => n >= Math.max(1, tot / 10)).map(([k]) => k);
+    return keep.length ? `map?area=${encodeURIComponent(keep.join('|'))}` : `map?q=${encodeURIComponent(name)}`;
+  }
   function countSupply(projects) {
     const polys = [];
     shapes.features.forEach((f) => {
@@ -639,7 +647,7 @@
     projects.forEach((p) => {
       if (!p.la || !p.lo || (p.r && p.r !== 'Dubai')) return;
       const n = where(p.lo, p.la); if (!n) return;
-      const x = supply.get(n) || { mk: 0, up: 0 }; if (p.st === 'ready') x.mk += 1; else x.up += 1; supply.set(n, x);
+      const x = supply.get(n) || { mk: 0, up: 0, areas: {} }; if (p.st === 'ready') x.mk += 1; else x.up += 1; if (p.a) x.areas[p.a] = (x.areas[p.a] || 0) + 1; supply.set(n, x);
     });
   }
 
@@ -660,9 +668,15 @@
     ['Blue Line (under construction)', 'blue', ['Creek', 'Dubai Festival City', 'Emaar Properties', 'Auto Market', 'International City 1', 'International City 2', 'Dubai Silicon Oasis', 'Academic City']],
     ['Blue Line (under construction)', 'blue', ['Centrepoint', 'City Centre Mirdif', "Al Warqa'a", 'Dragon Mart', 'International City 1']],
   ];
+  // Gold Line (planned, opening 9 Sep 2032; approved 22 Apr 2026): fully underground, 42 km, 18 stations, Al Ghubaiba to
+  // Jumeirah Golf Estates. RTA has published the corridor and the areas it serves, not the station sites, so the line
+  // is drawn through those areas (dashed) and each area gets a gold pin; the three interchanges use the existing stations.
+  const GOLD = [['Al Ghubaiba', 55.2889, 25.265, 1], ['Mina Rashid', 55.2775, 25.262], ['City Walk', 55.2633, 25.2045], ['Business Bay', 55.2604, 25.1913, 1],
+    ['Mohammed Bin Rashid City', 55.2849, 25.1649], ['Nad Al Sheba', 55.3311, 25.1436], ['Meydan', 55.303, 25.1514], ['Mohammed Bin Rashid Gardens', 55.273, 25.0773],
+    ['Al Barsha South', 55.2344, 25.0895], ['Jumeirah Village Circle', 55.2096, 25.058], ['Jumeirah Golf Estates', 55.1633, 25.0178, 1]];
   // Line colours as on the RTA map (18 Dec 2026): Red, Green, Blue (under construction, dashed), tram stops orange
-  const LINE_COL = { red: '#D7332B', green: '#4DAA48', blue: '#3D5BE0', tram: '#EE8A1E' };
-  const LINE_STYLE = { red: { color: LINE_COL.red }, green: { color: LINE_COL.green }, blue: { color: LINE_COL.blue, dashArray: '8 7' } };
+  const LINE_COL = { red: '#D7332B', green: '#4DAA48', blue: '#3D5BE0', gold: '#D4A72C', tram: '#EE8A1E' };
+  const LINE_STYLE = { red: { color: LINE_COL.red }, green: { color: LINE_COL.green }, blue: { color: LINE_COL.blue, dashArray: '8 7' }, gold: { color: LINE_COL.gold, dashArray: '3 7' } };
   const PIN_COL = { hospital: '#D7332B', school: '#5B2A86', landmark: '#B39F74' };
   // A map pin in a colour with a white icon inside (Medical: red with a cross; Schools: purple; Metro: the line's colour)
   const pin = (col, icon) => L.divIcon({ className: 'mm-pin', iconSize: [26, 34], iconAnchor: [13, 33], tooltipAnchor: [0, -30],
@@ -706,7 +720,7 @@
     let key = $('.mm-linekey');
     if (shown.metro && !key) {
       key = document.createElement('div'); key.className = 'mm-linekey';
-      key.innerHTML = '<strong>Metro lines</strong>' + [['red', 'Red Line'], ['green', 'Green Line'], ['tram', 'Tram'], ['blue', 'Blue Line <em>under construction</em>']]
+      key.innerHTML = '<strong>Metro lines</strong>' + [['red', 'Red Line'], ['green', 'Green Line'], ['tram', 'Tram'], ['blue', 'Blue Line <em>under construction</em>'], ['gold', 'Gold Line <em>planned, 2032</em>']]
         .map(([c, t]) => `<span><i style="background:${LINE_COL[c]}"></i>${t}</span>`).join('');
       $('.mm-stage').appendChild(key);
     }
@@ -723,6 +737,12 @@
             L.polyline(pts, { color: '#2D302F', weight: 7, opacity: 0.55, interactive: false }).addTo(g);
             L.polyline(pts, { weight: 4, opacity: 0.95, interactive: false, lineCap: 'round', lineJoin: 'round', ...LINE_STYLE[c] }).addTo(g);
           });
+          const gpts = GOLD.map(([, lo, la]) => [la, lo]);
+          L.polyline(gpts, { color: '#2D302F', weight: 7, opacity: 0.55, interactive: false }).addTo(g);
+          L.polyline(gpts, { weight: 4, opacity: 0.95, interactive: false, lineCap: 'round', lineJoin: 'round', ...LINE_STYLE.gold }).addTo(g);
+          GOLD.filter((x) => !x[3]).forEach(([nm, lo, la]) => L.marker([la, lo], { pane: 'mmPoi', keyboard: false, riseOnHover: true, icon: pin(LINE_COL.gold, SHOW.metro.icon) })
+            .bindTooltip(`<b>${esc(nm)}</b><small>Gold Line · planned, 2032 · station site not announced yet</small>`, { className: 'mm-poitip', direction: 'top' })
+            .on('click', (e) => L.DomEvent.stopPropagation(e)).addTo(g));
         }
         const lineOf = {};   // station -> its line colour (the first line it is on)
         LINES.forEach(([, c, stops]) => stops.forEach((x) => { if (!lineOf[x]) lineOf[x] = c; }));
@@ -742,7 +762,8 @@
         }
         S.kinds.forEach((kind) => (placeData[kind] || []).filter(inDubai).forEach((p) => {
           const col = kind === 'tram' ? LINE_COL.tram : kind === 'metro' ? LINE_COL[lineOf[p[2]]] || '#2D302F' : PIN_COL[kind] || '#2D302F';
-          const what = kind === 'tram' ? 'Tram stop' : kind === 'metro' ? ({ red: 'Red Line', green: 'Green Line', blue: 'Blue Line (under construction)' }[lineOf[p[2]]] || 'Metro') : S.label;
+          const what = (kind === 'tram' ? 'Tram stop' : kind === 'metro' ? ({ red: 'Red Line', green: 'Green Line', blue: 'Blue Line (under construction)' }[lineOf[p[2]]] || 'Metro') : S.label)
+            + (kind === 'metro' && GOLD.some((x) => x[3] && x[0] === p[2]) ? ' · Gold Line interchange (2032)' : '');
           L.marker([p[1], p[0]], { pane: 'mmPoi', keyboard: false, riseOnHover: true, icon: pin(col, ICON[kind] || S.icon) })
             .bindTooltip(`<b>${esc(p[2])}</b><small>${esc(what)}</small>`, { className: 'mm-poitip', direction: 'top' })
             .on('click', (e) => L.DomEvent.stopPropagation(e))

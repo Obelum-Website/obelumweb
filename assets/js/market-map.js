@@ -24,6 +24,14 @@
     // register) placed on the area shapes. Market supply = completed projects; upcoming = off-plan / under construction.
     mk: { label: 'Market supply', short: 'Completed projects', supply: 'mk', fmt: (v) => `${v.toLocaleString()} completed ${v === 1 ? 'project' : 'projects'}`, legend: (v) => Math.round(v).toLocaleString(), list: (v) => v.toLocaleString() },
     up: { label: 'Upcoming supply', short: 'Off-plan projects', supply: 'up', fmt: (v) => `${v.toLocaleString()} off-plan ${v === 1 ? 'project' : 'projects'}`, legend: (v) => Math.round(v).toLocaleString(), list: (v) => v.toLocaleString() },
+    // The Market Data tabs on the map (18 Dec 2026): DLD transactions adds sales value and off-plan share; Projects
+    // Status adds projects on sale and construction progress (DLD project register); Service charges adds the
+    // average service charge of the buildings in each area. Project figures come from data/market.json.
+    vol: { label: 'Sales value', short: 'Sales value', unit: 'AED', fmt: (v) => `AED ${aed(v)}`, legend: (v) => aed(v), list: (v) => aed(v) },
+    off: { label: 'Off-plan share', short: 'Off-plan share', unit: '%', fmt: (v) => `${Math.round(v)}% of sales off-plan`, legend: (v) => `${Math.round(v)}%`, list: (v) => `${Math.round(v)}%`, linear: true },
+    sale: { label: 'Projects on sale', short: 'Projects on sale', supply: 'sale', fmt: (v) => `${v.toLocaleString()} ${v === 1 ? 'project' : 'projects'} on sale`, legend: (v) => Math.round(v).toLocaleString(), list: (v) => v.toLocaleString() },
+    prog: { label: 'Construction progress', short: 'Avg construction progress', supply: 'prog', unit: '%', zero: true, linear: true, fmt: (v) => `${Math.round(v)}% built on average`, legend: (v) => `${Math.round(v)}%`, list: (v) => `${Math.round(v)}%` },
+    sc: { label: 'Avg service charge', short: 'Avg service charge', supply: 'sc', unit: 'AED/sqft', zero: true, linear: true, fmt: (v) => `AED ${v.toFixed(1)} /sqft a year`, legend: (v) => v.toFixed(0), list: (v) => v.toFixed(1).replace(/\.0$/, '') },
   };
   const INFO = {
     psf: 'Median price per square foot of the homes sold in each area, from sales registered with the Dubai Land Department in the chosen period.',
@@ -32,7 +40,12 @@
     yld: 'Gross rental yield: median yearly Ejari rent per square foot divided by the median sale price per square foot.',
     mk: 'Market supply as of today: completed projects in each area, from the projects we track (developers and the Dubai Land Department project register). Counted in projects, not units.',
     up: 'Upcoming supply as of today: off-plan projects (launched or under construction) in each area, from the projects we track. Counted in projects, not units.',
-    sup: 'Supply figures count the projects we track in each area today (developers and the Dubai Land Department project register). Property type and period do not apply to them.',
+    vol: 'Sales value: the total price of the homes sold in each area in the chosen period, from sales registered with the Dubai Land Department.',
+    off: 'Off-plan share: the part of the homes sold in each area in the chosen period that were bought off-plan (from the developer, before completion).',
+    sale: 'Projects on sale as of today: projects in each area whose developer is selling now (on sale, start of sales, pre-sale / EOI or announced).',
+    prog: 'Construction progress as of today: the average building progress of the off-plan projects in each area, as reported in the Dubai Land Department project register.',
+    sc: 'Service charges: the average yearly service charge in AED per square foot of the buildings we track in each area (as on the Service charges tab).',
+    sup: 'Projects Status and Service charges figures come from the projects we track in each area today (developers and the Dubai Land Department project register). Property type and period do not apply to them.',
   };
   const isSup = () => !!METRICS[st.metric].supply;
   const TYPES = [['all', 'All'], ['apt', 'Apartments'], ['villa', 'Villas']];
@@ -45,6 +58,7 @@
   const MIN_SALES = 3;   // an area is coloured and labelled from 3 sales (18 Dec 2026; was 8, which left areas with details blank)
   const FEW_SALES = 8;   // under this, the hover card and the panel say the figure can swing
   const PROJECTS_URL = 'data/projects.json';
+  const MARKET_URL = 'data/market.json';
   const PLACES_URL = 'data/places.json?v=1';
 
   const st = { metric: 'psf', type: 'all', win: '1y', q: '', open: null };
@@ -64,7 +78,7 @@
 
   /* ---------------------------------------------------------------- figures */
   function figures(name) {
-    if (isSup()) { const x = supply.get(name); return x ? { n: 0, mk: x.mk, up: x.up } : null; }
+    if (isSup()) { const x = supply.get(name); return x ? { n: 0, mk: x.mk, up: x.up, sale: x.sale, prog: x.prog, sc: x.sc } : null; }
     return sales(name);
   }
   // Every figure we have is shown (18 Dec 2026): when the chosen period has too few sales for an area (or none), its
@@ -81,7 +95,7 @@
     return ms[st.win] ? mk(ms[st.win], st.win) : null;
   }
   const value = (f) => (f ? (st.metric === 'n' ? f.n : f[st.metric]) : null);
-  const usable = (f) => (isSup() ? !!(f && value(f) > 0) : f && f.n > 0 && value(f) != null);
+  const usable = (f) => (isSup() ? !!(f && value(f) != null && (METRICS[st.metric].zero || value(f) > 0)) : f && f.n > 0 && value(f) != null);
   const flagged = (f) => !isSup() && f && (f.fb || f.n < MIN_SALES);   // figure from a longer period, or from very few sales
   window.addEventListener('unhandledrejection', (e) => console.error('market-map', e.reason));
 
@@ -94,7 +108,7 @@
       const lim = Math.max(Math.abs(q(0.05)), Math.abs(q(0.95)), 1);
       scale = { lo: -lim, hi: lim, ramp: DIVERGE, at: (v) => Math.max(0, Math.min(1, (v + lim) / (2 * lim))), count: vals.length };
     } else {
-      const lo = q(0.05), hi = q(0.95), logish = st.metric !== 'yld';
+      const lo = q(0.05), hi = q(0.95), logish = !METRICS[st.metric].linear && st.metric !== 'yld';
       const tr = (v) => (logish ? Math.log(Math.max(v, 1)) : v);
       scale = { lo, hi, ramp: RAMP, at: (v) => (hi > lo ? Math.max(0, Math.min(1, (tr(v) - tr(lo)) / (tr(hi) - tr(lo)))) : 0.5), count: vals.length };
     }
@@ -500,6 +514,9 @@
     if (sp) {
       if (st.metric !== 'mk') out.push(['mk', 'Completed projects', sp.mk.toLocaleString()]);
       if (st.metric !== 'up') out.push(['up', 'Off-plan projects', sp.up.toLocaleString()]);
+      if (st.metric !== 'sale' && sp.sale) out.push(['sale', 'Projects on sale', sp.sale.toLocaleString()]);
+      if (st.metric !== 'prog' && sp.prog != null) out.push(['prog', 'Construction progress', `${Math.round(sp.prog)}% avg · ${sp.nPr} ${sp.nPr === 1 ? 'project' : 'projects'}`]);
+      if (st.metric !== 'sc' && sp.sc != null) out.push(['sc', 'Service charge', `AED ${sp.sc.toFixed(1)} /sqft`]);
     }
     return out;
   }
@@ -510,7 +527,7 @@
   // Two short figures under each name in the ranking (18 Dec 2026)
   function subline(name) {
     const f = sales(name), sp = supply.get(name), bits = [];
-    if (isSup()) { if (sp) bits.push(`${sp.mk} completed`, `${sp.up} off-plan`); if (f && f.psf) bits.push('AED ' + Math.round(f.psf).toLocaleString() + '/sqft'); }
+    if (isSup()) { if (sp) { if (st.metric === 'prog') bits.push(`${sp.nPr} with DLD progress`); if (st.metric === 'sc') bits.push(`${sp.nSc} ${sp.nSc === 1 ? 'building' : 'buildings'}`); bits.push(`${sp.mk} completed`, `${sp.up} off-plan`); } if (f && f.psf) bits.push('AED ' + Math.round(f.psf).toLocaleString() + '/sqft'); }
     else if (f) {
       if (st.metric !== 'n') bits.push(`${f.n.toLocaleString()} sales`);
       if (st.metric !== 'psf' && f.psf) bits.push('AED ' + Math.round(f.psf).toLocaleString() + '/sqft');
@@ -529,7 +546,7 @@
     document.querySelectorAll('[data-mm-segs]').forEach((g) => g.classList.toggle('is-off', isSup()));
     document.querySelectorAll('[data-mm-segs] button').forEach((b) => { b.disabled = isSup(); });
     const nm = $('[data-mm-metric-name]'); if (nm) nm.textContent = METRICS[st.metric].label;
-    const info = $('[data-mm-info]'); if (info) info.innerHTML = `<div class="mm-pop__head"><strong>${esc(METRICS[st.metric].label)}</strong></div><p>${esc(INFO[st.metric])}</p><small>${isSup() ? 'Source: Obelum project data.' : 'Source: Dubai Land Department open data (sales and Ejari rents).'} Figures are indicative and not a valuation.</small>`;
+    const info = $('[data-mm-info]'); if (info) info.innerHTML = `<div class="mm-pop__head"><strong>${esc(METRICS[st.metric].label)}</strong></div><p>${esc(INFO[st.metric])}</p><small>${isSup() ? (st.metric === 'prog' ? 'Source: Dubai Land Department project register, via Obelum project data.' : 'Source: Obelum project data.') : 'Source: Dubai Land Department open data (sales and Ejari rents).'} Figures are indicative and not a valuation.</small>`;
   }
   function refresh() { save(); controls(); buildScale(); restyle(); legend(); list(); if (st.open) renderPanel(); }
 
@@ -554,8 +571,8 @@
     const stops = s.ramp.map((c, i) => `${c} ${Math.round((100 * i) / (s.ramp.length - 1))}%`).join(',');
     const upd = data && data.updated ? new Date(data.updated) : null;
     if (isSup()) {
-      lg.innerHTML = `<strong>${esc(M.label)} <em>PROJECTS</em></strong><i style="background:linear-gradient(90deg,${stops})"></i>
-        <span><b>${esc(M.legend(s.lo))}</b><b>${esc(M.legend(s.hi))}</b></span><small>${esc(M.short)} per area · as of today</small>`;
+      lg.innerHTML = `<strong>${esc(M.label)} <em>${esc(M.unit || 'PROJECTS')}</em></strong><i style="background:linear-gradient(90deg,${stops})"></i>
+        <span><b>${esc(M.legend(s.lo))}</b><b>${esc(M.legend(s.hi))}</b></span><small>${esc(M.short)} per area · as of today${M.supply === 'prog' ? ' · DLD register' : ''}</small>`;
       return;
     }
     lg.innerHTML = `<strong>${esc(M.label)}${M.unit ? ` <em>${M.unit}</em>` : ''}</strong>
@@ -603,9 +620,10 @@
         ${spark(f.hist)}
         ${recent.length ? `<h4>Latest sales</h4><ul class="mm-sales">${recent.map((r) => `<li><div><b>${esc(r.p || r.t || 'Unit')}</b><small>${esc([r.b, r.sqft ? r.sqft.toLocaleString() + ' sqft' : '', r.o ? 'Off-plan' : 'Ready'].filter(Boolean).join(' · '))}</small></div><div><b>AED ${aed(r.v)}</b><small>${esc(new Date(r.d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))}</small></div></li>`).join('')}</ul>` : ''}`;
     }
-    const supBlock = sp ? `<h4>Supply as of today</h4><div class="mm-kpis">${kpi('Market supply', sp.mk.toLocaleString(), 'completed projects')}${kpi('Upcoming supply', sp.up.toLocaleString(), 'off-plan projects')}</div>` : '';
+    const supBlock = sp ? `<h4>Projects status · as of today</h4><div class="mm-kpis">${kpi('Market supply', sp.mk.toLocaleString(), 'completed projects')}${kpi('Upcoming supply', sp.up.toLocaleString(), 'off-plan projects')}${kpi('On sale', sp.sale.toLocaleString(), 'projects selling now')}${kpi('Construction', sp.prog != null ? Math.round(sp.prog) + '%' : '–', sp.prog != null ? `avg of ${sp.nPr} off-plan (DLD)` : 'no DLD progress yet')}</div>
+      <h4>Service charges</h4><div class="mm-kpis">${kpi('Average', sp.sc != null ? 'AED ' + sp.sc.toFixed(1) : '–', sp.sc != null ? `per sqft a year · ${sp.nSc} ${sp.nSc === 1 ? 'building' : 'buildings'}` : 'no buildings with a charge')}</div>` : '';
     d.innerHTML = `<header><div><small>Dubai area</small><h3>${esc(name)}</h3></div><button type="button" class="mm-x" data-mm-close aria-label="Close">×</button></header>
-      <p class="mm-win">${isSup() ? 'Supply as of today' : `${esc(TYPES.find((t) => t[0] === st.type)[1].replace('All', 'All homes'))} · ${esc(WIN_LONG[pw])}`}</p>
+      <p class="mm-win">${isSup() ? 'Projects as of today' : `${esc(TYPES.find((t) => t[0] === st.type)[1].replace('All', 'All homes'))} · ${esc(WIN_LONG[pw])}`}</p>
       ${isSup() ? supBlock + body : body + supBlock}
       <a class="mm-cta" href="${esc(projectsLink(name, sp))}" target="_blank" rel="noopener">See projects in ${esc(name)}</a>
       <a class="mm-cta mm-cta--ghost" href="contact?subject=${encodeURIComponent('Market advice: ' + name)}">Talk to an advisor</a>
@@ -623,6 +641,8 @@
     const tot = a.reduce((t, [, n]) => t + n, 0), keep = a.filter(([, n]) => n >= Math.max(1, tot / 10)).map(([k]) => k);
     return keep.length ? `map?area=${encodeURIComponent(keep.join('|'))}` : `map?q=${encodeURIComponent(name)}`;
   }
+  const ON_SALE = new Set(['On Sale', 'Start of Sales', 'Presale (EOI)', 'Announced']);
+  let mkt = null;   // project id -> data/market.json row (service charge, DLD construction progress, sale status)
   function countSupply(projects) {
     const polys = [];
     shapes.features.forEach((f) => {
@@ -647,8 +667,15 @@
     projects.forEach((p) => {
       if (!p.la || !p.lo || (p.r && p.r !== 'Dubai')) return;
       const n = where(p.lo, p.la); if (!n) return;
-      const x = supply.get(n) || { mk: 0, up: 0, areas: {} }; if (p.st === 'ready') x.mk += 1; else x.up += 1; if (p.a) x.areas[p.a] = (x.areas[p.a] || 0) + 1; supply.set(n, x);
+      const x = supply.get(n) || { mk: 0, up: 0, sale: 0, areas: {}, pr: [], scs: [] }; if (p.st === 'ready') x.mk += 1; else x.up += 1; if (p.a) x.areas[p.a] = (x.areas[p.a] || 0) + 1;
+      const m = mkt && mkt.get(p.id);
+      if (ON_SALE.has((m && m.ss) || p.ss)) x.sale += 1;
+      if (m && m.d && m.d.pct != null && (m.st || p.st) !== 'ready') x.pr.push(+m.d.pct);
+      if (m && m.sc) x.scs.push(+m.sc);
+      supply.set(n, x);
     });
+    const avg = (a) => (a.length ? a.reduce((t, v) => t + v, 0) / a.length : null);
+    supply.forEach((x) => { x.prog = avg(x.pr); x.sc = avg(x.scs); x.nPr = x.pr.length; x.nSc = x.scs.length; });
   }
 
   /* ---------------------------------------------------------------- places */
@@ -843,7 +870,7 @@
       shapes = { type: 'FeatureCollection', features: sh.features.filter((f) => (f.properties.r || 'Dubai') === 'Dubai') };
       data = d;
       $('[data-mm-root]').classList.remove('is-loading');
-      fetch(PROJECTS_URL).then((r) => r.json()).then((pj) => { countSupply(pj.projects || pj); buildScale(); restyle(); legend(); list(); if (st.open) renderPanel(); }).catch(() => {});
+      Promise.all([fetch(PROJECTS_URL).then((r) => r.json()), fetch(MARKET_URL).then((r) => r.json()).catch(() => null)]).then(([pj, mj]) => { if (mj) mkt = new Map((mj.projects || []).map((m) => [m.id, m])); countSupply(pj.projects || pj); buildScale(); restyle(); legend(); list(); if (st.open) renderPanel(); }).catch(() => {});
       if (!data) { draw(); buildScale(); legend(); list(); return; }
       const upd = data.updated ? new Date(data.updated) : null;
       const sub = $('[data-mm-updated]'); if (sub && upd) sub.textContent = `Dubai Land Department sales and Ejari rents · updated ${upd.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`;

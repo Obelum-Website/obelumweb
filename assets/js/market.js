@@ -49,10 +49,13 @@
   function list() {
     const q = F.q.toLowerCase();
     // A typed search looks through every project, sold out too (7 Dec 2026).
-    let v = rows.filter((p) => (!F.r || p.r === F.r) && (!F.ss || q || SALE.has(p.ss)) && (!q || `${p.n} ${p.a || ''} ${p.dv || ''} ${p.r}`.toLowerCase().includes(q)));
+    // Projects Status lists projects being built (18 Dec 2026): DLD construction progress from 5% to 99% only, in every
+    // sort, and a sort by price, price/sqft or service charge leaves out projects that do not publish that figure.
+    const need = { p1: (p) => p.p1, psf: (p) => p.psf, sc: (p) => p.sc }[F.sort];
+    let v = rows.filter((p) => p.d && p.d.pct >= 5 && p.d.pct <= 99 && (!need || need(p)) && (!F.r || p.r === F.r) && (!F.ss || q || SALE.has(p.ss)) && (!q || `${p.n} ${p.a || ''} ${p.dv || ''} ${p.r}`.toLowerCase().includes(q)));
     const key = { new: (p) => -p.id, p1: (p) => p.p1 || 9e15, psf: (p) => p.psf || 9e15, pct: (p) => -(p.d ? p.d.pct : -1), mix: (p) => (p.d ? p._r : 1e9), sc: (p) => p.sc || 999 }[F.sort];
     v.sort((a, b) => key(a) - key(b) || b.id - a.id);
-    $('[data-count]', root).textContent = `${num(v.length)} ${v.length === 1 ? 'project' : 'projects'}`;
+    $('[data-count]', root).textContent = `${num(v.length)} ${v.length === 1 ? 'project' : 'projects'} under construction · 5% to 99% built (DLD)`;
     const head = `<div class="mrow mrow--head" role="row"><span>Project</span><span>Status</span><span>Handover</span><span>Construction</span><span>Price from</span><span>AED / sq ft</span><span>Service charge</span></div>`;
     $('[data-list]', root).innerHTML = head + v.slice(0, shown).map((p) => `
       <div class="mrow" role="row" data-id="${p.id}">
@@ -123,6 +126,33 @@
       </details>`).join('') : '<p class="mdet__empty">No building matches.</p>';
   }
   $('[data-cq]', root).addEventListener('input', charges); $('[data-cf="r"]', root).addEventListener('change', charges);
+
+  // ---- menus like the Map page (18 Dec 2026): each select becomes a button that opens a frosted list with a gold
+  // tick bar on the chosen row; the select stays underneath and still drives the filters
+  function dropdowns() {
+    $$('.mkt__bar select', root).forEach((sel) => {
+      if (sel.dataset.dd) return; sel.dataset.dd = '1';
+      const wrap = document.createElement('div'); wrap.className = 'mdd';
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mdd__btn'; btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
+      const pop = document.createElement('div'); pop.className = 'mdd__pop'; pop.hidden = true; pop.setAttribute('role', 'listbox');
+      sel.before(wrap); wrap.append(btn, pop, sel); sel.classList.add('mdd__native'); sel.tabIndex = -1;
+      const label = () => { const o = sel.options[sel.selectedIndex]; btn.innerHTML = `<small>${esc(sel.getAttribute('aria-label') || '')}</small><span>${esc(o ? o.text : '')}</span><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`; };
+      const close = () => { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation(); const open = pop.hidden;
+        $$('.mdd__pop', root).forEach((p) => { p.hidden = true; }); $$('.mdd__btn', root).forEach((b) => b.setAttribute('aria-expanded', 'false'));
+        if (!open) return;
+        pop.innerHTML = `<p class="mdd__title">${esc(sel.getAttribute('aria-label') || '')}</p>` + [...sel.options].map((o, i) => `<button type="button" role="option" data-i="${i}" aria-selected="${i === sel.selectedIndex}">${esc(o.text)}</button>`).join('');
+        pop.hidden = false; btn.setAttribute('aria-expanded', 'true');
+      });
+      pop.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; e.stopPropagation(); sel.selectedIndex = +b.dataset.i; sel.dispatchEvent(new Event('change', { bubbles: true })); label(); close(); });
+      sel.addEventListener('change', label);
+      new MutationObserver(label).observe(sel, { childList: true }); label();
+    });
+  }
+  document.addEventListener('click', () => { $$('.mdd__pop', root).forEach((p) => { p.hidden = true; }); $$('.mdd__btn', root).forEach((b) => b.setAttribute('aria-expanded', 'false')); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.mdd__pop', root).forEach((p) => { p.hidden = true; }); });
+  dropdowns();
 
   // ---- data
   fetch('data/market.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {

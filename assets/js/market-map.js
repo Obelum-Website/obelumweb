@@ -18,7 +18,7 @@
   const METRICS = {
     psf: { label: 'Avg price /sqft', short: 'Price / sqft', unit: 'AED', fmt: (v) => `AED ${Math.round(v).toLocaleString()}`, legend: (v) => Math.round(v).toLocaleString(), list: (v) => Math.round(v).toLocaleString() },
     n: { label: 'Sales volume', short: 'Sales', fmt: (v) => `${v.toLocaleString()} sales`, legend: (v) => Math.round(v).toLocaleString(), list: (v) => v.toLocaleString() },
-    chg: { label: 'Capital appreciation', short: 'Capital appreciation', fmt: (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)}%`, legend: (v) => `${v > 0 ? '+' : ''}${Math.round(v)}%`, list: (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)}%`, diverging: true },
+    chg: { label: 'Capital appreciation', short: 'Capital appreciation · 12 months', fmt: (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)}%`, legend: (v) => `${v > 0 ? '+' : ''}${Math.round(v)}%`, list: (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)}%`, diverging: true },
     yld: { label: 'Rental yield', short: 'Gross yield', fmt: (v) => `${v.toFixed(1)}%`, legend: (v) => `${v.toFixed(1)}%`, list: (v) => `${v.toFixed(1)}%` },
     // Supply as of today (17 Dec 2026): projects we track (data/projects.json: developers' lists and the DLD project
     // register) placed on the area shapes. Market supply = completed projects; upcoming = off-plan / under construction.
@@ -36,7 +36,7 @@
   const INFO = {
     psf: 'Median price per square foot of the homes sold in each area, from sales registered with the Dubai Land Department in the chosen period.',
     n: 'How many homes were sold in each area in the chosen period, from sales registered with the Dubai Land Department.',
-    chg: 'Capital appreciation: how much the median price per square foot moved. 6M and 3M: against the period of the same length before. 1Y: the latest three months against the first three months of the past 12.',
+    chg: 'Capital appreciation over the past 12 months: how much the median price per square foot moved, the latest three months against the first three months of the past year. Always 12 months, whatever period is chosen.',
     yld: 'Gross rental yield: median yearly Ejari rent per square foot divided by the median sale price per square foot.',
     mk: 'Market supply as of today: completed projects in each area, from the projects we track (developers and the Dubai Land Department project register). Counted in projects, not units.',
     up: 'Upcoming supply as of today: off-plan projects (launched or under construction) in each area, from the projects we track. Counted in projects, not units.',
@@ -84,10 +84,15 @@
   // Every figure we have is shown (18 Dec 2026): when the chosen period has too few sales for an area (or none), its
   // figure comes from the next longer period (3M -> 6M -> 1Y) and is marked; failing that, the period with any sale.
   const LONGER = { '3m': ['3m', '6m', '1y'], '6m': ['6m', '1y'], '1y': ['1y'] };
+  const mkOf = (t, a, m, w, c12) => ({ n: m.n || 0, psf: m.psf, chg: c12, yld: m.yld, off: m.off, vol: m.vol || 0, hist: t.hist, rent: t.rent_psf, recent: a.recent || [], win: w, fb: false });
+  const winOf = () => (st.metric === 'chg' ? '1y' : st.win);   // the period a figure covers
   function sales(name, exact) {
     const a = data && data.areas[name]; if (!a || !a.t || !a.t[st.type]) return null;
     const t = a.t[st.type], ms = t.m || {};
-    const mk = (m, w) => ({ n: m.n || 0, psf: m.psf, chg: m.chg, yld: m.yld, off: m.off, vol: m.vol || 0, hist: t.hist, rent: t.rent_psf, recent: a.recent || [], win: w, fb: w !== st.win });
+    // Capital appreciation is always over the past 12 months (18 Dec 2026), whatever period is chosen
+    const c12 = ms['1y'] && ms['1y'].chg != null ? ms['1y'].chg : null;
+    if (st.metric === 'chg' && !exact) return ms['1y'] ? { ...mkOf(t, a, ms['1y'], '1y', c12), fb: false } : null;
+    const mk = (m, w) => ({ n: m.n || 0, psf: m.psf, chg: c12, yld: m.yld, off: m.off, vol: m.vol || 0, hist: t.hist, rent: t.rent_psf, recent: a.recent || [], win: w, fb: w !== st.win });
     if (exact) return ms[st.win] ? mk(ms[st.win], st.win) : null;
     const has = (m) => m && (st.metric === 'n' || isSup() || m[st.metric] != null);
     for (const w of LONGER[st.win]) if (has(ms[w]) && (ms[w].n || 0) >= MIN_SALES) return mk(ms[w], w);
@@ -507,7 +512,7 @@
     if (!tip) { tip = document.createElement('div'); tip.className = 'mm-tip'; document.body.appendChild(tip); }
     const f = figures(name), M = METRICS[st.metric];
     tip.innerHTML = `<strong>${esc(name)}</strong>` + (usable(f)
-      ? `<b>${esc(M.fmt(value(f)))}</b><small>${esc(M.label)} · ${isSup() ? 'as of today' : `${esc(TYPES.find((t) => t[0] === st.type)[1].toLowerCase().replace('all', 'all homes'))} · ${esc(WIN_LONG[st.win])}`}</small>`
+      ? `<b>${esc(M.fmt(value(f)))}</b><small>${esc(M.label)} · ${isSup() ? 'as of today' : `${esc(TYPES.find((t) => t[0] === st.type)[1].toLowerCase().replace('all', 'all homes'))} · ${esc(WIN_LONG[winOf()])}`}</small>`
       : `<small>${isSup() ? 'No projects we track here' : 'Not enough sales to show this figure'}</small>`)
       + (usable(f) && !isSup() && f.fb ? `<small class="mm-tip__few">No or too few sales in the ${esc(WIN_LONG[st.win])}: figure from the ${esc(WIN_LONG[f.win])}</small>` : '')
       + (usable(f) && !isSup() && f.n < FEW_SALES ? `<small class="mm-tip__few">Only ${f.n} ${f.n === 1 ? 'sale' : 'sales'}: the figure can swing</small>` : '')
@@ -563,6 +568,7 @@
     // Supply is a count as of today: property type and period don't apply to it
     document.querySelectorAll('[data-mm-segs]').forEach((g) => g.classList.toggle('is-off', isSup()));
     document.querySelectorAll('[data-mm-segs] button').forEach((b) => { b.disabled = isSup(); });
+    if (st.metric === 'chg') document.querySelectorAll('[data-mm-win]').forEach((b) => { b.disabled = true; b.closest('[data-mm-segs]').classList.add('is-off'); });   // always 12 months
     const nm = $('[data-mm-metric-name]'); if (nm) nm.textContent = METRICS[st.metric].label;
     const info = $('[data-mm-info]'); if (info) info.innerHTML = `<div class="mm-pop__head"><strong>${esc(METRICS[st.metric].label)}</strong></div><p>${esc(INFO[st.metric])}</p><small>${isSup() ? (st.metric === 'prog' ? 'Source: Dubai Land Department project register, via Obelum project data.' : 'Source: Obelum project data.') : 'Source: Dubai Land Department open data (sales and Ejari rents).'} Figures are indicative and not a valuation.</small>`;
   }
@@ -578,14 +584,14 @@
     const max = rows.length ? Math.max(...rows.map((r) => Math.abs(r[1]))) : 1;
     box.innerHTML = rows.length ? rows.map(([name, v, f], i) => `<li><button type="button" data-mm-area="${esc(name)}" aria-current="${st.open === name}">
         <em>${i + 1}</em><span><b>${esc(name)}${flagged(f) ? '<sup title="From a longer period or very few sales">*</sup>' : ''}</b><small>${esc(subline(name))}</small><i style="width:${Math.max(4, Math.round((100 * Math.abs(v)) / max))}%;background:${colour(v)}"></i></span><strong>${esc(M.list(v))}</strong></button></li>`).join('')
-      : `<li class="mm-list__empty">${st.q ? 'No area matches your search.' : isSup() ? 'The project list is loading…' : st.metric === 'chg' && st.win === '1y' ? '1-year price change needs a year of history before it can be shown. Try 6M or 3M.' : 'No figures for this choice yet.'}</li>`;
+      : `<li class="mm-list__empty">${st.q ? 'No area matches your search.' : isSup() ? 'The project list is loading…' : 'No figures for this choice yet.'}</li>`;
   }
 
   /* ---------------------------------------------------------------- legend */
   function legend() {
     const lg = $('[data-mm-legend]'), M = METRICS[st.metric], s = scale;
     if ((!s || !s.count) && !isSup() && !data) { lg.innerHTML = '<strong>Market figures</strong><small>The figures are being prepared. Please check back shortly.</small>'; return; }
-    if (!s || !s.count) { lg.innerHTML = `<strong>${esc(M.label)}</strong><small>${isSup() ? 'Loading projects…' : st.metric === 'chg' && st.win === '1y' ? 'Needs a full year of history: try 6M or 3M.' : 'No figures for this choice yet.'}</small>`; return; }
+    if (!s || !s.count) { lg.innerHTML = `<strong>${esc(M.label)}</strong><small>${isSup() ? 'Loading projects…' : 'No figures for this choice yet.'}</small>`; return; }
     const stops = s.ramp.map((c, i) => `${c} ${Math.round((100 * i) / (s.ramp.length - 1))}%`).join(',');
     const upd = data && data.updated ? new Date(data.updated) : null;
     if (isSup()) {
@@ -596,7 +602,7 @@
     lg.innerHTML = `<strong>${esc(M.label)}${M.unit ? ` <em>${M.unit}</em>` : ''}</strong>
       <i style="background:linear-gradient(90deg,${stops})"></i>
       <span><b>${esc(M.legend(s.lo))}</b><b>${esc(M.legend(s.hi))}</b></span>
-      <small>${esc(TYPES.find((t) => t[0] === st.type)[1].replace('All', 'All homes'))} · ${esc(WIN_LONG[st.win])}${upd ? ' · updated ' + upd.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : ''}</small>
+      <small>${esc(TYPES.find((t) => t[0] === st.type)[1].replace('All', 'All homes'))} · ${esc(WIN_LONG[winOf()])}${upd ? ' · updated ' + upd.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : ''}</small>
       <small class="mm-legend__fb">* from a longer period or under ${MIN_SALES} sales</small>`;
   }
 
@@ -630,7 +636,7 @@
       body = `${f.fb ? `<p class="mm-note">No or too few sales in the ${WIN_LONG[st.win]}: these figures are from the ${WIN_LONG[f.win]}.</p>` : ''}${f.n < FEW_SALES ? '<p class="mm-note">Few sales in this period, so these figures can swing.</p>' : ''}
         <div class="mm-kpis">
           ${kpi('Price / sqft', f.psf ? 'AED ' + Math.round(f.psf).toLocaleString() : '–', 'median')}
-          ${kpi('Capital appreciation', f.chg != null ? METRICS.chg.fmt(f.chg) : '–', f.chg != null ? 'vs ' + WIN_PREV[pw] : st.win === '1y' ? 'needs a year of history' : 'not enough sales', f.chg > 0 ? 'is-up' : f.chg < 0 ? 'is-down' : '')}
+          ${kpi('Capital appreciation', f.chg != null ? METRICS.chg.fmt(f.chg) : '–', f.chg != null ? 'past 12 months' : 'not enough sales over 12 months', f.chg > 0 ? 'is-up' : f.chg < 0 ? 'is-down' : '')}
           ${kpi('Sales', f.n.toLocaleString(), 'AED ' + aed(f.vol))}
           ${kpi('Gross yield', f.yld != null ? METRICS.yld.fmt(f.yld) : '–', f.yld != null ? 'from Ejari rents' : 'not enough rents')}
         </div>

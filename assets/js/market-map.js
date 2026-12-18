@@ -55,7 +55,7 @@
   // Brand tones: Chalk -> Timberwolf -> Gold -> Raw Umber -> Deep Umber. Price change diverges: falls slate, rises umber.
   const RAMP = ['#F1EBDD', '#E2D3B4', '#CDB585', '#B39F74', '#9C7A4E', '#7A5938', '#4A3522'];
   const DIVERGE = ['#4F6D8A', '#7F97AD', '#B9C6D1', '#EFE9DD', '#D9C08E', '#B3894F', '#7A5938'];
-  const MIN_SALES = 3;   // an area is coloured and labelled from 3 sales (18 Dec 2026; was 8, which left areas with details blank)
+  const MIN_SALES = 5;   // an area is coloured and labelled from 5 sales (18 Dec 2026 review: 1-4 sales gave figures like Al Karama 6,989/sqft from one sale)
   const FEW_SALES = 8;   // under this, the hover card and the panel say the figure can swing
   const PROJECTS_URL = 'data/projects.json';
   const MARKET_URL = 'data/market.json';
@@ -84,7 +84,7 @@
   // Every figure we have is shown (18 Dec 2026): when the chosen period has too few sales for an area (or none), its
   // figure comes from the next longer period (3M -> 6M -> 1Y) and is marked; failing that, the period with any sale.
   const LONGER = { '3m': ['3m', '6m', '1y'], '6m': ['6m', '1y'], '1y': ['1y'] };
-  const mkOf = (t, a, m, w, c12) => ({ n: m.n || 0, psf: m.psf, chg: c12, yld: m.yld, off: m.off, vol: m.vol || 0, hist: t.hist, rent: t.rent_psf, recent: a.recent || [], win: w, fb: false });
+  const mkOf = (t, a, m, w, c12) => ({ n: m.n || 0, psf: m.psf, chg: c12, yld: m.yld >= 1.5 && m.yld <= 15 ? m.yld : null, off: m.off, vol: m.vol || 0, hist: t.hist, rent: t.rent_psf, recent: a.recent || [], win: w, fb: false });
   const winOf = () => (st.metric === 'chg' ? '1y' : st.win);   // the period a figure covers
   function sales(name, exact) {
     const a = data && data.areas[name]; if (!a || !a.t || !a.t[st.type]) return null;
@@ -92,7 +92,7 @@
     // Capital appreciation is always over the past 12 months (18 Dec 2026), whatever period is chosen
     const c12 = ms['1y'] && ms['1y'].chg != null ? ms['1y'].chg : null;
     if (st.metric === 'chg' && !exact) return ms['1y'] ? { ...mkOf(t, a, ms['1y'], '1y', c12), fb: false } : null;
-    const mk = (m, w) => ({ n: m.n || 0, psf: m.psf, chg: c12, yld: m.yld, off: m.off, vol: m.vol || 0, hist: t.hist, rent: t.rent_psf, recent: a.recent || [], win: w, fb: w !== st.win });
+    const mk = (m, w) => ({ n: m.n || 0, psf: m.psf, chg: c12, yld: m.yld >= 1.5 && m.yld <= 15 ? m.yld : null, off: m.off, vol: m.vol || 0, hist: t.hist, rent: t.rent_psf, recent: a.recent || [], win: w, fb: w !== st.win });
     if (exact) return ms[st.win] ? mk(ms[st.win], st.win) : null;
     const has = (m) => m && (st.metric === 'n' || isSup() || m[st.metric] != null);
     for (const w of LONGER[st.win]) if (has(ms[w]) && (ms[w].n || 0) >= MIN_SALES) return mk(ms[w], w);
@@ -111,9 +111,9 @@
     Object.values((d && d.areas) || {}).forEach((a) => Object.values(a.t || {}).forEach((t) => {
       const y = t.m && t.m['1y'], h = t.hist || [];
       if (!y || y.chg != null || h.length < 12) return;
-      const side = (rows) => { const n = rows.reduce((s, r) => s + (r[2] || 0), 0); return n >= 10 ? rows.reduce((s, r) => s + r[1] * (r[2] || 0), 0) / n : null; };
+      const side = (rows) => { const n = rows.reduce((s, r) => s + (r[2] || 0), 0); return n >= 30 ? rows.reduce((s, r) => s + r[1] * (r[2] || 0), 0) / n : null; };
       const a0 = side(h.slice(0, 3)), a1 = side(h.slice(-3));
-      if (a0 && a1) { y.chg = Math.round(1000 * (a1 / a0 - 1)) / 10; y.c12 = 1; }
+      if (a0 && a1 && Math.abs(a1 / a0 - 1) <= 0.6) { y.chg = Math.round(1000 * (a1 / a0 - 1)) / 10; y.c12 = 1; }
     }));
   }
   function buildScale() {
@@ -644,7 +644,7 @@
         ${spark(f.hist)}
         ${recent.length ? `<h4>Latest sales</h4><ul class="mm-sales">${recent.map((r) => `<li><div><b>${esc(r.p || r.t || 'Unit')}</b><small>${esc([r.b, r.sqft ? r.sqft.toLocaleString() + ' sqft' : '', r.o ? 'Off-plan' : 'Ready'].filter(Boolean).join(' · '))}</small></div><div><b>AED ${aed(r.v)}</b><small>${esc(new Date(r.d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))}</small></div></li>`).join('')}</ul>` : ''}`;
     }
-    const supBlock = sp ? `<h4>Projects status · as of today</h4><div class="mm-kpis">${kpi('Market supply', sp.mk.toLocaleString(), 'completed projects')}${kpi('Upcoming supply', sp.up.toLocaleString(), 'off-plan projects')}${kpi('On sale', sp.sale.toLocaleString(), 'projects selling now')}${kpi('Construction', sp.prog != null ? Math.round(sp.prog) + '%' : '–', sp.prog != null ? `avg of ${sp.nPr} off-plan (DLD)` : 'no DLD progress yet')}</div>
+    const supBlock = sp ? `<h4>Projects status · as of today</h4><div class="mm-kpis">${kpi('Market supply', sp.mk.toLocaleString(), 'completed projects')}${kpi('Upcoming supply', sp.up.toLocaleString(), 'off-plan projects')}${kpi('On sale', sp.sale.toLocaleString(), 'projects selling now')}${kpi('Construction', sp.prog != null ? Math.round(sp.prog) + '%' : sp.prog1 != null ? Math.round(sp.prog1) + '%' : '–', sp.prog != null ? `avg of ${sp.nPr} off-plan (DLD)` : sp.prog1 != null ? 'one project only (DLD)' : 'no DLD progress yet')}</div>
       <h4>Service charges</h4><div class="mm-kpis">${kpi('Average', sp.sc != null ? 'AED ' + sp.sc.toFixed(1) : '–', sp.sc != null ? `per sqft a year · ${sp.nSc} ${sp.nSc === 1 ? 'building' : 'buildings'}` : 'no buildings with a charge')}</div>` : '';
     d.innerHTML = `<header><div><small>Dubai area</small><h3>${esc(name)}</h3></div><button type="button" class="mm-x" data-mm-close aria-label="Close">×</button></header>
       <p class="mm-win">${isSup() ? 'Projects as of today' : `${esc(TYPES.find((t) => t[0] === st.type)[1].replace('All', 'All homes'))} · ${esc(WIN_LONG[pw])}`}</p>
@@ -694,12 +694,13 @@
       const x = supply.get(n) || { mk: 0, up: 0, sale: 0, areas: {}, pr: [], scs: [] }; if (p.st === 'ready') x.mk += 1; else x.up += 1; if (p.a) x.areas[p.a] = (x.areas[p.a] || 0) + 1;
       const m = mkt && mkt.get(p.id);
       if (ON_SALE.has((m && m.ss) || p.ss)) x.sale += 1;
-      if (m && m.d && m.d.pct != null && (m.st || p.st) !== 'ready') x.pr.push(+m.d.pct);
+      if (m && m.d && m.d.pct != null && (m.st || p.st) !== 'ready' && (!m.d.asof || Date.now() - Date.parse(m.d.asof) < 365 * 864e5)) x.pr.push(Math.min(100, +m.d.pct));   // DLD progress from the past year only
       if (m && m.sc) x.scs.push(+m.sc);
       supply.set(n, x);
     });
     const avg = (a) => (a.length ? a.reduce((t, v) => t + v, 0) / a.length : null);
-    supply.forEach((x) => { x.prog = avg(x.pr); x.sc = avg(x.scs); x.nPr = x.pr.length; x.nSc = x.scs.length; });
+    supply.forEach((x) => { x.prog = x.pr.length >= 2 ? avg(x.pr) : null;   // from 2+ projects, so one just-registered project at 0% does not read as the area's progress
+      x.prog1 = x.pr.length === 1 ? x.pr[0] : null; x.sc = avg(x.scs); x.nPr = x.pr.length; x.nSc = x.scs.length; });
   }
 
   /* ---------------------------------------------------------------- places */

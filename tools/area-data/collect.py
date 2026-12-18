@@ -304,17 +304,28 @@ def place(sales):
 
 # ---------- metrics ----------
 def ptype(r):
-    """apt | villa | None (land, buildings, commercial are left out of the area metrics)."""
+    """apt | villa | None. Homes only (18 Dec 2026 review): offices, shops, hotel rooms, warehouses, land and whole
+    buildings are left out even when DLD files them as a "Unit" with no usage, which had let offices and shops into
+    the apartment figures (price/sqft, sales value)."""
     sub = (r.get("PROP_SB_TYPE_EN") or r.get("PROP_SUB_TYPE_EN") or "").lower()
     typ = (r.get("PROP_TYPE_EN") or "").lower()
     use = (r.get("USAGE_EN") or "").lower()
     if use and "resid" not in use:
         return None
-    if "villa" in sub or "villa" in typ or "townhouse" in sub:
+    if any(k in sub for k in NON_HOME):
+        return None
+    if "villa" in sub or "townhouse" in sub or (not sub and "villa" in typ):
         return "villa"
-    if "flat" in sub or "apartment" in sub or "flat" in typ or "unit" in typ or "hotel apartment" in sub:
+    if "flat" in sub or "apartment" in sub:
+        return "apt"
+    if not sub and "resid" in use and ("flat" in typ or "unit" in typ):
         return "apt"
     return None
+
+
+NON_HOME = ("office", "shop", "retail", "hotel room", "hotel rooms", "warehouse", "show room", "showroom", "clinic",
+            "labour", "labor", "land", "building", "restaurant", "workshop", "store", "gym", "school", "hospital",
+            "factory", "industrial", "commercial", "sports", "parking", "plot")
 
 
 def area_key(r):
@@ -395,17 +406,39 @@ def build(today):
                     "off": round(100 * sum(x[3] for x in cur) / len(cur)),
                     "chg": round(100 * (psf / ppsf - 1), 1) if ppsf and len(cur) >= 5 else None,
                 }.items() if v is not None}
-            rp = med(d["r"]) if len(d["r"]) >= 5 else None
-            y = m.get("1y", {}).get("psf")
-            if rp and y:
-                for w in m:
-                    m[w]["yld"] = round(100 * rp / y, 1)
+            # Rental yield (18 Dec 2026 review): only from 20+ rent contracts and 20+ sales, and only when it lands in a
+            # believable 1.5-15% (Al Warsan showed 59.6% from a few mismatched rents and land-like sales). One yearly
+            # figure: Ejari rents and sale prices of the past 12 months, the same in every period.
+            rp = med(d["r"]) if len(d["r"]) >= 20 else None
+            y1 = m.get("1y", {})
+            if rp and y1.get("psf") and y1.get("n", 0) >= 20:
+                yv = round(100 * rp / y1["psf"], 1)
+                if 1.5 <= yv <= 15:
+                    for w in m:
+                        m[w]["yld"] = yv
+            # Capital appreciation over the past 12 months while the archive holds only one year: the latest three
+            # months against the first three months of the 12 (both from 30+ sales); dropped beyond +-60%.
+            if "1y" in m and m["1y"].get("chg") is None:
+                late = [x[1] for x in s if x[0] < 91]
+                early = [x[1] for x in s if 274 <= x[0] < 365]
+                if len(late) >= 30 and len(early) >= 30:
+                    c = round(100 * (med(late) / med(early) - 1), 1)
+                    if abs(c) <= 60:
+                        m["1y"]["chg"] = c
+                        m["1y"]["c12"] = 1
             # monthly median price/sqft, oldest first, for the panel chart
             months = {}
             for x in s:
                 key = (today - dt.timedelta(days=x[0])).strftime("%Y-%m")
                 months.setdefault(key, []).append(x[1])
             o[t] = {"m": m, "rent_psf": rp, "hist": [[k, med(v), len(v)] for k, v in sorted(months.items())]}
+        # "All homes" appreciation from apartments and villas each on their own, weighted by their sales, so a shift
+        # in the mix of what sold (more villas late in the year) does not read as a price change
+        al = o.get("all", {}).get("m", {}).get("1y")
+        if al and al.get("c12"):
+            parts = [(o[t]["m"]["1y"]["chg"], o[t]["m"]["1y"]["n"]) for t in ("apt", "villa") if o.get(t, {}).get("m", {}).get("1y", {}).get("c12")]
+            if parts:
+                al["chg"] = round(sum(c * n for c, n in parts) / sum(n for _, n in parts), 1)
         top = sorted(names.get(a, {}).items(), key=lambda kv: -kv[1])
         out[a] = {"t": o, "mp": [k for k, _ in top if k][:5]}
 

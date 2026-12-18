@@ -36,7 +36,7 @@
   const INFO = {
     psf: 'Median price per square foot of the homes sold in each area, from sales registered with the Dubai Land Department in the chosen period.',
     n: 'How many homes were sold in each area in the chosen period, from sales registered with the Dubai Land Department.',
-    chg: 'Capital appreciation: how much the median price per square foot moved against the period of the same length before it.',
+    chg: 'Capital appreciation: how much the median price per square foot moved. 6M and 3M: against the period of the same length before. 1Y: the latest three months against the first three months of the past 12.',
     yld: 'Gross rental yield: median yearly Ejari rent per square foot divided by the median sale price per square foot.',
     mk: 'Market supply as of today: completed projects in each area, from the projects we track (developers and the Dubai Land Department project register). Counted in projects, not units.',
     up: 'Upcoming supply as of today: off-plan projects (launched or under construction) in each area, from the projects we track. Counted in projects, not units.',
@@ -51,7 +51,7 @@
   const TYPES = [['all', 'All'], ['apt', 'Apartments'], ['villa', 'Villas']];
   const WINDOWS = [['1y', '1Y'], ['6m', '6M'], ['3m', '3M']];
   const WIN_LONG = { '1y': 'last 12 months', '6m': 'last 6 months', '3m': 'last 3 months' };
-  const WIN_PREV = { '1y': 'previous 12 months', '6m': 'previous 6 months', '3m': 'previous 3 months' };
+  const WIN_PREV = { '1y': '12 months ago', '6m': 'previous 6 months', '3m': 'previous 3 months' };
   // Brand tones: Chalk -> Timberwolf -> Gold -> Raw Umber -> Deep Umber. Price change diverges: falls slate, rises umber.
   const RAMP = ['#F1EBDD', '#E2D3B4', '#CDB585', '#B39F74', '#9C7A4E', '#7A5938', '#4A3522'];
   const DIVERGE = ['#4F6D8A', '#7F97AD', '#B9C6D1', '#EFE9DD', '#D9C08E', '#B3894F', '#7A5938'];
@@ -99,6 +99,18 @@
   const flagged = (f) => !isSup() && f && (f.fb || f.n < MIN_SALES);   // figure from a longer period, or from very few sales
   window.addEventListener('unhandledrejection', (e) => console.error('market-map', e.reason));
 
+  // Capital appreciation over the past 12 months (18 Dec 2026): the data job keeps one year of sales, so it has no
+  // earlier year to compare a whole year with. Instead: the median price/sqft of the latest three months against the
+  // first three months of the 12 (each side from at least 10 sales, months weighted by their sales).
+  function fill12(d) {
+    Object.values((d && d.areas) || {}).forEach((a) => Object.values(a.t || {}).forEach((t) => {
+      const y = t.m && t.m['1y'], h = t.hist || [];
+      if (!y || y.chg != null || h.length < 12) return;
+      const side = (rows) => { const n = rows.reduce((s, r) => s + (r[2] || 0), 0); return n >= 10 ? rows.reduce((s, r) => s + r[1] * (r[2] || 0), 0) / n : null; };
+      const a0 = side(h.slice(0, 3)), a1 = side(h.slice(-3));
+      if (a0 && a1) { y.chg = Math.round(1000 * (a1 / a0 - 1)) / 10; y.c12 = 1; }
+    }));
+  }
   function buildScale() {
     const vals = [];
     layers.forEach((_, name) => { const f = figures(name); if (usable(f)) vals.push(value(f)); });
@@ -215,10 +227,10 @@
       if (e.target.closest('[data-mm-3d]')) toggle3d();
     });
     $('[data-mm-fill]', t).addEventListener('change', (e) => { view.fill = e.target.checked; saveView(); restyle(); if (gl) paint3d(); });
-    // My location (18 Dec 2026): a soft glide to the spot (zooms out, travels, zooms in) and a gold dot that stays there
+    // My location (18 Dec 2026): a soft glide to the spot (zooms out, travels, zooms in) and the blue you-are-here dot
     let me = null;
     map.on('locationfound', (e) => {
-      if (me) me.setLatLng(e.latlng); else me = L.circleMarker(e.latlng, { pane: 'markerPane', radius: 7, weight: 3, color: '#fff', fillColor: '#B39F74', fillOpacity: 1, interactive: false }).addTo(map);
+      if (me) me.setLatLng(e.latlng); else me = L.marker(e.latlng, { interactive: false, keyboard: false, zIndexOffset: 2000, icon: L.divIcon({ className: 'mm-me', iconSize: [18, 18], iconAnchor: [9, 9], html: '<i></i>' }) }).addTo(map);
       if (gl) gl.flyTo({ center: [e.latlng.lng, e.latlng.lat], zoom: 13, pitch: 55, duration: 2200, curve: 1.6, essential: true });
       else map.flyTo(e.latlng, Math.max(map.getZoom(), 14), { duration: 1.8, easeLinearity: 0.15 });
     });
@@ -701,12 +713,17 @@
     ['Blue Line (under construction)', 'blue', ['Creek', 'Dubai Festival City', 'Emaar Properties', 'Auto Market', 'International City 1', 'International City 2', 'Dubai Silicon Oasis', 'Academic City']],
     ['Blue Line (under construction)', 'blue', ['Centrepoint', 'City Centre Mirdif', "Al Warqa'a", 'Dragon Mart', 'International City 1']],
   ];
-  // Gold Line (planned, opening 9 Sep 2032; approved 22 Apr 2026): fully underground, 42 km, 18 stations, Al Ghubaiba to
-  // Jumeirah Golf Estates. RTA has published the corridor and the areas it serves, not the station sites, so the line
-  // is drawn through those areas (dashed) and each area gets a gold pin; the three interchanges use the existing stations.
-  const GOLD = [['Al Ghubaiba', 55.2889, 25.265, 1], ['Mina Rashid', 55.2775, 25.262], ['City Walk', 55.2633, 25.2045], ['Business Bay', 55.2604, 25.1913, 1],
-    ['Mohammed Bin Rashid City', 55.2849, 25.1649], ['Nad Al Sheba', 55.3311, 25.1436], ['Meydan', 55.303, 25.1514], ['Mohammed Bin Rashid Gardens', 55.273, 25.0773],
-    ['Al Barsha South', 55.2344, 25.0895], ['Jumeirah Village Circle', 55.2096, 25.058], ['Jumeirah Golf Estates', 55.1633, 25.0178, 1]];
+  // Gold Line (planned, opening 9 Sep 2032; approved 22 Apr 2026): fully underground, 42 km, 18 stations. Traced from
+  // the RTA / Dubai Media Office route map (Rail Network Plan 2032): Al Ghubaiba south-west by Bur Dubai and Al Satwa to
+  // Business Bay (Red Line), south by Al Merkadh to Meydan, across to Hadaeq Mohammed Bin Rashid and the Etihad Rail
+  // station at Meydan (13), west by Al Barsha South, JVT and Dubai Production City to Jumeirah Golf Estates (Red Line,
+  // Etihad Rail). Station sites are not published yet: the pins follow the route map, not exact addresses.
+  const GOLD = [['Al Ghubaiba', 55.2889, 25.265, 1], ['Station 2 · Bur Dubai', 55.2905, 25.2575], ['Station 3 · Al Mankhool', 55.288, 25.247],
+    ['Station 4 · Al Jafiliya', 55.28, 25.235], ['Station 5 · Al Satwa', 55.27, 25.223], ['Business Bay', 55.2604, 25.1913, 1],
+    ['Station 7 · Al Merkadh', 55.282, 25.177], ['Station 8 · Al Merkadh', 55.29, 25.165], ['Station 9 · Meydan', 55.305, 25.153],
+    ['Station 10 · Nad Al Sheba', 55.3, 25.133], ['Station 11 · Mohammed Bin Rashid City', 55.285, 25.12], ['Station 12 · Hadaeq Mohammed Bin Rashid', 55.28, 25.078],
+    ['Station 13 · Meydan (Etihad Rail future passenger station)', 55.266, 25.068], ['Station 14 · Al Barsha South', 55.247, 25.074], ['Station 15 · Al Barsha South', 55.233, 25.085],
+    ['Station 16 · Jumeirah Village Triangle', 55.198, 25.055], ['Station 17 · Dubai Production City', 55.182, 25.035], ['Jumeirah Golf Estates', 55.1633, 25.0178, 1]];
   // Line colours as on the RTA map (18 Dec 2026): Red, Green, Blue (under construction, dashed), tram stops orange
   const LINE_COL = { red: '#D7332B', green: '#4DAA48', blue: '#3D5BE0', gold: '#D4A72C', tram: '#EE8A1E' };
   const LINE_STYLE = { red: { color: LINE_COL.red }, green: { color: LINE_COL.green }, blue: { color: LINE_COL.blue, dashArray: '8 7' }, gold: { color: LINE_COL.gold, dashArray: '3 7' } };
@@ -761,7 +778,8 @@
     }
     if (!map.getPane('mmPoi')) map.createPane('mmPoi').style.zIndex = 470;
     if (!map.getPane('mmLm')) map.createPane('mmLm').style.zIndex = 480;   // landmarks over every other pin and label (18 Dec 2026)
-    map.getPane('tooltipPane').style.zIndex = 800;                          // their name cards over everything
+    if (!map.getPane('mmTip')) map.createPane('mmTip').style.zIndex = 900;  // name cards over every pin and label (same layer as them; the
+    map.getPane('mmTip').style.pointerEvents = 'none';                      // rotating map keeps Leaflet's own tooltip layer apart)
     // Metro lines key, like the RTA map, while metros are shown
     let key = $('.mm-linekey');
     if (shown.metro && !key) {
@@ -787,7 +805,7 @@
           L.polyline(gpts, { color: '#2D302F', weight: 7, opacity: 0.55, interactive: false }).addTo(g);
           L.polyline(gpts, { weight: 4, opacity: 0.95, interactive: false, lineCap: 'round', lineJoin: 'round', ...LINE_STYLE.gold }).addTo(g);
           GOLD.filter((x) => !x[3]).forEach(([nm, lo, la]) => L.marker([la, lo], { pane: 'mmPoi', keyboard: false, riseOnHover: true, icon: pin(LINE_COL.gold, SHOW.metro.icon) })
-            .bindTooltip(`<b>${esc(nm)}</b><small>Gold Line · planned, 2032 · station site not announced yet</small>`, { className: 'mm-poitip', direction: 'top', opacity: 1 })
+            .bindTooltip(`<b>${esc(nm)}</b><small>Gold Line · planned, 2032 · site as on the RTA route map</small>`, { className: 'mm-poitip', direction: 'top', opacity: 1, pane: 'mmTip' })
             .on('click', (e) => L.DomEvent.stopPropagation(e)).addTo(g));
         }
         const lineOf = {};   // station -> its line colour (the first line it is on)
@@ -799,7 +817,7 @@
           (placeData.landmark || []).filter(inDubai).forEach((p) => {
             const m = L.marker([p[1], p[0]], { pane: 'mmLm', keyboard: false, riseOnHover: true, icon: L.divIcon({ className: 'mm-lm', iconSize: [52, 68], iconAnchor: [26, 66], tooltipAnchor: [0, -64],
               html: `<svg viewBox="0 0 52 68" width="52" height="68" aria-hidden="true"><defs><linearGradient id="mmlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9D7A4"/><stop offset=".45" stop-color="#B39F74"/><stop offset=".8" stop-color="#7A5938"/><stop offset="1" stop-color="#7A5938" stop-opacity=".3"/></linearGradient></defs><path d="M26 67S3 40 3 25.5C3 12.5 13.3 2 26 2s23 10.5 23 23.5C49 40 26 67 26 67z" fill="url(#mmlg)" stroke="#fff" stroke-width="1.5"/></svg><i class="mm-lm__img">${SHOW.landmark.icon ? `<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">${SHOW.landmark.icon}</svg>` : ''}</i>` }) })
-              .bindTooltip(`<b>${esc(p[2])}</b><small>Landmark</small>`, { className: 'mm-poitip', direction: 'top', opacity: 1 })
+              .bindTooltip(`<b>${esc(p[2])}</b><small>Landmark</small>`, { className: 'mm-poitip', direction: 'top', opacity: 1, pane: 'mmTip' })
               .on('click', (e) => L.DomEvent.stopPropagation(e))
               .addTo(g);
             wikiPhoto(p[2]).then((u) => { const el = m.getElement && m.getElement(); const i = el && el.querySelector('.mm-lm__img'); if (u && i) { i.style.backgroundImage = `url("${u}")`; i.classList.add('has-photo'); i.innerHTML = ''; } });
@@ -811,7 +829,7 @@
           const what = (kind === 'tram' ? 'Tram stop' : kind === 'metro' ? ({ red: 'Red Line', green: 'Green Line', blue: 'Blue Line (under construction)' }[lineOf[p[2]]] || 'Metro') : S.label)
             + (kind === 'metro' && GOLD.some((x) => x[3] && x[0] === p[2]) ? ' · Gold Line interchange (2032)' : '');
           L.marker([p[1], p[0]], { pane: 'mmPoi', keyboard: false, riseOnHover: true, icon: pin(col, ICON[kind] || S.icon) })
-            .bindTooltip(`<b>${esc(p[2])}</b><small>${esc(what)}</small>`, { className: 'mm-poitip', direction: 'top', opacity: 1 })
+            .bindTooltip(`<b>${esc(p[2])}</b><small>${esc(what)}</small>`, { className: 'mm-poitip', direction: 'top', opacity: 1, pane: 'mmTip' })
             .on('click', (e) => L.DomEvent.stopPropagation(e))
             .addTo(g);
         }));
@@ -877,6 +895,7 @@
     Promise.all([fetch(SHAPES_URL).then((r) => r.json()), fetch(DATA_URL, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(([sh, d]) => {
       shapes = { type: 'FeatureCollection', features: sh.features.filter((f) => (f.properties.r || 'Dubai') === 'Dubai') };
       data = d;
+      fill12(data);
       $('[data-mm-root]').classList.remove('is-loading');
       Promise.all([fetch(PROJECTS_URL).then((r) => r.json()), fetch(MARKET_URL).then((r) => r.json()).catch(() => null)]).then(([pj, mj]) => { if (mj) mkt = new Map((mj.projects || []).map((m) => [m.id, m])); countSupply(pj.projects || pj); buildScale(); restyle(); legend(); list(); if (st.open) renderPanel(); }).catch(() => {});
       if (!data) { draw(); buildScale(); legend(); list(); return; }

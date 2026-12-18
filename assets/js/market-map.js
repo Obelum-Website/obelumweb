@@ -419,10 +419,14 @@
     items.sort((x, y) => y.room - x.room);
     const placed = [], hit = (b) => placed.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
     items.forEach((x) => {
-      let nm = z >= 12 && x.room >= 70, sm = x.room < 46;
-      const boxFor = (withName, small) => { const w = Math.max(x.txt.length * (small ? 6.4 : 8) + 6, withName ? Math.min(x.name.length * 6.6 + 8, 170) : 0), h = withName ? 32 : small ? 13 : 17; return [x.p.x - w / 2, x.p.y - h / 2, x.p.x + w / 2, x.p.y + h / 2]; };
+      // Names shown from the city view (18 Dec 2026, evening): every area roomy enough carries its name like the
+      // Map page's area names (white capitals, soft shadow, no tag), wrapping to a second line past 120px.
+      let nm = z >= 10 && x.room >= (z >= 12 ? 30 : 22), sm = x.room < 46;
+      const nameW = x.name.length * 7.2 + 4, lines = Math.ceil(nameW / 120);
+      const boxFor = (withName, small) => { const w = Math.max(x.txt.length * (small ? 6.4 : 8) + 6, withName ? Math.min(nameW, 120) : 0), h = (small ? 13 : 17) + (withName ? lines * 13 : 0); return [x.p.x - w / 2, x.p.y - h / 2, x.p.x + w / 2, x.p.y + h / 2]; };
       let box = boxFor(nm, sm);
-      if (hit(box) && nm) { nm = false; box = boxFor(false, sm); }
+      if (hit(box) && nm && !sm) { sm = true; box = boxFor(true, true); }   // name kept, figure in small type
+      if (hit(box) && nm) { nm = false; sm = x.room < 46; box = boxFor(false, sm); }
       if (hit(box) && !sm) { sm = true; box = boxFor(false, true); }
       if (hit(box)) return;
       placed.push(box);

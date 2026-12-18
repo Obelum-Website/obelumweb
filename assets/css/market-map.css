@@ -46,15 +46,15 @@
 /* Area labels, centred on the shape like the area names on the projects Map page (18 Dec 2026): the marker is a
    zero-size point at the centroid and the inner box is moved back by half its own size. */
 .mm-lbl { width: 0; height: 0; overflow: visible; pointer-events: none; }
-.mm-lbl__in { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); white-space: nowrap; text-align: center; color: #F7F5F1; text-shadow: 0 1px 4px rgba(0, 0, 0, .55), 0 0 8px rgba(0, 0, 0, .4); font-family: var(--sans, "Montserrat", sans-serif); line-height: 1.25; }
+.mm-lbl__in { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); white-space: nowrap; text-align: center; color: #F7F5F1; text-shadow: 0 1px 4px rgba(0, 0, 0, .55); font-family: var(--sans, "Montserrat", sans-serif); line-height: 1.25; }   /* like the Map page's area names: white, soft shadow, no tag */
 .mm-lbl b { display: block; font-size: 13px; font-weight: 700; letter-spacing: .02em; }
-.mm-lbl span { display: block; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.mm-lbl span { display: block; max-width: 120px; margin: 0 auto; white-space: normal; font-size: 11px; font-weight: 700; line-height: 1.2; letter-spacing: .04em; text-transform: uppercase; }
 .mm.is-street .mm-lbl__in { color: #2D302F; text-shadow: 0 0 3px #fff, 0 0 6px #fff; }
 /* 3D view: the same labels standing on the roof of each block (market-map.js place3dLabels) */
 .mm-3dlbls { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
 .mm-lbl--3d { position: absolute; left: 0; top: 0; will-change: transform; }
 .mm-lbl--3d[hidden] { display: none; }
-.mm-lbl--3d .mm-lbl__in, .mm.is-street .mm-lbl--3d .mm-lbl__in { padding: .22rem .5rem; border-radius: 6px; background: rgba(247, 245, 241, .7); color: #2D302F; text-shadow: none; }   /* whitish 70%, black text, no glow (18 Dec 2026) */
+/* 3D labels: same white text with a soft shadow as 2D, no tag (18 Dec 2026, evening) */
 .mm-lbl--3d.is-small span { display: none; }
 .mm-lbl--3d.is-small b { font-size: 11px; }
 .mm-lbl--sm b { font-size: 11px; }

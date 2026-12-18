@@ -1287,13 +1287,19 @@ window.ObelumMenus = (() => {
     const DLD_URL = location.hostname.endsWith('github.io') ? 'https://obelum.ae/api/dld-latest' : 'api/dld-latest';
     // 17 Dec 2026: a unique address per visit, so the Hostinger CDN in front of obelum.ae can't hand back an old
     // copy (that kept the preview on the 6 Dec list and stopped visits from reaching the script that refreshes it).
-    // 18 Dec 2026: our data server (vps.obelum.ae) reads DLD's open data every hour and serves the latest sales at
-    // data.obelum.ae/dld-latest.json; the Hostinger script and the copy shipped with the site stay as fallbacks.
+    // 18 Dec 2026: our data server (vps.obelum.ae) serves the latest sales at data.obelum.ae/dld-latest.json (refreshed
+    // on Market Data visits, see the rule below); the Hostinger script and the copy shipped with the site are fallbacks.
     // All three are asked at once and the newest list wins.
+    // NICO'S RULE (18 Dec 2026, do not change): the sales list is refreshed only when someone opens the Market Data
+    // page and the list is 8+ hours old. Only that page tells the data server about the visit (data.obelum.ae/visit)
+    // and only that page asks the Hostinger script (which applies the same 8-hour rule); Home, Projects and Sell just
+    // read the stored list and never start a refresh.
+    const marketPage = !!document.querySelector('#mkt');
+    if (marketPage) fetch('https://data.obelum.ae/visit?t=' + Date.now(), { mode: 'no-cors', cache: 'no-store' }).catch(() => {});
     const get = (u, o) => fetch(u, o).then((r) => { if (!r.ok) throw r.status; return r.json(); }).then((j) => (j && j.rows && j.rows.length ? j : Promise.reject(0)));
     Promise.allSettled([
       get('https://data.obelum.ae/dld-latest.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' }),
-      get(DLD_URL + '?t=' + Date.now(), { cache: 'no-store' }),
+      marketPage ? get(DLD_URL + '?t=' + Date.now(), { cache: 'no-store' }) : Promise.reject(0),
       get('data/dld-latest.json', { cache: 'no-cache' }),
     ]).then((rs) => {
       const ok = rs.filter((x) => x.status === 'fulfilled').map((x) => x.value);

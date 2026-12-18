@@ -483,10 +483,13 @@ def build(today):
 
 
 # ---------- the latest DLD sales for the site's "DLD transactions" lists (18 Dec 2026) ----------
-# Every hour between the nightly builds: today's sales (and the days before, until there are 50) straight from DLD's
-# open-data gateway, newest first, written to /data/out/dld-latest.json (data.obelum.ae/dld-latest.json). Replaces the
-# visit-triggered refresh on the Hostinger site, which had stalled. Developer names: our project list, then the DLD
-# project register, then the master developer of single-developer communities.
+# NICO'S RULE (given six times, do not change): the list is refreshed ONLY when someone (new or returning visitor)
+# opens the Market Data page AND the last refresh is 8 hours old or more. No visit = no refresh, however old the list.
+# No timers, no hourly or nightly refresh of this list.
+# How: the Market Data page calls data.obelum.ae/visit (nginx logs it to /flags/visit.log); this job looks at that log
+# once a minute and, when a visit came 8+ hours after the last refresh, reads today's sales (and the days before, until
+# there are 50) from DLD's open-data gateway, newest first, into /data/out/dld-latest.json. Developer names: our
+# project list, then the DLD project register, the "by X" in a project name, then single-developer communities.
 MASTER_DEV = [("burj khalifa", "Emaar"), ("downtown", "Emaar"), ("dubai hills", "Emaar"), ("arabian ranches", "Emaar"), ("emaar", "Emaar"),
               ("dubai creek harbour", "Emaar"), ("the greens", "Emaar"), ("the views", "Emaar"), ("the springs", "Emaar"),
               ("the meadows", "Emaar"), ("the lakes", "Emaar"), ("the valley", "Emaar"), ("the oasis", "Emaar"), ("grand polo", "Emaar"),
@@ -584,35 +587,43 @@ def run_once():
         build(today)
 
 
-def hourly_latest_until_night():
-    """After the nightly build: the latest sales every hour until 02:50 Dubai time, then return (the container's loop
-    sleeps to 03:00 and runs the next build)."""
-    devs = dev_names()
+VISITS = os.environ.get("VISITS", "/flags/visit.log")
+EIGHT_HOURS = 8 * 3600
+
+
+def refresh_on_visits_until_night():
+    """NICO'S RULE: refresh the DLD sales list only on a Market Data visit that comes 8+ hours after the last refresh.
+    Checked once a minute until 02:50 Dubai time, then return (the container's loop sleeps to 03:00 for the build)."""
+    devs, devs_at = None, 0
+    out = os.path.join(OUT, "dld-latest.json")
     while True:
         now = dt.datetime.now(dt.timezone(dt.timedelta(hours=4)))
+        if now.hour == 2 and now.minute >= 50:
+            return
         try:
-            latest(now.date(), devs)
+            last = os.path.getmtime(out) if os.path.exists(out) else 0
+            visit = os.path.getmtime(VISITS) if os.path.exists(VISITS) else 0
+            tried = os.path.join(OUT, "dld-latest.tried")
+            recent_try = os.path.exists(tried) and time.time() - os.path.getmtime(tried) < 900
+            if visit and visit >= last + EIGHT_HOURS and not recent_try:   # a visit, and the list was 8+ hours old then
+                open(tried, "w").close()                    # a failed try waits 15 minutes before the next
+                if devs is None or time.time() - devs_at > 86400:
+                    devs, devs_at = dev_names(), time.time()
+                log("latest: Market Data visit, list", round((visit - last) / 3600, 1), "h old -> refresh")
+                latest(now.date(), devs)
+                if os.path.exists(out) and os.path.getmtime(out) <= last:
+                    os.utime(out, None)                     # DLD had nothing new: still counts as this visit's refresh
         except Exception as e:
             log("latest failed:", repr(e)[:160])
-        stop = now.replace(hour=2, minute=50, second=0, microsecond=0)
-        if now >= stop:
-            stop += dt.timedelta(days=1)
-        wait = min(3600, (stop - dt.datetime.now(dt.timezone(dt.timedelta(hours=4)))).total_seconds())
-        if wait < 120:
-            return
-        time.sleep(wait)
+        time.sleep(60)
 
 
 if __name__ == "__main__":
     if "--latest" in sys.argv:
         latest(dt.datetime.now(dt.timezone(dt.timedelta(hours=4))).date()); sys.exit()
     if "--once" in sys.argv:
-        try:
-            latest(dt.datetime.now(dt.timezone(dt.timedelta(hours=4))).date())   # fresh sales first, before the long build
-        except Exception as e:
-            log("latest failed:", repr(e)[:160])
-        run_once()
-        hourly_latest_until_night()
+        run_once()                                    # nightly area figures (not the sales list: that waits for a visit)
+        refresh_on_visits_until_night()
         sys.exit()
     while True:                                    # nightly at 03:00 Dubai time, and once at start
         try:

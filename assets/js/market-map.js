@@ -444,11 +444,11 @@
     // name pass: areas by their main piece's room; when no spot by the main piece is free, the area's other pieces
     const byArea = new Map();
     shown.forEach((x) => { if (!byArea.has(x.name)) byArea.set(x.name, []); byArea.get(x.name).push(x); });
-    [...byArea.values()].filter((g) => g.some((x) => !x.extra && x.room >= (z >= 12 ? 30 : 20)))
-      .sort((a, b) => b[0].room - a[0].room).forEach((g) => {
+    [...byArea.values()].filter((g) => g.some((x) => x.room >= (z >= 12 ? 30 : 20)))   // any piece whose figure is shown
+      .sort((a, b) => Math.max(...b.map((x) => x.room)) - Math.max(...a.map((x) => x.room))).forEach((g) => {
         const cw = z >= 12 ? 8.2 : 7.2, lh = z >= 12 ? 13 : 12;   // names a size smaller in the city view, so more of them fit
         const nl = nameLines(g[0].name), w = Math.max(...nl.map((t) => t.length)) * cw + 4, h = nl.length * lh + 2;
-        for (const x of g) {
+        for (const x of [...g].sort((a, b) => b.room - a.room)) {
           const cx = (x.box[0] + x.box[2]) / 2, cy = (x.box[1] + x.box[3]) / 2, fw = (x.box[2] - x.box[0]) / 2;
           const under = x.box[3] + h / 2, over = x.box[1] - h / 2;
           const inArea = (pt) => { const ll = map.containerPointToLatLng(L.point(pt[0], pt[1])); return ringDist(ll.lng * x.sp.k, ll.lat, x.sp.rings) > 0; };

@@ -1287,8 +1287,22 @@ window.ObelumMenus = (() => {
     const DLD_URL = location.hostname.endsWith('github.io') ? 'https://obelum.ae/api/dld-latest' : 'api/dld-latest';
     // 17 Dec 2026: a unique address per visit, so the Hostinger CDN in front of obelum.ae can't hand back an old
     // copy (that kept the preview on the 6 Dec list and stopped visits from reaching the script that refreshes it).
-    fetch(DLD_URL + '?t=' + Date.now(), { cache: 'no-store' }).then((r) => { if (!r.ok) throw r.status; return r.json(); })
-      .catch(() => fetch('data/dld-latest.json', { cache: 'no-cache' }).then((r) => r.json()))
+    // 18 Dec 2026: our data server (vps.obelum.ae) reads DLD's open data every hour and serves the latest sales at
+    // data.obelum.ae/dld-latest.json; the Hostinger script and the copy shipped with the site stay as fallbacks.
+    // All three are asked at once and the newest list wins.
+    const get = (u, o) => fetch(u, o).then((r) => { if (!r.ok) throw r.status; return r.json(); }).then((j) => (j && j.rows && j.rows.length ? j : Promise.reject(0)));
+    Promise.allSettled([
+      get('https://data.obelum.ae/dld-latest.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' }),
+      get(DLD_URL + '?t=' + Date.now(), { cache: 'no-store' }),
+      get('data/dld-latest.json', { cache: 'no-cache' }),
+    ]).then((rs) => {
+      const ok = rs.filter((x) => x.status === 'fulfilled').map((x) => x.value);
+      if (!ok.length) throw new Error('no DLD list');
+      const newest = (j) => Math.max(Date.parse(j.updated || 0) || 0, ...j.rows.map((r) => Date.parse(r.d) || 0));
+      const best = ok.sort((a, b) => newest(b) - newest(a))[0];
+      if (!best.sales30) { const w = ok.find((j) => j.sales30); if (w) best.sales30 = w.sales30; }
+      return best;
+    })
       .then((d) => {
       const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
       const num = (n) => Math.round(n).toLocaleString('en-US');

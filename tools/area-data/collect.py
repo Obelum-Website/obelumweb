@@ -482,6 +482,98 @@ def build(today):
             log("SHAPES", json.dumps([[a, n, out[a]["mp"][:3]] for a, n in rows[i:i + 40]], ensure_ascii=False))
 
 
+# ---------- the latest DLD sales for the site's "DLD transactions" lists (18 Dec 2026) ----------
+# Every hour between the nightly builds: today's sales (and the days before, until there are 50) straight from DLD's
+# open-data gateway, newest first, written to /data/out/dld-latest.json (data.obelum.ae/dld-latest.json). Replaces the
+# visit-triggered refresh on the Hostinger site, which had stalled. Developer names: our project list, then the DLD
+# project register, then the master developer of single-developer communities.
+MASTER_DEV = [("burj khalifa", "Emaar"), ("downtown", "Emaar"), ("dubai hills", "Emaar"), ("arabian ranches", "Emaar"), ("emaar", "Emaar"),
+              ("dubai creek harbour", "Emaar"), ("the greens", "Emaar"), ("the views", "Emaar"), ("the springs", "Emaar"),
+              ("the meadows", "Emaar"), ("the lakes", "Emaar"), ("the valley", "Emaar"), ("the oasis", "Emaar"), ("grand polo", "Emaar"),
+              ("sobha", "Sobha"), ("damac", "Damac"), ("tilal al ghaf", "Majid Al Futtaim"), ("international city", "Nakheel"),
+              ("discovery gardens", "Nakheel"), ("jumeirah islands", "Nakheel"), ("jumeirah park", "Nakheel"), ("royal atlantis", "Kerzner"),
+              ("town square", "Nshama"), ("mudon", "Dubai Properties"), ("serena", "Dubai Properties"), ("villanova", "Dubai Properties"),
+              ("remraam", "Dubai Properties"), ("nad al sheba gardens", "Meraas"), ("azizi", "Azizi"), ("binghatti", "Binghatti"),
+              ("danube", "Danube"), ("wasl gate", "Wasl"), ("hillside residences", "Wasl"), ("samana", "Samana"), ("ellington", "Ellington"), ("imtiaz", "Imtiaz"), ("nakheel", "Nakheel")]
+
+
+def _norm(s):
+    return "".join(ch for ch in (s or "").lower() if ch.isalnum())
+
+
+def _title(s):
+    s = (s or "").strip()
+    return s.title() if s and s == s.upper() else s
+
+
+def dev_names():
+    devs = {}
+    try:
+        for p in json.loads(urllib.request.urlopen(SITE + "data/projects.json", timeout=60).read())["projects"]:
+            if p.get("dv"):
+                devs.setdefault(_norm(p["n"]), p["dv"])
+    except Exception as e:
+        log("latest: project list", repr(e)[:120])
+    try:
+        for r in json.loads(urllib.request.urlopen(SITE + "data/dld-projects.json", timeout=60).read())["rows"]:
+            d = (r.get("DEVELOPER_EN") or "")
+            d = " ".join(w for w in d.replace(".", " ").split() if w.upper() not in {"L", "C", "LLC", "PJSC", "P", "J", "S", "FZE", "(P", "C)"})
+            if d:
+                devs.setdefault(_norm(r.get("PROJECT_EN")), _title(d.title()))
+    except Exception as e:
+        log("latest: DLD register", repr(e)[:120])
+    return devs
+
+
+def latest_row(r, devs):
+    proj = _title(r.get("PROJECT_EN") or "")
+    sqm = r.get("ACTUAL_AREA") or r.get("PROCEDURE_AREA") or 0
+    rooms = (r.get("ROOMS_EN") or "").replace(" B/R", " bed")
+    row = {"n": r.get("TRANSACTION_NUMBER") or "", "d": (r.get("INSTANCE_DATE") or "").replace(" ", "T")[:16],
+           "a": _title(r.get("AREA_EN") or ""), "p": proj, "t": r.get("PROP_SB_TYPE_EN") or r.get("PROP_TYPE_EN") or "",
+           "b": "" if rooms in ("NA", "") else rooms, "m": sqm, "v": int(round(r.get("TRANS_VALUE") or 0)), "o": 1 if r.get("IS_OFFPLAN") else 0}
+    dv = devs.get(_norm(proj)) or devs.get(_norm(r.get("MASTER_PROJECT_EN")))
+    if not dv and " by " in proj.lower():            # "Tria By Deyaar", "Oceanz 1 By Danube"
+        dv = proj[proj.lower().rindex(" by ") + 4:].strip() or None
+    if not dv:
+        hay = " ".join([proj, r.get("MASTER_PROJECT_EN") or "", r.get("AREA_EN") or ""]).lower()
+        dv = next((d for k, d in MASTER_DEV if k in hay), None)
+    if dv:
+        row["dv"] = dv
+    return row
+
+
+def latest(today, devs=None):
+    devs = devs if devs is not None else dev_names()
+    rows = []
+    for back in range(0, 5):
+        day = today - dt.timedelta(days=back)
+        try:
+            rows += fetch_day("transactions", day)
+        except Exception as e:
+            log("latest: skip", day, repr(e)[:120])
+        if len(rows) >= 50:
+            break
+    rows = [r for r in rows if (r.get("TRANS_VALUE") or 0) > 0 and r.get("INSTANCE_DATE")]
+    rows.sort(key=lambda r: r["INSTANCE_DATE"], reverse=True)
+    if not rows:
+        log("latest: no sales from DLD"); return
+    try:
+        sales30 = json.loads(urllib.request.urlopen(SITE + "data/dld-latest.json", timeout=60).read()).get("sales30")
+    except Exception:
+        sales30 = None
+    doc = {"source": "Dubai Land Department open data (sales)", "updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "rows": [latest_row(r, devs) for r in rows[:50]]}
+    if sales30:
+        doc["sales30"] = sales30
+    os.makedirs(OUT, exist_ok=True)
+    tmp = os.path.join(OUT, "dld-latest.json.tmp")
+    with open(tmp, "w") as f:
+        json.dump(doc, f, separators=(",", ":"), ensure_ascii=False)
+    os.replace(tmp, os.path.join(OUT, "dld-latest.json"))
+    log("latest: wrote", len(doc["rows"]), "sales, newest", doc["rows"][0]["d"])
+
+
 def run_once():
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=4))).date()
     start = dt.date(today.year, 1, 1)
@@ -492,9 +584,36 @@ def run_once():
         build(today)
 
 
+def hourly_latest_until_night():
+    """After the nightly build: the latest sales every hour until 02:50 Dubai time, then return (the container's loop
+    sleeps to 03:00 and runs the next build)."""
+    devs = dev_names()
+    while True:
+        now = dt.datetime.now(dt.timezone(dt.timedelta(hours=4)))
+        try:
+            latest(now.date(), devs)
+        except Exception as e:
+            log("latest failed:", repr(e)[:160])
+        stop = now.replace(hour=2, minute=50, second=0, microsecond=0)
+        if now >= stop:
+            stop += dt.timedelta(days=1)
+        wait = min(3600, (stop - dt.datetime.now(dt.timezone(dt.timedelta(hours=4)))).total_seconds())
+        if wait < 120:
+            return
+        time.sleep(wait)
+
+
 if __name__ == "__main__":
+    if "--latest" in sys.argv:
+        latest(dt.datetime.now(dt.timezone(dt.timedelta(hours=4))).date()); sys.exit()
     if "--once" in sys.argv:
-        run_once(); sys.exit()
+        try:
+            latest(dt.datetime.now(dt.timezone(dt.timedelta(hours=4))).date())   # fresh sales first, before the long build
+        except Exception as e:
+            log("latest failed:", repr(e)[:160])
+        run_once()
+        hourly_latest_until_night()
+        sys.exit()
     while True:                                    # nightly at 03:00 Dubai time, and once at start
         try:
             run_once()

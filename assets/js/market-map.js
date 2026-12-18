@@ -681,24 +681,35 @@
   // A map pin in a colour with a white icon inside (Medical: red with a cross; Schools: purple; Metro: the line's colour)
   const pin = (col, icon) => L.divIcon({ className: 'mm-pin', iconSize: [26, 34], iconAnchor: [13, 33], tooltipAnchor: [0, -30],
     html: `<svg viewBox="0 0 26 34" width="26" height="34" aria-hidden="true"><path d="M13 33s-11-11.2-11-19.4C2 7.2 7 2 13 2s11 5.2 11 11.6C24 21.8 13 33 13 33z" fill="${col}" stroke="#fff" stroke-width="1.6"/><g transform="translate(5.5 5.6) scale(.75)" color="#fff">${icon}</g></svg>` });
-  // Landmark photos: the main picture of each place's Wikipedia article (fetched by the visitor's browser from
-  // Wikipedia's public page-summary service, kept for a week in this browser). Unknown or failed -> the star icon.
-  const WIKI = { 'Burj Khalifa': 'Burj_Khalifa', 'Dubai Fountain': 'The_Dubai_Fountain', 'Burj Al Arab': 'Burj_Al_Arab', 'Museum of the Future': 'Museum_of_the_Future',
-    'Dubai Frame': 'Dubai_Frame', 'Dubai Opera': 'Dubai_Opera', 'Atlantis The Palm': 'Atlantis,_The_Palm', 'Global Village': 'Global_Village_(Dubai)', 'Ain Dubai': 'Ain_Dubai',
-    'Ski Dubai': 'Ski_Dubai', 'Deira Clocktower': 'Deira_Clocktower', 'Al Fahidi Historical Neighbourhood': 'Al_Fahidi_Historical_Neighbourhood', 'Spice Souk': 'Spice_Souk',
-    'Deira Gold Souk': 'Gold_Souk', 'Dubai Textile Souk': 'Bur_Dubai_Souk', 'Hindu Temple': 'Hindu_Temple,_Dubai', 'Zabeel Palace': 'Zabeel_Palace', 'Dubai Design District': 'Dubai_Design_District',
-    'Ras Al Khor Wildlife Sanctuary': 'Ras_Al_Khor_Wildlife_Sanctuary', 'Dubai Parks and Resorts': 'Dubai_Parks_and_Resorts' };
-  const wikiCache = {};
+  // Landmark photos (18 Dec 2026, evening): the main picture of each place's Wikipedia article, linked straight from
+  // Wikimedia. The page's security rules don't allow asking Wikipedia from the visitor's browser, so the addresses are
+  // written here (looked up once); a picture that fails to load leaves the star.
+  const WM = 'https://upload.wikimedia.org/wikipedia/';
+  const PHOTO = {
+    'Burj Khalifa': 'commons/thumb/9/90/Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg/250px-Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg',
+    'Dubai Fountain': 'commons/thumb/8/8a/Dubai_Fountain.jpg/250px-Dubai_Fountain.jpg',
+    'Burj Al Arab': 'en/thumb/2/2a/Burj_Al_Arab%2C_Dubai%2C_by_Joi_Ito_Dec2007.jpg/250px-Burj_Al_Arab%2C_Dubai%2C_by_Joi_Ito_Dec2007.jpg',
+    'Museum of the Future': 'en/thumb/8/8c/Museum_of_the_future%2C_Dubai.jpeg/250px-Museum_of_the_future%2C_Dubai.jpeg',
+    'Dubai Frame': 'en/thumb/e/e6/The_Dubai_Frame.jpg/250px-The_Dubai_Frame.jpg',
+    'Dubai Opera': 'en/thumb/6/63/DubaiOpera.jpg/250px-DubaiOpera.jpg',
+    'Atlantis The Palm': 'en/thumb/f/f3/Hotel_Atlantis_at_Sunset%2C_The_Palm_-_Dubai_%2849510861268%29.jpg/250px-Hotel_Atlantis_at_Sunset%2C_The_Palm_-_Dubai_%2849510861268%29.jpg',
+    'Global Village': 'commons/thumb/c/cf/Global_village_Dubai6.jpg/250px-Global_village_Dubai6.jpg',
+    'Ain Dubai': 'commons/thumb/2/27/2022_Ain_Dubai_6_%2851824167326%29.jpg/250px-2022_Ain_Dubai_6_%2851824167326%29.jpg',
+    'Ski Dubai': 'commons/thumb/0/07/Ski_Dubai_-_Outside_View.jpg/250px-Ski_Dubai_-_Outside_View.jpg',
+    'Deira Clocktower': 'commons/thumb/5/59/Deira_clock_tower.jpg/250px-Deira_clock_tower.jpg',
+    'Al Fahidi Historical Neighbourhood': 'commons/thumb/c/ca/Al_Bastakiya_of_Dubai.jpg/250px-Al_Bastakiya_of_Dubai.jpg',
+    'Spice Souk': 'commons/thumb/2/2d/UAE_Dubai_Spice_Souq_img2_asv2018-01.jpg/250px-UAE_Dubai_Spice_Souq_img2_asv2018-01.jpg',
+    'Deira Gold Souk': 'commons/thumb/4/43/Dubai_Gold_Souk_on_31_May_2007_Pict_1.jpg/250px-Dubai_Gold_Souk_on_31_May_2007_Pict_1.jpg',
+    'Dubai Textile Souk': 'commons/thumb/8/82/Dubai_Textile_Souk_Sikka_%28Alleyway%29.jpg/250px-Dubai_Textile_Souk_Sikka_%28Alleyway%29.jpg',
+    'Hindu Temple': 'commons/thumb/6/69/Hindu_Temple_Dubai.jpg/250px-Hindu_Temple_Dubai.jpg',
+    'Zabeel Palace': 'commons/thumb/5/5d/2022_Dubai_13.jpg/250px-2022_Dubai_13.jpg',
+    'Dubai Design District': 'commons/thumb/8/8c/Dubai_Design_District_View_of_Burj_Khalifa.jpg/250px-Dubai_Design_District_View_of_Burj_Khalifa.jpg',
+    'Ras Al Khor Wildlife Sanctuary': 'commons/thumb/b/ba/Ras_Al_Khor_1.JPG/250px-Ras_Al_Khor_1.JPG',
+    'Dubai Parks and Resorts': 'commons/thumb/d/da/Entrance_of_motiongate_Dubai_.jpg/250px-Entrance_of_motiongate_Dubai_.jpg',
+  };
   function wikiPhoto(name) {
-    const t = WIKI[name]; if (!t) return Promise.resolve(null);
-    if (wikiCache[t]) return wikiCache[t];
-    try { const c = JSON.parse(localStorage.getItem('obelum-lm-' + t) || 'null'); if (c && Date.now() - c.at < 7 * 864e5) return (wikiCache[t] = Promise.resolve(c.u)); } catch (e) { /* */ }
-    return (wikiCache[t] = fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(t))
-      .then((r) => (r.ok ? r.json() : null)).then((j) => {
-        const u = j && j.thumbnail && j.thumbnail.source ? j.thumbnail.source.replace(/\/\d+px-/, '/160px-') : null;
-        try { localStorage.setItem('obelum-lm-' + t, JSON.stringify({ u, at: Date.now() })); } catch (e) { /* */ }
-        return u;
-      }).catch(() => null));
+    const u = PHOTO[name] && WM + PHOTO[name]; if (!u) return Promise.resolve(null);
+    return new Promise((ok) => { const im = new Image(); im.onload = () => ok(u); im.onerror = () => ok(null); im.src = u; });
   }
   const shown = {};
   try { Object.assign(shown, JSON.parse(localStorage.getItem('obelum-market-map-show') || '{}')); } catch (e) { /* */ }

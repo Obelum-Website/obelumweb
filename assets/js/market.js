@@ -119,11 +119,20 @@
     let g = [...groups.entries()].map(([k, ps]) => ({ k, a: k.split('|')[0], r: k.split('|')[1], ps: ps.sort((x, y) => x.sc - y.sc), m: ps.reduce((t, p) => t + p.sc, 0) / ps.length }));   // average (7 Dec 2026)
     if (q) g = g.map((x) => (x.a.toLowerCase().includes(q) ? x : { ...x, ps: x.ps.filter((p) => p.n.toLowerCase().includes(q)) })).filter((x) => x.ps.length);
     g.sort((a, b) => b.ps.length - a.ps.length || a.a.localeCompare(b.a));
-    $('[data-comms]', root).innerHTML = g.length ? g.map((x) => `
+    // Cards (18 Dec 2026): the district, its average charge right beside the name, and a bar from the cheapest to the
+    // dearest building (0-40 AED/sq ft scale) with the average marked; a card opens into its buildings.
+    const fx = (v) => v.toFixed(1).replace(/\.0$/, ''), at = (v) => Math.max(0, Math.min(100, (v / 40) * 100));
+    $('[data-comms]', root).innerHTML = g.length ? g.map((x) => { const lo = x.ps[0].sc, hi = x.ps[x.ps.length - 1].sc; return `
       <details class="mcomm"${q ? ' open' : ''}>
-        <summary><i class="mcomm__plus" aria-hidden="true"></i><b>${esc(x.a)}</b><small>${esc(x.r)} · ${x.ps.length} ${x.ps.length === 1 ? 'building' : 'buildings'}</small><span class="mcomm__m"><small>Avg </small>${x.m.toFixed(1).replace(/\.0$/, '')}<small> AED/sq ft</small></span></summary>
-        <ul>${x.ps.map((p) => `<li><span>${esc(p.n)}<small>${esc(p.dv || '')}${p.ss === 'Out of Stock' ? ' · sold out' : ''}</small></span><b>${p.sc}<small> AED/sq ft</small></b></li>`).join('')}</ul>
-      </details>`).join('') : '<p class="mdet__empty">No building matches.</p>';
+        <summary>
+          <span class="mcomm__h"><b>${esc(x.a)}</b><small>${esc(x.r.replace('Ras al-Khaimah', 'Ras Al Khaimah'))} · ${x.ps.length} ${x.ps.length === 1 ? 'building' : 'buildings'}</small></span>
+          <span class="mcomm__m"><b>${fx(x.m)}</b><small>AED/sq ft · avg</small></span>
+          <span class="mcomm__r" aria-label="From ${fx(lo)} to ${fx(hi)} AED per sq ft"><i style="left:${at(lo)}%;width:${Math.max(1.5, at(hi) - at(lo))}%"></i><em style="left:${at(x.m)}%"></em></span>
+          <span class="mcomm__lh"><small>${fx(lo)}</small><small>${fx(hi)} AED</small></span>
+          <i class="mcomm__plus" aria-hidden="true"></i>
+        </summary>
+        <ul>${x.ps.map((p) => `<li><span>${esc(p.n)}<small>${esc(p.dv || '')}${p.ss === 'Out of Stock' ? ' · sold out' : ''}</small></span><b>${fx(p.sc)}<small> AED/sq ft</small></b></li>`).join('')}</ul>
+      </details>`; }).join('') : '<p class="mdet__empty">No building matches.</p>';
   }
   $('[data-cq]', root).addEventListener('input', charges); $('[data-cf="r"]', root).addEventListener('change', charges);
 

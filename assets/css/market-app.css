@@ -197,3 +197,29 @@
 .mdd__pop button[aria-selected="true"]::before { content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 3px; border-radius: 3px; background: #B39F74; }
 @keyframes mm-pop-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @media (max-width: 40rem) { .mdd { flex: 1 1 calc(50% - .3rem); } .mdd__btn { width: 100%; justify-content: space-between; } }
+/* ------------------------------------------------------------ Service charges as cards (18 Dec 2026)
+   A grid of district cards: name and its average side by side, a cheapest-to-dearest bar with the average marked;
+   an opened card spans the row and lists its buildings. */
+.mdrawer .mkt__comms { display: grid; grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr)); gap: .65rem; border: 0; background: none; overflow: visible; }
+.mdrawer .mcomm { border: 1px solid rgba(215, 208, 199, .9); border-radius: 14px; background: rgba(255, 255, 255, .72); box-shadow: 0 2px 10px rgba(45, 48, 47, .05); transition: border-color .2s, box-shadow .2s, transform .2s; overflow: hidden; }
+.mdrawer .mcomm:hover { border-color: #B39F74; box-shadow: 0 8px 22px rgba(45, 48, 47, .12); transform: translateY(-1px); }
+.mdrawer .mcomm[open] { grid-column: 1 / -1; border-color: #B39F74; transform: none; }
+.mdrawer .mcomm summary { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: .3rem .8rem; padding: .95rem 1rem .85rem; position: relative; }
+.mdrawer .mcomm[open] summary { background: rgba(179, 159, 116, .1); }
+.mcomm__h { min-width: 0; }
+.mdrawer .mcomm__h b { display: block; font: 400 1.08rem/1.2 var(--serif, "Gilda Display", serif); color: #2D302F; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mdrawer .mcomm__h small { display: block; margin-top: .2rem; font: 500 .68rem/1.2 var(--sans, "Montserrat", sans-serif); letter-spacing: .04em; color: #8E8B85; }
+.mdrawer .mcomm__m { grid-column: 2; grid-row: 1; text-align: right; line-height: 1; }
+.mdrawer .mcomm__m b { display: block; font: 400 1.6rem/1 var(--serif, "Gilda Display", serif); color: #7A5938; }
+.mdrawer .mcomm__m small { display: block; margin-top: .2rem; font: 600 .56rem/1 var(--sans, "Montserrat", sans-serif); letter-spacing: .1em; text-transform: uppercase; color: #8E8B85; }
+.mcomm__r { grid-column: 1 / -1; position: relative; height: 6px; margin-top: .55rem; border-radius: 6px; background: #E9E4DC; }
+.mcomm__r i { position: absolute; top: 0; bottom: 0; border-radius: 6px; background: linear-gradient(90deg, #E2D3B4, #B39F74); }
+.mcomm__r em { position: absolute; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: #7A5938; border: 2px solid #fff; transform: translate(-50%, -50%); box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+.mcomm__lh { grid-column: 1 / -1; display: flex; justify-content: space-between; }
+.mdrawer .mcomm__lh small { font: 500 .64rem/1 var(--sans, "Montserrat", sans-serif); color: #8E8B85; grid-column: auto; }
+.mdrawer .mcomm__plus { position: absolute; right: .7rem; bottom: .7rem; width: 1.15rem; height: 1.15rem; border-color: rgba(179, 159, 116, .7); display: none; }
+.mdrawer .mcomm[open] .mcomm__plus { display: block; }
+.mdrawer .mcomm ul { padding: .3rem .6rem .7rem; background: transparent; columns: 2 18rem; column-gap: 1.4rem; }
+.mdrawer .mcomm li { break-inside: avoid; border-top: 1px solid rgba(215, 208, 199, .6); padding: .55rem .2rem; }
+.mdrawer .mcomm li b { font: 600 .9rem/1.2 var(--sans, "Montserrat", sans-serif); color: #2D302F; white-space: nowrap; }
+.mdrawer .mcomm li b small { font-weight: 500; font-size: .64rem; color: #8E8B85; }

@@ -211,11 +211,17 @@
     sync();
     t.addEventListener('click', (e) => {
       const b = e.target.closest('[data-mm-base]'); if (b) { view.base = b.dataset.mmBase; saveView(); sync(); setBase(); }
-      if (e.target.closest('[data-mm-locate]')) map.locate({ setView: true, maxZoom: 14, enableHighAccuracy: true });
+      if (e.target.closest('[data-mm-locate]')) map.locate({ setView: false, enableHighAccuracy: true });   // the map glides there (below)
       if (e.target.closest('[data-mm-3d]')) toggle3d();
     });
     $('[data-mm-fill]', t).addEventListener('change', (e) => { view.fill = e.target.checked; saveView(); restyle(); if (gl) paint3d(); });
-    map.on('locationfound', (e) => { if (gl) gl.flyTo({ center: [e.latlng.lng, e.latlng.lat], zoom: 13, pitch: 55 }); });
+    // My location (18 Dec 2026): a soft glide to the spot (zooms out, travels, zooms in) and a gold dot that stays there
+    let me = null;
+    map.on('locationfound', (e) => {
+      if (me) me.setLatLng(e.latlng); else me = L.circleMarker(e.latlng, { pane: 'markerPane', radius: 7, weight: 3, color: '#fff', fillColor: '#B39F74', fillOpacity: 1, interactive: false }).addTo(map);
+      if (gl) gl.flyTo({ center: [e.latlng.lng, e.latlng.lat], zoom: 13, pitch: 55, duration: 2200, curve: 1.6, essential: true });
+      else map.flyTo(e.latlng, Math.max(map.getZoom(), 14), { duration: 1.8, easeLinearity: 0.15 });
+    });
     if (!canRotate) return;
     // Compass (point north again) next to the 3D button, then the two-half turn button, 15 degrees a click
     if (map.rotateControl && map.rotateControl.getContainer) { const rc = map.rotateControl.getContainer(); rc.classList.add('mm-north'); t.appendChild(rc); }
@@ -754,6 +760,8 @@
       return;
     }
     if (!map.getPane('mmPoi')) map.createPane('mmPoi').style.zIndex = 470;
+    if (!map.getPane('mmLm')) map.createPane('mmLm').style.zIndex = 480;   // landmarks over every other pin and label (18 Dec 2026)
+    map.getPane('tooltipPane').style.zIndex = 800;                          // their name cards over everything
     // Metro lines key, like the RTA map, while metros are shown
     let key = $('.mm-linekey');
     if (shown.metro && !key) {
@@ -779,7 +787,7 @@
           L.polyline(gpts, { color: '#2D302F', weight: 7, opacity: 0.55, interactive: false }).addTo(g);
           L.polyline(gpts, { weight: 4, opacity: 0.95, interactive: false, lineCap: 'round', lineJoin: 'round', ...LINE_STYLE.gold }).addTo(g);
           GOLD.filter((x) => !x[3]).forEach(([nm, lo, la]) => L.marker([la, lo], { pane: 'mmPoi', keyboard: false, riseOnHover: true, icon: pin(LINE_COL.gold, SHOW.metro.icon) })
-            .bindTooltip(`<b>${esc(nm)}</b><small>Gold Line · planned, 2032 · station site not announced yet</small>`, { className: 'mm-poitip', direction: 'top' })
+            .bindTooltip(`<b>${esc(nm)}</b><small>Gold Line · planned, 2032 · station site not announced yet</small>`, { className: 'mm-poitip', direction: 'top', opacity: 1 })
             .on('click', (e) => L.DomEvent.stopPropagation(e)).addTo(g));
         }
         const lineOf = {};   // station -> its line colour (the first line it is on)
@@ -789,9 +797,9 @@
           school: SHOW.school.icon, landmark: SHOW.landmark.icon };
         if (k === 'landmark') {   // landmarks: a pin twice the size with a small photo of the place (18 Dec 2026)
           (placeData.landmark || []).filter(inDubai).forEach((p) => {
-            const m = L.marker([p[1], p[0]], { pane: 'mmPoi', keyboard: false, riseOnHover: true, icon: L.divIcon({ className: 'mm-lm', iconSize: [52, 68], iconAnchor: [26, 66], tooltipAnchor: [0, -64],
-              html: `<svg viewBox="0 0 52 68" width="52" height="68" aria-hidden="true"><defs><linearGradient id="mmlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B3FD4"/><stop offset=".55" stop-color="#4E5BE0"/><stop offset="1" stop-color="#8FC1F2" stop-opacity=".25"/></linearGradient></defs><path d="M26 67S3 40 3 25.5C3 12.5 13.3 2 26 2s23 10.5 23 23.5C49 40 26 67 26 67z" fill="url(#mmlg)" stroke="#fff" stroke-width="1.5"/></svg><i class="mm-lm__img">${SHOW.landmark.icon ? `<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">${SHOW.landmark.icon}</svg>` : ''}</i>` }) })
-              .bindTooltip(`<b>${esc(p[2])}</b><small>Landmark</small>`, { className: 'mm-poitip', direction: 'top' })
+            const m = L.marker([p[1], p[0]], { pane: 'mmLm', keyboard: false, riseOnHover: true, icon: L.divIcon({ className: 'mm-lm', iconSize: [52, 68], iconAnchor: [26, 66], tooltipAnchor: [0, -64],
+              html: `<svg viewBox="0 0 52 68" width="52" height="68" aria-hidden="true"><defs><linearGradient id="mmlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9D7A4"/><stop offset=".45" stop-color="#B39F74"/><stop offset=".8" stop-color="#7A5938"/><stop offset="1" stop-color="#7A5938" stop-opacity=".3"/></linearGradient></defs><path d="M26 67S3 40 3 25.5C3 12.5 13.3 2 26 2s23 10.5 23 23.5C49 40 26 67 26 67z" fill="url(#mmlg)" stroke="#fff" stroke-width="1.5"/></svg><i class="mm-lm__img">${SHOW.landmark.icon ? `<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">${SHOW.landmark.icon}</svg>` : ''}</i>` }) })
+              .bindTooltip(`<b>${esc(p[2])}</b><small>Landmark</small>`, { className: 'mm-poitip', direction: 'top', opacity: 1 })
               .on('click', (e) => L.DomEvent.stopPropagation(e))
               .addTo(g);
             wikiPhoto(p[2]).then((u) => { const el = m.getElement && m.getElement(); const i = el && el.querySelector('.mm-lm__img'); if (u && i) { i.style.backgroundImage = `url("${u}")`; i.classList.add('has-photo'); i.innerHTML = ''; } });
@@ -803,7 +811,7 @@
           const what = (kind === 'tram' ? 'Tram stop' : kind === 'metro' ? ({ red: 'Red Line', green: 'Green Line', blue: 'Blue Line (under construction)' }[lineOf[p[2]]] || 'Metro') : S.label)
             + (kind === 'metro' && GOLD.some((x) => x[3] && x[0] === p[2]) ? ' · Gold Line interchange (2032)' : '');
           L.marker([p[1], p[0]], { pane: 'mmPoi', keyboard: false, riseOnHover: true, icon: pin(col, ICON[kind] || S.icon) })
-            .bindTooltip(`<b>${esc(p[2])}</b><small>${esc(what)}</small>`, { className: 'mm-poitip', direction: 'top' })
+            .bindTooltip(`<b>${esc(p[2])}</b><small>${esc(what)}</small>`, { className: 'mm-poitip', direction: 'top', opacity: 1 })
             .on('click', (e) => L.DomEvent.stopPropagation(e))
             .addTo(g);
         }));

@@ -78,7 +78,7 @@
 
   /* ---------------------------------------------------------------- figures */
   function figures(name) {
-    if (isSup()) { const x = supply.get(name); return x ? { n: 0, mk: x.mk, up: x.up, sale: x.sale, prog: x.prog, sc: x.sc } : null; }
+    if (isSup()) { const x = supply.get(name); return x ? { n: 0, mk: x.mk, up: x.up, sale: x.sale, prog: x.prog, sc: x.sc, nPr: x.nPr } : null; }
     return sales(name);
   }
   // Every figure we have is shown (18 Dec 2026): when the chosen period has too few sales for an area (or none), its
@@ -101,7 +101,7 @@
   }
   const value = (f) => (f ? (st.metric === 'n' ? f.n : f[st.metric]) : null);
   const usable = (f) => (isSup() ? !!(f && value(f) != null && (METRICS[st.metric].zero || value(f) > 0)) : f && f.n >= MIN_SALES && value(f) != null);   // 5+ sales or nothing
-  const flagged = (f) => !isSup() && f && (f.fb || f.n < MIN_SALES);   // figure from a longer period, or from very few sales
+  const flagged = (f) => (isSup() ? !!(f && st.metric === 'prog' && f.nPr === 1) : !!(f && (f.fb || f.n < MIN_SALES)));   // * longer period, few sales, or progress of one project   // figure from a longer period, or from very few sales
   window.addEventListener('unhandledrejection', (e) => console.error('market-map', e.reason));
 
   // Capital appreciation over the past 12 months (18 Dec 2026): the data job keeps one year of sales, so it has no
@@ -604,7 +604,7 @@
     const upd = data && data.updated ? new Date(data.updated) : null;
     if (isSup()) {
       lg.innerHTML = `<strong>${esc(M.label)} <em>${esc(M.unit || 'PROJECTS')}</em></strong><i style="background:linear-gradient(90deg,${stops})"></i>
-        <span><b>${esc(M.legend(s.lo))}</b><b>${esc(M.legend(s.hi))}</b></span><small>${esc(M.short)} per area · as of today${M.supply === 'prog' ? ' · DLD register' : ''}</small>`;
+        <span><b>${esc(M.legend(s.lo))}</b><b>${esc(M.legend(s.hi))}</b></span><small>${esc(M.short)} per area · as of today${M.supply === 'prog' ? ' · DLD register' : ''}</small>${M.supply === 'prog' ? '<small class="mm-legend__fb">* from one project only</small>' : ''}`;
       return;
     }
     lg.innerHTML = `<strong>${esc(M.label)}${M.unit ? ` <em>${M.unit}</em>` : ''}</strong>
@@ -652,7 +652,7 @@
         ${spark(f.hist)}
         ${recent.length ? `<h4>Latest sales</h4><ul class="mm-sales">${recent.map((r) => `<li><div><b>${esc(r.p || r.t || 'Unit')}</b><small>${esc([r.b, r.sqft ? r.sqft.toLocaleString() + ' sqft' : '', r.o ? 'Off-plan' : 'Ready'].filter(Boolean).join(' · '))}</small></div><div><b>AED ${aed(r.v)}</b><small>${esc(new Date(r.d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))}</small></div></li>`).join('')}</ul>` : ''}`;
     }
-    const supBlock = sp ? `<h4>Projects status · as of today</h4><div class="mm-kpis">${kpi('Market supply', sp.mk.toLocaleString(), 'completed projects')}${kpi('Upcoming supply', sp.up.toLocaleString(), 'off-plan projects')}${kpi('On sale', sp.sale.toLocaleString(), 'projects selling now')}${kpi('Construction', sp.prog != null ? Math.round(sp.prog) + '%' : sp.prog1 != null ? Math.round(sp.prog1) + '%' : '–', sp.prog != null ? `avg of ${sp.nPr} off-plan (DLD)` : sp.prog1 != null ? 'one project only (DLD)' : 'no DLD progress yet')}</div>
+    const supBlock = sp ? `<h4>Projects status · as of today</h4><div class="mm-kpis">${kpi('Market supply', sp.mk.toLocaleString(), 'completed projects')}${kpi('Upcoming supply', sp.up.toLocaleString(), 'off-plan projects')}${kpi('On sale', sp.sale.toLocaleString(), 'projects selling now')}${kpi('Construction', sp.prog != null ? Math.round(sp.prog) + '%' : sp.prog1 != null ? Math.round(sp.prog1) + '%' : '–', sp.prog != null ? (sp.nPr === 1 ? 'one project (DLD)' : `avg of ${sp.nPr} off-plan (DLD)`) : sp.prog1 != null ? 'one project only (DLD)' : 'no DLD progress yet')}</div>
       <h4>Service charges</h4><div class="mm-kpis">${kpi('Average', sp.sc != null ? 'AED ' + sp.sc.toFixed(1) : '–', sp.sc != null ? `per sqft a year · ${sp.nSc} ${sp.nSc === 1 ? 'building' : 'buildings'}` : 'no buildings with a charge')}</div>` : '';
     d.innerHTML = `<header><div><small>Dubai area</small><h3>${esc(name)}</h3></div><button type="button" class="mm-x" data-mm-close aria-label="Close">×</button></header>
       <p class="mm-win">${isSup() ? 'Projects as of today' : `${esc(TYPES.find((t) => t[0] === st.type)[1].replace('All', 'All homes'))} · ${esc(WIN_LONG[pw])}`}</p>
@@ -707,7 +707,7 @@
       supply.set(n, x);
     });
     const avg = (a) => (a.length ? a.reduce((t, v) => t + v, 0) / a.length : null);
-    supply.forEach((x) => { x.prog = x.pr.length >= 2 ? avg(x.pr) : null;   // from 2+ projects, so one just-registered project at 0% does not read as the area's progress
+    supply.forEach((x) => { x.prog = avg(x.pr);   // every area with DLD progress is shown (18 Dec 2026, Nico); from one project it is marked *
       x.prog1 = x.pr.length === 1 ? x.pr[0] : null; x.sc = avg(x.scs); x.nPr = x.pr.length; x.nSc = x.scs.length; });
   }
 

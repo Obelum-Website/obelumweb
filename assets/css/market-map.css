@@ -325,7 +325,6 @@
 .mm-menu .mm-mi:hover, .mm-menu .mm-mi[aria-expanded="true"] { background: #B39F74; color: #fff; }
 .mm-menu .mm-menu__sep .mm-mi { width: 1.25rem; height: 1.25rem; font-size: .62rem; }
 .mm-menu__sep { display: flex; align-items: center; justify-content: center; }
-.mm.is-3d .mm-linekey { display: none; }
 .mm-menu .mm-mdesc { color: #2D302F; opacity: 1; font-size: .74rem; text-align: left; letter-spacing: 0; }
 /* Landmarks: twice the size, a small round photo of the place in the pin (18 Dec 2026) */
 .mm-lm { position: relative; background: none; border: 0; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .35)); }
@@ -364,3 +363,16 @@
 .mm-list__rows button { position: relative; }
 .mm-list__rows button:hover, .mm-list__rows button[aria-current="true"] { background: rgba(179, 159, 116, .16); box-shadow: none; }
 .mm-list__rows button:hover::before, .mm-list__rows button[aria-current="true"]::before { content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 3px; border-radius: 3px; background: #B39F74; }
+
+/* Show menu pins on the 3D map (18 Dec 2026): above the figures, landmarks on top; name card like the flat map's */
+.mm-3d .maplibregl-marker.mm-glpin { z-index: 3; cursor: pointer; }
+.mm-3d .maplibregl-marker.mm-glpin--lm { z-index: 4; }
+.mm-3d .maplibregl-marker.mm-glpin:hover { z-index: 6; }
+.mm-glpop { z-index: 8; }
+.mm-glpop .maplibregl-popup-content { padding: .4rem .6rem; border-radius: 8px; background: #2D302F; color: #F7F5F1; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); font-family: var(--sans, "Montserrat", sans-serif); }
+.mm-glpop .maplibregl-popup-tip { border-top-color: #2D302F; }
+.mm-glpop b { display: block; font-size: .78rem; font-weight: 600; }
+.mm-glpop small { display: block; font-size: .64rem; color: #B39F74; letter-spacing: .06em; text-transform: uppercase; margin-top: .1rem; }
+/* (i) next to Metrics, smaller (18 Dec 2026) */
+.mm-bar .mm-ibtn { width: 1.9rem; }
+.mm-ibtn__c { width: 1.05rem; height: 1.05rem; border-width: 1.2px; font-size: .6rem; }

@@ -356,7 +356,7 @@
     if (gl) {   // back to the flat map, at the same place, zoom and turn
       const c = gl.getCenter(); map.setView([c.lat, c.lng], gl.getZoom() + 1, { animate: false });
       if (map.setBearing) map.setBearing(-gl.getBearing());
-      gl.remove(); gl = null; glReady = false; glWired = false; glBox.remove(); glBox = null; lbl3 = null; lbl3Items = [];
+      glPoi = []; gl.remove(); gl = null; glReady = false; glWired = false; glBox.remove(); glBox = null; lbl3 = null; lbl3Items = [];
       b.setAttribute('aria-pressed', 'false'); root.classList.remove('is-3d'); return;
     }
     if (!shapes) return;
@@ -366,7 +366,7 @@
       const c = map.getCenter();
       gl = new maplibregl.Map({ container: glBox, style: glStyle(), center: [c.lng, c.lat], zoom: map.getZoom() - 1,
         bearing: map.getBearing ? -map.getBearing() : 0, pitch: 0, maxPitch: 70, attributionControl: { compact: true } });
-      gl.on('style.load', () => { const first = !glReady && !glWired; glReady = true; paint3d(); if (first) gl.easeTo({ pitch: 55, bearing: gl.getBearing() - 20, duration: 900 }); });
+      gl.on('style.load', () => { const first = !glReady && !glWired; glReady = true; paint3d(); places3d(); if (first) gl.easeTo({ pitch: 55, bearing: gl.getBearing() - 20, duration: 900 }); });
       gl.on('click', (e) => { if (!gl.queryRenderedFeatures(e.point, { layers: ['areas-x'] }).length) closePanel(); });
       gl.on('move', queue3dLabels); gl.on('resize', queue3dLabels);
       b.setAttribute('aria-pressed', 'true'); root.classList.add('is-3d');
@@ -850,6 +850,48 @@
       if (!map.hasLayer(placeLayers[k])) placeLayers[k].addTo(map);
       if (k === 'metro') placeLayers[k].eachLayer((l) => l.bringToFront && l.bringToFront());   // lines above the area colours
     });
+    places3d();
+  }
+
+  /* ------------------------------------- Show menu in the 3D view (18 Dec 2026)
+     The same pins (landmarks with photos, medicals, metros, schools, Gold Line) and metro lines as on the flat map,
+     copied from the flat map's layers onto the 3D map; hovering a pin shows its name card. */
+  let glPoi = [];
+  function places3d() {
+    glPoi.forEach((m) => m.remove()); glPoi = [];
+    if (!gl || !glReady || !window.maplibregl) return;
+    const feats = [];
+    Object.keys(SHOW).forEach((k) => {
+      if (!shown[k] || !placeLayers[k]) return;
+      placeLayers[k].eachLayer((l) => {
+        if (l instanceof L.Marker && l.options.icon && l.options.icon.options) {
+          const ic = l.options.icon.options, ll = l.getLatLng(), el = document.createElement('div');
+          el.className = (ic.className || '') + ' mm-glpin' + (k === 'landmark' ? ' mm-glpin--lm' : '');
+          el.innerHTML = ic.html || ''; el.style.width = ic.iconSize[0] + 'px'; el.style.height = ic.iconSize[1] + 'px';
+          const mk = new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([ll.lng, ll.lat]).addTo(gl);
+          const tt = l.getTooltip && l.getTooltip();
+          if (tt) {
+            const pop = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: [0, -ic.iconSize[1] + 2], className: 'mm-glpop' }).setHTML(tt.getContent());
+            el.addEventListener('mouseenter', () => pop.setLngLat([ll.lng, ll.lat]).addTo(gl));
+            el.addEventListener('mouseleave', () => pop.remove());
+          }
+          glPoi.push(mk);
+        } else if (l instanceof L.Polyline) {
+          const o = l.options;
+          feats.push({ type: 'Feature', properties: { c: o.color || '#2D302F', w: o.weight || 3, o: o.opacity == null ? 1 : o.opacity, d: o.dashArray ? 1 : 0 },
+            geometry: { type: 'LineString', coordinates: l.getLatLngs().map((q) => [q.lng, q.lat]) } });
+        }
+      });
+    });
+    const fc = { type: 'FeatureCollection', features: feats };
+    if (gl.getSource('mm-lines')) gl.getSource('mm-lines').setData(fc);
+    else {
+      gl.addSource('mm-lines', { type: 'geojson', data: fc });
+      gl.addLayer({ id: 'mm-lines-solid', type: 'line', source: 'mm-lines', filter: ['==', ['get', 'd'], 0], layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': ['get', 'c'], 'line-width': ['get', 'w'], 'line-opacity': ['get', 'o'] } });
+      gl.addLayer({ id: 'mm-lines-dash', type: 'line', source: 'mm-lines', filter: ['==', ['get', 'd'], 1],
+        paint: { 'line-color': ['get', 'c'], 'line-width': ['get', 'w'], 'line-opacity': ['get', 'o'], 'line-dasharray': [2, 1.6] } });
+    }
   }
 
   /* ------------------------------------- (i) beside each figure: a small window on hover (18 Dec 2026) */

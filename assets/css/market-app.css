@@ -157,3 +157,9 @@
 @media (min-width: 900.02px) {
   .mdapp:not(.is-data) .mdrawer__tab { right: calc(100% + 21rem); }
 }
+/* Show menu tab, menu hidden: inside the map on the ranking's layer (Metrics / Show / Layers menus open over it) */
+.mdapp:not(.is-data) .mdrawer__tab.is-docked { right: 0; z-index: 550; }
+@media (min-width: 900.02px) { .mdapp:not(.is-data) .mdrawer__tab.is-docked { right: 21rem; } }
+/* Metro lines key in the map's top right corner (beside the ranking on wide screens, under the Ranking button on phones) */
+.mdapp .mm-linekey { top: .8rem; bottom: auto; }
+@media (max-width: 900px) { .mdapp .mm-linekey { top: 3.6rem; right: .8rem; } }

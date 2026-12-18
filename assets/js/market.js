@@ -32,8 +32,12 @@
     app.classList.toggle('is-data', open);
     if (was !== open) document.dispatchEvent(new CustomEvent('obelum:mdrawer', { detail: { open } }));   // the map moves to fit (market-map.js)
     const sc = $('.mdrawer__scroll', root); if (sc) sc.inert = !open;
-    $$('.mdrawer__tab', root).forEach((b) => { b.setAttribute('aria-expanded', String(open)); b.setAttribute('aria-label', open ? 'Hide the menu' : 'Show the menu'); });
-    $$('[data-mdrawer-label]', root).forEach((l) => { l.textContent = open ? 'Hide menu' : 'Show menu'; });
+    // Menu hidden (18 Dec 2026): the Show menu tab moves into the map, on the same layer as the area ranking, so the
+    // map's own menus (Metrics, Show, Layers) open over it; menu open: back on the menu's edge.
+    { const tab = document.querySelector('.mdrawer__tab'), body = document.querySelector('.mdapp .mm-body'), dr = document.querySelector('.mdrawer');
+      if (tab && body && dr) { if (open) { if (tab.parentElement !== dr) dr.appendChild(tab); tab.classList.remove('is-docked'); } else { body.appendChild(tab); tab.classList.add('is-docked'); } } }
+    $$('.mdrawer__tab').forEach((b) => { b.setAttribute('aria-expanded', String(open)); b.setAttribute('aria-label', open ? 'Hide the menu' : 'Show the menu'); });
+    $$('[data-mdrawer-label]').forEach((l) => { l.textContent = open ? 'Hide menu' : 'Show menu'; });
     try { const u = new URL(location.href); if (open) u.searchParams.delete('tab'); else u.searchParams.set('tab', 'market-map'); history.replaceState(history.state, '', u); } catch (e) { /* */ }
   }
   $$('[data-mdrawer-toggle]', root).forEach((b) => b.addEventListener('click', () => drawer(!app.classList.contains('is-data'))));

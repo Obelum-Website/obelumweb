@@ -772,9 +772,13 @@
     'Ras Al Khor Wildlife Sanctuary': 'commons/thumb/b/ba/Ras_Al_Khor_1.JPG/250px-Ras_Al_Khor_1.JPG',
     'Dubai Parks and Resorts': 'commons/thumb/d/da/Entrance_of_motiongate_Dubai_.jpg/250px-Entrance_of_motiongate_Dubai_.jpg',
   };
+  // 18 Dec 2026: the pictures are kept on our own site (assets/img/landmarks, 112px squares cut from those Wikimedia
+  // pictures), so no outside server can block or slow them; Wikimedia is only the fallback.
+  const lmSlug = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const loadImg = (u) => new Promise((ok) => { const im = new Image(); im.onload = () => ok(u); im.onerror = () => ok(null); im.src = u; });
   function wikiPhoto(name) {
-    const u = PHOTO[name] && WM + PHOTO[name]; if (!u) return Promise.resolve(null);
-    return new Promise((ok) => { const im = new Image(); im.onload = () => ok(u); im.onerror = () => ok(null); im.src = u; });
+    if (!PHOTO[name]) return Promise.resolve(null);
+    return loadImg(`assets/img/landmarks/${lmSlug(name)}.jpg`).then((u) => u || loadImg(WM + PHOTO[name]));
   }
   const shown = {};
   try { Object.assign(shown, JSON.parse(localStorage.getItem('obelum-market-map-show') || '{}')); } catch (e) { /* */ }
@@ -831,11 +835,12 @@
         if (k === 'landmark') {   // landmarks: a pin twice the size with a small photo of the place (18 Dec 2026)
           (placeData.landmark || []).filter(inDubai).forEach((p) => {
             const m = L.marker([p[1], p[0]], { pane: 'mmLm', keyboard: false, riseOnHover: true, icon: L.divIcon({ className: 'mm-lm', iconSize: [52, 68], iconAnchor: [26, 66], tooltipAnchor: [0, -64],
-              html: `<svg viewBox="0 0 52 68" width="52" height="68" aria-hidden="true"><defs><linearGradient id="mmlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9D7A4"/><stop offset=".45" stop-color="#B39F74"/><stop offset=".8" stop-color="#7A5938"/><stop offset="1" stop-color="#7A5938" stop-opacity=".3"/></linearGradient></defs><path d="M26 67S3 40 3 25.5C3 12.5 13.3 2 26 2s23 10.5 23 23.5C49 40 26 67 26 67z" fill="url(#mmlg)" stroke="#fff" stroke-width="1.5"/></svg><i class="mm-lm__img">${SHOW.landmark.icon ? `<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">${SHOW.landmark.icon}</svg>` : ''}</i>` }) })
+              html: `<svg viewBox="0 0 52 68" width="52" height="68" aria-hidden="true"><defs><linearGradient id="mmlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9D7A4"/><stop offset=".45" stop-color="#B39F74"/><stop offset=".8" stop-color="#7A5938"/><stop offset="1" stop-color="#7A5938" stop-opacity=".3"/></linearGradient></defs><path d="M26 67S3 40 3 25.5C3 12.5 13.3 2 26 2s23 10.5 23 23.5C49 40 26 67 26 67z" fill="url(#mmlg)" stroke="#fff" stroke-width="1.5"/></svg>${PHOTO[p[2]] ? `<i class="mm-lm__img has-photo" style="background-image:url('assets/img/landmarks/${lmSlug(p[2])}.jpg')"></i>` : `<i class="mm-lm__img"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">${SHOW.landmark.icon}</svg></i>`}` }) })
               .bindTooltip(`<b>${esc(p[2])}</b><small>Landmark</small>`, { className: 'mm-poitip', direction: 'top', opacity: 1, pane: 'mmTip' })
               .on('click', (e) => L.DomEvent.stopPropagation(e))
               .addTo(g);
-            wikiPhoto(p[2]).then((u) => { const el = m.getElement && m.getElement(); const i = el && el.querySelector('.mm-lm__img'); if (u && i) { i.style.backgroundImage = `url("${u}")`; i.classList.add('has-photo'); i.innerHTML = ''; } });
+            // the photo is part of the pin itself (18 Dec 2026): it was added after the pin was drawn, so turning
+            // Landmarks off and on again, or the 3D view, redrew the pins with the star instead of the photo
           });
           placeLayers[k] = g; if (!map.hasLayer(g)) g.addTo(map); return;
         }

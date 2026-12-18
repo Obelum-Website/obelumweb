@@ -131,3 +131,17 @@
 .mdapp.is-data .mm-bar { margin-left: 0; }
 .mdapp.is-data [data-mm-metric-name] { display: none; }   /* shorter Metrics button so Show fits in the quarter too */
 @media (max-width: 52rem) { .mdrawer .mkt__tab { padding: .8rem .8rem; letter-spacing: .1em; } }
+
+/* ------------------------------------------------------------ both side menus 85% opaque, the map softly behind (18 Dec 2026) */
+.mdrawer { background: rgba(247, 245, 241, .85); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.mdrawer .mkt__tabs { background: rgba(247, 245, 241, .85); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+/* The area ranking now floats over the map's right edge (so the map shows through it); the map's right-hand
+   controls move clear of it */
+@media (min-width: 900.02px) {
+  .mdapp .mm-body { position: relative; }
+  .mdapp .mm-list { position: absolute; top: 0; right: 0; bottom: 0; width: 21rem; background: rgba(247, 245, 241, .85); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .mdapp .mm-stage .leaflet-right, .mdapp .mm-linekey { right: 21rem; }
+  .mdapp .mm-linekey { margin-right: .8rem; }
+  .mdapp .mm-stage .maplibregl-ctrl-bottom-right { right: 21rem; }
+}
+@media (max-width: 900px) { .mdapp .mm-list { background: rgba(247, 245, 241, .85); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); } }

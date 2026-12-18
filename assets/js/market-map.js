@@ -32,6 +32,7 @@
     yld: 'Gross rental yield: median yearly Ejari rent per square foot divided by the median sale price per square foot.',
     mk: 'Market supply as of today: completed projects in each area, from the projects we track (developers and the Dubai Land Department project register). Counted in projects, not units.',
     up: 'Upcoming supply as of today: off-plan projects (launched or under construction) in each area, from the projects we track. Counted in projects, not units.',
+    sup: 'Supply figures count the projects we track in each area today (developers and the Dubai Land Department project register). Property type and period do not apply to them.',
   };
   const isSup = () => !!METRICS[st.metric].supply;
   const TYPES = [['all', 'All'], ['apt', 'Apartments'], ['villa', 'Villas']];
@@ -66,13 +67,22 @@
     if (isSup()) { const x = supply.get(name); return x ? { n: 0, mk: x.mk, up: x.up } : null; }
     return sales(name);
   }
-  function sales(name) {
+  // Every figure we have is shown (18 Dec 2026): when the chosen period has too few sales for an area (or none), its
+  // figure comes from the next longer period (3M -> 6M -> 1Y) and is marked; failing that, the period with any sale.
+  const LONGER = { '3m': ['3m', '6m', '1y'], '6m': ['6m', '1y'], '1y': ['1y'] };
+  function sales(name, exact) {
     const a = data && data.areas[name]; if (!a || !a.t || !a.t[st.type]) return null;
-    const t = a.t[st.type], m = t.m && t.m[st.win]; if (!m) return null;
-    return { n: m.n || 0, psf: m.psf, chg: m.chg, yld: m.yld, off: m.off, vol: m.vol || 0, hist: t.hist, rent: t.rent_psf, recent: a.recent || [] };
+    const t = a.t[st.type], ms = t.m || {};
+    const mk = (m, w) => ({ n: m.n || 0, psf: m.psf, chg: m.chg, yld: m.yld, off: m.off, vol: m.vol || 0, hist: t.hist, rent: t.rent_psf, recent: a.recent || [], win: w, fb: w !== st.win });
+    if (exact) return ms[st.win] ? mk(ms[st.win], st.win) : null;
+    const has = (m) => m && (st.metric === 'n' || isSup() || m[st.metric] != null);
+    for (const w of LONGER[st.win]) if (has(ms[w]) && (ms[w].n || 0) >= MIN_SALES) return mk(ms[w], w);
+    for (const w of LONGER[st.win]) if (has(ms[w]) && (ms[w].n || 0) > 0) return mk(ms[w], w);
+    return ms[st.win] ? mk(ms[st.win], st.win) : null;
   }
   const value = (f) => (f ? (st.metric === 'n' ? f.n : f[st.metric]) : null);
-  const usable = (f) => (isSup() ? !!(f && value(f) > 0) : f && f.n >= MIN_SALES && value(f) != null);
+  const usable = (f) => (isSup() ? !!(f && value(f) > 0) : f && f.n > 0 && value(f) != null);
+  const flagged = (f) => !isSup() && f && (f.fb || f.n < MIN_SALES);   // figure from a longer period, or from very few sales
   window.addEventListener('unhandledrejection', (e) => console.error('market-map', e.reason));
 
   function buildScale() {
@@ -246,7 +256,7 @@
     else {
       gl.addSource('areas', { type: 'geojson', data: data3 });
       gl.addLayer({ id: 'areas-x', type: 'fill-extrusion', source: 'areas', filter: ['==', ['get', 'o'], 1], paint: { 'fill-extrusion-color': ['get', 'c'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': 0.88 } });
-      gl.addLayer({ id: 'areas-l', type: 'line', source: 'areas', paint: { 'line-color': ['case', ['==', ['get', 'sel'], 1], '#B39F74', 'rgba(247,245,241,0.7)'], 'line-width': ['case', ['==', ['get', 'sel'], 1], 3, 0.8] } });
+      gl.addLayer({ id: 'areas-l', type: 'line', source: 'areas', paint: { 'line-color': ['case', ['==', ['get', 'sel'], 1], '#B39F74', 'rgba(247,245,241,0.4)'], 'line-width': ['case', ['==', ['get', 'sel'], 1], 3, 0.8] } });
     }
     if (!glWired) {
       glWired = true;
@@ -271,8 +281,8 @@
       const f = figures(name); if (!usable(f)) return;
       const c = centre(l), b = l.getBounds();
       const wM = Math.max(1, (b.getEast() - b.getWest()) * 111320 * Math.cos((c.lat * Math.PI) / 180)), hM = Math.max(1, (b.getNorth() - b.getSouth()) * 111320);
-      const el = document.createElement('div'); el.className = 'mm-lbl mm-lbl--3d';
-      el.innerHTML = `<div class="mm-lbl__in"><b>${esc(M.list(value(f)))}</b><span>${esc(name)}</span></div>`;
+      const el = document.createElement('div'); el.className = 'mm-lbl mm-lbl--3d' + (flagged(f) ? ' mm-lbl--fb' : '');
+      el.innerHTML = `<div class="mm-lbl__in"><b>${esc(M.list(value(f)))}${flagged(f) ? '*' : ''}</b><span>${esc(name)}</span></div>`;
       items.push({ name, lng: c.lng, lat: c.lat, size: Math.min(wM, hM), h: view.fill ? 60 + scale.at(value(f)) * 1600 : 0, el });
     });
     items.sort((a, b) => b.size - a.size);
@@ -293,7 +303,7 @@
       const ppm = Math.hypot(q.x - p.x, q.y - p.y) / 100;            // pixels per metre at this spot
       const px = p.x, py = p.y - x.h * ppm * Math.sin(pitch);
       const big = z >= 11 && x.size * ppm >= 70;
-      let show = ppm > 0 && x.size * ppm >= 30 && px > -40 && px < W + 40 && py > -20 && py < H + 20;
+      let show = ppm > 0 && x.size * ppm >= 18 && px > -40 && px < W + 40 && py > -20 && py < H + 20;
       if (show) {
         const bw = big ? 110 : 52, bh = big ? 36 : 20, box = [px - bw / 2, py - bh / 2, px + bw / 2, py + bh / 2];
         if (placed.some((o) => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) show = false; else placed.push(box);
@@ -349,9 +359,9 @@
       const f = figures(name); if (!usable(f)) return;
       const b = l.getBounds(), a = map.latLngToContainerPoint(b.getNorthEast()), c = map.latLngToContainerPoint(b.getSouthWest());
       const px = Math.min(Math.abs(a.x - c.x), Math.abs(a.y - c.y));
-      if (px < 26) return;                                            // too small to hold even the figure at this zoom
+      if (px < 16) return;                                            // too small to hold even the figure at this zoom
       const at = centre(l), p = map.latLngToContainerPoint(at), txt = M.list(value(f));
-      items.push({ name, at, p, px, txt, nm: z >= 12 && px >= 70 });
+      items.push({ name, at, p, px, txt: txt + (flagged(f) ? '*' : ''), nm: z >= 12 && px >= 70, fl: flagged(f) });
     });
     // Every area that has a figure gets one (18 Dec 2026). Bigger areas first; one that would overlap a label
     // already placed is left out, and comes back when zooming in.
@@ -365,7 +375,7 @@
       // Centred on the shape's middle (as the area names on the projects Map page): a zero-size icon at the centroid,
       // the text box moved back by half its size (Leaflet's own transform would undo a CSS one on the icon itself)
       L.marker(x.at, { pane: 'mmLabels', interactive: false, keyboard: false,
-        icon: L.divIcon({ className: 'mm-lbl' + (x.px < 60 ? ' mm-lbl--sm' : ''), html: `<div class="mm-lbl__in"><b>${esc(x.txt)}</b>${x.nm ? `<span>${esc(x.name)}</span>` : ''}</div>`, iconSize: [0, 0], iconAnchor: [0, 0] }) }).addTo(labelLayer);
+        icon: L.divIcon({ className: 'mm-lbl' + (x.px < 60 ? ' mm-lbl--sm' : '') + (x.fl ? ' mm-lbl--fb' : ''), html: `<div class="mm-lbl__in"><b>${esc(x.txt)}</b>${x.nm ? `<span>${esc(x.name)}</span>` : ''}</div>`, iconSize: [0, 0], iconAnchor: [0, 0] }) }).addTo(labelLayer);
     });
   }
   // Middle of an area: the centroid of its shape (as Leaflet places a polygon's tooltip), else the middle of its box
@@ -379,7 +389,8 @@
     tip.innerHTML = `<strong>${esc(name)}</strong>` + (usable(f)
       ? `<b>${esc(M.fmt(value(f)))}</b><small>${esc(M.label)} · ${isSup() ? 'as of today' : `${esc(TYPES.find((t) => t[0] === st.type)[1].toLowerCase().replace('all', 'all homes'))} · ${esc(WIN_LONG[st.win])}`}</small>`
       : `<small>${isSup() ? 'No projects we track here' : 'Not enough sales to show this figure'}</small>`)
-      + (usable(f) && !isSup() && f.n < FEW_SALES ? `<small class="mm-tip__few">Only ${f.n} sales: the figure can swing</small>` : '')
+      + (usable(f) && !isSup() && f.fb ? `<small class="mm-tip__few">No or too few sales in the ${esc(WIN_LONG[st.win])}: figure from the ${esc(WIN_LONG[f.win])}</small>` : '')
+      + (usable(f) && !isSup() && f.n < FEW_SALES ? `<small class="mm-tip__few">Only ${f.n} ${f.n === 1 ? 'sale' : 'sales'}: the figure can swing</small>` : '')
       + more(name) + '<span>Click for details</span>';
     tip.hidden = false;
     const x = e.originalEvent.clientX, y = e.originalEvent.clientY;
@@ -442,8 +453,8 @@
     rows.sort((a, b) => b[1] - a[1]);
     $('[data-mm-list-title]').textContent = `${rows.length} areas by ${M.label.toLowerCase()}`;
     const max = rows.length ? Math.max(...rows.map((r) => Math.abs(r[1]))) : 1;
-    box.innerHTML = rows.length ? rows.map(([name, v], i) => `<li><button type="button" data-mm-area="${esc(name)}" aria-current="${st.open === name}">
-        <em>${i + 1}</em><span><b>${esc(name)}</b><small>${esc(subline(name))}</small><i style="width:${Math.max(4, Math.round((100 * Math.abs(v)) / max))}%;background:${colour(v)}"></i></span><strong>${esc(M.list(v))}</strong></button></li>`).join('')
+    box.innerHTML = rows.length ? rows.map(([name, v, f], i) => `<li><button type="button" data-mm-area="${esc(name)}" aria-current="${st.open === name}">
+        <em>${i + 1}</em><span><b>${esc(name)}${flagged(f) ? '<sup title="From a longer period or very few sales">*</sup>' : ''}</b><small>${esc(subline(name))}</small><i style="width:${Math.max(4, Math.round((100 * Math.abs(v)) / max))}%;background:${colour(v)}"></i></span><strong>${esc(M.list(v))}</strong></button></li>`).join('')
       : `<li class="mm-list__empty">${st.q ? 'No area matches your search.' : isSup() ? 'The project list is loading…' : st.metric === 'chg' && st.win === '1y' ? '1-year price change needs a year of history before it can be shown. Try 6M or 3M.' : 'No figures for this choice yet.'}</li>`;
   }
 
@@ -462,7 +473,8 @@
     lg.innerHTML = `<strong>${esc(M.label)}${M.unit ? ` <em>${M.unit}</em>` : ''}</strong>
       <i style="background:linear-gradient(90deg,${stops})"></i>
       <span><b>${esc(M.legend(s.lo))}</b><b>${esc(M.legend(s.hi))}</b></span>
-      <small>${esc(TYPES.find((t) => t[0] === st.type)[1].replace('All', 'All homes'))} · ${esc(WIN_LONG[st.win])}${upd ? ' · updated ' + upd.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : ''}</small>`;
+      <small>${esc(TYPES.find((t) => t[0] === st.type)[1].replace('All', 'All homes'))} · ${esc(WIN_LONG[st.win])}${upd ? ' · updated ' + upd.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : ''}</small>
+      <small class="mm-legend__fb">* from a longer period or under ${MIN_SALES} sales</small>`;
   }
 
   /* ----------------------------------------------------------------- panel */
@@ -485,16 +497,17 @@
   }
   function renderPanel() {
     const d = $('[data-mm-panel]'), name = st.open, f = sales(name), sp = supply.get(name);
+    const pw = f && f.fb ? f.win : st.win;   // the period the panel's figures are from
     const kpi = (lbl, v, sub, cls) => `<div class="mm-kpi ${cls || ''}"><small>${lbl}</small><b>${v}</b>${sub ? `<em>${sub}</em>` : ''}</div>`;
     let body;
     if (!data) body = '<p class="mm-note">Sales figures are being prepared.</p>';
     else if (!f || !f.n) body = `<p class="mm-note">No ${st.type === 'all' ? '' : TYPES.find((t) => t[0] === st.type)[1].toLowerCase() + ' '}sales registered here in the ${WIN_LONG[st.win]}.</p>`;
     else {
       const recent = (f.recent || []).slice(0, 8);
-      body = `${f.n < FEW_SALES ? '<p class="mm-note">Few sales in this period, so these figures can swing.</p>' : ''}
+      body = `${f.fb ? `<p class="mm-note">No or too few sales in the ${WIN_LONG[st.win]}: these figures are from the ${WIN_LONG[f.win]}.</p>` : ''}${f.n < FEW_SALES ? '<p class="mm-note">Few sales in this period, so these figures can swing.</p>' : ''}
         <div class="mm-kpis">
           ${kpi('Price / sqft', f.psf ? 'AED ' + Math.round(f.psf).toLocaleString() : '–', 'median')}
-          ${kpi('Capital appreciation', f.chg != null ? METRICS.chg.fmt(f.chg) : '–', f.chg != null ? 'vs ' + WIN_PREV[st.win] : st.win === '1y' ? 'needs a year of history' : 'not enough sales', f.chg > 0 ? 'is-up' : f.chg < 0 ? 'is-down' : '')}
+          ${kpi('Capital appreciation', f.chg != null ? METRICS.chg.fmt(f.chg) : '–', f.chg != null ? 'vs ' + WIN_PREV[pw] : st.win === '1y' ? 'needs a year of history' : 'not enough sales', f.chg > 0 ? 'is-up' : f.chg < 0 ? 'is-down' : '')}
           ${kpi('Sales', f.n.toLocaleString(), 'AED ' + aed(f.vol))}
           ${kpi('Gross yield', f.yld != null ? METRICS.yld.fmt(f.yld) : '–', f.yld != null ? 'from Ejari rents' : 'not enough rents')}
         </div>
@@ -504,7 +517,7 @@
     }
     const supBlock = sp ? `<h4>Supply as of today</h4><div class="mm-kpis">${kpi('Market supply', sp.mk.toLocaleString(), 'completed projects')}${kpi('Upcoming supply', sp.up.toLocaleString(), 'off-plan projects')}</div>` : '';
     d.innerHTML = `<header><div><small>Dubai area</small><h3>${esc(name)}</h3></div><button type="button" class="mm-x" data-mm-close aria-label="Close">×</button></header>
-      <p class="mm-win">${isSup() ? 'Supply as of today' : `${esc(TYPES.find((t) => t[0] === st.type)[1].replace('All', 'All homes'))} · ${esc(WIN_LONG[st.win])}`}</p>
+      <p class="mm-win">${isSup() ? 'Supply as of today' : `${esc(TYPES.find((t) => t[0] === st.type)[1].replace('All', 'All homes'))} · ${esc(WIN_LONG[pw])}`}</p>
       ${isSup() ? supBlock + body : body + supBlock}
       <a class="mm-cta" href="map?q=${encodeURIComponent(name)}">See projects in ${esc(name)}</a>
       <a class="mm-cta mm-cta--ghost" href="contact?subject=${encodeURIComponent('Market advice: ' + name)}">Talk to an advisor</a>
@@ -548,7 +561,7 @@
   const SHOW = {
     landmark: { kinds: ['landmark'], label: 'Landmark', icon: '<path d="M10 2.8l2.1 4.6 5 .5-3.8 3.4 1.1 4.9L10 13.7l-4.4 2.5 1.1-4.9L2.9 7.9l5-.5z" fill="currentColor"/>' },
     hospital: { kinds: ['hospital'], label: 'Medical', icon: '<path d="M8.2 3.5h3.6v4.7h4.7v3.6h-4.7v4.7H8.2v-4.7H3.5V8.2h4.7z" fill="currentColor"/>' },
-    metro: { kinds: ['metro'], label: 'Metro', icon: '<rect x="5.2" y="3" width="9.6" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.2 9h9.6M7.3 16.8l-1.3 1.3M12.7 16.8l1.3 1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="7.8" cy="11.6" r=".9" fill="currentColor"/><circle cx="12.2" cy="11.6" r=".9" fill="currentColor"/>' },
+    metro: { kinds: ['metro', 'tram'], label: 'Metro', icon: '<rect x="5.2" y="3" width="9.6" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.2 9h9.6M7.3 16.8l-1.3 1.3M12.7 16.8l1.3 1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="7.8" cy="11.6" r=".9" fill="currentColor"/><circle cx="12.2" cy="11.6" r=".9" fill="currentColor"/>' },
     school: { kinds: ['school'], label: 'School', icon: '<path d="M1.8 8L10 4l8.2 4L10 12z" fill="currentColor"/><path d="M5.2 9.8v3.6c0 1.3 2.2 2.4 4.8 2.4s4.8-1.1 4.8-2.4V9.8M17.4 8.4v4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' },
   };
   // Dubai Metro lines by station order (names as in data/places.json). Blue Line is under construction.
@@ -559,7 +572,13 @@
     ['Blue Line (under construction)', 'blue', ['Creek', 'Dubai Festival City', 'Emaar Properties', 'Auto Market', 'International City 1', 'International City 2', 'Dubai Silicon Oasis', 'Academic City']],
     ['Blue Line (under construction)', 'blue', ['Centrepoint', 'City Centre Mirdif', "Al Warqa'a", 'Dragon Mart', 'International City 1']],
   ];
-  const LINE_STYLE = { red: { color: '#B39F74' }, green: { color: '#7A5938' }, blue: { color: '#D7D0C7', dashArray: '6 7' } };
+  // Line colours as on the RTA map (18 Dec 2026): Red, Green, Blue (under construction, dashed), tram stops orange
+  const LINE_COL = { red: '#D7332B', green: '#4DAA48', blue: '#3D5BE0', tram: '#EE8A1E' };
+  const LINE_STYLE = { red: { color: LINE_COL.red }, green: { color: LINE_COL.green }, blue: { color: LINE_COL.blue, dashArray: '8 7' } };
+  const PIN_COL = { hospital: '#D7332B', school: '#5B2A86', landmark: '#B39F74' };
+  // A map pin in a colour with a white icon inside (Medical: red with a cross; Schools: purple; Metro: the line's colour)
+  const pin = (col, icon) => L.divIcon({ className: 'mm-pin', iconSize: [26, 34], iconAnchor: [13, 33], tooltipAnchor: [0, -30],
+    html: `<svg viewBox="0 0 26 34" width="26" height="34" aria-hidden="true"><path d="M13 33s-11-11.2-11-19.4C2 7.2 7 2 13 2s11 5.2 11 11.6C24 21.8 13 33 13 33z" fill="${col}" stroke="#fff" stroke-width="1.6"/><g transform="translate(5.5 5.6) scale(.75)" color="#fff">${icon}</g></svg>` });
   const shown = {};
   try { Object.assign(shown, JSON.parse(localStorage.getItem('obelum-market-map-show') || '{}')); } catch (e) { /* */ }
   let placeData = null, placeLoading = false;
@@ -576,6 +595,15 @@
       return;
     }
     if (!map.getPane('mmPoi')) map.createPane('mmPoi').style.zIndex = 470;
+    // Metro lines key, like the RTA map, while metros are shown
+    let key = $('.mm-linekey');
+    if (shown.metro && !key) {
+      key = document.createElement('div'); key.className = 'mm-linekey';
+      key.innerHTML = '<strong>Metro lines</strong>' + [['red', 'Red Line'], ['green', 'Green Line'], ['tram', 'Tram'], ['blue', 'Blue Line <em>under construction</em>']]
+        .map(([c, t]) => `<span><i style="background:${LINE_COL[c]}"></i>${t}</span>`).join('');
+      $('.mm-stage').appendChild(key);
+    }
+    if (key) key.hidden = !shown.metro;
     const inDubai = (p) => p[0] > 54.85 && p[0] < 55.65 && p[1] > 24.75 && p[1] < 25.45;
     Object.keys(SHOW).forEach((k) => {
       if (!shown[k]) { if (placeLayers[k]) { map.removeLayer(placeLayers[k]); } return; }
@@ -589,10 +617,16 @@
             L.polyline(pts, { weight: 4, opacity: 0.95, interactive: false, lineCap: 'round', lineJoin: 'round', ...LINE_STYLE[c] }).addTo(g);
           });
         }
+        const lineOf = {};   // station -> its line colour (the first line it is on)
+        LINES.forEach(([, c, stops]) => stops.forEach((x) => { if (!lineOf[x]) lineOf[x] = c; }));
+        const ICON = { metro: SHOW.metro.icon, tram: SHOW.metro.icon,
+          hospital: '<path d="M8 3h4v5h5v4h-5v5H8v-5H3V8h5z" fill="currentColor"/>',
+          school: SHOW.school.icon, landmark: SHOW.landmark.icon };
         S.kinds.forEach((kind) => (placeData[kind] || []).filter(inDubai).forEach((p) => {
-          L.marker([p[1], p[0]], { pane: 'mmPoi', keyboard: false, riseOnHover: true,
-            icon: L.divIcon({ className: `mm-poi mm-poi--${k}`, html: `<svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true">${S.icon}</svg>`, iconSize: [24, 24], iconAnchor: [12, 12] }) })
-            .bindTooltip(`<b>${esc(p[2])}</b><small>${S.label}</small>`, { className: 'mm-poitip', direction: 'top', offset: [0, -12] })
+          const col = kind === 'tram' ? LINE_COL.tram : kind === 'metro' ? LINE_COL[lineOf[p[2]]] || '#2D302F' : PIN_COL[kind] || '#2D302F';
+          const what = kind === 'tram' ? 'Tram stop' : kind === 'metro' ? ({ red: 'Red Line', green: 'Green Line', blue: 'Blue Line (under construction)' }[lineOf[p[2]]] || 'Metro') : S.label;
+          L.marker([p[1], p[0]], { pane: 'mmPoi', keyboard: false, riseOnHover: true, icon: pin(col, ICON[kind] || S.icon) })
+            .bindTooltip(`<b>${esc(p[2])}</b><small>${esc(what)}</small>`, { className: 'mm-poitip', direction: 'top' })
             .on('click', (e) => L.DomEvent.stopPropagation(e))
             .addTo(g);
         }));
@@ -611,6 +645,14 @@
       const ddb = e.target.closest('[data-mm-dd-btn]');
       if (ddb) { const dd = ddb.closest('[data-mm-dd]'), pop = $('[data-mm-pop]', dd), open = pop.hidden; closeDd(dd); pop.hidden = !open; ddb.setAttribute('aria-expanded', String(open)); return; }
       if (e.target.closest('[data-mm-pop-close]')) { closeDd(); return; }
+      const mi = e.target.closest('[data-mm-minfo]');
+      if (mi) {   // the (i) beside each figure: its meaning opens under the row, without choosing it
+        const k = mi.dataset.mmMinfo, p = $(`[data-mm-mdesc="${k}"]`), open = p.hidden;
+        document.querySelectorAll('[data-mm-mdesc]').forEach((x) => { x.hidden = true; });
+        document.querySelectorAll('[data-mm-minfo]').forEach((x) => x.setAttribute('aria-expanded', 'false'));
+        if (open) { p.textContent = INFO[k] || ''; p.hidden = false; mi.setAttribute('aria-expanded', 'true'); }
+        return;
+      }
       if (!e.target.closest('[data-mm-pop]')) closeDd();
       const b = e.target.closest('[data-mm-metric],[data-mm-type],[data-mm-win]');
       if (b) { if (b.disabled) return; if (b.dataset.mmMetric) { st.metric = b.dataset.mmMetric; closeDd(); } if (b.dataset.mmType) st.type = b.dataset.mmType; if (b.dataset.mmWin) st.win = b.dataset.mmWin; refresh(); return; }

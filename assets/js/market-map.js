@@ -100,7 +100,7 @@
     return ms[st.win] ? mk(ms[st.win], st.win) : null;
   }
   const value = (f) => (f ? (st.metric === 'n' ? f.n : f[st.metric]) : null);
-  const usable = (f) => (isSup() ? !!(f && value(f) != null && (METRICS[st.metric].zero || value(f) > 0)) : f && f.n > 0 && value(f) != null);
+  const usable = (f) => (isSup() ? !!(f && value(f) != null && (METRICS[st.metric].zero || value(f) > 0)) : f && f.n >= MIN_SALES && value(f) != null);   // 5+ sales or nothing
   const flagged = (f) => !isSup() && f && (f.fb || f.n < MIN_SALES);   // figure from a longer period, or from very few sales
   window.addEventListener('unhandledrejection', (e) => console.error('market-map', e.reason));
 
@@ -108,13 +108,21 @@
   // earlier year to compare a whole year with. Instead: the median price/sqft of the latest three months against the
   // first three months of the 12 (each side from at least 10 sales, months weighted by their sales).
   function fill12(d) {
-    Object.values((d && d.areas) || {}).forEach((a) => Object.values(a.t || {}).forEach((t) => {
-      const y = t.m && t.m['1y'], h = t.hist || [];
-      if (!y || y.chg != null || h.length < 12) return;
-      const side = (rows) => { const n = rows.reduce((s, r) => s + (r[2] || 0), 0); return n >= 30 ? rows.reduce((s, r) => s + r[1] * (r[2] || 0), 0) / n : null; };
-      const a0 = side(h.slice(0, 3)), a1 = side(h.slice(-3));
-      if (a0 && a1 && Math.abs(a1 / a0 - 1) <= 0.6) { y.chg = Math.round(1000 * (a1 / a0 - 1)) / 10; y.c12 = 1; }
-    }));
+    const side = (rows) => { const n = rows.reduce((t, r) => t + (r[2] || 0), 0); return n >= 30 ? rows.reduce((t, r) => t + r[1] * (r[2] || 0), 0) / n : null; };
+    Object.values((d && d.areas) || {}).forEach((a) => {
+      const T = a.t || {};
+      ['apt', 'villa', 'all'].forEach((k) => {
+        const t = T[k], y = t && t.m && t.m['1y'], h = (t && t.hist) || [];
+        if (!y || y.chg != null || h.length < 12) return;
+        if (k === 'all') {   // All homes: apartments and villas each on their own, weighted by sales (a shift in what sold is not a price change)
+          const parts = ['apt', 'villa'].map((x) => T[x] && T[x].m && T[x].m['1y']).filter((m) => m && m.chg != null && m.n);
+          if (parts.length) { y.chg = Math.round(10 * parts.reduce((s2, m) => s2 + m.chg * m.n, 0) / parts.reduce((s2, m) => s2 + m.n, 0)) / 10; y.c12 = 1; }
+          return;
+        }
+        const a0 = side(h.slice(0, 3)), a1 = side(h.slice(-3));
+        if (a0 && a1 && Math.abs(a1 / a0 - 1) <= 0.6) { y.chg = Math.round(1000 * (a1 / a0 - 1)) / 10; y.c12 = 1; }
+      });
+    });
   }
   function buildScale() {
     const vals = [];
@@ -603,7 +611,7 @@
       <i style="background:linear-gradient(90deg,${stops})"></i>
       <span><b>${esc(M.legend(s.lo))}</b><b>${esc(M.legend(s.hi))}</b></span>
       <small>${esc(TYPES.find((t) => t[0] === st.type)[1].replace('All', 'All homes'))} · ${esc(WIN_LONG[winOf()])}${upd ? ' · updated ' + upd.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : ''}</small>
-      <small class="mm-legend__fb">* from a longer period or under ${MIN_SALES} sales</small>`;
+      <small class="mm-legend__fb">* from a longer period (too few sales in the one chosen)</small>`;
   }
 
   /* ----------------------------------------------------------------- panel */

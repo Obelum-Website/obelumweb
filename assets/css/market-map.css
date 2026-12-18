@@ -326,3 +326,13 @@
 .mm-menu__sep { display: flex; align-items: center; justify-content: center; }
 .mm.is-3d .mm-linekey { display: none; }
 .mm-menu .mm-mdesc { color: #2D302F; opacity: 1; font-size: .74rem; text-align: left; letter-spacing: 0; }
+/* Landmarks: twice the size, a small round photo of the place in the pin (18 Dec 2026) */
+.mm-lm { position: relative; background: none; border: 0; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .35)); }
+.mm-lm svg { display: block; }
+.mm-lm__img { position: absolute; left: 7px; top: 6.5px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 2px solid #fff; background: #2D302F center / cover no-repeat; color: #F7F5F1; }
+.mm-lm__img.has-photo { background-color: #D7D0C7; }
+/* (i) in Metrics: a compact window on hover */
+.mm-itip { position: fixed; z-index: 3000; width: 15rem; padding: .65rem .8rem; border-radius: 10px; background: #2D302F; color: #F7F5F1; box-shadow: 0 12px 30px rgba(0, 0, 0, .35); pointer-events: none; font-family: var(--sans, "Montserrat", sans-serif); }
+.mm-itip[hidden] { display: none; }
+.mm-itip strong { display: block; margin-bottom: .25rem; font: 400 .95rem/1.2 var(--serif, "Gilda Display", serif); color: #B39F74; }
+.mm-itip p { margin: 0; font-size: .74rem; line-height: 1.5; }

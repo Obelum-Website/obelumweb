@@ -141,7 +141,7 @@
     };
     setBase();
     map.createPane('mmLabels'); map.getPane('mmLabels').style.zIndex = 450; map.getPane('mmLabels').style.pointerEvents = 'none';
-    map.on('zoomend', labels);
+    map.on('moveend', labels);   // labels are drawn for the part of the map in view
     map.on('rotate', labels);
     map.on('click', () => closePanel());
     tools(canRotate);
@@ -279,11 +279,11 @@
     const M = METRICS[st.metric], items = [];
     if (scale) layers.forEach((l, name) => {
       const f = figures(name); if (!usable(f)) return;
-      const c = centre(l), b = l.getBounds();
-      const wM = Math.max(1, (b.getEast() - b.getWest()) * 111320 * Math.cos((c.lat * Math.PI) / 180)), hM = Math.max(1, (b.getNorth() - b.getSouth()) * 111320);
-      const el = document.createElement('div'); el.className = 'mm-lbl mm-lbl--3d' + (flagged(f) ? ' mm-lbl--fb' : '');
-      el.innerHTML = `<div class="mm-lbl__in"><b>${esc(M.list(value(f)))}${flagged(f) ? '*' : ''}</b><span>${esc(name)}</span></div>`;
-      items.push({ name, lng: c.lng, lat: c.lat, size: Math.min(wM, hM), h: view.fill ? 60 + scale.at(value(f)) * 1600 : 0, el });
+      (spots.get(name) || [{ ...centre(l), r: 50 }]).forEach((sp) => {   // every piece of the area
+        const el = document.createElement('div'); el.className = 'mm-lbl mm-lbl--3d' + (flagged(f) ? ' mm-lbl--fb' : '');
+        el.innerHTML = `<div class="mm-lbl__in"><b>${esc(M.list(value(f)))}${flagged(f) ? '*' : ''}</b><span>${esc(name)}</span></div>`;
+        items.push({ name, lng: sp.lng, lat: sp.lat, size: 2 * sp.r, h: view.fill ? 60 + scale.at(value(f)) * 1600 : 0, el });
+      });
     });
     items.sort((a, b) => b.size - a.size);
     lbl3.replaceChildren(...items.map((x) => x.el));
@@ -302,8 +302,8 @@
       const k = 100 / 111320, q = gl.project([x.lng + (k * Math.sin(side)) / Math.cos((x.lat * Math.PI) / 180), x.lat + k * Math.cos(side)]);
       const ppm = Math.hypot(q.x - p.x, q.y - p.y) / 100;            // pixels per metre at this spot
       const px = p.x, py = p.y - x.h * ppm * Math.sin(pitch);
-      const big = z >= 11 && x.size * ppm >= 70;
-      let show = ppm > 0 && x.size * ppm >= 18 && px > -40 && px < W + 40 && py > -20 && py < H + 20;
+      const big = z >= 11 && x.size * ppm >= 60;
+      let show = ppm > 0 && x.size * ppm >= 10 && px > -40 && px < W + 40 && py > -20 && py < H + 20;
       if (show) {
         const bw = big ? 110 : 52, bh = big ? 36 : 20, box = [px - bw / 2, py - bh / 2, px + bw / 2, py + bh / 2];
         if (placed.some((o) => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) show = false; else placed.push(box);
@@ -336,6 +336,7 @@
     }).catch(() => {}).finally(() => b.classList.remove('is-busy'));
   }
   function draw() {
+    if (!spots.size) buildSpots();
     if (layer) map.removeLayer(layer);
     layers.clear();
     layer = L.geoJSON(shapes, {
@@ -350,32 +351,85 @@
     if (placeLayers && placeLayers.metro && map.hasLayer(placeLayers.metro)) placeLayers.metro.eachLayer((l) => l.bringToFront());
     labels();
   }
+  /* --------------------------------------------- where an area's figure sits (18 Dec 2026, afternoon)
+     The point deepest inside the shape (pole of inaccessibility, the "polylabel" method), not its centroid: the
+     centroid of a shape that curls round others (Al Barsha South around JVC) falls in a neighbour, put the label in
+     the wrong area and pushed the neighbour's own label off. Worked out once per shape, in lon x cos(lat) / lat. */
+  const spots = new Map();   // area name -> { lat, lng, r } (r: metres from the spot to the shape's nearest edge)
+  function ringDist(x, y, rings) {   // signed distance to the nearest edge, positive inside
+    let inside = false, min = Infinity;
+    for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+      const [ax, ay] = r[i], [bx, by] = r[j];
+      if ((ay > y) !== (by > y) && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) inside = !inside;
+      let dx = bx - ax, dy = by - ay, t = 0;
+      if (dx || dy) t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)));
+      const ex = ax + t * dx - x, ey = ay + t * dy - y; min = Math.min(min, ex * ex + ey * ey);
+    }
+    return (inside ? 1 : -1) * Math.sqrt(min);
+  }
+  function polylabel(rings) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const [x, y] of rings[0]) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+    const size = Math.min(x1 - x0, y1 - y0); if (!(size > 0)) return [x0, y0, 0];
+    const cell = (x, y, h) => { const d = ringDist(x, y, rings); return { x, y, h, d, max: d + h * Math.SQRT2 }; };
+    const q = [], push = (c) => { let lo = 0, hi = q.length; while (lo < hi) { const m = (lo + hi) >> 1; if (q[m].max < c.max) lo = m + 1; else hi = m; } q.splice(lo, 0, c); };
+    let h = size / 2;
+    for (let x = x0; x < x1; x += size) for (let y = y0; y < y1; y += size) push(cell(x + h, y + h, h));
+    let best = cell((x0 + x1) / 2, (y0 + y1) / 2, 0);
+    const prec = size / 200;
+    for (let n = 0; q.length && n < 4000; n++) {
+      const c = q.pop();
+      if (c.d > best.d) best = c;
+      if (c.max - best.d <= prec) continue;
+      h = c.h / 2; push(cell(c.x - h, c.y - h, h)); push(cell(c.x + h, c.y - h, h)); push(cell(c.x - h, c.y + h, h)); push(cell(c.x + h, c.y + h, h));
+    }
+    return [best.x, best.y, Math.max(0, best.d)];
+  }
+  function buildSpots() {
+    spots.clear();
+    shapes.features.forEach((f) => {
+      const g = f.geometry, polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+      // one spot per separate piece of the area (33 areas have several: Al Quoz Industrial has 4), biggest first
+      const parts = polys.map((pp) => {
+        const k = Math.cos((pp[0][0][1] * Math.PI) / 180), rings = pp.map((r) => r.map(([lo, la]) => [lo * k, la]));
+        const [x, y, d] = polylabel(rings);
+        return { lat: y, lng: x / k, r: d * 111320 };
+      }).sort((a, b) => b.r - a.r);
+      if (parts.length) spots.set(f.properties.n, parts);
+    });
+  }
+
   let labelLayer;
   function labels() {
     if (labelLayer) map.removeLayer(labelLayer);
     labelLayer = L.layerGroup().addTo(map);
-    const z = map.getZoom(), M = METRICS[st.metric], items = [];
+    const z = map.getZoom(), M = METRICS[st.metric], items = [], view = map.getBounds().pad(0.1);
     layers.forEach((l, name) => {
       const f = figures(name); if (!usable(f)) return;
-      const b = l.getBounds(), a = map.latLngToContainerPoint(b.getNorthEast()), c = map.latLngToContainerPoint(b.getSouthWest());
-      const px = Math.min(Math.abs(a.x - c.x), Math.abs(a.y - c.y));
-      if (px < 16) return;                                            // too small to hold even the figure at this zoom
-      const at = centre(l), p = map.latLngToContainerPoint(at), txt = M.list(value(f));
-      items.push({ name, at, p, px, txt: txt + (flagged(f) ? '*' : ''), nm: z >= 12 && px >= 70, fl: flagged(f) });
+      (spots.get(name) || []).forEach((sp, i) => {   // every piece of the area; the extra pieces only when roomy enough
+        const at = L.latLng(sp.lat, sp.lng); if (!view.contains(at)) return;
+        const mpp = (156543.03 * Math.cos((sp.lat * Math.PI) / 180)) / Math.pow(2, z);
+        const room = (2 * sp.r) / mpp;                                 // width of the piece's widest open space, in pixels
+        if (room < (i ? 36 : 10)) return;                              // a sliver: its figure shows from the next zoom in
+        items.push({ name, at, p: map.latLngToContainerPoint(at), room, txt: M.list(value(f)) + (flagged(f) ? '*' : ''), fl: flagged(f) });
+      });
     });
-    // Every area that has a figure gets one (18 Dec 2026). Bigger areas first; one that would overlap a label
-    // already placed is left out, and comes back when zooming in.
-    items.sort((x, y) => y.px - x.px);
-    const placed = [];
+    // Every area with a figure shows it (18 Dec 2026). Roomiest areas first: with its name when there is room for it,
+    // else the figure alone in small type; only a figure that would sit on another one waits for the next zoom in.
+    items.sort((x, y) => y.room - x.room);
+    const placed = [], hit = (b) => placed.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
     items.forEach((x) => {
-      const w = Math.max(x.txt.length * 8 + 8, x.nm ? Math.min(x.name.length * 6.6 + 8, 170) : 0), h = x.nm ? 32 : 18;
-      const box = [x.p.x - w / 2, x.p.y - h / 2, x.p.x + w / 2, x.p.y + h / 2];
-      if (placed.some((o) => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) return;
+      let nm = z >= 12 && x.room >= 70, sm = x.room < 46;
+      const boxFor = (withName, small) => { const w = Math.max(x.txt.length * (small ? 6.4 : 8) + 6, withName ? Math.min(x.name.length * 6.6 + 8, 170) : 0), h = withName ? 32 : small ? 13 : 17; return [x.p.x - w / 2, x.p.y - h / 2, x.p.x + w / 2, x.p.y + h / 2]; };
+      let box = boxFor(nm, sm);
+      if (hit(box) && nm) { nm = false; box = boxFor(false, sm); }
+      if (hit(box) && !sm) { sm = true; box = boxFor(false, true); }
+      if (hit(box)) return;
       placed.push(box);
-      // Centred on the shape's middle (as the area names on the projects Map page): a zero-size icon at the centroid,
-      // the text box moved back by half its size (Leaflet's own transform would undo a CSS one on the icon itself)
+      // a zero-size icon at the spot, the text box moved back by half its size (Leaflet's own transform would undo a
+      // CSS one on the icon itself)
       L.marker(x.at, { pane: 'mmLabels', interactive: false, keyboard: false,
-        icon: L.divIcon({ className: 'mm-lbl' + (x.px < 60 ? ' mm-lbl--sm' : '') + (x.fl ? ' mm-lbl--fb' : ''), html: `<div class="mm-lbl__in"><b>${esc(x.txt)}</b>${x.nm ? `<span>${esc(x.name)}</span>` : ''}</div>`, iconSize: [0, 0], iconAnchor: [0, 0] }) }).addTo(labelLayer);
+        icon: L.divIcon({ className: 'mm-lbl' + (sm ? ' mm-lbl--sm' : '') + (x.fl ? ' mm-lbl--fb' : ''), html: `<div class="mm-lbl__in"><b>${esc(x.txt)}</b>${nm ? `<span>${esc(x.name)}</span>` : ''}</div>`, iconSize: [0, 0], iconAnchor: [0, 0] }) }).addTo(labelLayer);
     });
   }
   // Middle of an area: the centroid of its shape (as Leaflet places a polygon's tooltip), else the middle of its box
@@ -579,6 +633,25 @@
   // A map pin in a colour with a white icon inside (Medical: red with a cross; Schools: purple; Metro: the line's colour)
   const pin = (col, icon) => L.divIcon({ className: 'mm-pin', iconSize: [26, 34], iconAnchor: [13, 33], tooltipAnchor: [0, -30],
     html: `<svg viewBox="0 0 26 34" width="26" height="34" aria-hidden="true"><path d="M13 33s-11-11.2-11-19.4C2 7.2 7 2 13 2s11 5.2 11 11.6C24 21.8 13 33 13 33z" fill="${col}" stroke="#fff" stroke-width="1.6"/><g transform="translate(5.5 5.6) scale(.75)" color="#fff">${icon}</g></svg>` });
+  // Landmark photos: the main picture of each place's Wikipedia article (fetched by the visitor's browser from
+  // Wikipedia's public page-summary service, kept for a week in this browser). Unknown or failed -> the star icon.
+  const WIKI = { 'Burj Khalifa': 'Burj_Khalifa', 'Dubai Fountain': 'The_Dubai_Fountain', 'Burj Al Arab': 'Burj_Al_Arab', 'Museum of the Future': 'Museum_of_the_Future',
+    'Dubai Frame': 'Dubai_Frame', 'Dubai Opera': 'Dubai_Opera', 'Atlantis The Palm': 'Atlantis,_The_Palm', 'Global Village': 'Global_Village_(Dubai)', 'Ain Dubai': 'Ain_Dubai',
+    'Ski Dubai': 'Ski_Dubai', 'Deira Clocktower': 'Deira_Clocktower', 'Al Fahidi Historical Neighbourhood': 'Al_Fahidi_Historical_Neighbourhood', 'Spice Souk': 'Spice_Souk',
+    'Deira Gold Souk': 'Gold_Souk', 'Dubai Textile Souk': 'Bur_Dubai_Souk', 'Hindu Temple': 'Hindu_Temple,_Dubai', 'Zabeel Palace': 'Zabeel_Palace', 'Dubai Design District': 'Dubai_Design_District',
+    'Ras Al Khor Wildlife Sanctuary': 'Ras_Al_Khor_Wildlife_Sanctuary', 'Dubai Parks and Resorts': 'Dubai_Parks_and_Resorts' };
+  const wikiCache = {};
+  function wikiPhoto(name) {
+    const t = WIKI[name]; if (!t) return Promise.resolve(null);
+    if (wikiCache[t]) return wikiCache[t];
+    try { const c = JSON.parse(localStorage.getItem('obelum-lm-' + t) || 'null'); if (c && Date.now() - c.at < 7 * 864e5) return (wikiCache[t] = Promise.resolve(c.u)); } catch (e) { /* */ }
+    return (wikiCache[t] = fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(t))
+      .then((r) => (r.ok ? r.json() : null)).then((j) => {
+        const u = j && j.thumbnail && j.thumbnail.source ? j.thumbnail.source.replace(/\/\d+px-/, '/160px-') : null;
+        try { localStorage.setItem('obelum-lm-' + t, JSON.stringify({ u, at: Date.now() })); } catch (e) { /* */ }
+        return u;
+      }).catch(() => null));
+  }
   const shown = {};
   try { Object.assign(shown, JSON.parse(localStorage.getItem('obelum-market-map-show') || '{}')); } catch (e) { /* */ }
   let placeData = null, placeLoading = false;
@@ -622,6 +695,17 @@
         const ICON = { metro: SHOW.metro.icon, tram: SHOW.metro.icon,
           hospital: '<path d="M8 3h4v5h5v4h-5v5H8v-5H3V8h5z" fill="currentColor"/>',
           school: SHOW.school.icon, landmark: SHOW.landmark.icon };
+        if (k === 'landmark') {   // landmarks: a pin twice the size with a small photo of the place (18 Dec 2026)
+          (placeData.landmark || []).filter(inDubai).forEach((p) => {
+            const m = L.marker([p[1], p[0]], { pane: 'mmPoi', keyboard: false, riseOnHover: true, icon: L.divIcon({ className: 'mm-lm', iconSize: [52, 68], iconAnchor: [26, 66], tooltipAnchor: [0, -64],
+              html: `<svg viewBox="0 0 52 68" width="52" height="68" aria-hidden="true"><defs><linearGradient id="mmlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B3FD4"/><stop offset=".55" stop-color="#4E5BE0"/><stop offset="1" stop-color="#8FC1F2" stop-opacity=".25"/></linearGradient></defs><path d="M26 67S3 40 3 25.5C3 12.5 13.3 2 26 2s23 10.5 23 23.5C49 40 26 67 26 67z" fill="url(#mmlg)" stroke="#fff" stroke-width="1.5"/></svg><i class="mm-lm__img">${SHOW.landmark.icon ? `<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">${SHOW.landmark.icon}</svg>` : ''}</i>` }) })
+              .bindTooltip(`<b>${esc(p[2])}</b><small>Landmark</small>`, { className: 'mm-poitip', direction: 'top' })
+              .on('click', (e) => L.DomEvent.stopPropagation(e))
+              .addTo(g);
+            wikiPhoto(p[2]).then((u) => { const el = m.getElement && m.getElement(); const i = el && el.querySelector('.mm-lm__img'); if (u && i) { i.style.backgroundImage = `url("${u}")`; i.classList.add('has-photo'); i.innerHTML = ''; } });
+          });
+          placeLayers[k] = g; if (!map.hasLayer(g)) g.addTo(map); return;
+        }
         S.kinds.forEach((kind) => (placeData[kind] || []).filter(inDubai).forEach((p) => {
           const col = kind === 'tram' ? LINE_COL.tram : kind === 'metro' ? LINE_COL[lineOf[p[2]]] || '#2D302F' : PIN_COL[kind] || '#2D302F';
           const what = kind === 'tram' ? 'Tram stop' : kind === 'metro' ? ({ red: 'Red Line', green: 'Green Line', blue: 'Blue Line (under construction)' }[lineOf[p[2]]] || 'Metro') : S.label;
@@ -637,6 +721,25 @@
     });
   }
 
+  /* ------------------------------------- (i) beside each figure: a small window on hover (18 Dec 2026) */
+  let itipEl = null;
+  function itip(btn, show) {
+    if (!itipEl) { itipEl = document.createElement('div'); itipEl.className = 'mm-itip'; itipEl.setAttribute('role', 'tooltip'); document.body.appendChild(itipEl); }
+    if (!show) { itipEl.hidden = true; return; }
+    const k = btn.dataset.mmMinfo, M = METRICS[k];
+    itipEl.dataset.k = k;
+    itipEl.innerHTML = `<strong>${esc(M ? M.label : 'Supply as of today')}</strong><p>${esc(INFO[k] || '')}</p>`;
+    itipEl.hidden = false;
+    const r = btn.getBoundingClientRect(), w = itipEl.offsetWidth, h = itipEl.offsetHeight;
+    let x = r.left - w - 10, y = r.top + r.height / 2 - h / 2;       // to the left of the menu, beside the row
+    if (x < 8) x = Math.min(innerWidth - w - 8, r.right + 10);
+    itipEl.style.left = x + 'px'; itipEl.style.top = Math.max(8, Math.min(innerHeight - h - 8, y)) + 'px';
+  }
+  document.addEventListener('mouseover', (e) => { const b = e.target.closest && e.target.closest('[data-mm-minfo]'); if (b) itip(b, true); });
+  document.addEventListener('mouseout', (e) => { const b = e.target.closest && e.target.closest('[data-mm-minfo]'); if (b && !b.contains(e.relatedTarget)) itip(b, false); });
+  document.addEventListener('focusin', (e) => { const b = e.target.closest && e.target.closest('[data-mm-minfo]'); if (b) itip(b, true); });
+  document.addEventListener('focusout', (e) => { const b = e.target.closest && e.target.closest('[data-mm-minfo]'); if (b) itip(b, false); });
+
   /* ------------------------------------------------------------------ start */
   function wire() {
     // Menus (Metrics, i, Show): one open at a time; a click outside or Escape closes them
@@ -646,13 +749,7 @@
       if (ddb) { const dd = ddb.closest('[data-mm-dd]'), pop = $('[data-mm-pop]', dd), open = pop.hidden; closeDd(dd); pop.hidden = !open; ddb.setAttribute('aria-expanded', String(open)); return; }
       if (e.target.closest('[data-mm-pop-close]')) { closeDd(); return; }
       const mi = e.target.closest('[data-mm-minfo]');
-      if (mi) {   // the (i) beside each figure: its meaning opens under the row, without choosing it
-        const k = mi.dataset.mmMinfo, p = $(`[data-mm-mdesc="${k}"]`), open = p.hidden;
-        document.querySelectorAll('[data-mm-mdesc]').forEach((x) => { x.hidden = true; });
-        document.querySelectorAll('[data-mm-minfo]').forEach((x) => x.setAttribute('aria-expanded', 'false'));
-        if (open) { p.textContent = INFO[k] || ''; p.hidden = false; mi.setAttribute('aria-expanded', 'true'); }
-        return;
-      }
+      if (mi) { itip(mi, !(itipEl && !itipEl.hidden && itipEl.dataset.k === mi.dataset.mmMinfo)); return; }   // tap (touch screens)
       if (!e.target.closest('[data-mm-pop]')) closeDd();
       const b = e.target.closest('[data-mm-metric],[data-mm-type],[data-mm-win]');
       if (b) { if (b.disabled) return; if (b.dataset.mmMetric) { st.metric = b.dataset.mmMetric; closeDd(); } if (b.dataset.mmType) st.type = b.dataset.mmType; if (b.dataset.mmWin) st.win = b.dataset.mmWin; refresh(); return; }

@@ -41,7 +41,8 @@
   // Brand tones: Chalk -> Timberwolf -> Gold -> Raw Umber -> Deep Umber. Price change diverges: falls slate, rises umber.
   const RAMP = ['#F1EBDD', '#E2D3B4', '#CDB585', '#B39F74', '#9C7A4E', '#7A5938', '#4A3522'];
   const DIVERGE = ['#4F6D8A', '#7F97AD', '#B9C6D1', '#EFE9DD', '#D9C08E', '#B3894F', '#7A5938'];
-  const MIN_SALES = 8;
+  const MIN_SALES = 3;   // an area is coloured and labelled from 3 sales (18 Dec 2026; was 8, which left areas with details blank)
+  const FEW_SALES = 8;   // under this, the hover card and the panel say the figure can swing
   const PROJECTS_URL = 'data/projects.json';
   const PLACES_URL = 'data/places.json?v=1';
 
@@ -173,6 +174,7 @@
     t.innerHTML = `<button type="button" class="mm-tool" data-mm-locate aria-label="Show my location" title="My location">${SVG('<circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="7.5"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3"/>')}</button>
       <div class="mm-dd" data-mm-dd><button type="button" class="mm-tool" data-mm-dd-btn aria-expanded="false" aria-label="Map layers" title="Layers">${SVG('<path d="M12 3.5 21 8.5l-9 5-9-5z"/><path d="M5.6 11.1 3 12.5l9 5 9-5-2.6-1.4"/><path d="M5.6 15.1 3 16.5l9 5 9-5-2.6-1.4"/>')}</button>
         <div class="mm-pop mm-pop--layers" data-mm-pop hidden>
+          <div class="mm-pop__head"><strong>Layers</strong></div>
           <div class="mm-seg mm-seg--full" role="radiogroup" aria-label="Map style"><button type="button" data-mm-base="sat">Satellite</button><button type="button" data-mm-base="map">Map</button></div>
           <label class="mm-sw"><span>Show area colours</span><input type="checkbox" data-mm-fill><i aria-hidden="true"></i></label>
         </div></div>
@@ -290,12 +292,14 @@
       const k = 100 / 111320, q = gl.project([x.lng + (k * Math.sin(side)) / Math.cos((x.lat * Math.PI) / 180), x.lat + k * Math.cos(side)]);
       const ppm = Math.hypot(q.x - p.x, q.y - p.y) / 100;            // pixels per metre at this spot
       const px = p.x, py = p.y - x.h * ppm * Math.sin(pitch);
-      let show = ppm > 0 && x.size * ppm >= 70 && px > -40 && px < W + 40 && py > -20 && py < H + 20;
+      const big = z >= 11 && x.size * ppm >= 70;
+      let show = ppm > 0 && x.size * ppm >= 30 && px > -40 && px < W + 40 && py > -20 && py < H + 20;
       if (show) {
-        const bw = (z >= 11 ? 110 : 56), bh = (z >= 11 ? 34 : 18), box = [px - bw / 2, py - bh / 2, px + bw / 2, py + bh / 2];
+        const bw = big ? 110 : 52, bh = big ? 36 : 20, box = [px - bw / 2, py - bh / 2, px + bw / 2, py + bh / 2];
         if (placed.some((o) => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) show = false; else placed.push(box);
       }
       x.el.hidden = !show;
+      if (show) x.el.classList.toggle('is-small', !big);
       if (show) x.el.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px)`;
     }
   }
@@ -340,15 +344,28 @@
   function labels() {
     if (labelLayer) map.removeLayer(labelLayer);
     labelLayer = L.layerGroup().addTo(map);
-    const z = map.getZoom();
+    const z = map.getZoom(), M = METRICS[st.metric], items = [];
     layers.forEach((l, name) => {
       const f = figures(name); if (!usable(f)) return;
-      const b = l.getBounds(), px = map.latLngToContainerPoint(b.getNorthEast()).x - map.latLngToContainerPoint(b.getSouthWest()).x;
-      if (px < (z >= 13 ? 60 : 80)) return;                          // only where the label fits inside the shape
+      const b = l.getBounds(), a = map.latLngToContainerPoint(b.getNorthEast()), c = map.latLngToContainerPoint(b.getSouthWest());
+      const px = Math.min(Math.abs(a.x - c.x), Math.abs(a.y - c.y));
+      if (px < 26) return;                                            // too small to hold even the figure at this zoom
+      const at = centre(l), p = map.latLngToContainerPoint(at), txt = M.list(value(f));
+      items.push({ name, at, p, px, txt, nm: z >= 12 && px >= 70 });
+    });
+    // Every area that has a figure gets one (18 Dec 2026). Bigger areas first; one that would overlap a label
+    // already placed is left out, and comes back when zooming in.
+    items.sort((x, y) => y.px - x.px);
+    const placed = [];
+    items.forEach((x) => {
+      const w = Math.max(x.txt.length * 8 + 8, x.nm ? Math.min(x.name.length * 6.6 + 8, 170) : 0), h = x.nm ? 32 : 18;
+      const box = [x.p.x - w / 2, x.p.y - h / 2, x.p.x + w / 2, x.p.y + h / 2];
+      if (placed.some((o) => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) return;
+      placed.push(box);
       // Centred on the shape's middle (as the area names on the projects Map page): a zero-size icon at the centroid,
       // the text box moved back by half its size (Leaflet's own transform would undo a CSS one on the icon itself)
-      L.marker(centre(l), { pane: 'mmLabels', interactive: false, keyboard: false,
-        icon: L.divIcon({ className: 'mm-lbl', html: `<div class="mm-lbl__in"><b>${esc(METRICS[st.metric].list(value(f)))}</b>${z >= 12 ? `<span>${esc(name)}</span>` : ''}</div>`, iconSize: [0, 0], iconAnchor: [0, 0] }) }).addTo(labelLayer);
+      L.marker(x.at, { pane: 'mmLabels', interactive: false, keyboard: false,
+        icon: L.divIcon({ className: 'mm-lbl' + (x.px < 60 ? ' mm-lbl--sm' : ''), html: `<div class="mm-lbl__in"><b>${esc(x.txt)}</b>${x.nm ? `<span>${esc(x.name)}</span>` : ''}</div>`, iconSize: [0, 0], iconAnchor: [0, 0] }) }).addTo(labelLayer);
     });
   }
   // Middle of an area: the centroid of its shape (as Leaflet places a polygon's tooltip), else the middle of its box
@@ -362,6 +379,7 @@
     tip.innerHTML = `<strong>${esc(name)}</strong>` + (usable(f)
       ? `<b>${esc(M.fmt(value(f)))}</b><small>${esc(M.label)} · ${isSup() ? 'as of today' : `${esc(TYPES.find((t) => t[0] === st.type)[1].toLowerCase().replace('all', 'all homes'))} · ${esc(WIN_LONG[st.win])}`}</small>`
       : `<small>${isSup() ? 'No projects we track here' : 'Not enough sales to show this figure'}</small>`)
+      + (usable(f) && !isSup() && f.n < FEW_SALES ? `<small class="mm-tip__few">Only ${f.n} sales: the figure can swing</small>` : '')
       + more(name) + '<span>Click for details</span>';
     tip.hidden = false;
     const x = e.originalEvent.clientX, y = e.originalEvent.clientY;
@@ -374,7 +392,7 @@
     const out = [], f = sales(name), sp = supply.get(name);
     if (f && f.n) {
       if (st.metric !== 'psf' && f.psf) out.push(['psf', 'Price / sqft', 'AED ' + Math.round(f.psf).toLocaleString()]);
-      if (st.metric !== 'chg' && f.chg != null && f.n >= MIN_SALES) out.push(['chg', 'Capital appreciation', METRICS.chg.fmt(f.chg), f.chg > 0 ? 'up' : f.chg < 0 ? 'down' : '']);
+      if (st.metric !== 'chg' && f.chg != null && f.n >= FEW_SALES) out.push(['chg', 'Capital appreciation', METRICS.chg.fmt(f.chg), f.chg > 0 ? 'up' : f.chg < 0 ? 'down' : '']);
       if (st.metric !== 'n') out.push(['n', 'Sales', `${f.n.toLocaleString()}${f.vol ? ' · AED ' + aed(f.vol) : ''}`]);
       if (st.metric !== 'yld' && f.yld != null) out.push(['yld', 'Gross yield', METRICS.yld.fmt(f.yld)]);
       if (f.rent) out.push(['rent', 'Rent / sqft a year', 'AED ' + Math.round(f.rent).toLocaleString()]);
@@ -412,7 +430,7 @@
     document.querySelectorAll('[data-mm-segs]').forEach((g) => g.classList.toggle('is-off', isSup()));
     document.querySelectorAll('[data-mm-segs] button').forEach((b) => { b.disabled = isSup(); });
     const nm = $('[data-mm-metric-name]'); if (nm) nm.textContent = METRICS[st.metric].label;
-    const info = $('[data-mm-info]'); if (info) info.innerHTML = `<strong>${esc(METRICS[st.metric].label)}</strong><p>${esc(INFO[st.metric])}</p><small>${isSup() ? 'Source: Obelum project data.' : 'Source: Dubai Land Department open data (sales and Ejari rents).'} Figures are indicative and not a valuation.</small>`;
+    const info = $('[data-mm-info]'); if (info) info.innerHTML = `<div class="mm-pop__head"><strong>${esc(METRICS[st.metric].label)}</strong></div><p>${esc(INFO[st.metric])}</p><small>${isSup() ? 'Source: Obelum project data.' : 'Source: Dubai Land Department open data (sales and Ejari rents).'} Figures are indicative and not a valuation.</small>`;
   }
   function refresh() { save(); controls(); buildScale(); restyle(); legend(); list(); if (st.open) renderPanel(); }
 
@@ -473,7 +491,7 @@
     else if (!f || !f.n) body = `<p class="mm-note">No ${st.type === 'all' ? '' : TYPES.find((t) => t[0] === st.type)[1].toLowerCase() + ' '}sales registered here in the ${WIN_LONG[st.win]}.</p>`;
     else {
       const recent = (f.recent || []).slice(0, 8);
-      body = `${f.n < MIN_SALES ? '<p class="mm-note">Few sales in this period, so these figures can swing.</p>' : ''}
+      body = `${f.n < FEW_SALES ? '<p class="mm-note">Few sales in this period, so these figures can swing.</p>' : ''}
         <div class="mm-kpis">
           ${kpi('Price / sqft', f.psf ? 'AED ' + Math.round(f.psf).toLocaleString() : '–', 'median')}
           ${kpi('Capital appreciation', f.chg != null ? METRICS.chg.fmt(f.chg) : '–', f.chg != null ? 'vs ' + WIN_PREV[st.win] : st.win === '1y' ? 'needs a year of history' : 'not enough sales', f.chg > 0 ? 'is-up' : f.chg < 0 ? 'is-down' : '')}
@@ -550,6 +568,8 @@
     try { localStorage.setItem('obelum-market-map-show', JSON.stringify(shown)); } catch (e) { /* */ }
     const on = Object.keys(SHOW).filter((k) => shown[k]);
     const badge = $('[data-mm-show-count]'); if (badge) { badge.textContent = on.length; badge.hidden = !on.length; }
+    const inDubai0 = (p) => p[0] > 54.85 && p[0] < 55.65 && p[1] > 24.75 && p[1] < 25.45;
+    if (placeData) Object.keys(SHOW).forEach((k) => { const el = $(`[data-mm-show-n="${k}"]`); if (el) el.textContent = SHOW[k].kinds.reduce((t, kind) => t + (placeData[kind] || []).filter(inDubai0).length, 0).toLocaleString(); });
     if (!map) return;
     if (on.length && !placeData) {
       if (!placeLoading) { placeLoading = true; fetch(PLACES_URL).then((r) => r.json()).then((d) => { placeData = d; places(); }).catch(() => { placeLoading = false; }); }
@@ -590,6 +610,7 @@
     document.addEventListener('click', (e) => {
       const ddb = e.target.closest('[data-mm-dd-btn]');
       if (ddb) { const dd = ddb.closest('[data-mm-dd]'), pop = $('[data-mm-pop]', dd), open = pop.hidden; closeDd(dd); pop.hidden = !open; ddb.setAttribute('aria-expanded', String(open)); return; }
+      if (e.target.closest('[data-mm-pop-close]')) { closeDd(); return; }
       if (!e.target.closest('[data-mm-pop]')) closeDd();
       const b = e.target.closest('[data-mm-metric],[data-mm-type],[data-mm-win]');
       if (b) { if (b.disabled) return; if (b.dataset.mmMetric) { st.metric = b.dataset.mmMetric; closeDd(); } if (b.dataset.mmType) st.type = b.dataset.mmType; if (b.dataset.mmWin) st.win = b.dataset.mmWin; refresh(); return; }
@@ -603,6 +624,11 @@
       const first = $('[data-mm-area]'); if (first) openPanel(first.dataset.mmArea, true);
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeDd(); closePanel(); } });
+    const clr = $('[data-mm-show-clear]');
+    if (clr) clr.addEventListener('click', () => { Object.keys(shown).forEach((k) => { shown[k] = false; }); document.querySelectorAll('[data-mm-show]').forEach((c) => { c.checked = false; }); places(); });
+    // the counts beside Landmarks / Medicals / Metros / Schools come with the places file: load it when the menu first opens
+    const showBtn = clr && clr.closest('[data-mm-dd]').querySelector('[data-mm-dd-btn]');
+    if (showBtn) showBtn.addEventListener('click', () => { if (!placeData && !placeLoading) { placeLoading = true; fetch(PLACES_URL).then((r) => r.json()).then((d) => { placeData = d; places(); }).catch(() => { placeLoading = false; }); } });
     document.querySelectorAll('[data-mm-show]').forEach((c) => { c.checked = !!shown[c.dataset.mmShow]; c.addEventListener('change', () => { shown[c.dataset.mmShow] = c.checked; places(); }); });
     places();
   }

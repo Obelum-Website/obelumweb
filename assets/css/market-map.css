@@ -54,8 +54,11 @@
 .mm-3dlbls { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
 .mm-lbl--3d { position: absolute; left: 0; top: 0; will-change: transform; }
 .mm-lbl--3d[hidden] { display: none; }
-.mm-lbl--3d .mm-lbl__in { padding: .2rem .45rem; border-radius: 8px; background: rgba(45, 48, 47, .55); text-shadow: none; }
-.mm-3dlbls:not(.is-names) .mm-lbl--3d span { display: none; }
+.mm-lbl--3d .mm-lbl__in, .mm.is-street .mm-lbl--3d .mm-lbl__in { padding: .22rem .5rem; border-radius: 6px; background: rgba(247, 245, 241, .7); color: #2D302F; text-shadow: none; }   /* whitish 70%, black text, no glow (18 Dec 2026) */
+.mm-lbl--3d.is-small span { display: none; }
+.mm-lbl--3d.is-small b { font-size: 11px; }
+.mm-lbl--sm b { font-size: 11px; }
+.mm-tip__few { color: #CDB585 !important; opacity: 1 !important; margin-top: .25rem !important; }
 /* Hover card: the area's other figures (18 Dec 2026) */
 .mm-tip dl { display: grid; gap: .22rem; margin: .5rem 0 0; padding-top: .45rem; border-top: 1px solid rgba(247, 245, 241, .14); }
 .mm-tip dl div { display: flex; justify-content: space-between; gap: .9rem; font-size: .7rem; }
@@ -236,3 +239,60 @@
   .mm-rot { display: none; }
 }
 .mm.is-3d .mm-map .leaflet-control-zoom { display: none; }
+
+/* ============================================================ menus like the projects Map page (18 Dec 2026)
+   Metrics, i, Show and Layers open as the Map page's menus: frosted panel with a gold line on top, a serif title
+   with a short gold rule, Clear as an underlined link, and tick rows with a count (as Districts). */
+.mm-pop { padding: 0; width: 19rem; border-radius: 18px; overflow: hidden;
+  background: rgba(247, 245, 241, .8); -webkit-backdrop-filter: blur(12px) saturate(1.1); backdrop-filter: blur(12px) saturate(1.1);
+  border: 1px solid rgba(179, 159, 116, .45); box-shadow: 0 24px 60px rgba(45, 48, 47, .32), 0 2px 0 #B39F74 inset;
+  animation: mm-pop-in .22s cubic-bezier(.2, .8, .2, 1); }
+@keyframes mm-pop-in { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
+.mm-pop__head { display: flex; align-items: flex-start; justify-content: space-between; gap: .6rem; padding: 1.05rem 1.15rem .55rem; }
+.mm-pop__head strong { display: block; margin: 0; font: 400 1.3rem/1.2 var(--serif, "Gilda Display", serif); letter-spacing: .01em; color: #2D302F; }
+.mm-pop__head strong::after { content: ""; display: block; width: 1.6rem; height: 2px; margin-top: .45rem; background: #B39F74; border-radius: 2px; }
+.mm-pop__x { width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: #8E8B85; font-size: 1.15rem; line-height: 1; cursor: pointer; transition: background .2s, color .2s; }
+.mm-pop__x:hover { background: #2D302F; color: #F7F5F1; }
+.mm-pop__clear { border: 0; background: none; padding: .35rem 0; color: #7A5938; font: 600 .62rem/1 var(--sans, "Montserrat", sans-serif); letter-spacing: .14em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.mm-pop__clear:hover { color: #2D302F; }
+.mm-pop__body { padding: 0 .6rem .6rem; }
+.mm-pop--show { width: 17rem; padding: 0; }
+.mm-pop--info { width: 19rem; padding: 0 0 .9rem; }
+.mm-pop--info > p, .mm-pop--info > small { margin-left: 1.15rem; margin-right: 1.15rem; }
+.mm-pop--layers { width: 16rem; padding: 0 .6rem .6rem; }
+.mm-pop--layers .mm-pop__head { padding-left: .55rem; padding-right: .55rem; }
+.mm-pop--layers .mm-sw { padding: .62rem .55rem; }
+.mm-pop .mm-seg { background: rgba(255, 255, 255, .55); border-color: rgba(215, 208, 199, .9); }
+/* Figure list: rows like the Map page's lists, the chosen one with a gold bar */
+.mm-menu { border-top: 1px solid rgba(215, 208, 199, .8); }
+.mm-menu button { position: relative; padding: .58rem .7rem; border-radius: 10px; font: 400 .84rem/1.25 var(--sans, "Montserrat", sans-serif); transition: background .15s; }
+.mm-menu button:hover { background: rgba(255, 255, 255, .55); }
+.mm-menu button[aria-pressed="true"] { background: rgba(179, 159, 116, .16); color: #2D302F; font-weight: 500; }
+.mm-menu button[aria-pressed="true"]::before { content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 3px; border-radius: 3px; background: #B39F74; }
+/* Show: tick rows with a count, as Districts */
+.mm-chk { list-style: none; margin: 0; padding: 0 .6rem .6rem; }
+.mm-chk li + li { margin-top: 1px; }
+.mm-chk label { position: relative; display: flex; align-items: center; gap: .6rem; padding: .55rem .6rem; border-radius: 10px; cursor: pointer; font: 400 .84rem/1.25 var(--sans, "Montserrat", sans-serif); color: #2D302F; transition: background .15s; }
+.mm-chk label:hover { background: rgba(255, 255, 255, .55); }
+.mm-chk label:has(input:checked) { background: rgba(179, 159, 116, .16); font-weight: 500; }
+.mm-chk label:has(input:checked)::before { content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 3px; border-radius: 3px; background: #B39F74; }
+.mm-chk input { appearance: none; -webkit-appearance: none; margin: 0; width: 1.05rem; height: 1.05rem; flex: none; border: 1.5px solid #8E8B85; border-radius: 5px; background: #fff; display: grid; place-items: center; cursor: pointer; transition: background .15s, border-color .15s; }
+.mm-chk input::after { content: ""; width: .32rem; height: .58rem; margin-top: -2px; border: solid #2D302F; border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); transition: transform .15s; }
+.mm-chk input:checked { background: #B39F74; border-color: #B39F74; }
+.mm-chk input:checked::after { transform: rotate(45deg) scale(1); }
+.mm-chk input:focus-visible { outline: 2px solid #7A5938; outline-offset: 2px; }
+.mm-chk span { flex: 1; min-width: 0; }
+.mm-chk em { flex: none; min-width: 2.1rem; padding: .28rem .55rem; border-radius: 999px; border: 1px solid rgba(122, 89, 56, .35); background: transparent; color: #7A5938; font: 500 .72rem/1 var(--sans, "Montserrat", sans-serif); font-style: normal; text-align: center; }
+.mm-chk label:has(input:checked) em { background: #2D302F; border-color: #2D302F; color: #F7F5F1; }
+
+/* ============================================================ Metrics | i | Show as one connected bar (18 Dec 2026)
+   Squarer buttons joined together: slightly round on the outer left and right, square where they meet. */
+.mm-bar { gap: 0; padding: 0; border: 0; background: none; box-shadow: 0 2px 8px rgba(45, 48, 47, .08); border-radius: 8px; }
+.mm-bar > .mm-dd + .mm-dd { margin-left: -1px; }
+.mm-bar .mm-btn, .mm-bar .mm-ibtn { height: 2.5rem; border-radius: 0; border: 1px solid #D7D0C7; background: #fff; }
+.mm-bar .mm-ibtn { width: 2.5rem; display: grid; place-items: center; color: #7A5938; font: 700 .9rem/1 Georgia, serif; }
+.mm-bar .mm-ibtn:hover, .mm-bar .mm-ibtn[aria-expanded="true"] { background: #F7F5F1; color: #2D302F; border-color: #B39F74; position: relative; z-index: 1; }
+.mm-bar .mm-btn:hover, .mm-bar .mm-btn[aria-expanded="true"] { position: relative; z-index: 1; }
+.mm-bar > .mm-dd:first-child .mm-btn { border-radius: 8px 0 0 8px; }
+.mm-bar > .mm-dd:last-child .mm-btn { border-radius: 0 8px 8px 0; }
+@media (max-width: 900px) { .mm-bar { width: auto; justify-content: flex-start; } }

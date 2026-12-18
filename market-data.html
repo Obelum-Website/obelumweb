@@ -34,8 +34,8 @@
   <link rel="stylesheet" href="assets/css/design/market-data.css?v=mxgbq6l8">
   <link rel="stylesheet" href="assets/css/market.css?v=6">
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="assets/css/market-map.css?v=7">
-  <link rel="stylesheet" href="assets/css/market-app.css?v=3">
+  <link rel="stylesheet" href="assets/css/market-map.css?v=8">
+  <link rel="stylesheet" href="assets/css/market-app.css?v=4">
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="auVqCmQj8tZX1C1GXdbG4Q" async></script>
 </head>
 
@@ -113,6 +113,8 @@
             <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M3.5 6h13M6 10h8M8.5 14h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
             <span>Metrics</span><small data-mm-metric-name>Avg price /sqft</small><svg class="mm-chev" viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <div class="mm-pop mm-pop--metrics" data-mm-pop hidden>
+            <div class="mm-pop__head"><strong>Metrics</strong><button type="button" class="mm-pop__x" data-mm-pop-close aria-label="Close">×</button></div>
+            <div class="mm-pop__body">
             <div class="mm-seg mm-seg--full" role="group" aria-label="Property type" data-mm-segs>
               <button type="button" data-mm-type="all" aria-pressed="true"><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><g fill="currentColor"><circle cx="6.5" cy="6.5" r="1.8"/><circle cx="13.5" cy="6.5" r="1.8"/><circle cx="6.5" cy="13.5" r="1.8"/><circle cx="13.5" cy="13.5" r="1.8"/></g></svg>All</button>
               <button type="button" data-mm-type="apt" aria-pressed="false"><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path d="M4 17V4.5h8V17M12 8.5h4V17M2.5 17h15M6.5 7.5h3M6.5 10.5h3M6.5 13.5h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apartment</button>
@@ -130,6 +132,7 @@
               <button type="button" data-mm-metric="mk" aria-pressed="false">Market supply</button>
               <button type="button" data-mm-metric="up" aria-pressed="false">Upcoming supply</button>
             </div>
+            </div>
           </div>
         </div>
         <div class="mm-dd" data-mm-dd>
@@ -140,11 +143,15 @@
           <button type="button" class="mm-btn" data-mm-dd-btn aria-expanded="false" aria-haspopup="true">
             <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="6.3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.3" fill="currentColor"/></svg>
             <span>Show</span><b class="mm-badge" data-mm-show-count hidden>0</b><svg class="mm-chev" viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <!-- Show menu laid out like the Map page's Districts menu (18 Dec 2026): title, Clear, tick rows with a count -->
           <div class="mm-pop mm-pop--show" data-mm-pop hidden>
-            <label class="mm-sw"><span>Landmarks</span><input type="checkbox" data-mm-show="landmark"><i aria-hidden="true"></i></label>
-            <label class="mm-sw"><span>Medicals</span><input type="checkbox" data-mm-show="hospital"><i aria-hidden="true"></i></label>
-            <label class="mm-sw"><span>Metros</span><input type="checkbox" data-mm-show="metro"><i aria-hidden="true"></i></label>
-            <label class="mm-sw"><span>Schools</span><input type="checkbox" data-mm-show="school"><i aria-hidden="true"></i></label>
+            <div class="mm-pop__head"><strong>Show</strong><button type="button" class="mm-pop__clear" data-mm-show-clear>Clear</button></div>
+            <ul class="mm-chk">
+              <li><label><input type="checkbox" data-mm-show="landmark"><span>Landmarks</span><em data-mm-show-n="landmark">–</em></label></li>
+              <li><label><input type="checkbox" data-mm-show="hospital"><span>Medicals</span><em data-mm-show-n="hospital">–</em></label></li>
+              <li><label><input type="checkbox" data-mm-show="metro"><span>Metros</span><em data-mm-show-n="metro">–</em></label></li>
+              <li><label><input type="checkbox" data-mm-show="school"><span>Schools</span><em data-mm-show-n="school">–</em></label></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -236,6 +243,6 @@
 <script src="assets/js/market.js?v=10" defer></script>
 <script src="assets/vendor/leaflet/leaflet.js" defer></script>
 <script src="assets/vendor/leaflet/leaflet-rotate.js" defer></script>
-<script src="assets/js/market-map.js?v=6" defer></script>
+<script src="assets/js/market-map.js?v=7" defer></script>
 </body>
 </html>

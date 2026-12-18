@@ -141,9 +141,23 @@ ALIAS = {
     "MADINAT AL MATAAR": "Madinat Al Mataar (DWC Airport)", "AL YELAYISS 2": "Al Yalayis 2", "LIWAN 2": "Liwan", "SAIH SHUAIB 2": "Saih Shuaib 1",
     "DUBAI LAND RESIDENCE COMPLEX": "Dubailand Residence Complex", "DUBAI PRODUCTION CITY": "Dubai Production City (IMPZ)", "DUBAI SCIENCE PARK": "Dubai Science Park (Dubiotech)",
     "AL KHEERAN": "Ras Al Khor", "RAS AL KHOR INDUSTRIAL FIRST": "Ras Al Khor Industrial", "AL QUSAIS INDUSTRIAL FOURTH": "Al Qusais Industrial",
-    "MEYDAN AVENUE": "Meydan City", "AL WARQA FIRST": "Al Warqa", "AL NAHDA SECOND": "Al Nahda", "AL THANYAH FIFTH": "Jumeirah Lake Towers",
+    "MEYDAN AVENUE": "Meydan City", "AL WARQA FIRST": "Al Warqa", "AL NAHDA SECOND": "Al Nahda",
     "UM SUQAIM FIRST": "Umm Suqeim", "UM SUQAIM SECOND": "Umm Suqeim",
+    # 18 Dec 2026, from the job's "unplaced areas" log: DLD spellings and old area names of shapes the map has
+    "AL YELAYISS 2": "Al Yalayis 2", "AL YELAYISS 4": "Al Yalayis 4", "AL YELAYISS 5": "Al Yalayis 5",
+    "AL HEBIAH FIRST": "Uptown Motorcity", "EMIRATE LIVING": "The Springs", "JABEL ALI HILLS": "Jebel Ali Hills",
+    "UM AL SHEIF": "Umm Al Sheif", "AL GOZE FIRST": "Al Quoz", "AL GOZE SECOND": "Al Quoz", "AL GOZE THIRD": "Al Quoz", "AL GOZE FOURTH": "Al Quoz",
+    "AL GOZE INDUSTRIAL FIRST": "Al Quoz Industrial", "AL GOZE INDUSTRIAL SECOND": "Al Quoz Industrial", "AL GOZE INDUSTRIAL THIRD": "Al Quoz Industrial",
+    "AL GOZE INDUSTRIAL FOURTH": "Al Quoz Industrial", "AL BARSHA SECOND": "Al Barsha", "AL BARSHA THIRD": "Al Barsha",
+    "AL BARSHA SOUTH FIRST": "Al Barsha South", "AL BARSHA SOUTH SECOND": "Al Barsha South", "AL BARSHA SOUTH THIRD": "Al Barsha South",
+    "AL BARSHA SOUTH FIFTH": "Al Barsha South", "NAD AL SHIBA THIRD": "Nad Al Sheba", "NAD AL SHIBA SECOND": "Nad Al Sheba", "NAD AL SHIBA FOURTH": "Nad Al Sheba",
+    "AL MARARR": "Al Murar", "AL SUQ AL KABEER": "Al Souq Al Kabeer", "AL KHAWANEEJ FIRST": "Al Khawaneej", "AL KHAWANEEJ SECOND": "Al Khawaneej",
+    "AL TWAR FIRST": "Al Twar", "AL TWAR SECOND": "Al Twar", "AL TWAR THIRD": "Al Twar", "AL TWAR FOURTH": "Al Twar",
+    "AL MIZHAR FIRST": "Al Mizhar", "AL MIZHAR SECOND": "Al Mizhar", "AL WARQA SECOND": "Al Warqa", "AL WARQA THIRD": "Al Warqa", "AL WARQA FOURTH": "Al Warqa",
+    "AL SAFA FIRST": "Al Safa", "AL SAFA SECOND": "Al Safa", "MBR DISTRICT 11": "District Eleven", "THE FIELD": "District Eleven",
 }
+# Words DLD adds to an area name that the map's shape name doesn't have ("AL WARQA THIRD" is the shape "Al Warqa")
+ORDINAL = {"first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "1", "2", "3", "4", "5", "6", "7", "8", "9"}
 ROMAN = {"ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6", "i": "1"}
 
 
@@ -196,6 +210,43 @@ def geo():
     return proj, byname, names
 
 
+def shape_by_project(byname):
+    """A project whose DLD name starts with a shape's name goes to that shape: "THE SPRINGS 5" -> The Springs,
+    "MEADOWS 4" -> The Meadows, "JUMEIRAH PARK" -> Jumeirah Park (18 Dec 2026). The longest matching shape name wins.
+    Shape names of one word that start other shape names ("Jumeirah") are too vague and are left out."""
+    keys = sorted(byname, key=lambda k: -len(k))
+    firsts = {}
+    for k in keys:
+        firsts[k.split()[0]] = firsts.get(k.split()[0], 0) + 1
+    usable = [k for k in keys if len(k) >= 4 and not (len(k.split()) == 1 and firsts.get(k, 0) > 1)]
+    cache = {}
+
+    def find(name):
+        k = nkey(name)
+        if not k:
+            return None
+        if k not in cache:
+            cache[k] = next((byname[s] for s in usable if k == s or k.startswith(s + " ")), None)
+        return cache[k]
+    return find
+
+
+def area_shape(a, names, byname, strip=False):
+    """The shape a DLD area name points at directly: an alias or the same name; with strip, also the same name without
+    DLD's "First" / "2"... (tried after the area's majority shape, as "AL THANYAH FIFTH" is mostly JLT, not "Al Thanyah")."""
+    if ALIAS.get(a) in names:
+        return ALIAS[a]
+    k = nkey(a)
+    if k in byname:
+        return byname[k]
+    w = k.split() if strip else []
+    while w and w[-1] in ORDINAL:
+        w = w[:-1]
+        if " ".join(w) in byname:
+            return byname[" ".join(w)]
+    return None
+
+
 def place(sales):
     """Adds r["_poly"] (community shape name) to every sale it can place. Returns stats."""
     try:
@@ -224,20 +275,31 @@ def place(sales):
         if "_poly" in r and v and a in area_to and r["_poly"] != area_to[a] and v[area_to[a]] / sum(v.values()) >= 0.7:
             r["_poly"] = area_to[a]; moved += 1
     log("moved", moved, "sales whose project name pointed outside their DLD area")
-    unplaced = {}
+    # Sales not placed by project position (18 Dec 2026 order): the project's own name naming a shape, then a DLD area
+    # name that names a shape, then the shape most of that area's placed sales landed in.
+    by_name = shape_by_project(byname)
+    unplaced, unproj, named = {}, {}, 0
     for r in sales:
         if "_poly" in r:
             continue
         a = area_key(r) or ""
-        n = area_to.get(a) or (ALIAS.get(a) if ALIAS.get(a) in names else None) or byname.get(nkey(a))
+        n = by_name(r.get("PROJECT_EN")) or by_name(r.get("MASTER_PROJECT_EN"))
+        if n:
+            named += 1
+        n = n or area_shape(a, names, byname) or area_to.get(a) or area_shape(a, names, byname, True)
         if n:
             r["_poly"] = n
         else:
             unplaced[a] = unplaced.get(a, 0) + 1
+            pj = (r.get("MASTER_PROJECT_EN") or r.get("PROJECT_EN") or "?").strip()
+            unproj.setdefault(a, {}); unproj[a][pj] = unproj[a].get(pj, 0) + 1
     placed = sum(1 for r in sales if "_poly" in r)
-    log(f"placed {placed}/{len(sales)} sales on the map ({hit} by project position); unplaced areas:",
+    log(f"placed {placed}/{len(sales)} sales on the map ({hit} by project position, {named} by project name); unplaced areas:",
         json.dumps(sorted(unplaced.items(), key=lambda kv: -kv[1])[:25]))
-    return {"placed": placed, "by_project": hit, "total": len(sales), "area_to": area_to}
+    # what the unplaced sales are, so missing shapes can be added to data/communities.json
+    for a, _ in sorted(unplaced.items(), key=lambda kv: -kv[1])[:10]:
+        log("UNPLACED", a, json.dumps(sorted(unproj[a].items(), key=lambda kv: -kv[1])[:8], ensure_ascii=False))
+    return {"placed": placed, "by_project": hit, "by_name": named, "total": len(sales), "area_to": area_to, "unplaced": dict(sorted(unplaced.items(), key=lambda kv: -kv[1])[:40])}
 
 
 # ---------- metrics ----------
@@ -273,9 +335,10 @@ def build(today):
         _, byname, names = geo()
     except Exception:
         byname, names = {}, set()
-    for r in rents:                                # rents have no reliable project: by area, as the sales of that area landed
+    by_name = shape_by_project(byname) if byname else (lambda x: None)
+    for r in rents:                                # rents: by project name if it names a shape, else by area as the sales landed
         a = area_key(r) or ""
-        n = area_to.get(a) or (ALIAS.get(a) if ALIAS.get(a) in names else None) or byname.get(nkey(a))
+        n = by_name(r.get("PROJECT_EN")) or by_name(r.get("MASTER_PROJECT_EN")) or area_shape(a, names, byname) or area_to.get(a) or area_shape(a, names, byname, True)
         if n:
             r["_poly"] = n
     log("building from", len(sales), "sales and", len(rents), "rent contracts")

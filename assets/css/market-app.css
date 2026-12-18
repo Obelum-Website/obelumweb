@@ -98,11 +98,15 @@
   .mdrawer__tab { padding: .8rem .35rem; }
 }
 
-/* ------------------------------------------------------------ Market data tabs, easier to see (18 Dec 2026) */
-.mdrawer .mkt__tabs { gap: .4rem; padding: .55rem 0; border-bottom: 1px solid #D7D0C7; }
-.mdrawer .mkt__tab { padding: .8rem 1.2rem; border: 1px solid #D7D0C7; border-radius: 999px; margin: 0; background: #fff; color: #2D302F; font-size: .74rem; letter-spacing: .14em; transition: background .2s, color .2s, border-color .2s; }
-.mdrawer .mkt__tab:hover { border-color: #B39F74; color: #7A5938; }
-.mdrawer .mkt__tab[aria-selected="true"] { background: #2D302F; border-color: #2D302F; color: #F7F5F1; }
+/* ------------------------------------------------------------ Market data tabs (18 Dec 2026): one connected bar of
+   squarer buttons, slightly round on the outer left and right, square where they meet; the open one dark */
+.mdrawer .mkt__tabs { gap: 0; padding: .6rem 0; border-bottom: 1px solid #D7D0C7; flex-wrap: nowrap; }
+.mdrawer .mkt__tab { padding: .85rem 1.3rem; border: 1px solid #D7D0C7; border-radius: 0; margin: 0; background: #fff; color: #2D302F; font-size: .74rem; letter-spacing: .14em; transition: background .2s, color .2s, border-color .2s; }
+.mdrawer .mkt__tab + .mkt__tab { margin-left: -1px; }
+.mdrawer .mkt__tab:first-child { border-radius: 8px 0 0 8px; }
+.mdrawer .mkt__tab:last-child { border-radius: 0 8px 8px 0; }
+.mdrawer .mkt__tab:hover { border-color: #B39F74; color: #7A5938; position: relative; z-index: 1; }
+.mdrawer .mkt__tab[aria-selected="true"] { background: #2D302F; border-color: #2D302F; color: #F7F5F1; position: relative; z-index: 2; }
 .mdrawer .mkt__tab[aria-selected="true"]:hover { color: #F7F5F1; }
 
 /* ------------------------------------------------------------ the map's side windows, mirrored (18 Dec 2026)
@@ -126,3 +130,4 @@
 .mdapp.is-data .mm-top { justify-content: flex-start; }
 .mdapp.is-data .mm-bar { margin-left: 0; }
 .mdapp.is-data [data-mm-metric-name] { display: none; }   /* shorter Metrics button so Show fits in the quarter too */
+@media (max-width: 52rem) { .mdrawer .mkt__tab { padding: .8rem .8rem; letter-spacing: .1em; } }

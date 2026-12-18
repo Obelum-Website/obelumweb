@@ -369,7 +369,7 @@ def build(today):
         if not sqm or not val or sqm < 15 or val < 100000:
             continue
         psf = val / (sqm * SQM_TO_SQFT)
-        if not (150 <= psf <= 40000):
+        if not (400 <= psf <= 40000):           # homes under AED 400/sqft are filing errors (18 Dec 2026 review)
             continue
         age = (today - dt.date.fromisoformat(r["_day"])).days
         row = (age, psf, val, 1 if r.get("IS_OFFPLAN") else 0)
@@ -418,11 +418,17 @@ def build(today):
                         m[w]["yld"] = yv
             # Capital appreciation over the past 12 months while the archive holds only one year: the latest three
             # months against the first three months of the 12 (both from 30+ sales); dropped beyond +-60%.
+            # Off-plan and ready sales are compared each on their own and weighted by sales, so a wave of new launches
+            # (priced above the resales around them) does not read as prices rising.
             if "1y" in m and m["1y"].get("chg") is None:
-                late = [x[1] for x in s if x[0] < 91]
-                early = [x[1] for x in s if 274 <= x[0] < 365]
-                if len(late) >= 30 and len(early) >= 30:
-                    c = round(100 * (med(late) / med(early) - 1), 1)
+                parts = []
+                for g in (0, 1):
+                    late = [x[1] for x in s if x[0] < 91 and x[3] == g]
+                    early = [x[1] for x in s if 274 <= x[0] < 365 and x[3] == g]
+                    if len(late) >= 30 and len(early) >= 30:
+                        parts.append((100 * (statistics.median(late) / statistics.median(early) - 1), len(late) + len(early)))
+                if parts:
+                    c = round(sum(c * n for c, n in parts) / sum(n for _, n in parts), 1)
                     if abs(c) <= 60:
                         m["1y"]["chg"] = c
                         m["1y"]["c12"] = 1

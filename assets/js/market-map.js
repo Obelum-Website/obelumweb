@@ -84,7 +84,7 @@
   // Every figure we have is shown (18 Dec 2026): when the chosen period has too few sales for an area (or none), its
   // figure comes from the next longer period (3M -> 6M -> 1Y) and is marked; failing that, the period with any sale.
   const LONGER = { '3m': ['3m', '6m', '1y'], '6m': ['6m', '1y'], '1y': ['1y'] };
-  const mkOf = (t, a, m, w, c12) => ({ n: m.n || 0, psf: m.psf, chg: c12, yld: m.yld >= 1.5 && m.yld <= 15 ? m.yld : null, off: m.off, vol: m.vol || 0, hist: t.hist, rent: t.rent_psf, recent: a.recent || [], win: w, fb: false });
+  const mkOf = (t, a, m, w, c12) => ({ n: m.n || 0, psf: m.psf >= 400 ? m.psf : null, chg: c12, yld: m.yld >= 1.5 && m.yld <= 15 ? m.yld : null, off: m.off, vol: m.vol || 0, hist: t.hist, rent: t.rent_psf, recent: a.recent || [], win: w, fb: false });
   const winOf = () => (st.metric === 'chg' ? '1y' : st.win);   // the period a figure covers
   function sales(name, exact) {
     const a = data && data.areas[name]; if (!a || !a.t || !a.t[st.type]) return null;
@@ -92,7 +92,7 @@
     // Capital appreciation is always over the past 12 months (18 Dec 2026), whatever period is chosen
     const c12 = ms['1y'] && ms['1y'].chg != null ? ms['1y'].chg : null;
     if (st.metric === 'chg' && !exact) return ms['1y'] ? { ...mkOf(t, a, ms['1y'], '1y', c12), fb: false } : null;
-    const mk = (m, w) => ({ n: m.n || 0, psf: m.psf, chg: c12, yld: m.yld >= 1.5 && m.yld <= 15 ? m.yld : null, off: m.off, vol: m.vol || 0, hist: t.hist, rent: t.rent_psf, recent: a.recent || [], win: w, fb: w !== st.win });
+    const mk = (m, w) => ({ n: m.n || 0, psf: m.psf >= 400 ? m.psf : null, chg: c12, yld: m.yld >= 1.5 && m.yld <= 15 ? m.yld : null, off: m.off, vol: m.vol || 0, hist: t.hist, rent: t.rent_psf, recent: a.recent || [], win: w, fb: w !== st.win });
     if (exact) return ms[st.win] ? mk(ms[st.win], st.win) : null;
     const has = (m) => m && (st.metric === 'n' || isSup() || m[st.metric] != null);
     for (const w of LONGER[st.win]) if (has(ms[w]) && (ms[w].n || 0) >= MIN_SALES) return mk(ms[w], w);

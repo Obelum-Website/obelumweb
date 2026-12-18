@@ -104,7 +104,7 @@
 
   /* -------------------------------------------------------------------- map */
   const HOME = [25.12, 55.25];                                   // whole of Dubai, menu hidden
-  const COAST = [[25.075, 55.09], [25.225, 55.25]];             // Palm Jumeirah and Jumeirah: the quarter left beside the menu
+  const COAST = [[25.075, 55.09], [25.225, 55.25]];             // Palm Jumeirah and Jumeirah: the quarter left beside the menu (on the left; the menu comes from the right since 18 Dec 2026)
   const view = { base: 'sat', fill: true };
   try { Object.assign(view, JSON.parse(localStorage.getItem('obelum-market-map-view') || '{}')); } catch (e) { /* */ }
   const saveView = () => { try { localStorage.setItem('obelum-market-map-view', JSON.stringify(view)); } catch (e) { /* */ } };
@@ -144,22 +144,22 @@
     $('[data-mm-root]').classList.toggle('is-street', view.base === 'map');
     if (gl) { glReady = false; gl.setStyle(glStyle(), { diff: false }); }
   }
-  // How much of the map the data menu covers (its final width, also while it slides)
-  function hiddenLeft() {
+  // How much of the map the data menu covers from the right (its final width, also while it slides)
+  function hiddenRight() {
     const app = document.querySelector('.mdapp'), dr = document.querySelector('.mdrawer');
     if (!app || !dr || !app.classList.contains('is-data')) return 0;
     const box = map.getContainer().getBoundingClientRect();
-    return Math.max(0, app.getBoundingClientRect().left + dr.offsetWidth - box.left);
+    return Math.max(0, box.right - (app.getBoundingClientRect().right - dr.offsetWidth));
   }
   function homeView(animate) {
-    const box = map.getContainer(), left = hiddenLeft(), visW = box.clientWidth - left;
-    if (left && visW >= 180) {
-      if (gl) { gl.fitBounds([[COAST[0][1], COAST[0][0]], [COAST[1][1], COAST[1][0]]], { padding: { left: left + 16, top: 16, right: 16, bottom: 16 }, duration: animate ? 800 : 0 }); return; }
+    const box = map.getContainer(), cover = hiddenRight(), visW = box.clientWidth - cover;
+    if (cover && visW >= 180) {
+      if (gl) { gl.fitBounds([[COAST[0][1], COAST[0][0]], [COAST[1][1], COAST[1][0]]], { padding: { right: cover + 16, top: 16, left: 16, bottom: 16 }, duration: animate ? 800 : 0 }); return; }
       // Worked out by hand (fitBounds' side padding is off on a turned map): zoom that fits the coast in the
-      // uncovered strip, then the map centre moved left by half the covered width, so the coast sits mid-strip.
-      const bb = L.latLngBounds(COAST), z = Math.min(13, map.getBoundsZoom(bb, false, L.point(left + 32, 32)));
-      const th = ((map.getBearing ? map.getBearing() : 0) * Math.PI) / 180, d = left / 2;
-      const centre = map.unproject(map.project(bb.getCenter(), z).subtract(L.point(d * Math.cos(th), -d * Math.sin(th))), z);
+      // uncovered strip, then the map centre moved right by half the covered width, so the coast sits mid-strip.
+      const bb = L.latLngBounds(COAST), z = Math.min(13, map.getBoundsZoom(bb, false, L.point(cover + 32, 32)));
+      const th = ((map.getBearing ? map.getBearing() : 0) * Math.PI) / 180, d = cover / 2;
+      const centre = map.unproject(map.project(bb.getCenter(), z).add(L.point(d * Math.cos(th), -d * Math.sin(th))), z);
       if (animate) map.flyTo(centre, z, { duration: 0.8 }); else map.setView(centre, z);
     } else if (gl) gl.flyTo({ center: [HOME[1], HOME[0]], zoom: 10, duration: animate ? 800 : 0 });
     else if (animate) map.flyTo(HOME, 11, { duration: 0.8 }); else map.setView(HOME, 11);
@@ -253,13 +253,59 @@
       gl.on('mouseleave', 'areas-x', () => { gl.getCanvas().style.cursor = ''; if (tip) tip.hidden = true; });
     }
     gl.setPaintProperty('areas-x', 'fill-extrusion-opacity', view.fill ? 0.88 : 0);
+    build3dLabels();
   }
+
+  /* ------------------------------------------------- 3D: the figures on top of the blocks (18 Dec 2026) */
+  // One label per area, sitting on the roof of its block: the centroid projected to the screen, then lifted by the
+  // block's height (metres x pixels per metre at that spot x sine of the tilt). Placed again on every map move;
+  // bigger areas first, and a label that would overlap one already placed is left out.
+  let lbl3 = null, lbl3Items = [], lbl3Raf = 0;
+  function build3dLabels() {
+    if (!gl || !glBox) return;
+    if (!lbl3) { lbl3 = document.createElement('div'); lbl3.className = 'mm-3dlbls'; glBox.appendChild(lbl3); }
+    const M = METRICS[st.metric], items = [];
+    if (scale) layers.forEach((l, name) => {
+      const f = figures(name); if (!usable(f)) return;
+      const c = centre(l), b = l.getBounds();
+      const wM = Math.max(1, (b.getEast() - b.getWest()) * 111320 * Math.cos((c.lat * Math.PI) / 180)), hM = Math.max(1, (b.getNorth() - b.getSouth()) * 111320);
+      const el = document.createElement('div'); el.className = 'mm-lbl mm-lbl--3d';
+      el.innerHTML = `<div class="mm-lbl__in"><b>${esc(M.list(value(f)))}</b><span>${esc(name)}</span></div>`;
+      items.push({ name, lng: c.lng, lat: c.lat, size: Math.min(wM, hM), h: view.fill ? 60 + scale.at(value(f)) * 1600 : 0, el });
+    });
+    items.sort((a, b) => b.size - a.size);
+    lbl3.replaceChildren(...items.map((x) => x.el));
+    lbl3Items = items;
+    place3dLabels();
+  }
+  function place3dLabels() {
+    lbl3Raf = 0;
+    if (!gl || !lbl3) return;
+    const W = gl.getCanvas().clientWidth, H = gl.getCanvas().clientHeight, z = gl.getZoom();
+    const pitch = (gl.getPitch() * Math.PI) / 180, side = ((gl.getBearing() + 90) * Math.PI) / 180;   // ground direction of the screen's x axis
+    const placed = [];
+    lbl3.classList.toggle('is-names', z >= 11);
+    for (const x of lbl3Items) {
+      const p = gl.project([x.lng, x.lat]);
+      const k = 100 / 111320, q = gl.project([x.lng + (k * Math.sin(side)) / Math.cos((x.lat * Math.PI) / 180), x.lat + k * Math.cos(side)]);
+      const ppm = Math.hypot(q.x - p.x, q.y - p.y) / 100;            // pixels per metre at this spot
+      const px = p.x, py = p.y - x.h * ppm * Math.sin(pitch);
+      let show = ppm > 0 && x.size * ppm >= 70 && px > -40 && px < W + 40 && py > -20 && py < H + 20;
+      if (show) {
+        const bw = (z >= 11 ? 110 : 56), bh = (z >= 11 ? 34 : 18), box = [px - bw / 2, py - bh / 2, px + bw / 2, py + bh / 2];
+        if (placed.some((o) => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) show = false; else placed.push(box);
+      }
+      x.el.hidden = !show;
+      if (show) x.el.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px)`;
+    }
+  }
+  const queue3dLabels = () => { if (!lbl3Raf) lbl3Raf = requestAnimationFrame(place3dLabels); };
   function toggle3d() {
     const b = $('[data-mm-3d]'), root = $('[data-mm-root]');
     if (gl) {   // back to the flat map, at the same place, zoom and turn
       const c = gl.getCenter(); map.setView([c.lat, c.lng], gl.getZoom() + 1, { animate: false });
       if (map.setBearing) map.setBearing(-gl.getBearing());
-      gl.remove(); gl = null; glReady = false; glWired = false; glBox.remove(); glBox = null;
+      gl.remove(); gl = null; glReady = false; glWired = false; glBox.remove(); glBox = null; lbl3 = null; lbl3Items = [];
       b.setAttribute('aria-pressed', 'false'); root.classList.remove('is-3d'); return;
     }
     if (!shapes) return;
@@ -271,6 +317,7 @@
         bearing: map.getBearing ? -map.getBearing() : 0, pitch: 0, maxPitch: 70, attributionControl: { compact: true } });
       gl.on('style.load', () => { const first = !glReady && !glWired; glReady = true; paint3d(); if (first) gl.easeTo({ pitch: 55, bearing: gl.getBearing() - 20, duration: 900 }); });
       gl.on('click', (e) => { if (!gl.queryRenderedFeatures(e.point, { layers: ['areas-x'] }).length) closePanel(); });
+      gl.on('move', queue3dLabels); gl.on('resize', queue3dLabels);
       b.setAttribute('aria-pressed', 'true'); root.classList.add('is-3d');
     }).catch(() => {}).finally(() => b.classList.remove('is-busy'));
   }
@@ -298,10 +345,14 @@
       const f = figures(name); if (!usable(f)) return;
       const b = l.getBounds(), px = map.latLngToContainerPoint(b.getNorthEast()).x - map.latLngToContainerPoint(b.getSouthWest()).x;
       if (px < (z >= 13 ? 60 : 80)) return;                          // only where the label fits inside the shape
-      L.marker(b.getCenter(), { pane: 'mmLabels', interactive: false, keyboard: false,
-        icon: L.divIcon({ className: 'mm-lbl', html: `<b>${esc(METRICS[st.metric].list(value(f)))}</b>${z >= 12 ? `<span>${esc(name)}</span>` : ''}`, iconSize: null }) }).addTo(labelLayer);
+      // Centred on the shape's middle (as the area names on the projects Map page): a zero-size icon at the centroid,
+      // the text box moved back by half its size (Leaflet's own transform would undo a CSS one on the icon itself)
+      L.marker(centre(l), { pane: 'mmLabels', interactive: false, keyboard: false,
+        icon: L.divIcon({ className: 'mm-lbl', html: `<div class="mm-lbl__in"><b>${esc(METRICS[st.metric].list(value(f)))}</b>${z >= 12 ? `<span>${esc(name)}</span>` : ''}</div>`, iconSize: [0, 0], iconAnchor: [0, 0] }) }).addTo(labelLayer);
     });
   }
+  // Middle of an area: the centroid of its shape (as Leaflet places a polygon's tooltip), else the middle of its box
+  function centre(l) { try { const c = l.getCenter(); if (c && isFinite(c.lat)) return c; } catch (e) { /* not on the map yet */ } return l.getBounds().getCenter(); }
   function restyle() { if (layer) layer.setStyle(style); labels(); if (gl) paint3d(); }
 
   function hover(name, e) {
@@ -309,12 +360,47 @@
     if (!tip) { tip = document.createElement('div'); tip.className = 'mm-tip'; document.body.appendChild(tip); }
     const f = figures(name), M = METRICS[st.metric];
     tip.innerHTML = `<strong>${esc(name)}</strong>` + (usable(f)
-      ? `<b>${esc(M.fmt(value(f)))}</b><small>${esc(M.label)} · ${isSup() ? 'as of today' : `${esc(TYPES.find((t) => t[0] === st.type)[1].toLowerCase().replace('all', 'all homes'))} · ${esc(WIN_LONG[st.win])}`}</small><span>Click for details</span>`
-      : `<small>${isSup() ? 'No projects we track here' : 'Not enough sales to show this figure'}</small>`);
+      ? `<b>${esc(M.fmt(value(f)))}</b><small>${esc(M.label)} · ${isSup() ? 'as of today' : `${esc(TYPES.find((t) => t[0] === st.type)[1].toLowerCase().replace('all', 'all homes'))} · ${esc(WIN_LONG[st.win])}`}</small>`
+      : `<small>${isSup() ? 'No projects we track here' : 'Not enough sales to show this figure'}</small>`)
+      + more(name) + '<span>Click for details</span>';
     tip.hidden = false;
     const x = e.originalEvent.clientX, y = e.originalEvent.clientY;
     tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, x + 14) + 'px';
     tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+  }
+
+  // The other figures of an area (18 Dec 2026): shown under the main one in the hover card
+  function extras(name) {
+    const out = [], f = sales(name), sp = supply.get(name);
+    if (f && f.n) {
+      if (st.metric !== 'psf' && f.psf) out.push(['psf', 'Price / sqft', 'AED ' + Math.round(f.psf).toLocaleString()]);
+      if (st.metric !== 'chg' && f.chg != null && f.n >= MIN_SALES) out.push(['chg', 'Capital appreciation', METRICS.chg.fmt(f.chg), f.chg > 0 ? 'up' : f.chg < 0 ? 'down' : '']);
+      if (st.metric !== 'n') out.push(['n', 'Sales', `${f.n.toLocaleString()}${f.vol ? ' · AED ' + aed(f.vol) : ''}`]);
+      if (st.metric !== 'yld' && f.yld != null) out.push(['yld', 'Gross yield', METRICS.yld.fmt(f.yld)]);
+      if (f.rent) out.push(['rent', 'Rent / sqft a year', 'AED ' + Math.round(f.rent).toLocaleString()]);
+      if (f.off != null) out.push(['off', 'Off-plan share', `${Math.round(f.off)}% of sales`]);
+    }
+    if (sp) {
+      if (st.metric !== 'mk') out.push(['mk', 'Completed projects', sp.mk.toLocaleString()]);
+      if (st.metric !== 'up') out.push(['up', 'Off-plan projects', sp.up.toLocaleString()]);
+    }
+    return out;
+  }
+  function more(name) {
+    const x = extras(name); if (!x.length) return '';
+    return `<dl>${x.map(([, k, v, c]) => `<div${c ? ` class="is-${c}"` : ''}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+  }
+  // Two short figures under each name in the ranking (18 Dec 2026)
+  function subline(name) {
+    const f = sales(name), sp = supply.get(name), bits = [];
+    if (isSup()) { if (sp) bits.push(`${sp.mk} completed`, `${sp.up} off-plan`); if (f && f.psf) bits.push('AED ' + Math.round(f.psf).toLocaleString() + '/sqft'); }
+    else if (f) {
+      if (st.metric !== 'n') bits.push(`${f.n.toLocaleString()} sales`);
+      if (st.metric !== 'psf' && f.psf) bits.push('AED ' + Math.round(f.psf).toLocaleString() + '/sqft');
+      if (st.metric !== 'chg' && f.chg != null) bits.push(METRICS.chg.fmt(f.chg));
+      if (st.metric !== 'yld' && f.yld != null) bits.push(METRICS.yld.fmt(f.yld) + ' yield');
+    }
+    return bits.slice(0, 3).join(' · ');
   }
 
   /* --------------------------------------------------------------- controls */
@@ -339,7 +425,7 @@
     $('[data-mm-list-title]').textContent = `${rows.length} areas by ${M.label.toLowerCase()}`;
     const max = rows.length ? Math.max(...rows.map((r) => Math.abs(r[1]))) : 1;
     box.innerHTML = rows.length ? rows.map(([name, v], i) => `<li><button type="button" data-mm-area="${esc(name)}" aria-current="${st.open === name}">
-        <em>${i + 1}</em><span><b>${esc(name)}</b><i style="width:${Math.max(4, Math.round((100 * Math.abs(v)) / max))}%;background:${colour(v)}"></i></span><strong>${esc(M.list(v))}</strong></button></li>`).join('')
+        <em>${i + 1}</em><span><b>${esc(name)}</b><small>${esc(subline(name))}</small><i style="width:${Math.max(4, Math.round((100 * Math.abs(v)) / max))}%;background:${colour(v)}"></i></span><strong>${esc(M.list(v))}</strong></button></li>`).join('')
       : `<li class="mm-list__empty">${st.q ? 'No area matches your search.' : isSup() ? 'The project list is loading…' : st.metric === 'chg' && st.win === '1y' ? '1-year price change needs a year of history before it can be shown. Try 6M or 3M.' : 'No figures for this choice yet.'}</li>`;
   }
 
@@ -365,7 +451,7 @@
   function openPanel(name, fly) {
     st.open = name; save(); renderPanel(); restyle(); list();
     const l = layers.get(name);
-    if (fly && l) { const box = map.getContainer(), wide = box.clientWidth > 700; map.flyToBounds(l.getBounds(), { paddingTopLeft: [30, 30], paddingBottomRight: [wide ? 420 : 30, wide ? 30 : box.clientHeight * 0.6], maxZoom: 14, duration: 0.8 }); }
+    if (fly && l) { const box = map.getContainer(), wide = box.clientWidth > 700; map.flyToBounds(l.getBounds(), { paddingTopLeft: [wide ? 420 : 30, 30], paddingBottomRight: [30 + hiddenRight(), wide ? 30 : box.clientHeight * 0.6], maxZoom: 14, duration: 0.8 }); }
   }
   function closePanel() { if (!st.open) return; st.open = null; save(); $('[data-mm-panel]').classList.remove('is-open'); restyle(); list(); }
   function spark(hist) {

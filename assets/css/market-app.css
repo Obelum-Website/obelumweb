@@ -14,10 +14,10 @@
 /* ------------------------------------------------------------ side menu */
 .mdrawer {
   --dw: 75%;
-  position: absolute; z-index: 10; top: 0; bottom: 0; left: 0; width: var(--dw);
+  position: absolute; z-index: 10; top: 0; bottom: 0; right: 0; width: var(--dw);   /* slides in from the right, like the Map page list (18 Dec 2026) */
   padding: 0; background: #F7F5F1; color: #2D302F;
-  border-right: 1px solid #D7D0C7; box-shadow: 14px 0 40px rgba(0, 0, 0, .28);
-  transform: translateX(-100%);
+  border-left: 1px solid #D7D0C7; box-shadow: -14px 0 40px rgba(0, 0, 0, .28);
+  transform: translateX(100%);
   transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s;
 }
 .mdapp.is-data .mdrawer { transform: none; }
@@ -64,24 +64,23 @@
 .mdrawer__more a { color: #7A5938; text-decoration: underline; text-underline-offset: 3px; }
 .mdrawer__more small { color: #8E8B85; }
 
-/* Hide / show tab on the menu's right edge (mirror of the Map page's list tab) */
+/* Hide / show tab on the menu's left edge (like the Map page's list tab) */
 .mdrawer__tab {
-  position: absolute; z-index: 11; top: 50%; left: 100%; transform: translateY(-50%);
+  position: absolute; z-index: 11; top: 50%; right: 100%; transform: translateY(-50%);
   display: flex; flex-direction: column; align-items: center; gap: .55rem;
-  padding: .95rem .45rem; border: 1px solid rgba(179, 159, 116, .6); border-left: 0; border-radius: 0 14px 14px 0;
-  background: rgba(45, 48, 47, .86); color: #F7F5F1; cursor: pointer;
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  box-shadow: 6px 6px 20px rgba(0, 0, 0, .3);
+  padding: 1.1rem .55rem; border: 1px solid #B39F74; border-right: 0; border-radius: 14px 0 0 14px;
+  background: #2D302F; color: #F7F5F1; cursor: pointer;
+  box-shadow: -6px 6px 20px rgba(0, 0, 0, .35);
   transition: background .2s, color .2s;
 }
 .mdrawer__tab span { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 .62rem/1 var(--sans, "Montserrat", sans-serif); letter-spacing: .2em; text-transform: uppercase; }
-.mdrawer__tab svg { transition: transform .25s; }
+.mdrawer__tab svg { transition: transform .25s; transform: rotate(180deg); }
 .mdrawer__tab:hover { background: #B39F74; color: #2D302F; }
-.mdapp:not(.is-data) .mdrawer__tab svg { transform: rotate(180deg); }
+.mdapp:not(.is-data) .mdrawer__tab svg { transform: none; }
 
-/* Menu hidden: the tab sits on the window's left edge, below the map's top bar */
-.mdapp:not(.is-data) .mdrawer__tab { background: #2D302F; border-color: #B39F74; }
-.mdapp:not(.is-data) .mdrawer__tab:hover { background: #B39F74; color: #2D302F; }
+/* Menu hidden: the tab sits on the window's right edge, gold so it is easy to find */
+.mdapp:not(.is-data) .mdrawer__tab { background: #B39F74; border-color: #B39F74; color: #2D302F; }
+.mdapp:not(.is-data) .mdrawer__tab:hover { background: #2D302F; color: #F7F5F1; }
 
 /* ------------------------------------------------------------ medium screens */
 @media (max-width: 75rem) {
@@ -98,3 +97,32 @@
   .mdrawer .mkt__tab { flex: none; padding: .8rem .8rem; letter-spacing: .1em; }
   .mdrawer__tab { padding: .8rem .35rem; }
 }
+
+/* ------------------------------------------------------------ Market data tabs, easier to see (18 Dec 2026) */
+.mdrawer .mkt__tabs { gap: .4rem; padding: .55rem 0; border-bottom: 1px solid #D7D0C7; }
+.mdrawer .mkt__tab { padding: .8rem 1.2rem; border: 1px solid #D7D0C7; border-radius: 999px; margin: 0; background: #fff; color: #2D302F; font-size: .74rem; letter-spacing: .14em; transition: background .2s, color .2s, border-color .2s; }
+.mdrawer .mkt__tab:hover { border-color: #B39F74; color: #7A5938; }
+.mdrawer .mkt__tab[aria-selected="true"] { background: #2D302F; border-color: #2D302F; color: #F7F5F1; }
+.mdrawer .mkt__tab[aria-selected="true"]:hover { color: #F7F5F1; }
+
+/* ------------------------------------------------------------ the map's side windows, mirrored (18 Dec 2026)
+   The data menu now comes from the right, so the area ranking sits on the right (under the menu) and the area
+   details open on the left, in the part of the map that stays in view. */
+.mdapp .mm-list { order: 2; border-right: 0; border-left: 1px solid #D7D0C7; }
+.mdapp .mm-panel { right: auto; left: .8rem; top: 3.8rem; transform: translateX(calc(-100% - 1.5rem)); }
+.mdapp .mm-panel.is-open { transform: none; }
+@media (max-width: 900px) {
+  .mdapp .mm-list { left: auto; right: 0; transform: translateX(105%); box-shadow: -10px 0 30px rgba(0, 0, 0, .25); }
+  .mdapp .mm.is-list .mm-list { transform: none; }
+  .mdapp .mm-listbtn { left: auto; right: .7rem; }
+  .mdapp .mm-panel { top: auto; left: 0; transform: translateY(105%); }
+  .mdapp .mm-panel.is-open { transform: none; }
+}
+/* The "Market data" tab rests on the window's right edge when the menu is hidden: keep the ranking's figures clear of it */
+@media (min-width: 52.01rem) { .mdapp .mm-list__rows { padding-right: 2.6rem; } .mdapp .mm-search { margin-right: 2.8rem; } }
+/* Menu open: only a quarter of the map shows, so the Metrics / i / Show buttons move to the left of the bar (the menu
+   carries the title) and stay usable beside it */
+.mdapp.is-data .mm-top__title { display: none; }
+.mdapp.is-data .mm-top { justify-content: flex-start; }
+.mdapp.is-data .mm-bar { margin-left: 0; }
+.mdapp.is-data [data-mm-metric-name] { display: none; }   /* shorter Metrics button so Show fits in the quarter too */

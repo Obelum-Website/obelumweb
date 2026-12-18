@@ -43,9 +43,28 @@
 .mm-map { position: absolute; inset: 0; background: #2D302F; }
 .mm-map .leaflet-control-attribution { font-size: 9px; background: rgba(247, 245, 241, .7); }
 .mm-map .leaflet-control-zoom a { color: #2D302F; }
-.mm-lbl { white-space: nowrap; text-align: center; transform: translate(-50%, -50%); color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .85), 0 0 8px rgba(0, 0, 0, .45); pointer-events: none; font-family: var(--sans, "Montserrat", sans-serif); }
-.mm-lbl b { display: block; font-size: .78rem; font-weight: 700; }
-.mm-lbl span { display: block; font-size: .58rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+/* Area labels, centred on the shape like the area names on the projects Map page (18 Dec 2026): the marker is a
+   zero-size point at the centroid and the inner box is moved back by half its own size. */
+.mm-lbl { width: 0; height: 0; overflow: visible; pointer-events: none; }
+.mm-lbl__in { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); white-space: nowrap; text-align: center; color: #F7F5F1; text-shadow: 0 1px 4px rgba(0, 0, 0, .55), 0 0 8px rgba(0, 0, 0, .4); font-family: var(--sans, "Montserrat", sans-serif); line-height: 1.25; }
+.mm-lbl b { display: block; font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+.mm-lbl span { display: block; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.mm.is-street .mm-lbl__in { color: #2D302F; text-shadow: 0 0 3px #fff, 0 0 6px #fff; }
+/* 3D view: the same labels standing on the roof of each block (market-map.js place3dLabels) */
+.mm-3dlbls { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.mm-lbl--3d { position: absolute; left: 0; top: 0; will-change: transform; }
+.mm-lbl--3d[hidden] { display: none; }
+.mm-lbl--3d .mm-lbl__in { padding: .2rem .45rem; border-radius: 8px; background: rgba(45, 48, 47, .55); text-shadow: none; }
+.mm-3dlbls:not(.is-names) .mm-lbl--3d span { display: none; }
+/* Hover card: the area's other figures (18 Dec 2026) */
+.mm-tip dl { display: grid; gap: .22rem; margin: .5rem 0 0; padding-top: .45rem; border-top: 1px solid rgba(247, 245, 241, .14); }
+.mm-tip dl div { display: flex; justify-content: space-between; gap: .9rem; font-size: .7rem; }
+.mm-tip dt { color: #D7D0C7; opacity: .85; }
+.mm-tip dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mm-tip .is-up dd { color: #CDB585; }
+.mm-tip .is-down dd { color: #B9C6D1; }
+/* Ranking: two short figures under each name */
+.mm-list__rows small { display: block; margin-top: .15rem; font-size: .68rem; color: #8E8B85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mm-listbtn { display: none; }
 
 .mm-legend { position: absolute; left: 1rem; bottom: 1.2rem; z-index: 450; width: 15.5rem; padding: .8rem .95rem .75rem; border-radius: 14px; background: rgba(247, 245, 241, .96); border: 1px solid #D7D0C7; box-shadow: 0 10px 30px rgba(45, 48, 47, .22); }
@@ -55,7 +74,7 @@
 .mm-legend span { display: flex; justify-content: space-between; margin: .35rem 0 .45rem; font: 600 .74rem/1 var(--sans, "Montserrat", sans-serif); }
 .mm-legend small { display: block; font-size: .7rem; line-height: 1.45; color: #8E8B85; }
 
-.mm-tip { position: fixed; z-index: 2000; pointer-events: none; min-width: 10rem; max-width: 15rem; padding: .6rem .75rem; border-radius: 10px; background: #2D302F; color: #F7F5F1; box-shadow: 0 10px 28px rgba(0, 0, 0, .35); font-family: var(--sans, "Montserrat", sans-serif); }
+.mm-tip { position: fixed; z-index: 2000; pointer-events: none; min-width: 12rem; max-width: 17rem; padding: .6rem .75rem; border-radius: 10px; background: #2D302F; color: #F7F5F1; box-shadow: 0 10px 28px rgba(0, 0, 0, .35); font-family: var(--sans, "Montserrat", sans-serif); }
 .mm-tip[hidden] { display: none; }
 .mm-tip strong { display: block; font: 400 .95rem/1.2 var(--serif, "Gilda Display", serif); margin-bottom: .25rem; }
 .mm-tip b { display: block; font-size: 1.05rem; color: #B39F74; }

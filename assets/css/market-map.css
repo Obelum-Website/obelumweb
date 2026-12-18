@@ -58,6 +58,7 @@
 .mm-lbl--3d.is-small span { display: none; }
 .mm-lbl--3d.is-small b { font-size: 11px; }
 .mm-lbl--sm b { font-size: 11px; }
+.mm-lbl--city span { font-size: 10px; }   /* area names in the city view, a size smaller (zoom in for 11px) */
 .mm-tip__few { color: #CDB585 !important; opacity: 1 !important; margin-top: .25rem !important; }
 /* Hover card: the area's other figures (18 Dec 2026) */
 .mm-tip dl { display: grid; gap: .22rem; margin: .5rem 0 0; padding-top: .45rem; border-top: 1px solid rgba(247, 245, 241, .14); }

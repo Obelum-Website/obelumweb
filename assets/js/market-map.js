@@ -446,19 +446,21 @@
     shown.forEach((x) => { if (!byArea.has(x.name)) byArea.set(x.name, []); byArea.get(x.name).push(x); });
     [...byArea.values()].filter((g) => g.some((x) => !x.extra && x.room >= (z >= 12 ? 30 : 20)))
       .sort((a, b) => b[0].room - a[0].room).forEach((g) => {
-        const nl = nameLines(g[0].name), w = Math.max(...nl.map((t) => t.length)) * 8.2 + 4, h = nl.length * 13 + 2;
+        const cw = z >= 12 ? 8.2 : 7.2, lh = z >= 12 ? 13 : 12;   // names a size smaller in the city view, so more of them fit
+        const nl = nameLines(g[0].name), w = Math.max(...nl.map((t) => t.length)) * cw + 4, h = nl.length * lh + 2;
         for (const x of g) {
           const cx = (x.box[0] + x.box[2]) / 2, cy = (x.box[1] + x.box[3]) / 2, fw = (x.box[2] - x.box[0]) / 2;
           const under = x.box[3] + h / 2, over = x.box[1] - h / 2;
           const inArea = (pt) => { const ll = map.containerPointToLatLng(L.point(pt[0], pt[1])); return ringDist(ll.lng * x.sp.k, ll.lat, x.sp.rings) > 0; };
           const tries = [[cx, under], [cx, over], [cx - fw - w / 2 - 2, cy], [cx + fw + w / 2 + 2, cy], [cx - w / 2, under], [cx + w / 2, under],
-            [cx - w / 2, over], [cx + w / 2, over], [cx, under + h], [cx, over - h], [cx - w / 2, under + h], [cx + w / 2, under + h]];
+            [cx - w / 2, over], [cx + w / 2, over], [cx, under + h], [cx, over - h], [cx - w / 2, under + h], [cx + w / 2, under + h], [cx - w / 2, over - h], [cx + w / 2, over - h],
+            [cx - fw - w / 2 - 2, cy - h], [cx + fw + w / 2 + 2, cy - h], [cx - fw - w / 2 - 2, cy + h], [cx + fw + w / 2 + 2, cy + h]];
           for (let k = 0; k < tries.length; k++) {
             const [px, py] = tries[k], b = [px - w / 2, py - h / 2, px + w / 2, py + h / 2];
             if (hit(b) || (k > 1 && !inArea([px, py]))) continue;
             placed.push(b);
             L.marker(map.containerPointToLatLng(L.point(px, py)), { pane: 'mmLabels', interactive: false, keyboard: false,
-              icon: L.divIcon({ className: 'mm-lbl mm-lbl--name', html: `<div class="mm-lbl__in"><span>${nl.map(esc).join('<br>')}</span></div>`, iconSize: [0, 0], iconAnchor: [0, 0] }) }).addTo(labelLayer);
+              icon: L.divIcon({ className: 'mm-lbl mm-lbl--name' + (z >= 12 ? '' : ' mm-lbl--city'), html: `<div class="mm-lbl__in"><span>${nl.map(esc).join('<br>')}</span></div>`, iconSize: [0, 0], iconAnchor: [0, 0] }) }).addTo(labelLayer);
             return;
           }
         }

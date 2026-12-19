@@ -491,7 +491,7 @@
 
 .pcard__plan { display: block; font-size: .78rem; font-weight: 400; color: var(--smoke, #8E8B85); margin-top: .15rem; }
 
-/* ------------------------------------------------ catalogue cards, Reelly-style (25 Nov 2026) */
+/* ------------------------------------------------ catalogue cards (25 Nov 2026) */
 .plate.rcard { border-radius: 16px; border-color: transparent; box-shadow: 0 2px 10px rgba(45, 48, 47, .08); overflow: visible; }
 .plate.rcard:hover, .plate.rcard:focus-visible { border-color: var(--gold); box-shadow: 0 10px 26px rgba(45, 48, 47, .16); transform: translateY(-2px); }
 .plate.rcard { transition: transform .2s, border-color .2s, box-shadow .2s; }

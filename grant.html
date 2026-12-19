@@ -35,7 +35,7 @@
 </main>
 <script>
 (() => {
-  const API = location.hostname.endsWith('github.io') ? 'https://obelum.ae/api/tokens' : 'api/tokens';
+  const API = !/(^|\.)(obelum\.ae|obelumproperties\.com|localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'https://obelum.ae/api/tokens' : 'api/tokens';
   const k = document.getElementById('k'), n = document.getElementById('n'), c = document.getElementById('c'), out = document.querySelector('[data-out]');
   try { k.value = localStorage.getItem('obelum-grant-key') || ''; } catch (e) {}
   const esc = (t) => String(t).replace(/[&<>"]/g, (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]));

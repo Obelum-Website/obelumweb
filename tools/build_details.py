@@ -10,6 +10,8 @@ existing detailed file is never downgraded by a later search-only update.
 """
 import json, os, sys
 
+SRC_HOST = "https://reelly-backend.s3.amazonaws.com/"
+
 def img(o):
     return (o or {}).get("url") if isinstance(o, dict) else None
 
@@ -99,6 +101,9 @@ for f in raws:
                 # keep the rich file, refresh only the basics that a search carries
                 old.update({k: d[k] for k in ("desc", "handover", "start", "end", "s1", "s2") if d.get(k)})
                 d = old
-        json.dump(d, open(path, "w"), separators=(",", ":"), ensure_ascii=False)
+        # Photo and layout addresses point at our own /img/ (api/img.php fetches and keeps them, 19 Dec 2026),
+        # so the source host never appears on the site.
+        txt = json.dumps(d, separators=(",", ":"), ensure_ascii=False).replace('"' + SRC_HOST, '"/img/')
+        open(path, "w").write(txt)
         written["detailed" if d["detailed"] else "basic"] += 1
 print(written)

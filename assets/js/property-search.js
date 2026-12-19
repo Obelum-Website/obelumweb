@@ -13,16 +13,14 @@
  */
 (() => {
   const DATA_URL = 'data/projects.json';
-  /* Speed (24 Nov 2026): project photos come from Reelly at full size (often 2-4 MB each). Rows and
-     cards ask a free image service (wsrv.nl) for a small WebP copy instead (about 40 KB). If that
-     service fails, the image falls back to the original (data-full) automatically. */
+  /* Speed (24 Nov 2026): original project photos are large (often 2-4 MB each). Rows and cards ask
+     our own /img/ for a small WebP copy instead (about 40 KB). If that fails, the image falls back
+     to the original (data-full) automatically. */
   // w, h: the size to fetch (about twice the size shown, for sharp phones and Retina screens). With h the
   // photo is cropped to that shape first, so a portrait tile gets a full-height picture, not a stretched strip.
-  const IMG = (u, w, h) => (u && /^https:\/\/reelly-backend\.s3[^/]*\.amazonaws\.com\//.test(u)
-    ? 'https://wsrv.nl/?url=' + encodeURIComponent(u.replace(/^https:\/\//, '')) + '&w=' + w + (h ? '&h=' + h + '&fit=cover' : '') + '&output=webp&q=74&we' : u);
+  const IMG = (u, w, h) => (u && /^(https:\/\/obelum\.ae)?\/img\//.test(u) ? u + '?w=' + w + (h ? '&h=' + h : '') : u);
   document.addEventListener('error', (e) => { const i = e.target; if (i && i.tagName === 'IMG' && i.dataset.full && i.src !== i.dataset.full) i.src = i.dataset.full; }, true);
-  // Some browsers (Brave with Shields, some phone networks) block or stall the image service. If a photo has
-  // not arrived after a few seconds, load the original straight from Reelly instead (24 Nov 2026).
+  // If a small copy has not arrived after a few seconds, load the original photo instead (24 Nov 2026).
   // Fall back to the original photo only if the small copy really fails or stalls: the originals are several MB,
   // so switching early (it used to after 3.5 s) made a slow card even slower (28 Nov 2026).
   const guard = (img, ms) => {
@@ -30,7 +28,7 @@
     const want = img.src;
     setTimeout(() => { if (img.isConnected && img.src === want && !img.complete) img.src = img.dataset.full; }, ms || 9000);
   };
-  const AI_URL = location.hostname.endsWith('github.io') ? 'https://obelum.ae/api/ai-search' : 'api/ai-search';
+  const AI_URL = !/(^|\.)(obelum\.ae|obelumproperties\.com|localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'https://obelum.ae/api/ai-search' : 'api/ai-search';
   const WHATSAPP = '971586033881';
   const PAGE = 24;
 
@@ -131,7 +129,7 @@
         fetch('data/developers.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
       ]).then(([d, pay, cards, devs]) => {
         // Handover as the developer writes it ("Q2 2027"), the plan in words, and the developer logo.
-        ((devs && devs.developers) || []).forEach((x) => (x.dv || []).forEach((n) => { LOGOS[n] = x.file || x.logo; }));
+        ((devs && devs.developers) || []).forEach((x) => (x.dv || []).forEach((n) => { LOGOS[n] = window.ObelumMedia ? window.ObelumMedia(x.file || x.logo) : (x.file || x.logo); }));
         (d.projects || []).forEach((p) => {
           const v = pay[p.id]; if (v && v[3]) p.pp = v[3] === '100/0' ? '100%' : `${v[3]}%`;
           const c = cards[p.id]; if (c) { p.ho = c[0]; p.ppx = c[1]; }
@@ -871,11 +869,12 @@
   /* ------------------------------------------------ project pop-up */
   const detailCache = {};
   function loadDetail(id) {
-    if (!detailCache[id]) detailCache[id] = fetch(`data/p/${id}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    if (!detailCache[id]) detailCache[id] = fetch(`data/p/${id}.json`).then((r) => (r.ok ? r.text() : null))
+      .then((t) => (t ? JSON.parse(t.split('"/img/').join('"' + (window.ObelumMedia ? window.ObelumMedia('/img/') : '/img/'))) : null)).catch(() => null);
     return detailCache[id];
   }
 
-  // Reelly descriptions are light markdown: "##### Heading" and paragraphs.
+  // Project descriptions are light markdown: "##### Heading" and paragraphs.
   function descHTML(md) {
     return String(md || '').split(/\n{2,}/).map((b) => b.trim()).filter(Boolean).map((b) => {
       const h = b.match(/^#{1,6}\s*(.+)$/);
@@ -931,8 +930,8 @@
     if (on) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 
-  // Reelly sometimes lists the same picture twice under different addresses. Compare a 16x16
-  // fingerprint of each photo (via the image service, which allows reading pixels) and drop repeats.
+  // A project sometimes lists the same picture twice under different addresses. Compare a 16x16
+  // fingerprint of each photo and drop repeats.
   const hashCache = {};
   function photoHash(u) {
     if (hashCache[u]) return hashCache[u];
@@ -950,7 +949,8 @@
       };
       im.onerror = () => ok(null);
       setTimeout(() => ok(null), 6000);
-      im.src = `https://wsrv.nl/?url=${encodeURIComponent(String(u).replace(/^https?:\/\//, ''))}&w=16&h=16&fit=fill&output=png`;
+      if (!/^(https:\/\/obelum\.ae)?\/img\//.test(String(u))) { ok(null); return; }
+      im.src = `${u}?w=16&h=16&fit=fill&f=png`;
     });
     return hashCache[u];
   }
@@ -1067,7 +1067,7 @@
      Counted on our server (api/tokens.php), so clearing the browser doesn't reset it. If the
      server can't be reached, the same rule is counted in this browser instead. Extra tokens come
      from a one-time link Nico sends on WhatsApp: obelum.ae/?t=CODE. */
-  const TOKENS_URL = location.hostname.endsWith('github.io') ? 'https://obelum.ae/api/tokens' : 'api/tokens';
+  const TOKENS_URL = !/(^|\.)(obelum\.ae|obelumproperties\.com|localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'https://obelum.ae/api/tokens' : 'api/tokens';
   const Gate = (() => {
     const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
     let dev = ls.get('obelum-dev');
@@ -1322,7 +1322,7 @@
     const BRANDED = /\b(Four Seasons|Ritz[- ]Carlton|Jumeirah (Living|Asora|Marsa)|W Residences|Residences by W|Mandarin Oriental|Aman|Six Senses|Dorchester|Waldorf|Fairmont|Address (Residences|Resorts|Grand|Hotel)|by Address|Palace Residences|by Palace|Sofitel|Autograph Collection|Marriott|Anantara|Mr\.? C|Habtoor Grand|Do Hotel|The Chedi|Rove Home|by Rove|Rotana|FIVE (Jumeirah|Palm|Luxe|Residences)|Paramount|Armani|Bulgari|Bvlgari|Cavalli|Elie Saab|Missoni|Baccarat|Trussardi|Bentley|Bugatti|Aston Martin|Mercedes[- ]Benz|Maserati|Jacob & Co|Dior|Fendi|Versace|Pagani|Lamborghini|Porsche Design|Tonino Lamborghini)\b/i;
     const NOT_BRANDED = /\b(Park Five|Barari Palace)\b/i;
     const ROWS = {
-      // Latest launches: newest projects first by Reelly id (a higher id = added later), so every data update
+      // Latest launches: newest projects first by project id (a higher id = added later), so every data update
       // brings the newly added projects to the front of this row on Home and Buy (Nico, 24 Nov 2026).
       latest: { keep: () => true, by: (a, b) => b.id - a.id },
       price: { keep: () => true, by: (a, b) => b.p1 - a.p1 },
@@ -1338,7 +1338,7 @@
       offices: { keep: (p) => p.t.includes('Office') && p.t.every((t) => t === 'Office' || t === 'Retail'), by: newest },
     };
     // Picked by Nico (24 Nov 2026): these projects lead their row, in this order, then the row carries on as usual.
-    // Ids from data/projects.json. Palm Springs is shown even while Reelly marks it out of stock.
+    // Ids from data/projects.json. Palm Springs is shown even while the data marks it out of stock.
     //   latest: Palm Springs, Kore by Imtiaz, Binghatti Etherea, Sawa Residences, Maybach Ultimate Luxury,
     //           The Edit at d3, Terra Woods, Salva, Albero, Creek Bay, Avarra by Palace
     //   Dubai South (area row): Palm Springs, Terra Woods, then every Dubai South project

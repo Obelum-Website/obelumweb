@@ -1,7 +1,7 @@
 /* DIMeX map: 3D view (15 Dec 2026).
  *
  * The cube button on the map (top left, after Layers) switches to a tilted 3D view with the buildings
- * standing up, like Reelly's map. Tap it again to go back to the flat map.
+ * standing up. Tap it again to go back to the flat map.
  *
  * The flat map is Leaflet (2D only). The 3D view is MapLibre GL (assets/vendor/maplibre, loaded only
  * when the cube is first tapped) drawn on top of it, at the same place, zoom and turn. The buildings

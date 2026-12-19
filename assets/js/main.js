@@ -1,6 +1,19 @@
 /* Design panel: loads only with ?edit in the URL (see assets/js/edit-panel.js).
    It starts from the change list already published for this page (design/<page>.json),
-   read fresh from GitHub when a key is connected, else from the site. */
+   read fresh from the preview when a key is connected, else from the site. */
+/* Which repository the panel works on comes from the editor's own key (the one repository it may write
+   to that holds design/index.json), so the page itself never names it. Remembered in this browser. */
+window.ObelumRepo = async (tok) => {
+  try { const k = localStorage.getItem('obelum-gh-repo'); if (k) return k; } catch (e) {}
+  if (!tok) return '';
+  const API = 'https://api.github.com', H = { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json' };
+  const list = await fetch(API + '/user/repos?per_page=100&sort=pushed', { headers: H, cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+  for (const x of (Array.isArray(list) ? list : []).filter((x) => x && x.permissions && x.permissions.push)) {
+    const ok = await fetch(API + '/repos/' + x.full_name + '/contents/design/index.json?ref=preview', { headers: H, cache: 'no-store' }).then((r) => r.ok).catch(() => false);
+    if (ok) { try { localStorage.setItem('obelum-gh-repo', x.full_name); } catch (e) {} return x.full_name; }
+  }
+  return '';
+};
 (() => {
   if (!/[?&]edit\b/.test(location.search)) return;
   const me = document.currentScript && document.currentScript.src;
@@ -9,14 +22,17 @@
   // ?edit&reset clears this page's unsaved edits kept in this browser (starts again from the published/preview page)
   if (/[?&]reset\b/.test(location.search)) { try { Object.keys(localStorage).filter((k) => k.indexOf('obelum-edit4:' + page) === 0).forEach((k) => localStorage.removeItem(k)); } catch (e) {} }
   let tok = ''; try { tok = localStorage.getItem('obelum-gh-token') || ''; } catch (e) {}
+  const site = () => fetch(root + 'design/' + page + '.json?t=' + Date.now(), { cache: 'no-store' });
   const get = tok
-    ? fetch('https://api.github.com/repos/Obelum-Website/obelumweb/contents/design/' + page + '.json?ref=preview', { cache: 'no-store', headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github.raw+json' } })
-    : fetch(root + 'design/' + page + '.json?t=' + Date.now(), { cache: 'no-store' });
+    ? window.ObelumRepo(tok).then((repo) => (repo
+      ? fetch('https://api.github.com/repos/' + repo + '/contents/design/' + page + '.json?ref=preview', { cache: 'no-store', headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github.raw+json' } })
+      : site()))
+    : site();
   const start = (pub) => {
     window.__obPublished = (pub && pub.changes) || {};
     window.__obPublishedAt = (pub && pub.updated) || '';
     const s = document.createElement('script');
-    s.src = root + 'assets/js/edit-panel.js?v=45';
+    s.src = root + 'assets/js/edit-panel.js?v=46';
     s.defer = true;
     (document.readyState === 'loading') ? document.addEventListener('DOMContentLoaded', () => document.body.appendChild(s)) : document.body.appendChild(s);
   };
@@ -28,15 +44,19 @@
 /* Open drop-down menus (28 Nov 2026): while one is open, a click anywhere outside it only closes it;
    nothing underneath (a project card, a pin, a link) reacts to that click. Menus register here:
    ObelumMenus.add({ isOpen: () => bool, close: () => {}, parts: () => [elements that belong to it] }). */
-/* data/projects.json is stored compact (29 Nov 2026): empty fields left out, photo addresses without the
-   Reelly host, map points to 5 decimals. ObelumUnpack puts it back to the full shape every page expects. */
+/* data/projects.json is stored compact (29 Nov 2026): empty fields left out, photo paths only (served
+   from our own /img/), map points to 5 decimals. ObelumUnpack puts it back to the full shape every page expects. */
+/* Photos and logos are served from our own /img/ (api/img.php). A page shown anywhere else (the preview)
+   asks obelum.ae for them. */
+window.ObelumMedia = (u) => (u && /^\/img\//.test(u) && !/(^|\.)(obelum\.ae|obelumproperties\.com)$/.test(location.hostname)
+  && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'https://obelum.ae' + u : u);
 window.ObelumUnpack = (d) => {
-  const HOST = 'https://reelly-backend.s3.amazonaws.com/', KEYS = ['dv', 'r', 'a', 'p1', 'p2', 's1', 's2', 'b1', 'b2', 'y', 'img', 'ss'];
+  const HOST = window.ObelumMedia('/img/'), KEYS = ['dv', 'r', 'a', 'p1', 'p2', 's1', 's2', 'b1', 'b2', 'y', 'img', 'ss'];
   ((d && d.projects) || []).forEach((p) => {
     if (p._u) return; p._u = 1;
     KEYS.forEach((k) => { if (p[k] === undefined) p[k] = null; });
     if (!p.t) p.t = [];
-    if (p.img && !/^https?:/.test(p.img)) p.img = HOST + p.img;
+    if (p.img && !/^(https?:|\/)/.test(p.img)) p.img = HOST + p.img;
   });
   return d;
 };
@@ -815,7 +835,7 @@ window.ObelumMenus = (() => {
   // Every form posts to api/send.php on obelum.ae (Hostinger), which emails
   // INBOX with PHP mail(). To change the inbox, change it in api/send.php too.
   const INBOX = 'obelumgroup@gmail.com';
-  // obelum.ae (Hostinger, api/send.php) answers on its own /api/send. The GitHub Pages preview is static, so it sends
+  // obelum.ae (Hostinger, api/send.php) answers on its own /api/send. The preview is static, so it sends
   // through obelum.ae's handler instead (send.php allows that origin).
   const ENDPOINT = /(^|\.)obelum\.ae$|^localhost$/.test(location.hostname)
     ? '/api/send' : 'https://obelum.ae/api/send';
@@ -1284,7 +1304,7 @@ window.ObelumMenus = (() => {
   if (dldBoxes.length || salesStat) {
     // Our server keeps the list fresh (api/dld-latest.php refreshes it at most hourly, on a visit);
     // the copy shipped with the site is the fallback (preview before publishing, or the server down).
-    const DLD_URL = location.hostname.endsWith('github.io') ? 'https://obelum.ae/api/dld-latest' : 'api/dld-latest';
+    const DLD_URL = !/(^|\.)(obelum\.ae|obelumproperties\.com|localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'https://obelum.ae/api/dld-latest' : 'api/dld-latest';
     // 17 Dec 2026: a unique address per visit, so the Hostinger CDN in front of obelum.ae can't hand back an old
     // copy (that kept the preview on the 6 Dec list and stopped visits from reaching the script that refreshes it).
     // 18 Dec 2026: our data server (vps.obelum.ae) serves the latest sales at data.obelum.ae/dld-latest.json (refreshed

@@ -107,7 +107,7 @@
 }
 .mempty a { color: #7A5938; text-decoration: underline; }
 
-/* Markers: round photo or developer logo in an Obelum-gold ring, as on Reelly. */
+/* Markers: round photo or developer logo in an Obelum-gold ring. */
 .mpin-wrap { background: none; border: 0; }
 .mpin {
   display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
@@ -238,7 +238,7 @@
 .mpanel__find, .mprice select, .mquick button, .mbeds button { background-color: rgba(255, 255, 255, .7); }
 .mcheck em { border-color: rgba(122, 89, 56, .35); }
 
-/* ------------------------------------------ side list, Reelly-style cards (24 Nov 2026) */
+/* ------------------------------------------ side list cards (24 Nov 2026) */
 .mstage { --listw: min(40rem, 42vw); }
 .is-list .mlist { width: var(--listw); }
 .mlist { background: #EFEBE5; }

@@ -29,10 +29,10 @@ RewriteEngine On
   RewriteRule (^|/)(wp-admin|wp-login\.php|wp-content|wp-includes|xmlrpc\.php|wp-config\.php|phpmyadmin|pma|adminer(\.php)?|cgi-bin|vendor/phpunit|server-status|\.env|\.aws|\.ssh|\.svn|\.hg|config\.(php|json|ya?ml)|composer\.(json|lock)|package(-lock)?\.json|web\.config|id_rsa)(/|$) - [F,NC,L]
   RewriteRule \.(zip|tar|gz|tgz|rar|7z|bak|old|orig|save|swp|sql|db|sqlite|env|ini|conf|cfg|yml|yaml|toml|log|sh|py|md|phar|phtml|php[0-9])$ - [F,NC,L]
 
-  # 5. PHP runs only for our four scripts. Any other .php file (for example one slipped in
+  # 5. PHP runs only for our own scripts. Any other .php file (for example one slipped in
   #    by an attacker) is refused instead of executed.
   RewriteCond %{REQUEST_URI} \.php$ [NC]
-  RewriteCond %{REQUEST_URI} !^/api/(send|ai-search|tokens|dld-latest)\.php$ [NC]
+  RewriteCond %{REQUEST_URI} !^/api/(send|ai-search|tokens|dld-latest|img)\.php$ [NC]
   RewriteRule ^ - [F,L]
 
   # 6. The two scripts accept posts only from a browser (scripts without a browser name are refused).
@@ -50,6 +50,8 @@ RewriteRule ^api/send/?$ api/send.php [L]
 RewriteRule ^api/ai-search/?$ api/ai-search.php [L]
 RewriteRule ^api/tokens/?$ api/tokens.php [L]
 RewriteRule ^api/dld-latest/?$ api/dld-latest.php [L]
+# Photos and logos come from our own address (api/img.php keeps a copy of each).
+RewriteRule ^img/. api/img.php [L]
 
 # Renamed pages (28 Nov 2026): old addresses move permanently to the new ones (query and #section kept).
 RewriteRule ^buy(\.html)?/?$ /projects [R=301,L,NC]
@@ -116,7 +118,7 @@ Options -Indexes
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(self), payment=(), usb=(), geolocation=(self)"
   Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://analytics.ahrefs.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://crm.obelum.ae https://preview-crm.obelum.ae https://data.obelum.ae https://analytics.ahrefs.com https://open.er-api.com https://api.github.com https://wsrv.nl https://tiles.openfreemap.org https://server.arcgisonline.com data:; worker-src 'self' blob:; frame-src 'none'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://crm.obelum.ae https://preview-crm.obelum.ae; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://analytics.ahrefs.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://crm.obelum.ae https://preview-crm.obelum.ae https://data.obelum.ae https://analytics.ahrefs.com https://open.er-api.com https://api.github.com https://tiles.openfreemap.org https://server.arcgisonline.com data:; worker-src 'self' blob:; frame-src 'none'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://crm.obelum.ae https://preview-crm.obelum.ae; upgrade-insecure-requests"
   Header always unset X-Powered-By
 </IfModule>
 
@@ -125,7 +127,7 @@ Options -Indexes
 <IfModule mod_headers.c>
   <Files "map.html">
     Header always unset X-Frame-Options
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://analytics.ahrefs.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://crm.obelum.ae https://preview-crm.obelum.ae https://data.obelum.ae https://analytics.ahrefs.com https://open.er-api.com https://api.github.com https://wsrv.nl https://tiles.openfreemap.org https://server.arcgisonline.com data:; worker-src 'self' blob:; frame-src 'none'; frame-ancestors 'self' https://crm.obelum.ae; object-src 'none'; base-uri 'self'; form-action 'self' https://crm.obelum.ae https://preview-crm.obelum.ae; upgrade-insecure-requests"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://analytics.ahrefs.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://crm.obelum.ae https://preview-crm.obelum.ae https://data.obelum.ae https://analytics.ahrefs.com https://open.er-api.com https://api.github.com https://tiles.openfreemap.org https://server.arcgisonline.com data:; worker-src 'self' blob:; frame-src 'none'; frame-ancestors 'self' https://crm.obelum.ae; object-src 'none'; base-uri 'self'; form-action 'self' https://crm.obelum.ae https://preview-crm.obelum.ae; upgrade-insecure-requests"
   </Files>
 </IfModule>
 

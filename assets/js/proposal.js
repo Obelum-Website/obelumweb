@@ -1,6 +1,6 @@
 /* Obelum — client property selections (12 Dec 2026; no code since 14 Dec 2026).
    proposal/<name>         the client's page, e.g. obelum.ae/proposal/jorgeperez (.htaccess shows proposal.html)
-   proposal?n=<name>       the same where addresses can't be rewritten (the GitHub Pages preview)
+   proposal?n=<name>       the same where addresses can't be rewritten (the preview)
    proposal?p=<link>       older links, still working
    login?proposal=<link>   very old links: forwarded to the page (clients no longer sign in)
    proposal?i=<property>   one property shared publicly (no personal details; never pocket listings).

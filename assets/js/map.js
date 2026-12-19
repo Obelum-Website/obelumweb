@@ -550,7 +550,7 @@
     document.querySelectorAll('[data-menu]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
   }
 
-  // Side-list card (Reelly-style): photo with status + handover pills, developer logo, name,
+  // Side-list card: photo with status + handover pills, developer logo, name,
   // "District · by Developer", then "Price from" and "Payment plan".
   const SS_LABEL = { 'Presale (EOI)': 'EOI', 'Out of Stock': 'Sold out' };
   function cardHTML(p) {
@@ -1348,7 +1348,7 @@
         lb.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5 21 8.5l-9 5-9-5z"/><path d="M5.6 11.1 3 12.5l9 5 9-5-2.6-1.4"/><path d="M5.6 15.1 3 16.5l9 5 9-5-2.6-1.4"/></svg>';
         const loc = $('[data-map-locate]', tools); tools.insertBefore(lb, loc ? loc.nextSibling : tools.firstChild); // Locate, Layers, compass
       } }
-    // 3D (15 Dec 2026): the cube button after Layers tilts the map and stands the buildings up, like Reelly.
+    // 3D (15 Dec 2026): the cube button after Layers tilts the map and stands the buildings up.
     // The 3D view (assets/js/map3d.js + MapLibre) loads only on the first tap. Tap again for the flat map.
     { const tools = $('.mtools');
       if (tools && !$('[data-map3d]', tools)) {
@@ -1561,7 +1561,7 @@
       .then(([d, py, dv]) => {
         data = (d && d.projects || []).filter((p) => p.la != null && p.lo != null);
         pay = py || {};
-        ((dv && dv.developers) || []).forEach((x) => (x.dv || []).forEach((n) => { logos[n] = x.file || x.logo; }));
+        ((dv && dv.developers) || []).forEach((x) => (x.dv || []).forEach((n) => { logos[n] = window.ObelumMedia ? window.ObelumMedia(x.file || x.logo) : (x.file || x.logo); }));
         buildMarkers();
         adoptAI();
         apply();

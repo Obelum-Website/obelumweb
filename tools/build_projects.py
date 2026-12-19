@@ -48,7 +48,7 @@ KEYS = ["dv", "r", "a", "la", "lo", "p1", "p2", "s1", "s2", "b1", "b2", "y", "im
 def expand(p):  # the compact file back to the full shape
     for k in KEYS: p.setdefault(k, None)
     p.setdefault("t", [])
-    if p["img"] and not p["img"].startswith("http"): p["img"] = HOST + p["img"]
+    if p["img"] and not p["img"].startswith("http"): p["img"] = HOST + p["img"]  # back to full only while building
     return p
 def compact(p):  # 29 Nov 2026: empty fields left out, photo host dropped, points to 5 decimals (assets/js/main.js ObelumUnpack)
     q = {}

@@ -24,7 +24,7 @@
   /* Button actions: pages a link can go to. */
   const PAGES = [['index.html', 'Home'], ['projects.html', 'Projects'], ['rent.html', 'Rent'], ['sell.html', 'Sell'], ['search.html', 'Property search'], ['career.html', 'Career (Cloud Brokerage)'], ['guide.html', 'Guide'], ['contact.html', 'Contact us'], ['login.html', 'Log in']];
   const WA = '971586033881';
-  /* One change list per page file: /career, /career.html and /obelumweb/career share it. */
+  /* One change list per page file: /career, /career.html and the preview's career page share it. */
   const PAGE = ((location.pathname.split('/').pop() || 'index').replace(/\.html$/, '')) || 'index';
   const KEY = 'obelum-edit4:' + PAGE;
   /* Pages renamed on 28 Nov 2026 (buy -> projects, agents -> career): carry over unsaved edits kept in this browser. */
@@ -776,7 +776,8 @@
 
   /* ------------------------------------- publish to the GitHub preview branch */
   (() => {
-    const REPO = 'Obelum-Website/obelumweb'; const BRANCH = 'preview'; const API = 'https://api.github.com/repos/' + REPO;
+    const BRANCH = 'preview'; const GH = 'https://api.github.com'; let API = '';
+    const repoOf = (t) => (window.ObelumRepo ? window.ObelumRepo(t) : Promise.resolve(''));
     const TOKEN_KEY = 'obelum-gh-token';
     const getTok = () => { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } };
     const box = q('[data-gh]');
@@ -787,16 +788,18 @@
         : '<div class="note" style="margin-bottom:4px">Connect GitHub once: Save then publishes to the preview.</div><div class="col"><input type="text" data-ghtok autocomplete="off" spellcheck="false" placeholder="Paste your GitHub key" style="-webkit-text-security:disc"><button class="btn gold" data-ghon>Connect</button></div>';
     };
     box.addEventListener('click', async (e) => {
-      if (e.target.closest('[data-ghoff]')) { try { localStorage.removeItem(TOKEN_KEY); } catch (x) {} draw(); status('GitHub disconnected. Save now keeps changes in this browser only.'); return; }
+      if (e.target.closest('[data-ghoff]')) { try { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem('obelum-gh-repo'); } catch (x) {} API = ''; draw(); status('GitHub disconnected. Save now keeps changes in this browser only.'); return; }
       if (!e.target.closest('[data-ghon]')) return;
       const t = (q('[data-ghtok]').value || '').trim(); if (!t) return;
       try {
-        const r = await fetch(API, { headers: { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json' } }); const j = await r.json();
+        try { localStorage.removeItem('obelum-gh-repo'); } catch (x) {}
+        const repo = await repoOf(t); if (!repo) throw new Error('this key cannot write to the site');
+        const r = await fetch(GH + '/repos/' + repo, { headers: { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json' } }); const j = await r.json();
         if (!r.ok) throw new Error(j.message || r.status);
         // Refuse an all-powerful key: if it leaked it could delete the repo or change its settings.
         // The panel only needs a fine-grained key for this repo with Contents: Read and write.
-        if (j.permissions && j.permissions.admin) { q('[data-ghtok]').value = ''; status('That key has admin rights over the repo, which is unsafe to keep in a browser. Make a fine-grained key for obelumweb only, with Contents: Read and write and an expiry date.', '#E38A7A'); return; }
-        localStorage.setItem(TOKEN_KEY, t); draw(); status('GitHub connected ✓ Press Save to publish to the preview.', '#9BC59D');
+        if (j.permissions && j.permissions.admin) { q('[data-ghtok]').value = ''; status('That key has admin rights over the repo, which is unsafe to keep in a browser. Make a fine-grained key for the site repository only, with Contents: Read and write and an expiry date.', '#E38A7A'); return; }
+        localStorage.setItem(TOKEN_KEY, t); API = GH + '/repos/' + repo; draw(); status('GitHub connected ✓ Press Save to publish to the preview.', '#9BC59D');
       } catch (x) { status('That key did not work (' + x.message + ').', '#E38A7A'); }
     });
     draw();
@@ -804,6 +807,7 @@
     const gh = async (path, opt = {}) => {
       const headers = { Authorization: 'Bearer ' + getTok(), Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
       if (opt.body) headers['Content-Type'] = 'application/json';
+      if (!API) { const repo = await repoOf(getTok()); if (!repo) { const er = new Error('this key cannot write to the site'); er.status = 403; throw er; } API = GH + '/repos/' + repo; }
       const r = await fetch(API + path, Object.assign({}, opt, { headers, cache: 'no-store' }));
       if (!r.ok) { const er = new Error((await r.text()).slice(0, 160)); er.status = r.status; throw er; }
       return r.json();
@@ -973,7 +977,7 @@
           break;
         }
       } catch (e) {
-        status('Not published: ' + (e.status === 401 ? 'the GitHub key is invalid or expired.' : (e.status === 403 || e.status === 404) ? 'this GitHub key cannot write to obelumweb.' : e.message) + ' Your changes are saved in this browser.', '#E38A7A');
+        status('Not published: ' + (e.status === 401 ? 'the GitHub key is invalid or expired.' : (e.status === 403 || e.status === 404) ? 'this GitHub key cannot write to the site.' : e.message) + ' Your changes are saved in this browser.', '#E38A7A');
       }
       busy = false; if (again) { again = false; publish(); }
     };

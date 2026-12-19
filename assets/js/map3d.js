@@ -279,8 +279,9 @@
     im.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="${col}" stroke="#fff" stroke-width="1.4"/><g fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${body}</g></svg>`);
     icons[k] = im;
   });
-  let places = null, placesP = null, plOn = new Set(CATS.map((c) => c[0])), plUI = null;
-  try { const v = JSON.parse(localStorage.getItem('obelum-places3d') || 'null'); if (Array.isArray(v)) plOn = new Set(v); } catch (e) { /* private mode */ }
+  // Places start OFF every time the map loads (19 Dec 2026): nothing ticked, the user turns on what they need.
+  let places = null, placesP = null, plOn = new Set(), plUI = null;
+  try { localStorage.removeItem('obelum-places3d'); } catch (e) { /* private mode */ }
   const loadPlaces = () => placesP || (placesP = fetch(PLACES_URL).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((j) => { places = j; return j; }));
   const plGeo = () => ({
     type: 'FeatureCollection',
@@ -310,7 +311,6 @@
   }
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function setPlaces() {
-    try { localStorage.setItem('obelum-places3d', JSON.stringify([...plOn])); } catch (e) { /* private mode */ }
     if (gl.getLayer('pl3')) gl.setFilter('pl3', plFilter());
     paintPlacesUI();
   }

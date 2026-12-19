@@ -1,0 +1,5736 @@
+{
+  "projects": [
+    {
+      "id": 4351,
+      "slug_name": "aljada-cbd-building-5",
+      "name": "Aljada CBD Building 5",
+      "developer": "Arada",
+      "construction_status": "under_construction",
+      "construction_status_display": "Under Construction",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "project_amenities": [
+        {
+          "id": 37251,
+          "icon": null,
+          "amenity": {
+            "id": 19830,
+            "name": "Roof Gardens & Sitting Area",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/e4e7889666c2487bb57a3e9d70110862.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 336524,
+                "width": 1620,
+                "height": 1531
+              }
+            }
+          }
+        },
+        {
+          "id": 37252,
+          "icon": null,
+          "amenity": {
+            "id": 19828,
+            "name": "Walking Paths",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/10205956c455418a83922d414a3ee53f.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 216454,
+                "width": 2456,
+                "height": 1536
+              }
+            }
+          }
+        },
+        {
+          "id": 37253,
+          "icon": null,
+          "amenity": {
+            "id": 19829,
+            "name": "Community Lawn",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/ee84ae9516db4e14a9b71f74e8e48bed.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 351622,
+                "width": 1534,
+                "height": 1536
+              }
+            }
+          }
+        },
+        {
+          "id": 37254,
+          "icon": null,
+          "amenity": {
+            "id": 18922,
+            "name": "Retails & Shopping",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/11fc3d29412940b5b62879d8550496c8.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 262690,
+                "width": 1600,
+                "height": 900
+              }
+            }
+          }
+        }
+      ],
+      "overview": "##### Project general facts\n\nAljada CBD Building 5, also known as Lead, is a contemporary office building by Arada within the first cluster of the central business district of the Aljada community. Set directly on the landscaped green spine of the district, it is designed for progressive companies looking for a smart, people-focused workplace. The building rises above basement parking, a ground floor with retail and cafe space and a podium level, while the upper levels are dedicated entirely to offices. Floor plates can be arranged for several tenants or taken as a whole floor by a single company.\n\nTenants benefit from a green rooftop terrace designed for outdoor meetings, networking and events, along with a bright entrance lobby and high-speed lifts. The surrounding business district offers cafes, restaurants, retail outlets, fitness and yoga spaces, conference facilities and co-working areas. The green spine adds shaded walkways, lawns, seating areas and bike paths, and the building is supported by covered parking, security and concierge services.\n\nThe offices feature premium shell-and-core finishes, wide open floor plates and floor-to-ceiling glazing that fills the workspaces with natural light. Extensive smart building technology covers climate control, lighting, lifts and building management, helping to raise efficiency and lower running costs. The units are delivered ready for each company to complete the fit-out to its own needs.\n\n##### Location description and benefits\n\nAljada is a large mixed-use master-planned community in the Muwaileh area of Sharjah, conceived as the new downtown of the emirate. It brings together residential neighbourhoods, a central business district, the Madar entertainment hub, parks and sports facilities within one walkable, landscaped destination.\n\nThe community sits on Sheikh Mohammed Bin Zayed Road with quick access to Emirates Road, Sharjah International Airport, University City and Dubai. City Centre Al Zahia, schools, clinics, hotels, cafes and restaurants are located nearby, while Aljada itself adds retail streets, dining, a sports hub and family entertainment.\n\nAljada is open to ownership by all nationalities and is one of the most active development areas in Sharjah. Its central business district attracts regional and international companies, start-ups and small businesses seeking modern office space outside Dubai, supporting steady leasing demand and long-term value for investors.",
+      "short_description": null,
+      "video_reviews": [],
+      "escrow_number": null,
+      "project_map_points": [],
+      "managing_company": null,
+      "readiness_progress": null,
+      "parkings": [],
+      "service_charge": "8 AED/sqft",
+      "furnishing": "semi_furnished",
+      "furnishing_display": "Semi-furnished",
+      "post_handover": false,
+      "is_partner_project": false,
+      "deposit_description": null,
+      "completion_date": null,
+      "brand": null,
+      "typical_units": [],
+      "construction_start_date": null,
+      "construction_end_date": "2026-12-31",
+      "building_count": 1,
+      "floor_plans": [
+        {
+          "id": 9153,
+          "name": "Floor Plans",
+          "file": "https://reelly-backend.s3.amazonaws.com/project_files/f2eec04f181f4ead8f3320843bf8adb4.pdf",
+          "file_type": "floor_plan",
+          "description": null
+        }
+      ],
+      "marketing_brochure": "https://reelly-backend.s3.amazonaws.com/project_files/41fc28651a0a431c99b56db62d2264a1.pdf",
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4351/images/ba94bbc5b26d41b5a2ee4a0e6bd7e4e9.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 282706,
+          "width": 1500,
+          "height": 1167
+        }
+      },
+      "units_count": 79,
+      "available_units_count": 0,
+      "location": {
+        "id": 3345,
+        "country": 219,
+        "region": "Sharjah Emirate",
+        "city": 30351,
+        "district": "Muwaileh Commercial",
+        "sector": null,
+        "village": null,
+        "latitude": 25.323558,
+        "longitude": 55.477814,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.4786505,
+              25.322131
+            ],
+            [
+              55.4789404,
+              25.3225231
+            ],
+            [
+              55.4789773,
+              25.3225722
+            ],
+            [
+              55.4790193,
+              25.3226178
+            ],
+            [
+              55.4790659,
+              25.3226596
+            ],
+            [
+              55.4791149,
+              25.3226972
+            ],
+            [
+              55.4791579,
+              25.3227369
+            ],
+            [
+              55.4791957,
+              25.3227791
+            ],
+            [
+              55.4792292,
+              25.3228241
+            ],
+            [
+              55.4794249,
+              25.3231608
+            ],
+            [
+              55.4794802,
+              25.3232961
+            ],
+            [
+              55.4795158,
+              25.3233944
+            ],
+            [
+              55.4795755,
+              25.3235313
+            ],
+            [
+              55.4798034,
+              25.3239471
+            ],
+            [
+              55.4798655,
+              25.3240453
+            ],
+            [
+              55.4799234,
+              25.3241256
+            ],
+            [
+              55.4800246,
+              25.3242484
+            ]
+          ]
+        }
+      },
+      "min_price": 0,
+      "max_price": 0,
+      "min_size": 0,
+      "max_size": 0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "is_published": true,
+      "payment_plans": [
+        {
+          "id": 5721,
+          "name": "Payment Plan",
+          "project_id": 4351,
+          "duration_months": 0,
+          "is_handover": false,
+          "months_after_handover": 0,
+          "eoi": "",
+          "created": "2026-12-18T10:58:37.544867Z",
+          "modified": "2026-12-19T01:28:56.581185Z",
+          "steps": [
+            {
+              "id": 53382,
+              "parent_step": null,
+              "name": "On booking",
+              "percentage": 10.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [],
+              "stage_type": "on_booking"
+            },
+            {
+              "id": 53383,
+              "parent_step": null,
+              "name": "During construction",
+              "percentage": 20.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [
+                {
+                  "id": 53384,
+                  "parent_step": 53383,
+                  "name": "1st Installment",
+                  "percentage": 10.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53385,
+                  "parent_step": 53383,
+                  "name": "2nd Installment",
+                  "percentage": 5.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53386,
+                  "parent_step": 53383,
+                  "name": "3rd Installment",
+                  "percentage": 5.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                }
+              ],
+              "stage_type": "during_construction"
+            },
+            {
+              "id": 53387,
+              "parent_step": null,
+              "name": "Upon Handover",
+              "percentage": 70.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [],
+              "stage_type": "on_handover"
+            }
+          ]
+        }
+      ],
+      "buildings": [
+        {
+          "id": 10738,
+          "name": "Building 5 (Lead)",
+          "floors_count": null,
+          "building_type": "commercial",
+          "building_type_display": "Commercial",
+          "area": null,
+          "description": "Offices",
+          "construction_start_date": null,
+          "construction_end_date": "2026-12-31T00:00:00Z",
+          "escrow": null,
+          "cover_image": {
+            "url": "https://reelly-backend.s3.amazonaws.com/building_covers/cover_721e1748525646ef867ce394eef3c6ce.webp",
+            "metadata": {
+              "mime": "image/webp",
+              "size": 282706,
+              "width": 1500,
+              "height": 1167
+            }
+          }
+        }
+      ],
+      "general_plan": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4351/images/36c52f55e8064f0882855e7e9d16d817.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 271470,
+          "width": 1500,
+          "height": 748
+        }
+      },
+      "lobby": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4351/images/d12ac573457c45bd8c7252605487d652.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 252826,
+            "width": 1445,
+            "height": 868
+          }
+        }
+      ],
+      "interior": [],
+      "architecture": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4351/images/f95431f91cbe4e27aa7fff7604c26231.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 262510,
+            "width": 1500,
+            "height": 1048
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4351/images/233d9063720148f79c272808a8ef9ad6.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 200444,
+            "width": 1500,
+            "height": 711
+          }
+        }
+      ],
+      "url": "https://app.reelly.ai/projects/4351"
+    },
+    {
+      "id": 4350,
+      "slug_name": "a99",
+      "name": "A99",
+      "developer": "Arabian Gulf Developer",
+      "construction_status": "under_construction",
+      "construction_status_display": "Under Construction",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "project_amenities": [
+        {
+          "id": 37248,
+          "icon": null,
+          "amenity": {
+            "id": 21134,
+            "name": "Swimming Pool",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/2abbf8cef0e04aa0a4d2aa4718aa540a.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 152836,
+                "width": 1500,
+                "height": 964
+              }
+            }
+          }
+        },
+        {
+          "id": 37249,
+          "icon": null,
+          "amenity": {
+            "id": 21135,
+            "name": "Gym",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/3736343a9eff4df79501e4341fd78bbd.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 232026,
+                "width": 1500,
+                "height": 964
+              }
+            }
+          }
+        },
+        {
+          "id": 37250,
+          "icon": null,
+          "amenity": {
+            "id": 21136,
+            "name": "Outdoor Family Area",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/d514a1656aef4f77a49e5b4e8a797cf7.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 147254,
+                "width": 1500,
+                "height": 964
+              }
+            }
+          }
+        }
+      ],
+      "overview": "##### Project general facts\n\nA99 is a boutique residential building developed by Arabian Gulf Properties in the Dubailand area. The mid-rise tower rises above a basement and a ground floor and is crowned by a landscaped rooftop. Its facade combines white frames, dark glazing and warm wood-toned panels, giving the building a clean contemporary rhythm. The residences are limited to larger homes: two- and three-bedroom apartments, three-bedroom duplexes and three-bedroom penthouses with wide balconies.\n\nResidents enjoy a rooftop swimming pool with a sun deck, loungers and a green planted wall overlooking the city skyline. An outdoor family area on the roof offers a fire pit, shaded seating and planted terraces for evenings with friends and neighbours. A fully equipped gym with modern cardio and strength equipment supports an active routine, while an elegant marble lobby with a reception desk welcomes residents and guests.\n\nThe interiors follow a light, contemporary palette of soft greys and natural textures, with floor-to-ceiling windows that bring in generous daylight. Kitchens feature Italian cabinetry by Scavolini, and bathrooms are fitted with German sanitaryware by Heimberg. Duplexes and penthouses offer double-height living spaces and spacious terraces, and the homes are delivered with fitted kitchens and wardrobes, ready for residents to furnish to their own taste.\n\n##### Location description and benefits\n\nDubailand Residence Complex is a residential community in the Dubailand area, set along Sheikh Mohammed Bin Zayed Road and close to Al Ain Road. The neighbourhood combines mid-rise apartment buildings with landscaped streets, parks and community spaces. It offers a calm suburban setting while keeping central Dubai within easy driving distance.\n\nThe community has direct access to the main highways leading to Downtown Dubai, Dubai Silicon Oasis, Dubai Academic City and Dubai International Airport. Global Village, Dubai Outlet Mall, City Centre Mirdif and the Mudon and Arabian Ranches communities are a short drive away. Schools, nurseries, clinics, supermarkets and cafes are located in and around the area, covering everyday needs.\n\nDubailand Residence Complex is a freehold area open to international buyers. Its accessible entry prices compared with central districts and steady demand from families and young professionals support consistent rental occupancy. Continuous development of surrounding communities and infrastructure adds to the long-term appeal of the area for investors.",
+      "short_description": null,
+      "video_reviews": [],
+      "escrow_number": null,
+      "project_map_points": [],
+      "managing_company": null,
+      "readiness_progress": 50.0,
+      "parkings": [
+        {
+          "id": 16072,
+          "name": null,
+          "unit_type": "apartment",
+          "parking_space": 1,
+          "unit_bedrooms": 2.0
+        },
+        {
+          "id": 16073,
+          "name": null,
+          "unit_type": "apartment",
+          "parking_space": 2,
+          "unit_bedrooms": 3.0
+        }
+      ],
+      "service_charge": "14 AED/sqft",
+      "furnishing": "semi_furnished",
+      "furnishing_display": "Semi-furnished",
+      "post_handover": false,
+      "is_partner_project": false,
+      "deposit_description": null,
+      "completion_date": null,
+      "brand": null,
+      "typical_units": [
+        {
+          "bedrooms": 2,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": 1076.0,
+          "to_size_sqft": 1076.0,
+          "from_size_m2": 99.963628,
+          "to_size_m2": 99.963628,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/p20_9e9536bb3fcc4142980e7a61fc4fd15c.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 50000,
+                  "width": 1500,
+                  "height": 1380
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 2,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": 1215.0,
+          "to_size_sqft": 1215.0,
+          "from_size_m2": 112.877145,
+          "to_size_m2": 112.877145,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/p21_f35d642539494132a3fe582977263d67.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 49560,
+                  "width": 1500,
+                  "height": 1380
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 3,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": 1286.0,
+          "to_size_sqft": 1286.0,
+          "from_size_m2": 119.473258,
+          "to_size_m2": 119.473258,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/p22_18e09e438ec44001a79d018319f2edf3.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 56072,
+                  "width": 1395,
+                  "height": 1500
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 3,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": 2160.0,
+          "to_size_sqft": 2160.0,
+          "from_size_m2": 200.67048,
+          "to_size_m2": 200.67048,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/p23_b7099a1393c940c280a020e833bceb13.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 31808,
+                  "width": 1500,
+                  "height": 874
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 3,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": 2225.0,
+          "to_size_sqft": 2225.0,
+          "from_size_m2": 206.709175,
+          "to_size_m2": 206.709175,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/p24_c449fd3bbcde48d8b5e2951b825d4e2b.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 32976,
+                  "width": 1500,
+                  "height": 847
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 3,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": 2259.0,
+          "to_size_sqft": 2259.0,
+          "from_size_m2": 209.867877,
+          "to_size_m2": 209.867877,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/p25_880e9d7992a3414caba3465677274bd3.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 40854,
+                  "width": 1500,
+                  "height": 841
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 3,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": 1706.0,
+          "to_size_sqft": 1706.0,
+          "from_size_m2": 158.492518,
+          "to_size_m2": 158.492518,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/p26_d102c67b6d3c4471a07c99660bcfd374.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 50660,
+                  "width": 1500,
+                  "height": 1137
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 3,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": 1589.0,
+          "to_size_sqft": 1589.0,
+          "from_size_m2": 147.622867,
+          "to_size_m2": 147.622867,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/p27_ae7f53ab45f94addb533a25dcbd95001.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 51352,
+                  "width": 1500,
+                  "height": 1225
+                }
+              },
+              "order": 0
+            }
+          ]
+        }
+      ],
+      "construction_start_date": "2023-10-31",
+      "construction_end_date": "2026-10-31",
+      "building_count": 1,
+      "floor_plans": [
+        {
+          "id": 9150,
+          "name": "Floor Plans",
+          "file": "https://reelly-backend.s3.amazonaws.com/project_files/624c63f3efce447091f732174def31fc.pdf",
+          "file_type": "floor_plan",
+          "description": null
+        }
+      ],
+      "marketing_brochure": "https://reelly-backend.s3.amazonaws.com/project_files/d72c3490593b437690bb24e69f2802dd.pdf",
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4350/images/408d5bed3bc54efb8383f4017a4a5a80.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 191162,
+          "width": 1446,
+          "height": 1231
+        }
+      },
+      "units_count": 90,
+      "available_units_count": 0,
+      "location": {
+        "id": 3344,
+        "country": 219,
+        "region": "Dubai",
+        "city": null,
+        "district": "Dubailand Residence Complex",
+        "sector": "Dubai Residence Complex",
+        "village": null,
+        "latitude": 25.094140003273,
+        "longitude": 55.380953007707,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.3816547,
+              25.0932521
+            ],
+            [
+              55.381503,
+              25.0932339
+            ],
+            [
+              55.3814529,
+              25.0932294
+            ],
+            [
+              55.3814026,
+              25.0932323
+            ],
+            [
+              55.3813535,
+              25.0932423
+            ],
+            [
+              55.3813068,
+              25.0932593
+            ],
+            [
+              55.3812636,
+              25.0932828
+            ],
+            [
+              55.381171,
+              25.0933744
+            ],
+            [
+              55.3811216,
+              25.0934354
+            ],
+            [
+              55.3810695,
+              25.0935012
+            ],
+            [
+              55.3809503,
+              25.0936525
+            ],
+            [
+              55.3807892,
+              25.0938438
+            ],
+            [
+              55.3806207,
+              25.0940316
+            ],
+            [
+              55.3805155,
+              25.0941449
+            ],
+            [
+              55.3804082,
+              25.0942566
+            ],
+            [
+              55.380269,
+              25.094396
+            ],
+            [
+              55.3800872,
+              25.0945734
+            ],
+            [
+              55.3797884,
+              25.0948419
+            ],
+            [
+              55.379556,
+              25.0950508
+            ],
+            [
+              55.379487,
+              25.0951129
+            ],
+            [
+              55.3792008,
+              25.0953416
+            ],
+            [
+              55.3790607,
+              25.0954536
+            ],
+            [
+              55.3789345,
+              25.0955491
+            ],
+            [
+              55.378899,
+              25.0955736
+            ],
+            [
+              55.3788527,
+              25.0956056
+            ],
+            [
+              55.3785399,
+              25.0958214
+            ],
+            [
+              55.3781602,
+              25.096076
+            ],
+            [
+              55.3779949,
+              25.0961811
+            ],
+            [
+              55.3778274,
+              25.0962831
+            ],
+            [
+              55.3776576,
+              25.0963821
+            ],
+            [
+              55.3774857,
+              25.096478
+            ],
+            [
+              55.3772647,
+              25.0965967
+            ],
+            [
+              55.3770544,
+              25.0967047
+            ],
+            [
+              55.3768415,
+              25.0968086
+            ],
+            [
+              55.3766264,
+              25.0969085
+            ],
+            [
+              55.3764091,
+              25.0970044
+            ],
+            [
+              55.3758621,
+              25.0972237
+            ],
+            [
+              55.375834,
+              25.0972382
+            ],
+            [
+              55.3758079,
+              25.0972557
+            ],
+            [
+              55.3757843,
+              25.0972759
+            ],
+            [
+              55.3757635,
+              25.0972984
+            ]
+          ]
+        }
+      },
+      "min_price": 0,
+      "max_price": 0,
+      "min_size": 0,
+      "max_size": 0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "is_published": true,
+      "payment_plans": [
+        {
+          "id": 5707,
+          "name": "2 Years Post Handover Payment Plan",
+          "project_id": 4350,
+          "duration_months": 0,
+          "is_handover": false,
+          "months_after_handover": null,
+          "eoi": "",
+          "created": "2026-12-18T05:48:12.494448Z",
+          "modified": "2026-12-19T01:29:01.652156Z",
+          "steps": [
+            {
+              "id": 53019,
+              "parent_step": null,
+              "name": "On booking",
+              "percentage": 10.0,
+              "start": "",
+              "end": "",
+              "notes": "AED 30,000 on booking, balance on signing of SPA within 7 days",
+              "fixed_amount": 0.0,
+              "children": [],
+              "stage_type": "on_booking"
+            },
+            {
+              "id": 53020,
+              "parent_step": null,
+              "name": "During construction",
+              "percentage": 30.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [
+                {
+                  "id": 53021,
+                  "parent_step": 53020,
+                  "name": "1 month after booking",
+                  "percentage": 10.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53022,
+                  "parent_step": 53020,
+                  "name": "6 months after booking",
+                  "percentage": 5.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53023,
+                  "parent_step": 53020,
+                  "name": "12 months after booking",
+                  "percentage": 10.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53024,
+                  "parent_step": 53020,
+                  "name": "18 months after booking",
+                  "percentage": 5.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                }
+              ],
+              "stage_type": "during_construction"
+            },
+            {
+              "id": 53025,
+              "parent_step": null,
+              "name": "Upon Handover",
+              "percentage": 10.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [],
+              "stage_type": "on_handover"
+            },
+            {
+              "id": 53026,
+              "parent_step": null,
+              "name": "Within 24 months PH (12.5% every 6 months)",
+              "percentage": 50.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [],
+              "stage_type": "post_handover"
+            }
+          ]
+        }
+      ],
+      "buildings": [
+        {
+          "id": 10737,
+          "name": "A99",
+          "floors_count": null,
+          "building_type": "apartment",
+          "building_type_display": "Apartment",
+          "area": null,
+          "description": "2BR, 3BR, 3BR Duplex, 3BR Penthouse",
+          "construction_start_date": "2023-10-31T00:00:00Z",
+          "construction_end_date": "2026-10-31T00:00:00Z",
+          "escrow": "201025178",
+          "cover_image": {
+            "url": "https://reelly-backend.s3.amazonaws.com/building_covers/cover_a3175fbd2e84427690ccec3d7e3701e4.webp",
+            "metadata": {
+              "mime": "image/webp",
+              "size": 191162,
+              "width": 1446,
+              "height": 1231
+            }
+          }
+        }
+      ],
+      "general_plan": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4350/images/ed01fab8ea514179ab03cac0901139c6.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 524694,
+          "width": 1500,
+          "height": 1160
+        }
+      },
+      "lobby": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4350/images/144fc482414c4665b31aa9189c7e04ec.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 224014,
+            "width": 1500,
+            "height": 844
+          }
+        }
+      ],
+      "interior": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4350/images/51f2fcdee8b64f6abb11be23655f674b.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 113474,
+            "width": 1500,
+            "height": 844
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4350/images/16db0f0e1586490fb40e65def036169e.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 61144,
+            "width": 1500,
+            "height": 787
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4350/images/9d22318259b346818a35c774027cd9d7.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 79096,
+            "width": 1500,
+            "height": 787
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4350/images/24dc23de1bec4243a62f89edef601fc5.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 112566,
+            "width": 1500,
+            "height": 844
+          }
+        }
+      ],
+      "architecture": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4350/images/490989e4fadc471d9e0ab3541c120554.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 299264,
+            "width": 1500,
+            "height": 867
+          }
+        }
+      ],
+      "url": "https://app.reelly.ai/projects/4350"
+    },
+    {
+      "id": 4349,
+      "slug_name": "ajman-one-phase-2",
+      "name": "Ajman One Phase 2",
+      "developer": "Aqaar",
+      "construction_status": "under_construction",
+      "construction_status_display": "Under Construction",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "project_amenities": [
+        {
+          "id": 37240,
+          "icon": null,
+          "amenity": {
+            "id": 21131,
+            "name": "Swimming Pool",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/d45974a23ad74d678acbbab7b5fe7401.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 78362,
+                "width": 1105,
+                "height": 710
+              }
+            }
+          }
+        },
+        {
+          "id": 37241,
+          "icon": null,
+          "amenity": {
+            "id": 21132,
+            "name": "Gym",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/1c522dc628054bf19780f8708a117191.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 106818,
+                "width": 1200,
+                "height": 771
+              }
+            }
+          }
+        },
+        {
+          "id": 37242,
+          "icon": null,
+          "amenity": {
+            "id": 21133,
+            "name": "Leisure Areas",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/46df6b2689de471fafd3657edd0a8ad4.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 79220,
+                "width": 1200,
+                "height": 771
+              }
+            }
+          }
+        },
+        {
+          "id": 37243,
+          "icon": null,
+          "amenity": {
+            "id": 12424,
+            "name": "BBQ Area",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/67ef6b2948514033911e2d8e004679a9.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 200818,
+                "width": 1024,
+                "height": 1024
+              }
+            }
+          }
+        },
+        {
+          "id": 37244,
+          "icon": null,
+          "amenity": {
+            "id": 11488,
+            "name": "Kids Play Area",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/e08b094e542b4b5aa93ba5c4ea50781f.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 271066,
+                "width": 1024,
+                "height": 1024
+              }
+            }
+          }
+        },
+        {
+          "id": 37245,
+          "icon": null,
+          "amenity": {
+            "id": 13152,
+            "name": "Lush Green Zones",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/vault/ZZLvFZFt/3BlWSnh2mCErsTxl4tJMN1gKcz0/sRJx7g/1453832175598.jpg",
+              "metadata": {
+                "mime": "image/jpeg",
+                "size": 835043,
+                "width": 616,
+                "height": 411
+              }
+            }
+          }
+        },
+        {
+          "id": 37246,
+          "icon": null,
+          "amenity": {
+            "id": 18810,
+            "name": "Recreational Area",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/4ee2e45012974661aff68ba112533aec.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 183998,
+                "width": 2000,
+                "height": 1333
+              }
+            }
+          }
+        },
+        {
+          "id": 37247,
+          "icon": null,
+          "amenity": {
+            "id": 20232,
+            "name": "Retail Arcade",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/e8b784ae5b804229b5f9e58e8b2ea758.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 71402,
+                "width": 896,
+                "height": 896
+              }
+            }
+          }
+        }
+      ],
+      "overview": "##### Project general facts\n\nAjman One Phase 2 is a residential community by Aqaar, made up of high-rise towers designed as a single architectural ensemble. Each tower rises above a ground floor and podium levels, and the development also includes townhouses and carefully planned retail outlets. The architecture combines a modern minimalist exterior with references to traditional regional design. The residences range from studios and apartments with one, two or three bedrooms to spacious townhouses arranged over two levels.\n\nResidents have access to a swimming pool with a sun deck, a fully equipped gym and landscaped green areas. A children's play area, barbecue spots and leisure zones provide space for family time and outdoor gatherings. Covered parking, storage areas, laundry facilities and retail outlets on site support everyday convenience, while security systems and CCTV serve the whole community.\n\nThe interiors are finished with quality materials and thoughtful layouts, complemented by high ceilings and large windows that bring natural light into the living spaces. Apartments are delivered with fitted kitchen cabinetry and built-in appliances, leaving residents free to choose their own furniture. Many units open onto private balconies, while the townhouses feature their own terraces.\n\n##### Location description and benefits\n\nAl Rashidiya is a central residential district of Ajman, located close to the city's waterfront. The neighbourhood sits within easy reach of Ajman Corniche and its public beach, which offer promenades, cafes and open sea views. Its established streets combine residential buildings with local shops and community services.\n\nThe district is well connected to the main road network of the emirate, including Sheikh Khalifa Bin Zayed Street. City Centre Ajman, Ajman University and the marina and leisure facilities of Al Zorah are all within a short drive, and Sharjah International Airport and Dubai International Airport are accessible by road. Supermarkets, schools, clinics and shopping centres such as Grand Mall cover daily needs.\n\nHomes in the area are offered on a freehold basis. The combination of a central position, proximity to the sea and access to Dubai and Sharjah keeps demand for homes in Al Rashidiya steady among families and working professionals. This makes the district an attractive option both for end users and for investors seeking rental income.",
+      "short_description": null,
+      "video_reviews": [],
+      "escrow_number": null,
+      "project_map_points": [],
+      "managing_company": null,
+      "readiness_progress": null,
+      "parkings": [],
+      "service_charge": "5 AED/sqft",
+      "furnishing": "semi_furnished",
+      "furnishing_display": "Semi-furnished",
+      "post_handover": false,
+      "is_partner_project": false,
+      "deposit_description": null,
+      "completion_date": null,
+      "brand": null,
+      "typical_units": [
+        {
+          "bedrooms": 0,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": null,
+          "to_size_sqft": null,
+          "from_size_m2": null,
+          "to_size_m2": null,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/st_H_b7cfd0a43b9f4d80925ccaf7cc8ad263.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 45868,
+                  "width": 1163,
+                  "height": 496
+                }
+              },
+              "order": 1
+            }
+          ]
+        },
+        {
+          "bedrooms": 1,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": null,
+          "to_size_sqft": null,
+          "from_size_m2": null,
+          "to_size_m2": null,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/1b_C_42ee4dfeca3b431d82c2b60820d7b4e5.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 70924,
+                  "width": 747,
+                  "height": 1181
+                }
+              },
+              "order": 1
+            }
+          ]
+        },
+        {
+          "bedrooms": 1,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": null,
+          "to_size_sqft": null,
+          "from_size_m2": null,
+          "to_size_m2": null,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/1b_D_2b868c6dbee0410c87d381d6bd216e36.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 81286,
+                  "width": 939,
+                  "height": 1178
+                }
+              },
+              "order": 1
+            }
+          ]
+        },
+        {
+          "bedrooms": 1,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": null,
+          "to_size_sqft": null,
+          "from_size_m2": null,
+          "to_size_m2": null,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/1b_E_8713319319184388b6053cd293ed037c.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 78066,
+                  "width": 752,
+                  "height": 1215
+                }
+              },
+              "order": 1
+            }
+          ]
+        },
+        {
+          "bedrooms": 1,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": null,
+          "to_size_sqft": null,
+          "from_size_m2": null,
+          "to_size_m2": null,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/1b_F_0eab15d0d9e04d2c86a1dbc67dcc0e2f.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 66432,
+                  "width": 732,
+                  "height": 1052
+                }
+              },
+              "order": 1
+            }
+          ]
+        },
+        {
+          "bedrooms": 1,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": null,
+          "to_size_sqft": null,
+          "from_size_m2": null,
+          "to_size_m2": null,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/1b_G_1525e7b0274442ebbe75d163a09d976d.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 69538,
+                  "width": 1162,
+                  "height": 764
+                }
+              },
+              "order": 1
+            }
+          ]
+        },
+        {
+          "bedrooms": 2,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": null,
+          "to_size_sqft": null,
+          "from_size_m2": null,
+          "to_size_m2": null,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/2b_A_3c479d5b74a24ae89dce8f710f37fc28.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 102726,
+                  "width": 1062,
+                  "height": 995
+                }
+              },
+              "order": 1
+            }
+          ]
+        },
+        {
+          "bedrooms": 2,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": null,
+          "to_size_sqft": null,
+          "from_size_m2": null,
+          "to_size_m2": null,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/2b_B_4870394cdb7149508dae80c87631cac8.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 101846,
+                  "width": 1064,
+                  "height": 994
+                }
+              },
+              "order": 1
+            }
+          ]
+        },
+        {
+          "bedrooms": 2,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": null,
+          "to_size_sqft": null,
+          "from_size_m2": null,
+          "to_size_m2": null,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/2b_B1B_cb61da3c55d84c03a4cea76403ac98ff.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 65776,
+                  "width": 1232,
+                  "height": 1131
+                }
+              },
+              "order": 1
+            }
+          ]
+        },
+        {
+          "bedrooms": 2,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": null,
+          "to_size_sqft": null,
+          "from_size_m2": null,
+          "to_size_m2": null,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/2b_B1C_c78dd911f934445c8cad2f6a1fe43520.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 67128,
+                  "width": 1110,
+                  "height": 1113
+                }
+              },
+              "order": 1
+            }
+          ]
+        },
+        {
+          "bedrooms": 3,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": null,
+          "to_size_sqft": null,
+          "from_size_m2": null,
+          "to_size_m2": null,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/3b_B1A_9b5e79eeefd048d6a26d40471ce68988.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 88658,
+                  "width": 1047,
+                  "height": 1421
+                }
+              },
+              "order": 1
+            }
+          ]
+        },
+        {
+          "bedrooms": 4,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": null,
+          "to_size_sqft": null,
+          "from_size_m2": null,
+          "to_size_m2": null,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/4b_TH_b22d3a6d96a049548f6cffb72b2593af.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 90824,
+                  "width": 1430,
+                  "height": 1278
+                }
+              },
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "construction_start_date": null,
+      "construction_end_date": "2026-12-31",
+      "building_count": 1,
+      "floor_plans": [
+        {
+          "id": 9148,
+          "name": "Floor Plans",
+          "file": "https://reelly-backend.s3.amazonaws.com/project_files/a870f15caa90487db244c24dd83f8c4d.pdf",
+          "file_type": "floor_plan",
+          "description": null
+        }
+      ],
+      "marketing_brochure": "https://reelly-backend.s3.amazonaws.com/project_files/7b77aaad803340ad84434ac79a293459.pdf",
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4349/images/e9ab70cb5f024c59b8459850286c1184.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 149420,
+          "width": 1280,
+          "height": 1280
+        }
+      },
+      "units_count": 12,
+      "available_units_count": 0,
+      "location": {
+        "id": 3343,
+        "country": 219,
+        "region": "Ajman Emirate",
+        "city": null,
+        "district": "Al Rashidiya 3",
+        "sector": "Al Sawan",
+        "village": null,
+        "latitude": 25.395195755329,
+        "longitude": 55.430776487776,
+        "polygon": {
+          "type": "Point",
+          "coordinates": [
+            55.4300516,
+            25.3959176
+          ]
+        }
+      },
+      "min_price": 0,
+      "max_price": 0,
+      "min_size": 0,
+      "max_size": 0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "is_published": true,
+      "payment_plans": [],
+      "buildings": [
+        {
+          "id": 10736,
+          "name": null,
+          "floors_count": null,
+          "building_type": "apartment",
+          "building_type_display": "Apartment",
+          "area": null,
+          "description": null,
+          "construction_start_date": null,
+          "construction_end_date": "2026-12-31T00:00:00Z",
+          "escrow": null,
+          "cover_image": {
+            "url": "https://reelly-backend.s3.amazonaws.com/building_covers/cover_7eb45ac049ce4434bd9947de37b4387a.webp",
+            "metadata": {
+              "mime": "image/webp",
+              "size": 149420,
+              "width": 1280,
+              "height": 1280
+            }
+          }
+        }
+      ],
+      "general_plan": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4349/images/e5fb57d4e20347e3aa02c9d6df4805de.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 465002,
+          "width": 1500,
+          "height": 1043
+        }
+      },
+      "lobby": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4349/images/ad2a79c85b3c4019a4e99936d2fe4724.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 90330,
+            "width": 1500,
+            "height": 1125
+          }
+        }
+      ],
+      "interior": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4349/images/6bf7e247503549ef82be7f080a58a0bb.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 93562,
+            "width": 1500,
+            "height": 953
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4349/images/48a8219675514a78ab729b8221762b55.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 68650,
+            "width": 1111,
+            "height": 833
+          }
+        }
+      ],
+      "architecture": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4349/images/212e2329e6e64735945a016eefdac471.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 130112,
+            "width": 1200,
+            "height": 896
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4349/images/87f507ae36e940d0836c55b62594b759.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 154168,
+            "width": 1200,
+            "height": 896
+          }
+        }
+      ],
+      "url": "https://app.reelly.ai/projects/4349"
+    },
+    {
+      "id": 4348,
+      "slug_name": "koro-one",
+      "name": "Koro One",
+      "developer": "Alta Real-Estate Developments",
+      "construction_status": "completed",
+      "construction_status_display": "Completed",
+      "sale_status": "out_of_stock",
+      "sale_status_display": "Out of Stock",
+      "project_amenities": [
+        {
+          "id": 37231,
+          "icon": null,
+          "amenity": {
+            "id": 21127,
+            "name": "Swimming Pool",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/46c367be730c40d38ef9ca02ff685649.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 87474,
+                "width": 1200,
+                "height": 771
+              }
+            }
+          }
+        },
+        {
+          "id": 37233,
+          "icon": null,
+          "amenity": {
+            "id": 21129,
+            "name": "Yoga Studio",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/44281ac5b370480a801cfaf1e85d0d42.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 50638,
+                "width": 1200,
+                "height": 771
+              }
+            }
+          }
+        },
+        {
+          "id": 37235,
+          "icon": null,
+          "amenity": {
+            "id": 13515,
+            "name": "Sauna & Steam Rooms",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/d4836592bd0645d29b23658a5ff0207c.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 92026,
+                "width": 1584,
+                "height": 672
+              }
+            }
+          }
+        },
+        {
+          "id": 37232,
+          "icon": null,
+          "amenity": {
+            "id": 21128,
+            "name": "Gym",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/1f4b9edc8c1f470c916132d2bf799124.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 45632,
+                "width": 888,
+                "height": 570
+              }
+            }
+          }
+        },
+        {
+          "id": 37234,
+          "icon": null,
+          "amenity": {
+            "id": 21130,
+            "name": "Co-working Space",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/29bc6abdf29541849f2ac3e370600b5b.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 84162,
+                "width": 1200,
+                "height": 771
+              }
+            }
+          }
+        },
+        {
+          "id": 37236,
+          "icon": null,
+          "amenity": {
+            "id": 20109,
+            "name": "Kids Pool",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/92057bb706934620b0ad794ca83f1e89.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 137224,
+                "width": 1254,
+                "height": 1254
+              }
+            }
+          }
+        },
+        {
+          "id": 37237,
+          "icon": null,
+          "amenity": {
+            "id": 13647,
+            "name": "Rooftop Garden",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/c62a0089b61747ed9a55b3b9f11925fc.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 399992,
+                "width": 1500,
+                "height": 1001
+              }
+            }
+          }
+        },
+        {
+          "id": 37238,
+          "icon": null,
+          "amenity": {
+            "id": 13560,
+            "name": "Pool Deck",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/1dc8988e9dfb4227b6992ff25ca5dd50.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 106504,
+                "width": 1500,
+                "height": 788
+              }
+            }
+          }
+        },
+        {
+          "id": 37239,
+          "icon": null,
+          "amenity": {
+            "id": 13826,
+            "name": "Retail & Restaurants",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/f73e5b706eba438eb378d1b07a9c32c2.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 84076,
+                "width": 1500,
+                "height": 1000
+              }
+            }
+          }
+        }
+      ],
+      "overview": "##### Project general facts\n\nKoro One is a residential building developed under the Koro brand of ALTA Real Estate Development. The building rises above basement parking and a functional ground floor with retail outlets, while the rooftop levels host the main leisure facilities. Its architecture balances solid and transparent elements, giving the facade a calm, monumental yet light appearance. The residences range from compact studios to one- and two-bedroom apartments, complemented by a rare three-bedroom duplex.\n\nResidents have access to a landscaped roof garden with views across the city, a large swimming pool for adults and a separate pool for children, and a pool deck with sun loungers. A Technogym-equipped gym with interactive fitness areas sits alongside a dedicated yoga studio, while separate male and female sauna and steam rooms complete the wellness offering. On the ground level, co-working spaces overlook an indoor garden and a central courtyard, and stylish lounges and green communal areas encourage social connection.\n\nThe interiors follow a contemporary style with a neutral palette, soft textures and high-end finishes. Open-plan layouts and floor-to-ceiling windows bring in generous natural light, and integrated planters introduce greenery throughout the building. Smart layouts are designed to make efficient use of space and to adapt to the everyday rhythm of work, rest and entertaining.\n\n##### Location description and benefits\n\nJumeirah Garden City is a central Dubai neighbourhood located between Sheikh Zayed Road and Al Satwa. Once a quiet villa district, it has been transformed into a vibrant urban enclave within a government-backed regeneration zone. Tree-lined streets, walkable boulevards and boutique cafés give the area a welcoming, community-driven atmosphere in the heart of the city.\n\nThe neighbourhood offers quick access to Sheikh Zayed Road and public transport, including nearby metro stations. Downtown Dubai, DIFC, City Walk and Dubai Mall are a short drive away, as are the beaches of Jumeirah and Kite Beach. Everyday needs are covered by local retail, supermarkets, schools and clinics, while some of the city's best dining, shopping and cultural venues are within easy reach.\n\nIts central position next to the main business districts makes Jumeirah Garden City attractive to young professionals and digital nomads, supporting strong rental demand and high occupancy. Its value compared with neighbouring central districts adds to its appeal for investors seeking both rental income and capital appreciation.",
+      "short_description": null,
+      "video_reviews": [],
+      "escrow_number": null,
+      "project_map_points": [],
+      "managing_company": null,
+      "readiness_progress": 100.0,
+      "parkings": [
+        {
+          "id": 16068,
+          "name": null,
+          "unit_type": "apartment",
+          "parking_space": 1,
+          "unit_bedrooms": 0.0
+        },
+        {
+          "id": 16069,
+          "name": null,
+          "unit_type": "apartment",
+          "parking_space": 1,
+          "unit_bedrooms": 1.0
+        },
+        {
+          "id": 16070,
+          "name": null,
+          "unit_type": "apartment",
+          "parking_space": 1,
+          "unit_bedrooms": 2.0
+        },
+        {
+          "id": 16071,
+          "name": null,
+          "unit_type": "apartment",
+          "parking_space": 2,
+          "unit_bedrooms": 3.0
+        }
+      ],
+      "service_charge": null,
+      "furnishing": "semi_furnished",
+      "furnishing_display": "Semi-furnished",
+      "post_handover": false,
+      "is_partner_project": false,
+      "deposit_description": null,
+      "completion_date": null,
+      "brand": null,
+      "typical_units": [
+        {
+          "bedrooms": 0,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": 368.0,
+          "to_size_sqft": 368.0,
+          "from_size_m2": 34.188304,
+          "to_size_m2": 34.188304,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/St_789d5e4261304e2cbca502c645c11a4a.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 10566,
+                  "width": 800,
+                  "height": 800
+                }
+              },
+              "order": 1
+            }
+          ]
+        },
+        {
+          "bedrooms": 1,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": 751.0,
+          "to_size_sqft": 751.0,
+          "from_size_m2": 69.770153,
+          "to_size_m2": 69.770153,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/1br_137d5a3854ce433e86ed379eeb0b7357.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 10566,
+                  "width": 800,
+                  "height": 800
+                }
+              },
+              "order": 1
+            }
+          ]
+        },
+        {
+          "bedrooms": 2,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": 1110.0,
+          "to_size_sqft": 1110.0,
+          "from_size_m2": 103.12233,
+          "to_size_m2": 103.12233,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/2br_6887b7b6c36e41f691b2525c81d7bd2d.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 10566,
+                  "width": 800,
+                  "height": 800
+                }
+              },
+              "order": 1
+            }
+          ]
+        },
+        {
+          "bedrooms": 3,
+          "from_price_aed": null,
+          "to_price_aed": null,
+          "from_price_usd": null,
+          "to_price_usd": null,
+          "from_size_sqft": null,
+          "to_size_sqft": null,
+          "from_size_m2": null,
+          "to_size_m2": null,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/3br_633e00ab30974e11a7d43cf517ac6037.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 10566,
+                  "width": 800,
+                  "height": 800
+                }
+              },
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "construction_start_date": "2023-06-23",
+      "construction_end_date": "2026-01-31",
+      "building_count": 1,
+      "floor_plans": [],
+      "marketing_brochure": "https://reelly-backend.s3.amazonaws.com/project_files/1ca139f899ca4c479541daa836d4eaf7.pdf",
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4348/images/31e023ef3f5c412ea169d2e49dc178df.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 170828,
+          "width": 1500,
+          "height": 1259
+        }
+      },
+      "units_count": 4,
+      "available_units_count": 0,
+      "location": {
+        "id": 3342,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": 30350,
+        "district": "Jumeirah Garden City",
+        "sector": "Al Satwa",
+        "village": null,
+        "latitude": 25.22563907649,
+        "longitude": 55.276697801311,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.2767906,
+              25.2262999
+            ],
+            [
+              55.2762571,
+              25.2255818
+            ]
+          ]
+        }
+      },
+      "min_price": 0,
+      "max_price": 0,
+      "min_size": 0,
+      "max_size": 0,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [],
+      "available_unit_types_display": [],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "is_published": true,
+      "payment_plans": [
+        {
+          "id": 5703,
+          "name": "Payment Plan 30/70",
+          "project_id": 4348,
+          "duration_months": 0,
+          "is_handover": false,
+          "months_after_handover": null,
+          "eoi": "",
+          "created": "2026-12-17T12:33:17.575525Z",
+          "modified": "2026-12-18T01:09:06.543783Z",
+          "steps": [
+            {
+              "id": 53004,
+              "parent_step": null,
+              "name": "On booking",
+              "percentage": 20.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [
+                {
+                  "id": 53005,
+                  "parent_step": 53004,
+                  "name": "Reservation Deposit",
+                  "percentage": 5.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "on_booking"
+                },
+                {
+                  "id": 53006,
+                  "parent_step": 53004,
+                  "name": "Down Payment (within 15 days of reservation)",
+                  "percentage": 15.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "on_booking"
+                }
+              ],
+              "stage_type": "on_booking"
+            },
+            {
+              "id": 53007,
+              "parent_step": null,
+              "name": "During construction",
+              "percentage": 10.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [],
+              "stage_type": "during_construction"
+            },
+            {
+              "id": 53008,
+              "parent_step": null,
+              "name": "Upon Handover",
+              "percentage": 70.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [],
+              "stage_type": "on_handover"
+            }
+          ]
+        }
+      ],
+      "buildings": [
+        {
+          "id": 10735,
+          "name": "Koro One",
+          "floors_count": null,
+          "building_type": "apartment",
+          "building_type_display": "Apartment",
+          "area": null,
+          "description": null,
+          "construction_start_date": "2023-06-23T00:00:00Z",
+          "construction_end_date": "2026-01-31T00:00:00Z",
+          "escrow": "0205908530303",
+          "cover_image": {
+            "url": "https://reelly-backend.s3.amazonaws.com/building_covers/cover_426ded16d78a4f958aed3f0154b4f0b4.webp",
+            "metadata": {
+              "mime": "image/webp",
+              "size": 170828,
+              "width": 1500,
+              "height": 1259
+            }
+          }
+        }
+      ],
+      "general_plan": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4348/images/6d9768f717af40108ebb93acc48e115d.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 314532,
+          "width": 1500,
+          "height": 978
+        }
+      },
+      "lobby": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4348/images/6c25c606b2a64641a968a1beb1a5fe79.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 65086,
+            "width": 1500,
+            "height": 857
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4348/images/bd511167d8154ff09628567caab31e82.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 109972,
+            "width": 1500,
+            "height": 857
+          }
+        }
+      ],
+      "interior": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4348/images/bec7525198f44cee8979e9716c3aa5a4.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 73132,
+            "width": 1500,
+            "height": 857
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4348/images/2128c2ab3c3b41d58f5a4ab02713cc06.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 72978,
+            "width": 1500,
+            "height": 857
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4348/images/197a6ba2b168464a83da8a01c0e1fe14.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 69218,
+            "width": 1500,
+            "height": 839
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4348/images/9892f1ba8035462394a0685e17985678.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 36556,
+            "width": 1000,
+            "height": 571
+          }
+        }
+      ],
+      "architecture": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4348/images/4837bd670ccc4b2693964f9696aaa028.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 127572,
+            "width": 1500,
+            "height": 857
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4348/images/f85fc21735a3429ab7e630ea0f6e63f1.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 89102,
+            "width": 1500,
+            "height": 857
+          }
+        }
+      ],
+      "url": "https://app.reelly.ai/projects/4348"
+    },
+    {
+      "id": 4347,
+      "slug_name": "seed-residences",
+      "name": "Seed Residences",
+      "developer": "Modon Properties",
+      "construction_status": "under_construction",
+      "construction_status_display": "Under Construction",
+      "sale_status": "announced",
+      "sale_status_display": "Announced",
+      "project_amenities": [
+        {
+          "id": 37191,
+          "icon": null,
+          "amenity": {
+            "id": 21106,
+            "name": "Sky Lounge",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/0ea13b634ddf4a088001596d7354ef34.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 165968,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37192,
+          "icon": null,
+          "amenity": {
+            "id": 21107,
+            "name": "Fitness Studio",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/fdbab5a172c241d19b9f5acf1a5769a0.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 160938,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37193,
+          "icon": null,
+          "amenity": {
+            "id": 21108,
+            "name": "Swimming Pool",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/c48817dee3e440f49cbaa2b35ea1df56.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 148098,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37194,
+          "icon": null,
+          "amenity": {
+            "id": 21109,
+            "name": "Terrace Pool",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/22c981dbb26d4b409953d0e6bcf67093.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 120444,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37195,
+          "icon": null,
+          "amenity": {
+            "id": 21110,
+            "name": "Entertainment Lounge",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/b52622c73ec24b90be4848777ac30de1.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 175854,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37196,
+          "icon": null,
+          "amenity": {
+            "id": 21111,
+            "name": "Multipurpose Spaces",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/c7cc3d19988b462bb360a46ed2cfc5a0.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 177298,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37197,
+          "icon": null,
+          "amenity": {
+            "id": 21112,
+            "name": "Retail & Dining",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/ec1abd0d31d946aaa92086b84ddcca21.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 215520,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37198,
+          "icon": null,
+          "amenity": {
+            "id": 21113,
+            "name": "Private Dining Room",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/515283a572c04d4ba1b6147b0f21967e.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 131816,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37199,
+          "icon": null,
+          "amenity": {
+            "id": 21114,
+            "name": "Outdoor Lounge",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/ed4ac76c8664499f8a30bdbe83c68d07.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 199210,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37200,
+          "icon": null,
+          "amenity": {
+            "id": 21115,
+            "name": "Residents' Lounge",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/ca0bc92e9376403bac4858e997c6d12f.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 122882,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37201,
+          "icon": null,
+          "amenity": {
+            "id": 16430,
+            "name": "Padel Court",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/7d9d5797fc6e441e90d47fe7aa07e038.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 112592,
+                "width": 1024,
+                "height": 1024
+              }
+            }
+          }
+        },
+        {
+          "id": 37202,
+          "icon": null,
+          "amenity": {
+            "id": 18194,
+            "name": "Cinema Room",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/5280362c5b3e47148f1c1240c96277e3.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 97500,
+                "width": 1024,
+                "height": 1024
+              }
+            }
+          }
+        }
+      ],
+      "overview": "##### Project general facts\nSeed Residences is a residential development by Modon Properties, made up of a pair of towers that rise from a shared landscaped podium. The facades combine floor-to-ceiling glazing with deep, rounded balconies trimmed in bronze-toned bands, and the upper levels step back into planted terraces and a sky deck. The concept is aimed at people who expect as much from home life as from their careers, with wellbeing, greenery and shared social spaces built into the plan. The collection comprises one-bedroom apartments, two- and three-bedroom apartments with a maid's room, and four-bedroom duplexes on the upper floors.\n\nShared facilities are spread across the podium, the terraces and the top of the towers. For wellness, residents have a fitness studio with a functional training zone, a padel court, a landscaped podium pool and an infinity-edge terrace pool facing the water. Leisure spaces include a sky lounge, an open-air sky deck with fire pits, a private cinema, an entertainment lounge and a library with shared work tables. A creative studio, multipurpose spaces and a private dining room host gatherings and family events, and a podium lawn with a pergola is set up for outdoor dining. A double-height lobby and ground-floor retail and dining outlets cover daily needs.\n\nInteriors pair a warm, neutral palette and timber accents with full-height glazing that opens living areas to water and city views. Every layout combines a living and dining room with a kitchen, a powder room and a laundry space. The kitchen renders show a marble-veined island with a waterfall edge, wood-grain base units, soft green upper cabinets and a built-in oven. Master bedrooms in the larger homes have a wardrobe area and an en-suite bathroom, shown in the renders with a double vanity, a soaking tub and a glass shower. Maid's rooms come with their own bathrooms, and the duplexes add a service kitchen and an upstairs family living room.\n\n##### Location description and benefits\nAl Maryah Island sits at the centre of Abu Dhabi and is home to the Abu Dhabi Global Market financial centre. Its AlMarkaz masterplan, anchored by the L'IMAD Towers, places homes, offices, hotels, shops and waterfront spaces side by side, linked by a landscaped Green Spine, tree-lined boulevards and comfort-cooled walkways. Mangroves and a waterside park with boardwalks border the area. The Galleria and Louvre Abu Dhabi are a short drive away, and Guggenheim Abu Dhabi, Zayed National Museum and the Natural History Museum lie within easy reach.\n\nAlMarkaz Station connects the island to the Etihad Rail network, with a direct link to DIFC in Dubai. Zayed International Airport and Disneyland Abu Dhabi are reachable by road, while Reem Island, Lulu Island, Downtown Abu Dhabi, Mina Zayed and Emirates Palace sit close by. The Galleria offers fashion retail, restaurants and everyday shopping, and the nearby museums broaden the cultural offer. Within AlMarkaz, a marina, a beach precinct and a canal promenade support waterfront walks, cafés and outdoor leisure on foot.\n\nAl Maryah Island works as a business address for company headquarters, start-ups and family offices, so a large professional workforce is based within walking distance of the residential neighbourhoods. The rail link joins ADGM with DIFC, the financial centres of Abu Dhabi and Dubai, and widens the island's reach to companies and professionals based in Dubai. Homes in a walkable business area with waterfront leisure suit owner-occupiers working nearby, as well as investors focused on rental demand from finance and corporate tenants.",
+      "short_description": null,
+      "video_reviews": [],
+      "escrow_number": null,
+      "project_map_points": [],
+      "managing_company": null,
+      "readiness_progress": null,
+      "parkings": [
+        {
+          "id": 16061,
+          "name": null,
+          "unit_type": "apartment",
+          "parking_space": 1,
+          "unit_bedrooms": 1.0
+        },
+        {
+          "id": 16062,
+          "name": null,
+          "unit_type": "apartment",
+          "parking_space": 1,
+          "unit_bedrooms": 2.5
+        },
+        {
+          "id": 16063,
+          "name": null,
+          "unit_type": "apartment",
+          "parking_space": 2,
+          "unit_bedrooms": 3.5
+        }
+      ],
+      "service_charge": null,
+      "furnishing": "only_kitchen",
+      "furnishing_display": "Only kitchen",
+      "post_handover": false,
+      "is_partner_project": false,
+      "deposit_description": null,
+      "completion_date": null,
+      "brand": null,
+      "typical_units": [
+        {
+          "bedrooms": 1,
+          "from_price_aed": 2100000,
+          "to_price_aed": 2100000,
+          "from_price_usd": 571817,
+          "to_price_usd": 571817,
+          "from_size_sqft": 872.0,
+          "to_size_sqft": 872.0,
+          "from_size_m2": 81.011416,
+          "to_size_m2": 81.011416,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/Will_be_soon_1BR_f952a683a7dc4c36b8f3f7a28d1e86de.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 7484,
+                  "width": 800,
+                  "height": 800
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 2,
+          "from_price_aed": 3100000,
+          "to_price_aed": 3100000,
+          "from_price_usd": 844111,
+          "to_price_usd": 844111,
+          "from_size_sqft": 1410.0,
+          "to_size_sqft": 1410.0,
+          "from_size_m2": 130.99323,
+          "to_size_m2": 130.99323,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/Will_be_soon_2.5BR_0539f191204142e38971a2a1a4cf1a10.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 7484,
+                  "width": 800,
+                  "height": 800
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 3,
+          "from_price_aed": 4100000,
+          "to_price_aed": 4100000,
+          "from_price_usd": 1116405,
+          "to_price_usd": 1116405,
+          "from_size_sqft": 1787.0,
+          "to_size_sqft": 1787.0,
+          "from_size_m2": 166.017661,
+          "to_size_m2": 166.017661,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/Will_be_soon_3.5BR_5e707b148de948e8914dd72f58d49d1b.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 7484,
+                  "width": 800,
+                  "height": 800
+                }
+              },
+              "order": 0
+            }
+          ]
+        }
+      ],
+      "construction_start_date": null,
+      "construction_end_date": "2031-03-30",
+      "building_count": 1,
+      "floor_plans": [],
+      "marketing_brochure": null,
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4347/images/bc61ae9add524c63ac8a6ceb9641c736.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 401556,
+          "width": 2000,
+          "height": 1300
+        }
+      },
+      "units_count": 3,
+      "available_units_count": 3,
+      "location": {
+        "id": 3341,
+        "country": 219,
+        "region": "Abu Dhabi Emirate",
+        "city": 30354,
+        "district": "Abu Dhabi",
+        "sector": "AlMarkaz",
+        "village": null,
+        "latitude": 24.5005,
+        "longitude": 54.3995,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              54.3989533,
+              24.499085
+            ],
+            [
+              54.3990141,
+              24.4991456
+            ],
+            [
+              54.3990312,
+              24.4991643
+            ],
+            [
+              54.3990454,
+              24.4991848
+            ],
+            [
+              54.3990583,
+              24.4992117
+            ],
+            [
+              54.3990662,
+              24.4992402
+            ],
+            [
+              54.3990704,
+              24.4992692
+            ],
+            [
+              54.3992569,
+              24.5005531
+            ],
+            [
+              54.3994405,
+              24.5016354
+            ],
+            [
+              54.3994464,
+              24.5016707
+            ],
+            [
+              54.3994446,
+              24.5017063
+            ],
+            [
+              54.3994342,
+              24.5017407
+            ],
+            [
+              54.3994158,
+              24.5017723
+            ],
+            [
+              54.3993744,
+              24.5018325
+            ]
+          ]
+        }
+      },
+      "min_price": 2099999.9891,
+      "max_price": 4100000.0067,
+      "min_size": 872.006881824,
+      "max_size": 1787.014103004,
+      "min_bedrooms": 1.0,
+      "max_bedrooms": 3.5,
+      "min_bathrooms": null,
+      "max_bathrooms": null,
+      "available_unit_types": [
+        "apartments"
+      ],
+      "available_unit_types_display": [
+        "Apartments"
+      ],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "is_published": true,
+      "payment_plans": [
+        {
+          "id": 5698,
+          "name": "Payment Plan",
+          "project_id": 4347,
+          "duration_months": 0,
+          "is_handover": false,
+          "months_after_handover": null,
+          "eoi": null,
+          "created": "2026-12-17T08:24:19.224488Z",
+          "modified": "2026-12-18T01:09:19.333268Z",
+          "steps": [
+            {
+              "id": 52667,
+              "parent_step": null,
+              "name": "On booking",
+              "percentage": 5.0,
+              "start": null,
+              "end": null,
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [],
+              "stage_type": "on_booking"
+            },
+            {
+              "id": 52668,
+              "parent_step": null,
+              "name": "During construction",
+              "percentage": 35.0,
+              "start": null,
+              "end": null,
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [
+                {
+                  "id": 52669,
+                  "parent_step": 52668,
+                  "name": "1st Installment",
+                  "percentage": 5.0,
+                  "start": null,
+                  "end": null,
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 52670,
+                  "parent_step": 52668,
+                  "name": "2nd Installment",
+                  "percentage": 5.0,
+                  "start": null,
+                  "end": null,
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 52671,
+                  "parent_step": 52668,
+                  "name": "3rd Installment",
+                  "percentage": 5.0,
+                  "start": null,
+                  "end": null,
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 52672,
+                  "parent_step": 52668,
+                  "name": "4th Installment",
+                  "percentage": 10.0,
+                  "start": null,
+                  "end": null,
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 52673,
+                  "parent_step": 52668,
+                  "name": "5th Installment",
+                  "percentage": 5.0,
+                  "start": null,
+                  "end": null,
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 52674,
+                  "parent_step": 52668,
+                  "name": "6th Installment",
+                  "percentage": 5.0,
+                  "start": null,
+                  "end": null,
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                }
+              ],
+              "stage_type": "during_construction"
+            },
+            {
+              "id": 52675,
+              "parent_step": null,
+              "name": "Upon Handover",
+              "percentage": 60.0,
+              "start": null,
+              "end": null,
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [],
+              "stage_type": "on_handover"
+            }
+          ]
+        }
+      ],
+      "buildings": [
+        {
+          "id": 10733,
+          "name": "Seed Residences",
+          "floors_count": null,
+          "building_type": "apartment",
+          "building_type_display": "Apartment",
+          "area": null,
+          "description": "",
+          "construction_start_date": null,
+          "construction_end_date": "2031-03-30T00:00:00Z",
+          "escrow": "14486819920006",
+          "cover_image": {
+            "url": "https://reelly-backend.s3.amazonaws.com/building_covers/Seed_Residences_b1b2276d2f6e4cfa8cc9e55b826afb62.webp",
+            "metadata": {
+              "mime": "image/webp",
+              "size": 401556,
+              "width": 2000,
+              "height": 1300
+            }
+          }
+        }
+      ],
+      "general_plan": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4347/images/7ed3f988fdf547daa455c7af50ac8deb.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 366396,
+          "width": 1500,
+          "height": 844
+        }
+      },
+      "lobby": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4347/images/c34eccf53fa948329193136c9e183434.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 224478,
+            "width": 1728,
+            "height": 1080
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4347/images/196d5fef27f0448b8aac9b5b737f9dd2.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 299566,
+            "width": 1838,
+            "height": 1080
+          }
+        }
+      ],
+      "interior": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4347/images/96d212b6050a42b2a35e8f660e041f27.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 191104,
+            "width": 2000,
+            "height": 899
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4347/images/ef29b7112f36418bbfd1d4eb46a4de41.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 176590,
+            "width": 1674,
+            "height": 1080
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4347/images/9092a185e6e54f88949bb39810ab0c3b.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 152500,
+            "width": 1698,
+            "height": 1080
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4347/images/ada5a09c84244968aa440dd6d2f5f1cb.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 106850,
+            "width": 1567,
+            "height": 1080
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4347/images/b0166c3aec9a4a88b8024d1c0f0dd537.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 111308,
+            "width": 1567,
+            "height": 1080
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4347/images/a5f06698207e42809030ee69441448a3.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 56872,
+            "width": 1543,
+            "height": 1080
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4347/images/c81b9b761cae49008e7ad7657435a5af.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 173074,
+            "width": 1728,
+            "height": 1080
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4347/images/eb77967445f14a06b86f0ae0ac0d7663.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 175270,
+            "width": 1921,
+            "height": 1080
+          }
+        }
+      ],
+      "architecture": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4347/images/b99daa4a9c9d4306929750676d4ea17d.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 415076,
+            "width": 1800,
+            "height": 1080
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4347/images/5477567a1f6e46d8aa5e1f7945c7d4b5.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 133904,
+            "width": 1056,
+            "height": 1080
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4347/images/278695cb6fa54cf6b9b77fbacc290105.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 211998,
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4347/images/47386ef07372403b8f836a7d2130768d.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 288016,
+            "width": 1782,
+            "height": 1080
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4347/images/a625f22f87104b799e84e67dee6c0cb8.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 321368,
+            "width": 1500,
+            "height": 1153
+          }
+        }
+      ],
+      "url": "https://app.reelly.ai/projects/4347"
+    },
+    {
+      "id": 4346,
+      "slug_name": "nad-al-sheba-gardens-phase-12-2",
+      "name": "Nad Al Sheba Gardens Phase 12",
+      "developer": "Meraas",
+      "construction_status": "under_construction",
+      "construction_status_display": "Under Construction",
+      "sale_status": "start_of_sales",
+      "sale_status_display": "Start of Sales",
+      "project_amenities": [
+        {
+          "id": 37211,
+          "icon": null,
+          "amenity": {
+            "id": 13581,
+            "name": "Clubhouse",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/0ce590c42c37414686892e45637b4e34.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 106734,
+                "width": 780,
+                "height": 520
+              }
+            }
+          }
+        },
+        {
+          "id": 37212,
+          "icon": null,
+          "amenity": {
+            "id": 21123,
+            "name": "Community Park",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/1d714a63bdca4cd6aa9c085b20e458c3.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 298544,
+                "width": 1920,
+                "height": 623
+              }
+            }
+          }
+        },
+        {
+          "id": 37213,
+          "icon": null,
+          "amenity": {
+            "id": 21124,
+            "name": "Mosque",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/7c349fa5f2684ffab3fd7c5c57f1a376.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 110786,
+                "width": 960,
+                "height": 960
+              }
+            }
+          }
+        },
+        {
+          "id": 37214,
+          "icon": null,
+          "amenity": {
+            "id": 21125,
+            "name": "Retail",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/11551f1b65df4d62bf4f4e9ec61ee077.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 96020,
+                "width": 1200,
+                "height": 896
+              }
+            }
+          }
+        },
+        {
+          "id": 37215,
+          "icon": null,
+          "amenity": {
+            "id": 21126,
+            "name": "School",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/36d6ec3797fa42ae81d51fe78893c4e7.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 118176,
+                "width": 1376,
+                "height": 768
+              }
+            }
+          }
+        },
+        {
+          "id": 37203,
+          "icon": null,
+          "amenity": {
+            "id": 21116,
+            "name": "Lagoon Beach Pool",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/05830715fc2d465daffad000fc68e621.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 259386,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37204,
+          "icon": null,
+          "amenity": {
+            "id": 21117,
+            "name": "Community Pool",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/44bb88bbbd3340e48cfa029199083294.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 233080,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37205,
+          "icon": null,
+          "amenity": {
+            "id": 21118,
+            "name": "Water Play Area",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/e6d099479cc5449c91fca75d9bb4ab69.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 399124,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37206,
+          "icon": null,
+          "amenity": {
+            "id": 21119,
+            "name": "Landscaped Gardens",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/baf57bbe9fc4430bbff7b5b9484741c1.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 318796,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37207,
+          "icon": null,
+          "amenity": {
+            "id": 21120,
+            "name": "Gym",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/ad36f05f64d243ac91866826664ee97d.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 396442,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37208,
+          "icon": null,
+          "amenity": {
+            "id": 21121,
+            "name": "Kids Play Area",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/601d93e77a14472783e606550aa21e9a.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 296124,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37209,
+          "icon": null,
+          "amenity": {
+            "id": 21122,
+            "name": "Outdoor Dining Area",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/61f079560dc04c15b9f7f0fefb6db275.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 402828,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37210,
+          "icon": null,
+          "amenity": {
+            "id": 12424,
+            "name": "BBQ Area",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/67ef6b2948514033911e2d8e004679a9.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 200818,
+                "width": 1024,
+                "height": 1024
+              }
+            }
+          }
+        }
+      ],
+      "overview": "##### Project general facts\n\nNad Al Sheba Gardens Phase 12 is a collection of standalone villas by Meraas, set on generous plots within a gated, low-density community. The architecture layers pale stone walls with warm ribbed cladding, slender overhanging roofs and tall glazed openings, giving every home a calm contemporary profile. The collection includes four- and five-bedroom villas arranged over three levels, each with a private lift, a maid's room, a covered garage and several balconies, while the larger layouts add a separate driver's room.\n\nResidents enjoy a lagoon-style beach pool and a further community pool framed by greenery, loungers and shaded cabanas. Open gardens with a water play area and shaded seating create a cool, nature-inspired setting for family time. A community gym stands next to a children's play area, surrounded by lawns and outdoor dining spots for gatherings. The wider masterplan adds an outdoor gym, neighbourhood and community parks, clubhouses, a school, retail and mosques, so daily routines stay close to home.\n\nInteriors are planned around double-height family living areas with floor-to-ceiling windows that draw in daylight and garden views. An open family kitchen connects to the dining area, while a separate main kitchen with its own service entrance keeps everyday preparation discreet. Upper levels hold a family lounge and en-suite bedrooms, with master suites featuring walk-in closets and balconies. Homes are delivered without furniture, and the private gardens leave room for a pool and landscaping arranged by the owner.\n\n##### Location description and benefits\n\nNad Al Sheba is an established residential district positioned between the older quarters of Dubai and its modern business and leisure centres. The area is known for Meydan Racecourse, golf and wide green spaces, and it keeps a quiet villa character despite its central position. Sheikh Zayed Road, Al Khail Road, Dubai-Al Ain Road and Sheikh Mohammed Bin Zayed Road frame the surroundings, placing Downtown Dubai, Dubai Hills Mall and Dubai International Airport within an easy drive.\n\nActive leisure is a defining feature of the district, with NAS Sports Complex offering padel, football, basketball and athletics, Deep Dive Dubai located nearby and a dedicated cycling track running through the neighbourhood. Nad Al Sheba Mall covers shopping, dining, fitness and entertainment. Families can choose from schools such as Kent College Dubai, Repton School and Kings' School Nad Al Sheba, along with several nurseries, while the American Hospital clinic provides everyday healthcare and public buses serve the main roads.\n\nNad Al Sheba includes freehold communities where international buyers can own property, alongside long-standing family neighbourhoods. The combination of low-density housing, strong schools, sports facilities and direct access to the main business districts suits families looking for a permanent home. Limited availability of detached villas in such a central part of the city also makes the district relevant to investors who prefer spacious residential property with lasting appeal to end users.",
+      "short_description": null,
+      "video_reviews": [],
+      "escrow_number": null,
+      "project_map_points": [],
+      "managing_company": null,
+      "readiness_progress": null,
+      "parkings": [
+        {
+          "id": 16059,
+          "name": null,
+          "unit_type": "apartment",
+          "parking_space": 2,
+          "unit_bedrooms": 4.5
+        },
+        {
+          "id": 16060,
+          "name": null,
+          "unit_type": "apartment",
+          "parking_space": 3,
+          "unit_bedrooms": 5.5
+        }
+      ],
+      "service_charge": "4.5 AED/sqft",
+      "furnishing": "no",
+      "furnishing_display": "No",
+      "post_handover": false,
+      "is_partner_project": false,
+      "deposit_description": null,
+      "completion_date": null,
+      "brand": null,
+      "typical_units": [
+        {
+          "bedrooms": 4,
+          "from_price_aed": 13682000,
+          "to_price_aed": 13682000,
+          "from_price_usd": 3725527,
+          "to_price_usd": 3725527,
+          "from_size_sqft": 4795.32,
+          "to_size_sqft": 4795.32,
+          "from_size_m2": 445.49961396,
+          "to_size_m2": 445.49961396,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/4BR_5be23590306b44a3b7e924e86c8c27d6.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 87388,
+                  "width": 1560,
+                  "height": 827
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 5,
+          "from_price_aed": 15935000,
+          "to_price_aed": 15935000,
+          "from_price_usd": 4339006,
+          "to_price_usd": 4339006,
+          "from_size_sqft": 5650.3,
+          "to_size_sqft": 5650.3,
+          "from_size_m2": 524.9298209,
+          "to_size_m2": 524.9298209,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/5BR_862dbdea1ffd4730851cc049e576f141.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 87488,
+                  "width": 1502,
+                  "height": 797
+                }
+              },
+              "order": 0
+            }
+          ]
+        }
+      ],
+      "construction_start_date": "2026-03-01",
+      "construction_end_date": "2030-06-30",
+      "building_count": 1,
+      "floor_plans": [
+        {
+          "id": 9141,
+          "name": "Floor_Plans.pdf",
+          "file": "https://reelly-backend.s3.amazonaws.com/project_files/30e81776e97f4f619cd9a446d1a8c6aa.pdf",
+          "file_type": "floor_plan",
+          "description": null
+        }
+      ],
+      "marketing_brochure": "https://reelly-backend.s3.amazonaws.com/project_files/85a209b831254ad4af5ccd9aae485c8a.pdf",
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4346/images/047664d9f27848238e513d857329cd1c.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 272982,
+          "width": 1500,
+          "height": 844
+        }
+      },
+      "units_count": 2,
+      "available_units_count": 2,
+      "location": {
+        "id": 3340,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": 30350,
+        "district": "Meydan (Nad Al Sheba  1)",
+        "sector": "Wadi Al Safa 3",
+        "village": null,
+        "latitude": 25.140457161688097,
+        "longitude": 55.3145258034594,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.3147001,
+              25.1405068
+            ],
+            [
+              55.3151911,
+              25.1404697
+            ],
+            [
+              55.3156471,
+              25.1404795
+            ],
+            [
+              55.3161271,
+              25.140502
+            ],
+            [
+              55.3165081,
+              25.1405361
+            ],
+            [
+              55.3168555,
+              25.140591
+            ],
+            [
+              55.3171954,
+              25.140676
+            ],
+            [
+              55.3175246,
+              25.1407903
+            ],
+            [
+              55.3178401,
+              25.1409328
+            ],
+            [
+              55.3181148,
+              25.1410792
+            ],
+            [
+              55.3184272,
+              25.1412747
+            ],
+            [
+              55.3185949,
+              25.1414094
+            ],
+            [
+              55.318751,
+              25.141563
+            ],
+            [
+              55.3188725,
+              25.1416996
+            ],
+            [
+              55.3192919,
+              25.1421557
+            ],
+            [
+              55.3193605,
+              25.1422433
+            ],
+            [
+              55.319421,
+              25.1423357
+            ],
+            [
+              55.3194434,
+              25.1423864
+            ],
+            [
+              55.3194735,
+              25.1424337
+            ],
+            [
+              55.3195075,
+              25.1424736
+            ],
+            [
+              55.3195435,
+              25.142541
+            ]
+          ]
+        }
+      },
+      "min_price": 13682000.000825,
+      "max_price": 15935000.012425,
+      "min_size": 4795.357844665439,
+      "max_size": 5650.344592167599,
+      "min_bedrooms": 4.5,
+      "max_bedrooms": 5.5,
+      "min_bathrooms": 6,
+      "max_bathrooms": 8,
+      "available_unit_types": [
+        "villa"
+      ],
+      "available_unit_types_display": [
+        "Villa"
+      ],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "is_published": true,
+      "payment_plans": [
+        {
+          "id": 5699,
+          "name": "Payment Plan",
+          "project_id": 4346,
+          "duration_months": 0,
+          "is_handover": false,
+          "months_after_handover": null,
+          "eoi": "",
+          "created": "2026-12-17T08:25:34.157323Z",
+          "modified": "2026-12-18T01:09:17.978013Z",
+          "steps": [
+            {
+              "id": 52676,
+              "parent_step": null,
+              "name": "On Booking",
+              "percentage": 20.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [],
+              "stage_type": "on_booking"
+            },
+            {
+              "id": 52677,
+              "parent_step": null,
+              "name": "During construction",
+              "percentage": 40.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [
+                {
+                  "id": 52678,
+                  "parent_step": 52677,
+                  "name": "1st Installment",
+                  "percentage": 10.0,
+                  "start": null,
+                  "end": null,
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": ""
+                },
+                {
+                  "id": 52679,
+                  "parent_step": 52677,
+                  "name": "2nd Installment",
+                  "percentage": 5.0,
+                  "start": null,
+                  "end": null,
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": ""
+                },
+                {
+                  "id": 52680,
+                  "parent_step": 52677,
+                  "name": "3rd Installment",
+                  "percentage": 10.0,
+                  "start": null,
+                  "end": null,
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": ""
+                },
+                {
+                  "id": 52681,
+                  "parent_step": 52677,
+                  "name": "4th Installment",
+                  "percentage": 5.0,
+                  "start": null,
+                  "end": null,
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": ""
+                },
+                {
+                  "id": 52682,
+                  "parent_step": 52677,
+                  "name": "5th Installment",
+                  "percentage": 5.0,
+                  "start": null,
+                  "end": null,
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": ""
+                },
+                {
+                  "id": 52683,
+                  "parent_step": 52677,
+                  "name": "6th Installment",
+                  "percentage": 5.0,
+                  "start": null,
+                  "end": null,
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": ""
+                }
+              ],
+              "stage_type": "during_construction"
+            },
+            {
+              "id": 52684,
+              "parent_step": null,
+              "name": "Upon Handover",
+              "percentage": 40.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [],
+              "stage_type": "on_handover"
+            }
+          ]
+        }
+      ],
+      "buildings": [
+        {
+          "id": 10734,
+          "name": "Villas",
+          "floors_count": null,
+          "building_type": "villa",
+          "building_type_display": "Villa",
+          "area": null,
+          "description": "4.5 & 5.5 bedroom villas",
+          "construction_start_date": null,
+          "construction_end_date": null,
+          "escrow": "0205865423616",
+          "cover_image": {
+            "url": "https://reelly-backend.s3.amazonaws.com/building_covers/Exterior_02_street_row_1d82fbad0cf7445abca431e89a20d312.webp",
+            "metadata": {
+              "mime": "image/webp",
+              "size": 294922,
+              "width": 1500,
+              "height": 845
+            }
+          }
+        }
+      ],
+      "general_plan": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4346/images/05d982f482e3403fb1077ebbc779d937.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 80924,
+          "width": 1741,
+          "height": 689
+        }
+      },
+      "lobby": [],
+      "interior": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4346/images/847d0fa01cac460aad7336d0bd972992.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 163612,
+            "width": 1500,
+            "height": 759
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4346/images/f1b36e48b480485eb8d3999be6e2329e.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 134204,
+            "width": 1500,
+            "height": 759
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4346/images/19744dcc9a8549e2b87ec9442ab069cd.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 130296,
+            "width": 1500,
+            "height": 759
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4346/images/9110edef0df54eca9aeb6d6095a9af86.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 174548,
+            "width": 1500,
+            "height": 759
+          }
+        }
+      ],
+      "architecture": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4346/images/24e5a3a6eb9246ea881984b5ae15d4d9.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 294922,
+            "width": 1500,
+            "height": 845
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4346/images/113e9cc4554745cabecb6ead61f28dfd.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 314694,
+            "width": 1500,
+            "height": 760
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4346/images/d52eed196114421f8e08ab0246273548.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 285346,
+            "width": 1500,
+            "height": 760
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4346/images/e46ee0e5cc2144d98ead57657b138cb4.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 323320,
+            "width": 1500,
+            "height": 844
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4346/images/55a16461189448d097d59b2fa154d3b1.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 268612,
+            "width": 1500,
+            "height": 760
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4346/images/e602f98301d3490c81771d45fbb6c624.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 298914,
+            "width": 1500,
+            "height": 760
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4346/images/f6d125ebedfa43fa8c7af7889523e0c3.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 407268,
+            "width": 1500,
+            "height": 844
+          }
+        }
+      ],
+      "url": "https://app.reelly.ai/projects/4346"
+    },
+    {
+      "id": 4343,
+      "slug_name": "latitude-25",
+      "name": "Latitude 25",
+      "developer": "Karma Developers",
+      "construction_status": "under_construction",
+      "construction_status_display": "Under Construction",
+      "sale_status": "presale",
+      "sale_status_display": "Presale (EOI)",
+      "project_amenities": [
+        {
+          "id": 37164,
+          "icon": null,
+          "amenity": {
+            "id": 21091,
+            "name": "Business Networking Area",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/721f0c91b52e4859b334e5ddbad6b09b.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 90864,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37165,
+          "icon": null,
+          "amenity": {
+            "id": 21092,
+            "name": "Cafe & Entertainment",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/7306783272294a97ba1da7fc909eabd7.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 214124,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37166,
+          "icon": null,
+          "amenity": {
+            "id": 21093,
+            "name": "Executive Health Club",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/41fd5832792a41e298f7d5eec04e707e.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 151450,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37167,
+          "icon": null,
+          "amenity": {
+            "id": 21094,
+            "name": "Executive Lounge",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/373b2dfaac1b4999b6c151a45957c7c6.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 116694,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37168,
+          "icon": null,
+          "amenity": {
+            "id": 21095,
+            "name": "Fountain Feature Lounge",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/87df56fa522f410483e6d0ae3b622fee.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 124600,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37169,
+          "icon": null,
+          "amenity": {
+            "id": 21096,
+            "name": "Gaming Room",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/8cf235e37ffe4a11ac7f9ab1ad0cad08.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 33858,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37170,
+          "icon": null,
+          "amenity": {
+            "id": 21097,
+            "name": "Garden Lounge",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/f53c3a78c70b4609ac0ad18ad9f0f484.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 158212,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37171,
+          "icon": null,
+          "amenity": {
+            "id": 21098,
+            "name": "Open Area Presentation",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/0edb6308e6124c7b9e83d7552c0b7246.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 160334,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37172,
+          "icon": null,
+          "amenity": {
+            "id": 21099,
+            "name": "Podcast Room",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/85520aca84774be18dddec00cfe9f2ec.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 40326,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37173,
+          "icon": null,
+          "amenity": {
+            "id": 21100,
+            "name": "Prayer Rooms",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/0101e3c75fb640fbab5b9bd63fd579cd.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 61764,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37174,
+          "icon": null,
+          "amenity": {
+            "id": 13515,
+            "name": "Sauna & Steam Rooms",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/d4836592bd0645d29b23658a5ff0207c.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 92026,
+                "width": 1584,
+                "height": 672
+              }
+            }
+          }
+        },
+        {
+          "id": 37175,
+          "icon": null,
+          "amenity": {
+            "id": 14810,
+            "name": "Yoga & Meditation Zone",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/27eb304547704c139b4a04ca2b2cac2c.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 563446,
+                "width": 4000,
+                "height": 2250
+              }
+            }
+          }
+        },
+        {
+          "id": 37176,
+          "icon": null,
+          "amenity": {
+            "id": 13493,
+            "name": "Jacuzzi",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/3a161f8c6a71491ab34be417453dc96d.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 123932,
+                "width": 1376,
+                "height": 768
+              }
+            }
+          }
+        },
+        {
+          "id": 37177,
+          "icon": null,
+          "amenity": {
+            "id": 14551,
+            "name": "EV Charger",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/107b5c6807d547469d7f787a2b603667.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 152620,
+                "width": 1214,
+                "height": 786
+              }
+            }
+          }
+        },
+        {
+          "id": 37178,
+          "icon": null,
+          "amenity": {
+            "id": 15407,
+            "name": "Kids Room",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/f4f52dc16aa64c6ab7cd046d04aeaf14.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 132380,
+                "width": 1024,
+                "height": 1024
+              }
+            }
+          }
+        }
+      ],
+      "overview": "##### Project general facts\nLatitude 25 is a Grade A commercial office tower by Karma Developers, planned for institutions, entrepreneurs and corporate occupiers. The name refers to the line of latitude on which Dubai sits. The façade is defined by clean vertical lines and expansive glazing, with landscaped terraces recessed into the tower and an illuminated crown at the top. The building contains office units in a range of layouts, from compact boutique suites to larger offices suited to a company headquarters, and selected units have private balconies. Arrival is organised through a dedicated vehicular approach with a grand entrance, an executive drop-off, valet service and secure parking.\n\nShared business amenities include meeting rooms, an open presentation area, a business networking area, office pods, an executive lounge, a CEO club, a garden lounge and a lounge set around a fountain feature. The executive health club combines a cardio and strength floor with a personal training studio, a yoga and meditation studio, a recovery and stretching zone, a sauna, a steam room and a jacuzzi. A café with a snooker corner, a gaming room and a podcast room support informal meetings. Prayer rooms for men and women, a daycare facility, EV charging, bicycle and e-scooter stations, a drone delivery dock and a mail and courier station cover daily needs.\n\nThe lobby is a high-ceiling reception with a refined material palette, architectural lighting and a concierge counter. Office floors are planned around natural daylight, with energy-efficient glazing, flexible partitioning and an efficient core layout that allows different fit-out arrangements. Smart HVAC with air quality monitoring regulates the indoor climate, and high-speed destination control lifts serve the floors alongside a separate firefighting lift. Building systems include access control, a digital visitor check-in, round-the-clock security monitoring, fire and life safety systems, dedicated service access and background music in the common areas.\n\n##### Location description and benefits\nLiwan is a mixed-use district within Dubailand, located along Sheikh Mohammed Bin Zayed Road close to Dubai Academic City and Dubai Silicon Oasis. The district has quick access to Sheikh Mohammed Bin Zayed Road, Sheikh Zayed Bin Hamdan Al Nahyan Street and Emirates Road, which connect it with the main business areas of the city and with Sharjah. Dubai Creek Harbour, Meydan, Downtown Dubai with Burj Khalifa and The Dubai Mall, and Dubai International Airport are within a short drive, while Mall of the Emirates, Dubai Marina, Jebel Ali Free Zone and Al Maktoum International Airport are reached along the same road network.\n\nRoad links are the main way in and out, with several arterial access points and efficient entry and exit routes. The area lies near the Etihad Rail corridor and a proposed Dubai Metro station. Silicon Central Mall is a few minutes away for shopping, dining and everyday errands, and the universities and campuses of Dubai Academic City sit next door. Family leisure destinations nearby include Dubai Safari Park, IMG Worlds of Adventure, Global Village and Dubai Miracle Garden, which makes the district practical for staff and visitors outside working hours.\n\nLiwan is surrounded by established residential communities, retail destinations and hospitality developments, which give businesses a local workforce and client base. The neighbouring technology cluster of Dubai Silicon Oasis and the education hub of Dubai Academic City add a steady base of companies looking for office space. Grade A office supply in this part of Dubai is limited, and high-visibility frontage on a main road suits firms that want a recognisable address. For investors, the location positions office space for sustained rental demand from entrepreneurs, institutions and corporate tenants, as well as for owner-occupiers.",
+      "short_description": null,
+      "video_reviews": [],
+      "escrow_number": null,
+      "project_map_points": [],
+      "managing_company": null,
+      "readiness_progress": 0.0,
+      "parkings": [
+        {
+          "id": 16053,
+          "name": null,
+          "unit_type": "office",
+          "parking_space": 1,
+          "unit_bedrooms": null
+        }
+      ],
+      "service_charge": "15 AED/sqft",
+      "furnishing": "no",
+      "furnishing_display": "No",
+      "post_handover": false,
+      "is_partner_project": false,
+      "deposit_description": null,
+      "completion_date": null,
+      "brand": null,
+      "typical_units": [],
+      "construction_start_date": null,
+      "construction_end_date": "2029-12-31",
+      "building_count": 1,
+      "floor_plans": [
+        {
+          "id": 9130,
+          "name": "Floor Plans",
+          "file": "https://reelly-backend.s3.amazonaws.com/project_files/44583e8cf9ec4cd9a624322800637684.pdf",
+          "file_type": "floor_plan",
+          "description": null
+        }
+      ],
+      "marketing_brochure": "https://reelly-backend.s3.amazonaws.com/project_files/eb81bd04430e49c388b798b0cdbdfff9.pdf",
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4343/images/5c97b95394eb4c8694c78a0037f690e6.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 220384,
+          "width": 1406,
+          "height": 1119
+        }
+      },
+      "units_count": 1,
+      "available_units_count": 1,
+      "location": {
+        "id": 3337,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "Wadi Al Safa 2",
+        "sector": "Wadi Al Safa 2",
+        "village": null,
+        "latitude": 25.103434,
+        "longitude": 55.372448,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.3718542,
+              25.1027535
+            ],
+            [
+              55.3719534,
+              25.1027977
+            ],
+            [
+              55.371995,
+              25.1028254
+            ],
+            [
+              55.3720313,
+              25.1028587
+            ],
+            [
+              55.3720614,
+              25.1028967
+            ],
+            [
+              55.372083,
+              25.1029352
+            ],
+            [
+              55.3720982,
+              25.1029762
+            ],
+            [
+              55.3721067,
+              25.1030187
+            ],
+            [
+              55.3721083,
+              25.1030619
+            ],
+            [
+              55.3721018,
+              25.1031001
+            ],
+            [
+              55.3720881,
+              25.1031367
+            ],
+            [
+              55.3720675,
+              25.1031706
+            ],
+            [
+              55.3720408,
+              25.1032007
+            ],
+            [
+              55.3720086,
+              25.1032261
+            ]
+          ]
+        }
+      },
+      "min_price": 999999.017225,
+      "max_price": 999999.017225,
+      "min_size": 527.004159084,
+      "max_size": 527.004159084,
+      "min_bedrooms": null,
+      "max_bedrooms": null,
+      "min_bathrooms": 2,
+      "max_bathrooms": 2,
+      "available_unit_types": [
+        "office"
+      ],
+      "available_unit_types_display": [
+        "Office"
+      ],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "is_published": true,
+      "payment_plans": [
+        {
+          "id": 5695,
+          "name": "Payment Plan",
+          "project_id": 4343,
+          "duration_months": 0,
+          "is_handover": false,
+          "months_after_handover": null,
+          "eoi": "",
+          "created": "2026-12-16T14:26:04.950474Z",
+          "modified": "2026-12-18T07:50:22.624247Z",
+          "steps": [
+            {
+              "id": 53311,
+              "parent_step": null,
+              "name": "On booking",
+              "percentage": 5.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [],
+              "stage_type": "on_booking"
+            },
+            {
+              "id": 53312,
+              "parent_step": null,
+              "name": "During construction",
+              "percentage": 25.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [
+                {
+                  "id": 53313,
+                  "parent_step": 53312,
+                  "name": "1st Installment",
+                  "percentage": 5.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53314,
+                  "parent_step": 53312,
+                  "name": "2nd Installment",
+                  "percentage": 1.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53315,
+                  "parent_step": 53312,
+                  "name": "3rd Installment",
+                  "percentage": 1.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53316,
+                  "parent_step": 53312,
+                  "name": "4th Installment",
+                  "percentage": 1.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53317,
+                  "parent_step": 53312,
+                  "name": "5th Installment",
+                  "percentage": 1.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53318,
+                  "parent_step": 53312,
+                  "name": "6th Installment",
+                  "percentage": 1.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53319,
+                  "parent_step": 53312,
+                  "name": "7th Installment",
+                  "percentage": 1.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53320,
+                  "parent_step": 53312,
+                  "name": "8th Installment",
+                  "percentage": 1.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53321,
+                  "parent_step": 53312,
+                  "name": "9th Installment",
+                  "percentage": 1.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53322,
+                  "parent_step": 53312,
+                  "name": "10th Installment",
+                  "percentage": 1.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53323,
+                  "parent_step": 53312,
+                  "name": "11th Installment",
+                  "percentage": 1.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53324,
+                  "parent_step": 53312,
+                  "name": "12th Installment",
+                  "percentage": 1.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53325,
+                  "parent_step": 53312,
+                  "name": "13th Installment",
+                  "percentage": 1.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53326,
+                  "parent_step": 53312,
+                  "name": "14th Installment",
+                  "percentage": 1.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53327,
+                  "parent_step": 53312,
+                  "name": "15th Installment",
+                  "percentage": 1.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53328,
+                  "parent_step": 53312,
+                  "name": "16th Installment",
+                  "percentage": 1.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53329,
+                  "parent_step": 53312,
+                  "name": "17th Installment",
+                  "percentage": 1.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53330,
+                  "parent_step": 53312,
+                  "name": "18th Installment",
+                  "percentage": 1.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53331,
+                  "parent_step": 53312,
+                  "name": "19th Installment",
+                  "percentage": 1.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53332,
+                  "parent_step": 53312,
+                  "name": "20th Installment",
+                  "percentage": 1.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 53333,
+                  "parent_step": 53312,
+                  "name": "21st Installment",
+                  "percentage": 1.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                }
+              ],
+              "stage_type": "during_construction"
+            },
+            {
+              "id": 53334,
+              "parent_step": null,
+              "name": "Upon Handover",
+              "percentage": 70.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [],
+              "stage_type": "on_handover"
+            }
+          ]
+        }
+      ],
+      "buildings": [
+        {
+          "id": 10730,
+          "name": "Latitude 25",
+          "floors_count": null,
+          "building_type": "commercial",
+          "building_type_display": "Commercial",
+          "area": null,
+          "description": "",
+          "construction_start_date": null,
+          "construction_end_date": "2029-12-31T00:00:00Z",
+          "escrow": "1001227224230002",
+          "cover_image": {
+            "url": "https://reelly-backend.s3.amazonaws.com/building_covers/Cover_01_gm02_14a2f98c023148348a1d78c19c3b2204.webp",
+            "metadata": {
+              "mime": "image/webp",
+              "size": 220384,
+              "width": 1406,
+              "height": 1119
+            }
+          }
+        }
+      ],
+      "general_plan": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4343/images/8945972ef4984c599755a65ef4ec558f.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 390422,
+          "width": 1500,
+          "height": 1016
+        }
+      },
+      "lobby": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4343/images/e6c35c07b2f54f84b1e611895399cecb.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 148764,
+            "width": 1500,
+            "height": 890
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4343/images/fdad82b6b0224e6f8b2b3c3346fba596.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 172248,
+            "width": 1500,
+            "height": 892
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4343/images/31de5d6ce67d4ac197a7ba4a11ea760b.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 128406,
+            "width": 1500,
+            "height": 892
+          }
+        }
+      ],
+      "interior": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4343/images/e1bc2a7cb43048a280723b2fb6424485.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 65480,
+            "width": 1727,
+            "height": 866
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4343/images/49e3071fff5548fb8948ed37641e2c7b.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 55648,
+            "width": 1755,
+            "height": 861
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4343/images/66ffdf9f41cc405998a9f190d3b9ed27.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 112324,
+            "width": 1500,
+            "height": 998
+          }
+        }
+      ],
+      "architecture": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4343/images/923765eaa2c64a8ab6d8b3867096d45b.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 136498,
+            "width": 1500,
+            "height": 979
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4343/images/6d44c6ded6e3474a87c28c22cec84949.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 166980,
+            "width": 1500,
+            "height": 979
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4343/images/d106d9a1bee74aa0b12032cb851f7f73.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 261324,
+            "width": 1500,
+            "height": 981
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4343/images/920304c272364f2baca58604a9785ff2.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 194718,
+            "width": 1500,
+            "height": 982
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4343/images/555085dd736242358544e061a5b201ca.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 204888,
+            "width": 1500,
+            "height": 985
+          }
+        }
+      ],
+      "url": "https://app.reelly.ai/projects/4343"
+    },
+    {
+      "id": 4342,
+      "slug_name": "globna",
+      "name": "Globna",
+      "developer": "Crystal Bay Development",
+      "construction_status": "under_construction",
+      "construction_status_display": "Under Construction",
+      "sale_status": "on_sale",
+      "sale_status_display": "On Sale",
+      "project_amenities": [
+        {
+          "id": 37151,
+          "icon": null,
+          "amenity": {
+            "id": 21080,
+            "name": "Rooftop Swimming Pools",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/8a9b4aa65538461fb85ddd105f9d7df8.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 224736,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37152,
+          "icon": null,
+          "amenity": {
+            "id": 21081,
+            "name": "Rooftop Sun Loungers and Cabanas",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/6698ca8a3bff4654bdc052c51102a739.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 186752,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37153,
+          "icon": null,
+          "amenity": {
+            "id": 21082,
+            "name": "Majlis for Men",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/bc9c1abc75af4b8891a474c2de611fcf.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 85544,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37154,
+          "icon": null,
+          "amenity": {
+            "id": 21083,
+            "name": "Majlis for Women",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/ce3468bb7787408cb89d905d2cdade2f.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 98406,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37155,
+          "icon": null,
+          "amenity": {
+            "id": 21084,
+            "name": "Gym for Women",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/7fdb1ddb7eb242b58f486e89dfa34050.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 103042,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37156,
+          "icon": null,
+          "amenity": {
+            "id": 21085,
+            "name": "Gym for Men",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/1f69fd97e52a444dac23160e932ff274.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 115598,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37157,
+          "icon": null,
+          "amenity": {
+            "id": 21086,
+            "name": "Sauna and Steam Room",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/51585da4b32f4ed3a76bfc3a0e9082a0.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 117478,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37158,
+          "icon": null,
+          "amenity": {
+            "id": 21087,
+            "name": "Indoor Kids Play Area",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/5ebc593e666a4c89a5e49deba4481113.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 129376,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37159,
+          "icon": null,
+          "amenity": {
+            "id": 21088,
+            "name": "Co-working Space",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/29144314ad994c6eb1fcaa071c53a48d.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 119940,
+                "width": 1200,
+                "height": 1200
+              }
+            }
+          }
+        },
+        {
+          "id": 37160,
+          "icon": null,
+          "amenity": {
+            "id": 12424,
+            "name": "BBQ Area",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/67ef6b2948514033911e2d8e004679a9.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 200818,
+                "width": 1024,
+                "height": 1024
+              }
+            }
+          }
+        },
+        {
+          "id": 37161,
+          "icon": null,
+          "amenity": {
+            "id": 13540,
+            "name": "Outdoor Kids Play Area",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/372b2a616d3440b5ac5ecf9dcf4c874a.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 271066,
+                "width": 1024,
+                "height": 1024
+              }
+            }
+          }
+        },
+        {
+          "id": 37162,
+          "icon": null,
+          "amenity": {
+            "id": 21089,
+            "name": "Childcare",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/fedb53e8832046038e12acfc8cbf5841.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 92702,
+                "width": 990,
+                "height": 660
+              }
+            }
+          }
+        },
+        {
+          "id": 37163,
+          "icon": null,
+          "amenity": {
+            "id": 21090,
+            "name": "Reading Corner",
+            "icon": {
+              "url": "https://reelly-backend.s3.amazonaws.com/amenity_icons/b618a82350464b0cbf36b23d450eec5c.webp",
+              "metadata": {
+                "mime": "image/webp",
+                "size": 205748,
+                "width": 1200,
+                "height": 703
+              }
+            }
+          }
+        }
+      ],
+      "overview": "##### Project general facts\n\nGlobna is a boutique residential building by Crystal Bay Development, conceived around the comfort, privacy and everyday needs of women and families. The facade combines continuous glazed balconies with sculpted sand-toned bands that cross the front elevation, topped by a deep red roofline and a landscaped rooftop. The collection includes studios and one-, two- and three-bedroom apartments with functional layouts and generous daylight, all served by a smart home system for lighting, climate and security.\n\nResidents enjoy separate swimming pools, gyms, spas and majlis lounges for men and women, giving each space a clear sense of privacy. The rooftop deck brings together sun loungers, shaded cabanas and a barbecue area set among greenery. Families have indoor and outdoor kids' play areas, childcare facilities, family lounges and reading corners, while a co-working space supports work and study close to home. Community access controls add a further layer of security to daily life.\n\nInteriors follow a minimalist direction with soft neutral tones, warm timber details and large windows. Kitchens feature granite countertops, stainless steel sinks and generous storage, and open towards the living and dining areas in most layouts. Bathrooms are finished with modern fittings and calm stone-effect surfaces, and every home has a balcony that extends the living space outdoors. Homes are delivered without furniture, leaving owners free to arrange each room to their own taste.\n\n##### Location description and benefits\n\nDubai South is a master-planned district in the southern part of Dubai, developed around Al Maktoum International Airport. Its Residential District brings together apartment buildings, townhouses and villa communities with parks, shops and community services, offering a calmer rhythm than the central areas of the city. Expo City Dubai lies nearby and adds exhibition venues, public spaces and cultural attractions to the wider neighbourhood.\n\nLulu Hypermarket, Pulse Mall and Al Noor South Polyclinic cover daily shopping and healthcare within the district, and GEMS Founders School and several nurseries serve families with children. Ibn Battuta Mall, Palm Jumeirah and Business Bay can be reached by car along the main road network, while bus routes link the area with the Expo metro station. Parks and play areas within the Residential District support an active outdoor routine.\n\nDubai South offers freehold property open to international buyers and forms part of a long-term plan that combines homes, offices, logistics and aviation. The concentration of aviation, logistics and business activity around the airport makes it practical for professionals who prefer to live close to work. A self-contained mix of housing, retail, schools and healthcare suits families looking for a permanent home as well as investors with a long-term view.",
+      "short_description": null,
+      "video_reviews": [],
+      "escrow_number": null,
+      "project_map_points": [],
+      "managing_company": null,
+      "readiness_progress": null,
+      "parkings": [
+        {
+          "id": 16049,
+          "name": null,
+          "unit_type": "apartment",
+          "parking_space": 1,
+          "unit_bedrooms": 0.0
+        },
+        {
+          "id": 16050,
+          "name": null,
+          "unit_type": "apartment",
+          "parking_space": 1,
+          "unit_bedrooms": 1.0
+        },
+        {
+          "id": 16051,
+          "name": null,
+          "unit_type": "apartment",
+          "parking_space": 1,
+          "unit_bedrooms": 2.0
+        },
+        {
+          "id": 16052,
+          "name": null,
+          "unit_type": "apartment",
+          "parking_space": 2,
+          "unit_bedrooms": 3.0
+        }
+      ],
+      "service_charge": null,
+      "furnishing": "no",
+      "furnishing_display": "No",
+      "post_handover": false,
+      "is_partner_project": false,
+      "deposit_description": null,
+      "completion_date": null,
+      "brand": null,
+      "typical_units": [
+        {
+          "bedrooms": 0,
+          "from_price_aed": 772322,
+          "to_price_aed": 792322,
+          "from_price_usd": 210298,
+          "to_price_usd": 215744,
+          "from_size_sqft": 441.86,
+          "to_size_sqft": 441.86,
+          "from_size_m2": 41.05011958,
+          "to_size_m2": 41.05011958,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/Globna_Studio_Type_10_6efafccfa57b474fa0499b54b2312992.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 12734,
+                  "width": 1148,
+                  "height": 423
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 0,
+          "from_price_aed": 691897,
+          "to_price_aed": 701897,
+          "from_price_usd": 188399,
+          "to_price_usd": 191122,
+          "from_size_sqft": 342.29,
+          "to_size_sqft": 342.29,
+          "from_size_m2": 31.79976787,
+          "to_size_m2": 31.79976787,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/Globna_Studio_Type_14_3ea840ebf6374a64b9a70df226d76c34.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 11488,
+                  "width": 965,
+                  "height": 396
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 0,
+          "from_price_aed": 722658,
+          "to_price_aed": 732658,
+          "from_price_usd": 196775,
+          "to_price_usd": 199498,
+          "from_size_sqft": 419.79,
+          "to_size_sqft": 419.79,
+          "from_size_m2": 38.99975037,
+          "to_size_m2": 38.99975037,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/Globna_Studio_Type_03_6e06c97ae58b4426afa8de9d7a944fec.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 12836,
+                  "width": 1085,
+                  "height": 418
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 0,
+          "from_price_aed": 683791,
+          "to_price_aed": 713791,
+          "from_price_usd": 186192,
+          "to_price_usd": 194361,
+          "from_size_sqft": 349.29,
+          "to_size_sqft": 349.29,
+          "from_size_m2": 32.45008887,
+          "to_size_m2": 32.45008887,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/Globna_Studio_Type_08_03fad66538234c42af5dc380f6e1aca1.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 10580,
+                  "width": 297,
+                  "height": 818
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 0,
+          "from_price_aed": 696472,
+          "to_price_aed": 706472,
+          "from_price_usd": 189645,
+          "to_price_usd": 192368,
+          "from_size_sqft": 344.98,
+          "to_size_sqft": 344.98,
+          "from_size_m2": 32.04967694,
+          "to_size_m2": 32.04967694,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/Globna_Studio_Type_17_d835ae0aa3f14c788e6b2b4946d8f2da.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 12084,
+                  "width": 965,
+                  "height": 396
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 1,
+          "from_price_aed": 947345,
+          "to_price_aed": 947614,
+          "from_price_usd": 257956,
+          "to_price_usd": 258029,
+          "from_size_sqft": 608.7,
+          "to_size_sqft": 608.7,
+          "from_size_m2": 56.5500561,
+          "to_size_m2": 56.5500561,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/Globna_1BR_Type_15_ed77fd5f31b14ff886c01b2e9d7c0e89.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 15386,
+                  "width": 1101,
+                  "height": 775
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 1,
+          "from_price_aed": 952296,
+          "to_price_aed": 952296,
+          "from_price_usd": 259304,
+          "to_price_usd": 259304,
+          "from_size_sqft": 611.93,
+          "to_size_sqft": 611.93,
+          "from_size_m2": 56.85013279,
+          "to_size_m2": 56.85013279,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/Globna_1BR_Type_16_db45879fc87340acbfb4b8dc49622cdc.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 14688,
+                  "width": 1109,
+                  "height": 770
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 2,
+          "from_price_aed": 1349332,
+          "to_price_aed": 1349332,
+          "from_price_usd": 367415,
+          "to_price_usd": 367415,
+          "from_size_sqft": 942.38,
+          "to_size_sqft": 942.38,
+          "from_size_m2": 87.54992914,
+          "to_size_m2": 87.54992914,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/Globna_2BR_Type_12_18042d978f924dbdbc981c0ce06b9acc.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 30842,
+                  "width": 728,
+                  "height": 844
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 2,
+          "from_price_aed": 1341044,
+          "to_price_aed": 1341044,
+          "from_price_usd": 365158,
+          "to_price_usd": 365158,
+          "from_size_sqft": 936.46,
+          "to_size_sqft": 936.46,
+          "from_size_m2": 86.99994338,
+          "to_size_m2": 86.99994338,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/Globna_2BR_Type_13_d55dcdc272d74995bbaf175a1c09afac.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 28976,
+                  "width": 726,
+                  "height": 802
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 2,
+          "from_price_aed": 1402076,
+          "to_price_aed": 1402076,
+          "from_price_usd": 381776,
+          "to_price_usd": 381776,
+          "from_size_sqft": 980.05,
+          "to_size_sqft": 980.05,
+          "from_size_m2": 91.04958515,
+          "to_size_m2": 91.04958515,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/Globna_2BR_Type_06_5b9375b67bdc4505a9cd6084f5b44c56.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 29682,
+                  "width": 803,
+                  "height": 838
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 2,
+          "from_price_aed": 1395294,
+          "to_price_aed": 1395294,
+          "from_price_usd": 379930,
+          "to_price_usd": 379930,
+          "from_size_sqft": 975.21,
+          "to_size_sqft": 975.21,
+          "from_size_m2": 90.59993463,
+          "to_size_m2": 90.59993463,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/Globna_2BR_Type_05_59a0be70458b468c8f7f87bf91dcb1b4.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 30454,
+                  "width": 797,
+                  "height": 814
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 2,
+          "from_price_aed": 1420460,
+          "to_price_aed": 1420460,
+          "from_price_usd": 386782,
+          "to_price_usd": 386782,
+          "from_size_sqft": 993.19,
+          "to_size_sqft": 993.19,
+          "from_size_m2": 92.27033057,
+          "to_size_m2": 92.27033057,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/Globna_2BR_Type_04_e0da4a7312d14101aa766536dafa41db.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 30420,
+                  "width": 751,
+                  "height": 836
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 2,
+          "from_price_aed": 1359676,
+          "to_price_aed": 1369676,
+          "from_price_usd": 370231,
+          "to_price_usd": 372954,
+          "from_size_sqft": 956.91,
+          "to_size_sqft": 956.91,
+          "from_size_m2": 88.89980973,
+          "to_size_m2": 88.89980973,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/Globna_2BR_Type_01_27e01b9f32ef46c18ea6950c7f8371bf.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 30570,
+                  "width": 708,
+                  "height": 820
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 2,
+          "from_price_aed": 1344058,
+          "to_price_aed": 1344058,
+          "from_price_usd": 365979,
+          "to_price_usd": 365979,
+          "from_size_sqft": 938.61,
+          "to_size_sqft": 938.61,
+          "from_size_m2": 87.19968483,
+          "to_size_m2": 87.19968483,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/Globna_2BR_Type_18_13e3aec428b14170bcdee383e2f5f9ef.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 29156,
+                  "width": 726,
+                  "height": 803
+                }
+              },
+              "order": 0
+            }
+          ]
+        },
+        {
+          "bedrooms": 3,
+          "from_price_aed": 1883465,
+          "to_price_aed": 1883465,
+          "from_price_usd": 512856,
+          "to_price_usd": 512856,
+          "from_size_sqft": 1372.94,
+          "to_size_sqft": 1372.94,
+          "from_size_m2": 127.55024482,
+          "to_size_m2": 127.55024482,
+          "layout": [
+            {
+              "image": {
+                "url": "https://reelly-backend.s3.amazonaws.com/unit_layouts/Globna_3BR_Type_09_d8a1e2eebe6c4b55888213a9ac7bdf7f.webp",
+                "metadata": {
+                  "mime": "image/webp",
+                  "size": 33982,
+                  "width": 818,
+                  "height": 834
+                }
+              },
+              "order": 0
+            }
+          ]
+        }
+      ],
+      "construction_start_date": null,
+      "construction_end_date": "2028-09-30",
+      "building_count": 1,
+      "floor_plans": [
+        {
+          "id": 9127,
+          "name": "Floor_Plans.pdf",
+          "file": "https://reelly-backend.s3.amazonaws.com/project_files/9a294865f870469097e78228c3a99e57.pdf",
+          "file_type": "floor_plan",
+          "description": null
+        }
+      ],
+      "marketing_brochure": "https://reelly-backend.s3.amazonaws.com/project_files/f854c1a9636442f192f35bb8dba86545.pdf",
+      "cover_image": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4342/images/70b6f6884cd940e880327c6307b96d7a.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 182470,
+          "width": 1500,
+          "height": 1060
+        }
+      },
+      "units_count": 45,
+      "available_units_count": 40,
+      "location": {
+        "id": 3336,
+        "country": 219,
+        "region": "Dubai Emirate",
+        "city": null,
+        "district": "Dubai South",
+        "sector": "Madinat Al Mataar",
+        "village": null,
+        "latitude": 24.943946250627974,
+        "longitude": 55.22528892048089,
+        "polygon": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              55.2252178,
+              24.9421333
+            ],
+            [
+              55.2253852,
+              24.942449
+            ],
+            [
+              55.2254205,
+              24.9425291
+            ],
+            [
+              55.2254451,
+              24.9426123
+            ],
+            [
+              55.2254588,
+              24.9426976
+            ],
+            [
+              55.2254613,
+              24.9427838
+            ],
+            [
+              55.2254526,
+              24.9428696
+            ],
+            [
+              55.2254409,
+              24.9429321
+            ],
+            [
+              55.2251682,
+              24.9435755
+            ],
+            [
+              55.2251065,
+              24.9437616
+            ],
+            [
+              55.2250466,
+              24.9439826
+            ],
+            [
+              55.2250038,
+              24.9442069
+            ],
+            [
+              55.2249782,
+              24.9444333
+            ],
+            [
+              55.2249698,
+              24.9446608
+            ],
+            [
+              55.2249789,
+              24.9448883
+            ],
+            [
+              55.2250053,
+              24.9451146
+            ],
+            [
+              55.2250488,
+              24.9453388
+            ],
+            [
+              55.2250966,
+              24.945589
+            ],
+            [
+              55.2251288,
+              24.9456631
+            ],
+            [
+              55.2252337,
+              24.9459051
+            ],
+            [
+              55.2252874,
+              24.9460389
+            ],
+            [
+              55.2253427,
+              24.9461532
+            ],
+            [
+              55.2254069,
+              24.9462556
+            ],
+            [
+              55.2255384,
+              24.9464635
+            ],
+            [
+              55.2256389,
+              24.9466423
+            ],
+            [
+              55.2257727,
+              24.9468557
+            ],
+            [
+              55.2258282,
+              24.9469511
+            ],
+            [
+              55.2260221,
+              24.9472245
+            ],
+            [
+              55.2265742,
+              24.9481788
+            ],
+            [
+              55.2268821,
+              24.9487069
+            ],
+            [
+              55.226969,
+              24.9488636
+            ],
+            [
+              55.2270357,
+              24.9490281
+            ],
+            [
+              55.2270813,
+              24.9491985
+            ],
+            [
+              55.2271053,
+              24.9493724
+            ],
+            [
+              55.2271072,
+              24.9495477
+            ],
+            [
+              55.2270872,
+              24.9497221
+            ],
+            [
+              55.2270454,
+              24.9498932
+            ],
+            [
+              55.2269824,
+              24.950059
+            ],
+            [
+              55.226899,
+              24.9502172
+            ],
+            [
+              55.2267969,
+              24.950366
+            ],
+            [
+              55.2266787,
+              24.9504963
+            ],
+            [
+              55.226479,
+              24.9506688
+            ],
+            [
+              55.2264387,
+              24.9507086
+            ],
+            [
+              55.2262673,
+              24.9508123
+            ],
+            [
+              55.2260829,
+              24.9508956
+            ],
+            [
+              55.2258883,
+              24.9509571
+            ],
+            [
+              55.2256868,
+              24.9509959
+            ],
+            [
+              55.2254814,
+              24.9510114
+            ],
+            [
+              55.2252755,
+              24.9510032
+            ],
+            [
+              55.2252364,
+              24.950998
+            ],
+            [
+              55.2237615,
+              24.9508007
+            ],
+            [
+              55.2228431,
+              24.9506764
+            ],
+            [
+              55.2221975,
+              24.9505901
+            ],
+            [
+              55.2213005,
+              24.9504762
+            ]
+          ]
+        }
+      },
+      "min_price": 683791.0014,
+      "max_price": 1883464.9821,
+      "min_size": 342.29270135267996,
+      "max_size": 1372.95083524248,
+      "min_bedrooms": 0.0,
+      "max_bedrooms": 3.0,
+      "min_bathrooms": 1,
+      "max_bathrooms": 4,
+      "available_unit_types": [
+        "apartments"
+      ],
+      "available_unit_types_display": [
+        "Apartments"
+      ],
+      "price_currency": "AED",
+      "area_unit": "sqft",
+      "is_published": true,
+      "payment_plans": [
+        {
+          "id": 5694,
+          "name": "Payment Plan Option 2",
+          "project_id": 4342,
+          "duration_months": 0,
+          "is_handover": false,
+          "months_after_handover": null,
+          "eoi": "",
+          "created": "2026-12-16T13:22:09.779376Z",
+          "modified": "2026-12-18T01:09:22.384264Z",
+          "steps": [
+            {
+              "id": 52322,
+              "parent_step": null,
+              "name": "On booking",
+              "percentage": 20.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [],
+              "stage_type": "on_booking"
+            },
+            {
+              "id": 52323,
+              "parent_step": null,
+              "name": "During construction",
+              "percentage": 21.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [],
+              "stage_type": "during_construction"
+            },
+            {
+              "id": 52324,
+              "parent_step": null,
+              "name": "Upon Handover",
+              "percentage": 9.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [],
+              "stage_type": "on_handover"
+            },
+            {
+              "id": 52325,
+              "parent_step": null,
+              "name": "Within 50 months PH",
+              "percentage": 50.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [],
+              "stage_type": "post_handover"
+            }
+          ]
+        },
+        {
+          "id": 5700,
+          "name": "Payment Plan Option 1",
+          "project_id": 4342,
+          "duration_months": 0,
+          "is_handover": false,
+          "months_after_handover": null,
+          "eoi": "",
+          "created": "2026-12-17T08:35:29.750187Z",
+          "modified": "2026-12-18T01:09:20.909521Z",
+          "steps": [
+            {
+              "id": 52696,
+              "parent_step": null,
+              "name": "On booking",
+              "percentage": 20.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [],
+              "stage_type": "on_booking"
+            },
+            {
+              "id": 52697,
+              "parent_step": null,
+              "name": "During construction",
+              "percentage": 30.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [
+                {
+                  "id": 52698,
+                  "parent_step": 52697,
+                  "name": "1st Installment",
+                  "percentage": 6.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 52699,
+                  "parent_step": 52697,
+                  "name": "2nd Installment",
+                  "percentage": 6.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 52700,
+                  "parent_step": 52697,
+                  "name": "3rd Installment",
+                  "percentage": 6.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 52701,
+                  "parent_step": 52697,
+                  "name": "4th Installment",
+                  "percentage": 6.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                },
+                {
+                  "id": 52702,
+                  "parent_step": 52697,
+                  "name": "5th Installment",
+                  "percentage": 6.0,
+                  "start": "",
+                  "end": "",
+                  "notes": "",
+                  "fixed_amount": 0.0,
+                  "children": null,
+                  "stage_type": "during_construction"
+                }
+              ],
+              "stage_type": "during_construction"
+            },
+            {
+              "id": 52703,
+              "parent_step": null,
+              "name": "Upon Handover",
+              "percentage": 50.0,
+              "start": "",
+              "end": "",
+              "notes": "",
+              "fixed_amount": 0.0,
+              "children": [],
+              "stage_type": "on_handover"
+            }
+          ]
+        }
+      ],
+      "buildings": [
+        {
+          "id": 10729,
+          "name": "Building",
+          "floors_count": null,
+          "building_type": "apartment",
+          "building_type_display": "Apartment",
+          "area": null,
+          "description": "Studio, 1, 2 & 3 bedroom apartments",
+          "construction_start_date": null,
+          "construction_end_date": null,
+          "escrow": "019500000987",
+          "cover_image": {
+            "url": "https://reelly-backend.s3.amazonaws.com/building_covers/Exterior_01_aerial_9dccaddff96046a9842a3043e7c3c9eb.webp",
+            "metadata": {
+              "mime": "image/webp",
+              "size": 390066,
+              "width": 1500,
+              "height": 1062
+            }
+          }
+        }
+      ],
+      "general_plan": {
+        "url": "https://reelly-backend.s3.amazonaws.com/projects/4342/images/45832c6097674b5faa76522a1d499072.webp",
+        "metadata": {
+          "mime": "image/webp",
+          "size": 412194,
+          "width": 1500,
+          "height": 844
+        }
+      },
+      "lobby": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4342/images/6e887ba096e242f093e535a6085e7684.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 82014,
+            "width": 1500,
+            "height": 844
+          }
+        }
+      ],
+      "interior": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4342/images/3ebf225a02b743e2a0cbbf8ff06e47bc.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 91408,
+            "width": 1500,
+            "height": 1061
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4342/images/a99b124b81074b60b5952435edba650c.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 113060,
+            "width": 1500,
+            "height": 949
+          }
+        },
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4342/images/04968c9afac9433c9646f03c14f0e388.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 40620,
+            "width": 1500,
+            "height": 965
+          }
+        }
+      ],
+      "architecture": [
+        {
+          "url": "https://reelly-backend.s3.amazonaws.com/projects/4342/images/e5c6a55505a84e76b481d7d1d95005da.webp",
+          "metadata": {
+            "mime": "image/webp",
+            "size": 390066,
+            "width": 1500,
+            "height": 1062
+          }
+        }
+      ],
+      "url": "https://app.reelly.ai/projects/4342"
+    }
+  ],
+  "errors": []
+}

@@ -1,5 +1,7 @@
 <?php
-// GET /img/<path>[?w=&h=&fit=fill&f=png]  (rewritten here by .htaccess)
+// GET /img/<path>  or  /img/_<w>x<h>[f][p]/<path>  (rewritten here by .htaccess)
+// The size is part of the path (the CDN in front drops ?query strings on images): _420x560 = 420 wide,
+// 560 high, cropped to fill; _1200x0 = 1200 wide; a trailing f stretches instead of cropping, p asks for PNG.
 // Project photos and developer logos, served from our own domain. Where each picture really comes
 // from is set on the server only (obelum-img-source.php, outside public_html, not in the repo), so
 // no outside address ever reaches the browser. Copies are kept in obelum-cache/img; browsers keep
@@ -10,6 +12,8 @@ if (!is_array($cfg) || empty($cfg['sources'])) { http_response_code(503); exit; 
 
 $uri  = strtok($_SERVER['REQUEST_URI'] ?? '', '?');
 $path = preg_replace('~^/img/~', '', $uri, 1, $n);
+$size = null;
+if (preg_match('~^_(\d{1,4})x(\d{1,4})(f?)(p?)/(.+)$~', $path, $m)) { $size = $m; $path = $m[5]; }
 if (!$n || strpos($path, '..') !== false || !preg_match('~^[A-Za-z0-9_\-]+(/[A-Za-z0-9_\-.%=]+)+$~', $path)
     || !preg_match('~\.(jpe?g|png|webp|gif|jfif|svg)$~i', $path)) { http_response_code(404); exit; }
 
@@ -23,12 +27,10 @@ foreach ($cfg['sources'] as $prefix => $base) {
 if ($src === null) { http_response_code(404); exit; }
 $origin = rtrim($src[1], '/') . '/' . substr($path, strlen($src[0]));
 
-// The size comes from the address itself (the rewrite to this script does not always pass ?w=&h= on).
-$Q = []; parse_str((string)parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_QUERY), $Q); $Q += $_GET;
-$w   = max(0, min(2400, (int)($Q['w'] ?? 0)));
-$h   = max(0, min(2400, (int)($Q['h'] ?? 0)));
-$fit = (($Q['fit'] ?? '') === 'fill') ? 'fill' : 'cover';
-$fmt = (($Q['f'] ?? '') === 'png') ? 'png' : 'webp';
+$w   = max(0, min(2400, (int)($size[1] ?? 0)));
+$h   = max(0, min(2400, (int)($size[2] ?? 0)));
+$fit = !empty($size[3]) ? 'fill' : 'cover';
+$fmt = !empty($size[4]) ? 'png' : 'webp';
 $svg = (bool)preg_match('~\.svg$~i', $path);
 $resize = ($w || $h) && !$svg;
 

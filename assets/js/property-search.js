@@ -18,7 +18,7 @@
      to the original (data-full) automatically. */
   // w, h: the size to fetch (about twice the size shown, for sharp phones and Retina screens). With h the
   // photo is cropped to that shape first, so a portrait tile gets a full-height picture, not a stretched strip.
-  const IMG = (u, w, h) => (u && /^(https:\/\/obelum\.ae)?\/img\//.test(u) ? u + '?w=' + w + (h ? '&h=' + h : '') : u);
+  const IMG = (u, w, h) => (u && /^(https:\/\/obelum\.ae)?\/img\//.test(u) ? u.replace('/img/', '/img/_' + w + 'x' + (h || 0) + '/') : u);
   document.addEventListener('error', (e) => { const i = e.target; if (i && i.tagName === 'IMG' && i.dataset.full && i.src !== i.dataset.full) i.src = i.dataset.full; }, true);
   // If a small copy has not arrived after a few seconds, load the original photo instead (24 Nov 2026).
   // Fall back to the original photo only if the small copy really fails or stalls: the originals are several MB,
@@ -950,7 +950,7 @@
       im.onerror = () => ok(null);
       setTimeout(() => ok(null), 6000);
       if (!/^(https:\/\/obelum\.ae)?\/img\//.test(String(u))) { ok(null); return; }
-      im.src = `${u}?w=16&h=16&fit=fill&f=png`;
+      im.src = String(u).replace('/img/', '/img/_16x16fp/');
     });
     return hashCache[u];
   }

@@ -23,10 +23,12 @@ foreach ($cfg['sources'] as $prefix => $base) {
 if ($src === null) { http_response_code(404); exit; }
 $origin = rtrim($src[1], '/') . '/' . substr($path, strlen($src[0]));
 
-$w   = max(0, min(2400, (int)($_GET['w'] ?? 0)));
-$h   = max(0, min(2400, (int)($_GET['h'] ?? 0)));
-$fit = (($_GET['fit'] ?? '') === 'fill') ? 'fill' : 'cover';
-$fmt = (($_GET['f'] ?? '') === 'png') ? 'png' : 'webp';
+// The size comes from the address itself (the rewrite to this script does not always pass ?w=&h= on).
+$Q = []; parse_str((string)parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_QUERY), $Q); $Q += $_GET;
+$w   = max(0, min(2400, (int)($Q['w'] ?? 0)));
+$h   = max(0, min(2400, (int)($Q['h'] ?? 0)));
+$fit = (($Q['fit'] ?? '') === 'fill') ? 'fill' : 'cover';
+$fmt = (($Q['f'] ?? '') === 'png') ? 'png' : 'webp';
 $svg = (bool)preg_match('~\.svg$~i', $path);
 $resize = ($w || $h) && !$svg;
 

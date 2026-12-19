@@ -51,7 +51,7 @@ RewriteRule ^api/ai-search/?$ api/ai-search.php [L]
 RewriteRule ^api/tokens/?$ api/tokens.php [L]
 RewriteRule ^api/dld-latest/?$ api/dld-latest.php [L]
 # Photos and logos come from our own address (api/img.php keeps a copy of each).
-RewriteRule ^img/. api/img.php [L]
+RewriteRule ^img/. api/img.php [QSA,L]
 
 # Renamed pages (28 Nov 2026): old addresses move permanently to the new ones (query and #section kept).
 RewriteRule ^buy(\.html)?/?$ /projects [R=301,L,NC]
@@ -120,6 +120,13 @@ Options -Indexes
   Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://analytics.ahrefs.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://crm.obelum.ae https://preview-crm.obelum.ae https://data.obelum.ae https://analytics.ahrefs.com https://open.er-api.com https://api.github.com https://tiles.openfreemap.org https://server.arcgisonline.com data:; worker-src 'self' blob:; frame-src 'none'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://crm.obelum.ae https://preview-crm.obelum.ae; upgrade-insecure-requests"
   Header always unset X-Powered-By
+</IfModule>
+
+# Photos (/img/) may also be shown by the preview, which is on another site.
+<IfModule mod_headers.c>
+  <FilesMatch "^img\.php$">
+    Header always set Cross-Origin-Resource-Policy "cross-origin"
+  </FilesMatch>
 </IfModule>
 
 # The map may be shown inside the Brkeroo CRM at crm.obelum.ae (30 Nov 2026). Only map.html;

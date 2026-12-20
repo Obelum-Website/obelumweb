@@ -11,7 +11,7 @@ year-on-year figures possible.
 Each night: (re)fetch any day that is missing, plus the last 10 days (DLD registers late), then build
 /data/out/area-metrics.json for the obelum.ae map (Areas mode). Standard library only.
 """
-import datetime as dt, gzip, json, os, statistics, sys, time, urllib.request
+import datetime as dt, gzip, json, os, re, statistics, sys, time, urllib.request
 
 GW = "https://gateway.dubailand.gov.ae/open-data/"
 H = {"Content-Type": "application/json", "Accept": "application/json", "User-Agent": "Mozilla/5.0 (Obelum area data)",
@@ -546,10 +546,48 @@ def run_once():
     if os.environ.get("RENTS", "1") == "1":
         collect("rents", start, today)
         build(today)
+    crm_build("nightly")                           # the CRM's market files from the same archive
 
 
 VISITS = os.environ.get("VISITS", "/flags/visit.log")
 EIGHT_HOURS = 8 * 3600
+
+# ---------- Brkeroo CRM market data (21 Dec 2026) ----------
+# The CRM's Market Data page (sales + Ejari rents by community / building) is built here from the same DLD archive:
+# crm_market.py (downloaded next to this file) writes OUT/crm-<CRM_TOKEN>/, which the CRM copies to itself.
+# Built each night after the area figures, and when the CRM's Sync button is pressed: the CRM calls data.obelum.ae/sync
+# (nginx logs it to /flags/sync.log); the watcher below fetches DLD's latest days, rebuilds the area figures and the CRM
+# files, and refreshes the latest-sales list only if it is 8+ hours old (Nico's rule stays).
+CRM_TOKEN = re.sub(r"[^A-Za-z0-9]", "", os.environ.get("CRM_TOKEN", ""))
+SYNCS = os.environ.get("SYNCS", "/flags/sync.log")
+
+
+def crm_build(why):
+    if len(CRM_TOKEN) < 16:
+        return
+    try:
+        src = urllib.request.urlopen(SITE + "tools/area-data/crm_market.py", timeout=60).read().decode("utf-8")
+        ns = {"__name__": "crm_market"}
+        exec(compile(src, "crm_market.py", "exec"), ns)
+        log("crm:", why)
+        ns["build_crm"](load, os.path.join(OUT, "crm-" + CRM_TOKEN), SITE + "tools/area-data/crm/", log)
+    except Exception as e:
+        log("crm build failed:", repr(e)[:200])
+
+
+def sync_now(devs):
+    """The CRM's Sync button: DLD's latest days, area figures, the CRM's files; the sales list only when 8+ hours old."""
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=4))).date()
+    start = dt.date(today.year, 1, 1)
+    log("sync: requested from the CRM")
+    collect("transactions", start, today)
+    if os.environ.get("RENTS", "1") == "1":
+        collect("rents", start, today)
+    build(today)
+    out = os.path.join(OUT, "dld-latest.json")
+    if not os.path.exists(out) or time.time() - os.path.getmtime(out) >= EIGHT_HOURS:
+        latest(today, devs)
+    crm_build("sync button")
 
 
 def refresh_on_visits_until_night():
@@ -557,6 +595,7 @@ def refresh_on_visits_until_night():
     Checked once a minute until 02:50 Dubai time, then return (the container's loop sleeps to 03:00 for the build)."""
     devs, devs_at = None, 0
     out = os.path.join(OUT, "dld-latest.json")
+    synced = os.path.join(OUT, "crm-sync.done")
     while True:
         now = dt.datetime.now(dt.timezone(dt.timedelta(hours=4)))
         if now.hour == 2 and now.minute >= 50:
@@ -576,6 +615,16 @@ def refresh_on_visits_until_night():
                     os.utime(out, None)                     # DLD had nothing new: still counts as this visit's refresh
         except Exception as e:
             log("latest failed:", repr(e)[:160])
+        try:                                                # the CRM's Sync button (once per request, the CRM allows one a day)
+            asked = os.path.getmtime(SYNCS) if os.path.exists(SYNCS) else 0
+            done = os.path.getmtime(synced) if os.path.exists(synced) else 0
+            if asked and asked > done:
+                open(synced, "w").close()
+                if devs is None or time.time() - devs_at > 86400:
+                    devs, devs_at = dev_names(), time.time()
+                sync_now(devs)
+        except Exception as e:
+            log("sync failed:", repr(e)[:160])
         time.sleep(60)
 
 
